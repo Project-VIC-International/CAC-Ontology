@@ -257,6 +257,12 @@ cacontology-legal-outcomes:CriminalSentenceConcurrencyBusinessRule rdf:type sh:N
     rdfs:label "Criminal Sentence Concurrency Business Rule"@en ;
     rdfs:comment "Business rule: a sentence MUST NOT be declared concurrent with itself."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-legal-outcomes" ;
+                sh:namespace "https://cacontology.projectvic.org/legal-outcomes#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "A criminal sentence cannot be concurrentWith itself."@en ;
         sh:select """
             SELECT $this
@@ -677,6 +683,12 @@ cacontology-legal-outcomes:SentencingCrossReferenceShape rdf:type sh:NodeShape ;
     rdfs:label "Sentencing Cross Reference Shape"@en ;
     rdfs:comment "Validates cross-references between sentencing and related entities."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-legal-outcomes" ;
+                sh:namespace "https://cacontology.projectvic.org/legal-outcomes#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Sentencing outcome must result from at least one legal charge."@en ;
         sh:select """
             SELECT $this
@@ -694,6 +706,12 @@ cacontology-legal-outcomes:SentenceDurationValidationShape rdf:type sh:NodeShape
     rdfs:label "Sentence Duration Validation Shape"@en ;
     rdfs:comment "Validates sentence duration consistency."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-legal-outcomes" ;
+                sh:namespace "https://cacontology.projectvic.org/legal-outcomes#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Imprisonment sentences should have duration specified."@en ;
         sh:select """
             SELECT $this
@@ -711,6 +729,12 @@ cacontology-legal-outcomes:RestitutionValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Restitution Validation Shape"@en ;
     rdfs:comment "Validates restitution order consistency."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-legal-outcomes" ;
+                sh:namespace "https://cacontology.projectvic.org/legal-outcomes#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Restitution amount should be reasonable for victim count."@en ;
         sh:select """
             SELECT $this
@@ -731,6 +755,12 @@ cacontology-legal-outcomes:TemporalValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Temporal Validation Shape"@en ;
     rdfs:comment "Validates temporal consistency in conviction records."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-legal-outcomes" ;
+                sh:namespace "https://cacontology.projectvic.org/legal-outcomes#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Conviction date must be before or equal to sentence date."@en ;
         sh:select """
             SELECT $this
@@ -749,6 +779,12 @@ cacontology-legal-outcomes:PaymentDeadlineValidationShape rdf:type sh:NodeShape 
     rdfs:label "Payment Deadline Validation Shape"@en ;
     rdfs:comment "Validates payment deadline consistency."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-legal-outcomes" ;
+                sh:namespace "https://cacontology.projectvic.org/legal-outcomes#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Payment deadline should be in the future when specified."@en ;
         sh:select """
             SELECT $this

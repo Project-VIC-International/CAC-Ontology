@@ -775,6 +775,12 @@ cacontology-coord:CoordinationCrossReferenceShape rdf:type sh:NodeShape ;
     rdfs:label "Coordination Cross Reference Shape"@en ;
     rdfs:comment "Validates cross-references between coordination and related entities."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-coord" ;
+                sh:namespace "https://cacontology.projectvic.org/investigation-coordination#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Investigation coordination must involve at least two agencies and use communication protocols."@en ;
         sh:select """
             SELECT $this
@@ -794,6 +800,12 @@ cacontology-coord:AgreementValidityShape rdf:type sh:NodeShape ;
     rdfs:label "Agreement Validity Shape"@en ;
     rdfs:comment "Validates coordination agreement validity."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-coord" ;
+                sh:namespace "https://cacontology.projectvic.org/investigation-coordination#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Coordination agreement effective date must be before expiration date when both are specified."@en ;
         sh:select """
             SELECT $this
@@ -810,6 +822,12 @@ cacontology-coord:LiaisonAssignmentShape rdf:type sh:NodeShape ;
     rdfs:label "Liaison Assignment Shape"@en ;
     rdfs:comment "Validates liaison officer assignment consistency."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-coord" ;
+                sh:namespace "https://cacontology.projectvic.org/investigation-coordination#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Primary liaison officers should have full or limited communication authority."@en ;
         sh:select """
             SELECT $this
@@ -830,6 +848,12 @@ cacontology-coord:TemporalValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Temporal Validation Shape"@en ;
     rdfs:comment "Validates temporal consistency in investigation coordination."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "uco-core" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Start time must be before end time when both are specified."@en ;
         sh:select """
             SELECT $this
@@ -846,6 +870,12 @@ cacontology-coord:ResourceSharingDurationShape rdf:type sh:NodeShape ;
     rdfs:label "Resource Sharing Duration Shape"@en ;
     rdfs:comment "Validates resource sharing duration reasonableness."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-coord" ;
+                sh:namespace "https://cacontology.projectvic.org/investigation-coordination#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Long-term resource sharing should have formal agreements."@en ;
         sh:select """
             SELECT $this

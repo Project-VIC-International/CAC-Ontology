@@ -553,6 +553,12 @@ cacontology-impact:ImpactCrossReferenceShape rdf:type sh:NodeShape ;
     rdfs:label "Impact Cross Reference Shape"@en ;
     rdfs:comment "Validates cross-references between impact assessment and related entities."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-impact" ;
+                sh:namespace "https://cacontology.projectvic.org/victim-impact#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Victim impact assessment must assess at least one victim."@en ;
         sh:select """
             SELECT $this
@@ -570,6 +576,12 @@ cacontology-impact:InterventionHarmAlignmentShape rdf:type sh:NodeShape ;
     rdfs:label "Intervention Harm Alignment Shape"@en ;
     rdfs:comment "Validates alignment between intervention and harm addressed."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-impact" ;
+                sh:namespace "https://cacontology.projectvic.org/victim-impact#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Trauma therapy should address trauma-related harm."@en ;
         sh:select """
             SELECT $this
@@ -587,6 +599,12 @@ cacontology-impact:RecoveryProgressValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Recovery Progress Validation Shape"@en ;
     rdfs:comment "Validates recovery progress consistency."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-impact" ;
+                sh:namespace "https://cacontology.projectvic.org/victim-impact#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Complete recovery should have significant time in recovery."@en ;
         sh:select """
             SELECT $this
@@ -607,6 +625,12 @@ cacontology-impact:TemporalValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Temporal Validation Shape"@en ;
     rdfs:comment "Validates temporal consistency in therapeutic interventions."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "uco-core" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Start time must be before end time when both are specified."@en ;
         sh:select """
             SELECT $this
@@ -623,6 +647,12 @@ cacontology-impact:AssessmentDateValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Assessment Date Validation Shape"@en ;
     rdfs:comment "Validates assessment date consistency."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-impact" ;
+                sh:namespace "https://cacontology.projectvic.org/victim-impact#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Assessment date should not be in the future."@en ;
         sh:select """
             SELECT $this

@@ -631,6 +631,12 @@ cacontology-stranger:AbductionCrossReferenceShape rdf:type sh:NodeShape ;
     rdfs:label "Abduction Cross Reference Shape"@en ;
     rdfs:comment "Validates cross-references between abduction and related entities."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-stranger" ;
+                sh:namespace "https://cacontology.projectvic.org/abduction#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Stranger abduction must involve abductor and use method."@en ;
         sh:select """
             SELECT $this
@@ -649,6 +655,12 @@ cacontology-stranger:AmberAlertValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Amber Alert Validation Shape"@en ;
     rdfs:comment "Validates Amber Alert activation criteria."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-stranger" ;
+                sh:namespace "https://cacontology.projectvic.org/abduction#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Amber Alert must meet all required criteria before activation."@en ;
         sh:select """
             SELECT $this
@@ -665,6 +677,12 @@ cacontology-stranger:SearchEffectivenessShape rdf:type sh:NodeShape ;
     rdfs:label "Search Effectiveness Shape"@en ;
     rdfs:comment "Validates search operation resource allocation."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-stranger" ;
+                sh:namespace "https://cacontology.projectvic.org/abduction#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Large search operations should have adequate personnel."@en ;
         sh:select """
             SELECT $this
@@ -685,6 +703,12 @@ cacontology-stranger:TemporalValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Temporal Validation Shape"@en ;
     rdfs:comment "Validates temporal consistency in stranger abductions."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-stranger" ;
+                sh:namespace "https://cacontology.projectvic.org/abduction#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Abduction time must be before or equal to reported time."@en ;
         sh:select """
             SELECT $this
@@ -701,6 +725,12 @@ cacontology-stranger:SearchTimingShape rdf:type sh:NodeShape ;
     rdfs:label "Search Timing Shape"@en ;
     rdfs:comment "Validates search operation timing."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "uco-core" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Search start time must be before end time when both are specified."@en ;
         sh:select """
             SELECT $this
@@ -717,6 +747,12 @@ cacontology-stranger:AmberAlertTimingShape rdf:type sh:NodeShape ;
     rdfs:label "Amber Alert Timing Shape"@en ;
     rdfs:comment "Validates Amber Alert timing consistency."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-stranger" ;
+                sh:namespace "https://cacontology.projectvic.org/abduction#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Alert activation time must be before deactivation time when both are specified."@en ;
         sh:select """
             SELECT $this
@@ -733,6 +769,12 @@ cacontology-stranger:RecoveryTimingShape rdf:type sh:NodeShape ;
     rdfs:label "Recovery Timing Shape"@en ;
     rdfs:comment "Validates victim recovery timing consistency."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-stranger" ;
+                sh:namespace "https://cacontology.projectvic.org/abduction#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Recovery time should be after abduction time."@en ;
         sh:select """
             SELECT $this

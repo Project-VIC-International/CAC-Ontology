@@ -647,6 +647,12 @@ cacontology-training:TrainingDeliveryValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Training Delivery Validation Shape"@en ;
     rdfs:comment "Validates that training programs have delivery mechanisms."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-training" ;
+                sh:namespace "https://cacontology.projectvic.org/training#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "International training should have assigned trainers."@en ;
         sh:select """
             SELECT $this
@@ -665,6 +671,12 @@ cacontology-training:CertificationValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Certification Validation Shape"@en ;
     rdfs:comment "Validates that certifications have certifying bodies."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-training" ;
+                sh:namespace "https://cacontology.projectvic.org/training#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Professional certification should have certifying body."@en ;
         sh:select """
             SELECT $this
@@ -683,6 +695,12 @@ cacontology-training:CurriculumModuleValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Curriculum Module Validation Shape"@en ;
     rdfs:comment "Validates that curricula include training modules."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-training" ;
+                sh:namespace "https://cacontology.projectvic.org/training#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Training curriculum should include training modules."@en ;
         sh:select """
             SELECT $this
@@ -701,6 +719,16 @@ cacontology-training:CapacityBuildingTargetValidationShape rdf:type sh:NodeShape
     rdfs:label "Capacity Building Target Validation Shape"@en ;
     rdfs:comment "Validates that capacity building programs have target organizations."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-training" ;
+                sh:namespace "https://cacontology.projectvic.org/training#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "uco-identity" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/identity/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Capacity building program should have target organizations."@en ;
         sh:select """
             SELECT $this
@@ -723,6 +751,12 @@ cacontology-training:TemporalValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Temporal Validation Shape"@en ;
     rdfs:comment "Validates temporal consistency for training programs."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "uco-core" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Start time must be before end time when both are specified."@en ;
         sh:select """
             SELECT $this
@@ -739,6 +773,12 @@ cacontology-training:CertificationValidityValidationShape rdf:type sh:NodeShape 
     rdfs:label "Certification Validity Validation Shape"@en ;
     rdfs:comment "Validates certification validity periods."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-training" ;
+                sh:namespace "https://cacontology.projectvic.org/training#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Active certifications should have reasonable validity periods."@en ;
         sh:select """
             SELECT $this
@@ -781,6 +821,12 @@ cacontology-training:TrainingEffectivenessValidationShape rdf:type sh:NodeShape 
     rdfs:label "Training Effectiveness Validation Shape"@en ;
     rdfs:comment "Validates training effectiveness metrics."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-training" ;
+                sh:namespace "https://cacontology.projectvic.org/training#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Training programs should have reasonable completion rates."@en ;
         sh:select """
             SELECT $this
@@ -798,6 +844,12 @@ cacontology-training:CapacityLevelValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Capacity Level Validation Shape"@en ;
     rdfs:comment "Validates capacity level requirements for specialized training."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-training" ;
+                sh:namespace "https://cacontology.projectvic.org/training#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Specialized training should have appropriate capacity levels."@en ;
         sh:select """
             SELECT $this
@@ -819,6 +871,12 @@ cacontology-training:TrainingReachValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Training Reach Validation Shape"@en ;
     rdfs:comment "Validates training reach consistency by delivery method."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-training" ;
+                sh:namespace "https://cacontology.projectvic.org/training#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Training reach should be consistent with delivery method capabilities."@en ;
         sh:select """
             SELECT $this
@@ -835,6 +893,12 @@ cacontology-training:MetricsConsistencyValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Metrics Consistency Validation Shape"@en ;
     rdfs:comment "Validates consistency between related metrics."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-training" ;
+                sh:namespace "https://cacontology.projectvic.org/training#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Total attendees should be reasonable relative to event count."@en ;
         sh:select """
             SELECT $this
@@ -851,6 +915,16 @@ cacontology-training:CertificationStatusValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Certification Status Validation Shape"@en ;
     rdfs:comment "Validates certification status consistency."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-training" ;
+                sh:namespace "https://cacontology.projectvic.org/training#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "uco-core" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Expired certifications should not have active status."@en ;
         sh:select """
             SELECT $this

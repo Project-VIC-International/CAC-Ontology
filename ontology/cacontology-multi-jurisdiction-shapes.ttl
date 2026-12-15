@@ -54,6 +54,16 @@ cacontology-multi:CoordinationRoleValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Coordination Role Validation Shape"@en ;
     rdfs:comment "Validates gUFO Role type consistency for coordination roles."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cac-core" ;
+                sh:namespace "https://cacontology.projectvic.org/core#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Coordination roles must be properly typed as gUFO Role and extend cac-core:Role."@en ;
         sh:select """
             SELECT $this
@@ -80,6 +90,12 @@ cacontology-multi:MultiJurisdictionalEventTemporalShape rdf:type sh:NodeShape ;
     rdfs:label "Multi-Jurisdictional Event Temporal Shape"@en ;
     rdfs:comment "Validates gUFO temporal constraints for multi-jurisdictional events."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "gUFO Events must have consistent temporal boundaries with end after start."@en ;
         sh:select """
             SELECT $this
@@ -108,6 +124,12 @@ cacontology-multi:CoordinationPhaseTemporalShape rdf:type sh:NodeShape ;
         sh:message "Coordination phase may have end point timestamp."@en
     ] ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-multi" ;
+                sh:namespace "https://cacontology.projectvic.org/multi-jurisdiction#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Coordination phase end must be after begin when both are specified."@en ;
         sh:select """
             SELECT $this
@@ -136,6 +158,12 @@ cacontology-multi:RoleTemporalShape rdf:type sh:NodeShape ;
         sh:message "Coordination role may have end point timestamp."@en
     ] ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-multi" ;
+                sh:namespace "https://cacontology.projectvic.org/multi-jurisdiction#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Role end must be after begin when both are specified."@en ;
         sh:select """
             SELECT $this
@@ -696,6 +724,12 @@ cacontology-multi:TemporalValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Temporal Validation Shape"@en ;
     rdfs:comment "Validates temporal consistency in multi-jurisdictional operations."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "uco-core" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Start time must be before end time when both are specified."@en ;
         sh:select """
             SELECT $this
@@ -712,6 +746,12 @@ cacontology-multi:SharingDateValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Sharing Date Validation Shape"@en ;
     rdfs:comment "Validates information sharing date consistency."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-multi" ;
+                sh:namespace "https://cacontology.projectvic.org/multi-jurisdiction#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Information sharing date should not be in the future."@en ;
         sh:select """
             SELECT $this
@@ -758,6 +798,12 @@ cacontology-multi:MultiJurisdictionalParticipationShape rdf:type sh:NodeShape ;
     rdfs:label "Multi-Jurisdictional Participation Shape"@en ;
     rdfs:comment "Validates gUFO participation constraints for multi-jurisdictional investigations."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-multi" ;
+                sh:namespace "https://cacontology.projectvic.org/multi-jurisdiction#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Multi-jurisdictional investigation must have at least 2 participating agencies (gUFO participation constraint)."@en ;
         sh:select """
             SELECT $this
@@ -780,6 +826,12 @@ cacontology-multi:TaskForceParticipationShape rdf:type sh:NodeShape ;
     rdfs:label "Task Force Participation Shape"@en ;
     rdfs:comment "Validates gUFO participation constraints for task forces."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-multi" ;
+                sh:namespace "https://cacontology.projectvic.org/multi-jurisdiction#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Task force must have at least 3 member agencies (gUFO participation constraint)."@en ;
         sh:select """
             SELECT $this
@@ -796,6 +848,12 @@ cacontology-multi:InformationSharingParticipationShape rdf:type sh:NodeShape ;
     rdfs:label "Information Sharing Participation Shape"@en ;
     rdfs:comment "Validates gUFO participation constraints for information sharing."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-multi" ;
+                sh:namespace "https://cacontology.projectvic.org/multi-jurisdiction#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Information sharing must involve at least 2 organizations (gUFO participation constraint)."@en ;
         sh:select """
             SELECT $this
@@ -823,6 +881,12 @@ cacontology-multi:TaskForceCompositionShape rdf:type sh:NodeShape ;
     rdfs:label "Task Force Composition Shape"@en ;
     rdfs:comment "Validates gUFO part-whole relationships for task force composition."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-multi" ;
+                sh:namespace "https://cacontology.projectvic.org/multi-jurisdiction#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Task force composition must include agencies from at least 2 different jurisdictional levels (gUFO part-whole constraint)."@en ;
         sh:select """
             SELECT $this
@@ -852,6 +916,12 @@ cacontology-multi:MultiAgencyOperationCompositionShape rdf:type sh:NodeShape ;
     rdfs:label "Multi-Agency Operation Composition Shape"@en ;
     rdfs:comment "Validates gUFO part-whole relationships for multi-agency operations."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-multi" ;
+                sh:namespace "https://cacontology.projectvic.org/multi-jurisdiction#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Multi-agency operation must include agencies operating in different jurisdictions (gUFO part-whole constraint)."@en ;
         sh:select """
             SELECT $this
@@ -875,6 +945,12 @@ cacontology-multi:CoordinationStructureCompositionShape rdf:type sh:NodeShape ;
     rdfs:label "Coordination Structure Composition Shape"@en ;
     rdfs:comment "Validates gUFO part-whole relationships for coordination structures."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-multi" ;
+                sh:namespace "https://cacontology.projectvic.org/multi-jurisdiction#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Complex coordination must include designated lead agency and coordination roles (gUFO part-whole constraint)."@en ;
         sh:select """
             SELECT $this
@@ -980,6 +1056,16 @@ cacontology-multi:QualifiedCoordinationParticipationShape rdf:type sh:NodeShape 
     rdfs:label "Qualified Coordination Participation Shape"@en ;
     rdfs:comment "Validates gUFO qualified participation situations in multi-jurisdictional coordination."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-multi" ;
+                sh:namespace "https://cacontology.projectvic.org/multi-jurisdiction#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Qualified coordination participation must involve appropriate roles and events (gUFO qualified relation)."@en ;
         sh:select """
             SELECT $this
@@ -1004,6 +1090,12 @@ cacontology-multi:HighComplexityCoordinationRule rdf:type sh:NodeShape ;
     rdfs:label "High Complexity Coordination Rule"@en ;
     rdfs:comment "gUFO business rule: Highly complex operations require enhanced coordination mechanisms."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-multi" ;
+                sh:namespace "https://cacontology.projectvic.org/multi-jurisdiction#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Highly complex multi-jurisdictional operations must have enhanced or comprehensive coordination level (gUFO business rule)."@en ;
         sh:select """
             SELECT $this
@@ -1021,6 +1113,12 @@ cacontology-multi:LargeScaleResourceSharingRule rdf:type sh:NodeShape ;
     rdfs:label "Large Scale Resource Sharing Rule"@en ;
     rdfs:comment "gUFO business rule: Large-scale resource sharing requires high availability and cost effectiveness."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-multi" ;
+                sh:namespace "https://cacontology.projectvic.org/multi-jurisdiction#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "High-value resource sharing must have good or better cost effectiveness (gUFO business rule)."@en ;
         sh:select """
             SELECT $this
@@ -1038,6 +1136,12 @@ cacontology-multi:CriticalInformationSharingRule rdf:type sh:NodeShape ;
     rdfs:label "Critical Information Sharing Rule"@en ;
     rdfs:comment "gUFO business rule: Critical intelligence requires high security and real-time sharing."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-multi" ;
+                sh:namespace "https://cacontology.projectvic.org/multi-jurisdiction#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Critical intelligence sharing must have high security level and timely delivery (gUFO business rule)."@en ;
         sh:select """
             SELECT $this
@@ -1056,6 +1160,12 @@ cacontology-multi:TaskForceReadinessRule rdf:type sh:NodeShape ;
     rdfs:label "Task Force Readiness Rule"@en ;
     rdfs:comment "gUFO business rule: Task forces with advanced expertise should have high operational readiness."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-multi" ;
+                sh:namespace "https://cacontology.projectvic.org/multi-jurisdiction#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Task forces with expert-level expertise must have ready or deployed operational status (gUFO business rule)."@en ;
         sh:select """
             SELECT $this
@@ -1073,6 +1183,12 @@ cacontology-multi:CoordinationEffectivenessRule rdf:type sh:NodeShape ;
     rdfs:label "Coordination Effectiveness Rule"@en ;
     rdfs:comment "gUFO business rule: Effective coordination should correlate with high success rates."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-multi" ;
+                sh:namespace "https://cacontology.projectvic.org/multi-jurisdiction#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Highly effective coordination should achieve success rates above 0.7 (gUFO business rule)."@en ;
         sh:select """
             SELECT $this
@@ -1089,6 +1205,12 @@ cacontology-multi:InteragencyCooperationRule rdf:type sh:NodeShape ;
     rdfs:label "Interagency Cooperation Rule"@en ;
     rdfs:comment "gUFO business rule: Agencies with high cooperation willingness should have substantial resource capacity."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-multi" ;
+                sh:namespace "https://cacontology.projectvic.org/multi-jurisdiction#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Agencies with high cooperation willingness should maintain substantial resource capacity (gUFO business rule)."@en ;
         sh:select """
             SELECT $this
@@ -1140,6 +1262,12 @@ cacontology-multi:MultiJurisdictionalDataQualityShape rdf:type sh:NodeShape ;
         sh:message "Validation level must be from allowed values (gUFO quality aspect)."@en
     ] ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-multi" ;
+                sh:namespace "https://cacontology.projectvic.org/multi-jurisdiction#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "High-quality data should have good completeness and consistency (gUFO data quality rule)."@en ;
         sh:select """
             SELECT $this
@@ -1153,6 +1281,12 @@ cacontology-multi:MultiJurisdictionalDataQualityShape rdf:type sh:NodeShape ;
         """
     ] ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-multi" ;
+                sh:namespace "https://cacontology.projectvic.org/multi-jurisdiction#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Complex operations should have comprehensive validation (gUFO data quality rule)."@en ;
         sh:select """
             SELECT $this
@@ -1174,6 +1308,12 @@ cacontology-multi:MultiJurisdictionalCrossReferenceShape rdf:type sh:NodeShape ;
     rdfs:label "Multi-Jurisdictional Cross Reference Shape"@en ;
     rdfs:comment "Enhanced cross-reference validation with gUFO constraints for multi-jurisdictional operations."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-multi" ;
+                sh:namespace "https://cacontology.projectvic.org/multi-jurisdiction#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Multi-jurisdictional operation must involve at least two jurisdictions (enhanced gUFO validation)."@en ;
         sh:select """
             SELECT $this
@@ -1185,6 +1325,16 @@ cacontology-multi:MultiJurisdictionalCrossReferenceShape rdf:type sh:NodeShape ;
         """
     ] ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "uco-core" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "gUFO Event typing must be consistent with temporal properties."@en ;
         sh:select """
             SELECT $this
@@ -1203,6 +1353,12 @@ cacontology-multi:CoordinationConsistencyShape rdf:type sh:NodeShape ;
     rdfs:label "Coordination Consistency Shape"@en ;
     rdfs:comment "Enhanced coordination consistency validation with gUFO quality aspects."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-multi" ;
+                sh:namespace "https://cacontology.projectvic.org/multi-jurisdiction#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Operations with many jurisdictions should have enhanced coordination with high effectiveness (gUFO quality consistency)."@en ;
         sh:select """
             SELECT $this
@@ -1221,6 +1377,12 @@ cacontology-multi:ResourceSharingValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Resource Sharing Validation Shape"@en ;
     rdfs:comment "Enhanced resource sharing validation with gUFO quality constraints."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-multi" ;
+                sh:namespace "https://cacontology.projectvic.org/multi-jurisdiction#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "High-value resource sharing should have excellent cost effectiveness and high utilization (gUFO quality validation)."@en ;
         sh:select """
             SELECT $this

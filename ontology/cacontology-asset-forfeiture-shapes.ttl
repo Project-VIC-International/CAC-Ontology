@@ -486,6 +486,20 @@ cacontology-asset-forfeiture:AssetTargetingCrossReferenceShape rdf:type sh:NodeS
     rdfs:label "Asset Targeting Cross Reference Shape"@en ;
     rdfs:comment "Enhanced validation that asset forfeiture actions target appropriate gUFO Object assets."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cac-core" ;
+                sh:namespace "https://cacontology.projectvic.org/core#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "cacontology-asset-forfeiture" ;
+                sh:namespace "https://cacontology.projectvic.org/asset-forfeiture#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "uco-observable" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/observable/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Asset forfeiture actions should target gUFO Object assets with established ownership."@en ;
         sh:select """
             SELECT $this
@@ -505,6 +519,16 @@ cacontology-asset-forfeiture:TaskforceInvolvementCrossReferenceShape rdf:type sh
     rdfs:label "Taskforce Involvement Cross Reference Shape"@en ;
     rdfs:comment "Enhanced validation that asset forfeiture actions involve appropriate gUFO Organization taskforces."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cac-core" ;
+                sh:namespace "https://cacontology.projectvic.org/core#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "cacontology-asset-forfeiture" ;
+                sh:namespace "https://cacontology.projectvic.org/asset-forfeiture#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Asset forfeiture actions should involve active taskforces."@en ;
         sh:select """
             SELECT $this
@@ -529,6 +553,16 @@ cacontology-asset-forfeiture:GUFOTemporalValidationShape rdf:type sh:NodeShape ;
     rdfs:label "gUFO Temporal Validation Shape"@en ;
     rdfs:comment "Enhanced temporal consistency validation for asset forfeiture gUFO Events using gUFO temporal framework."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cac-core" ;
+                sh:namespace "https://cacontology.projectvic.org/core#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "cacontology-gufo" ;
+                sh:namespace "https://cacontology.projectvic.org/gufo#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "gUFO Events must maintain temporal consistency with begin/end timepoints."@en ;
         sh:select """
             SELECT $this
@@ -546,6 +580,16 @@ cacontology-asset-forfeiture:PhaseSequenceValidationShape rdf:type sh:NodeShape 
     rdfs:label "Phase Sequence Validation Shape"@en ;
     rdfs:comment "Enhanced validation that asset forfeiture gUFO Events follow logical phase sequences."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-asset-forfeiture" ;
+                sh:namespace "https://cacontology.projectvic.org/asset-forfeiture#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "cacontology-gufo" ;
+                sh:namespace "https://cacontology.projectvic.org/gufo#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Asset forfeiture actions should follow logical phase sequences with proper temporal ordering."@en ;
         sh:select """
             SELECT $this

@@ -421,6 +421,16 @@ cacontology-case:CaseManagementCrossReferenceShape rdf:type sh:NodeShape ;
     rdfs:label "Case Management Cross Reference Shape"@en ;
     rdfs:comment "Enhanced validation that case management involves appropriate gUFO foundational entities."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-case" ;
+                sh:namespace "https://cacontology.projectvic.org/case-management#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Case management should involve gUFO Role assignments, Event workflows, and Object documentation."@en ;
         sh:select """
             SELECT $this
@@ -447,6 +457,16 @@ cacontology-case:GUFOTemporalValidationShape rdf:type sh:NodeShape ;
     rdfs:label "gUFO Temporal Validation Shape"@en ;
     rdfs:comment "Enhanced temporal consistency validation for case management gUFO Events using gUFO temporal framework."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-gufo" ;
+                sh:namespace "https://cacontology.projectvic.org/gufo#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "gUFO Events must maintain temporal consistency with begin/end timepoints."@en ;
         sh:select """
             SELECT $this
@@ -518,6 +538,20 @@ cacontology-case:AntiRigidityValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Anti-Rigidity Validation Shape"@en ;
     rdfs:comment "Validation of anti-rigidity constraints for gUFO Phases in case management contexts."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-case" ;
+                sh:namespace "https://cacontology.projectvic.org/case-management#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "cacontology-gufo" ;
+                sh:namespace "https://cacontology.projectvic.org/gufo#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Anti-rigid phases must demonstrate changeability based on case management context"@en ;
         sh:select """
             SELECT $this
@@ -546,6 +580,12 @@ cacontology-case:WorkflowIntegrityValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Workflow Integrity Validation Shape"@en ;
     rdfs:comment "Validation of workflow integrity for case management."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-case" ;
+                sh:namespace "https://cacontology.projectvic.org/case-management#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Case management involving multiple phases must have enhanced coordination documentation"@en ;
         sh:select """
             SELECT $this

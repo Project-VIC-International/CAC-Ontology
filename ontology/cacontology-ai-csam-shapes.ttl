@@ -627,6 +627,16 @@ cacontology-ai:AIGenerationCrossReferenceShape rdf:type sh:NodeShape ;
     rdfs:label "AI Generation Cross Reference Shape"@en ;
     rdfs:comment "Enhanced validation that AI-generated content has associated gUFO Event generation processes."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-ai" ;
+                sh:namespace "https://cacontology.projectvic.org/ai-csam#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "AI-generated CSAM should have an associated gUFO Event generation process."@en ;
         sh:select """
             SELECT $this
@@ -646,6 +656,16 @@ cacontology-ai:DetectionToolCrossReferenceShape rdf:type sh:NodeShape ;
     rdfs:label "Detection Tool Cross Reference Shape"@en ;
     rdfs:comment "Enhanced validation that AI detection processes use appropriate gUFO Object tools."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-ai" ;
+                sh:namespace "https://cacontology.projectvic.org/ai-csam#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "AI content detection should use gUFO Object detection tools."@en ;
         sh:select """
             SELECT $this
@@ -674,6 +694,16 @@ cacontology-ai:GUFOTemporalValidationShape rdf:type sh:NodeShape ;
     rdfs:label "gUFO Temporal Validation Shape"@en ;
     rdfs:comment "Enhanced temporal consistency validation for AI-related gUFO Events using gUFO temporal framework."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-gufo" ;
+                sh:namespace "https://cacontology.projectvic.org/gufo#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "gUFO Events must maintain temporal consistency with begin/end timepoints."@en ;
         sh:select """
             SELECT $this
@@ -691,6 +721,20 @@ cacontology-ai:DetectionSequenceValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Detection Sequence Validation Shape"@en ;
     rdfs:comment "Enhanced validation that detection gUFO Events occur after content generation gUFO Events."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-ai" ;
+                sh:namespace "https://cacontology.projectvic.org/ai-csam#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "cacontology-gufo" ;
+                sh:namespace "https://cacontology.projectvic.org/gufo#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "AI content detection gUFO Events should occur after content generation gUFO Events."@en ;
         sh:select """
             SELECT $this
@@ -745,6 +789,20 @@ cacontology-ai:AntiRigidityValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Anti-Rigidity Validation Shape"@en ;
     rdfs:comment "Validation of anti-rigidity constraints for gUFO Phases in AI-CSAM contexts."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-ai" ;
+                sh:namespace "https://cacontology.projectvic.org/ai-csam#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "cacontology-gufo" ;
+                sh:namespace "https://cacontology.projectvic.org/gufo#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Anti-rigid phases must demonstrate changeability based on context"@en ;
         sh:select """
             SELECT $this
@@ -767,6 +825,12 @@ cacontology-ai:ForensicIntegrityValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Forensic Integrity Validation Shape"@en ;
     rdfs:comment "Validation of forensic integrity for AI content detection processes."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-ai" ;
+                sh:namespace "https://cacontology.projectvic.org/ai-csam#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "High-confidence AI detection must use multiple detection methods for forensic integrity"@en ;
         sh:select """
             SELECT $this

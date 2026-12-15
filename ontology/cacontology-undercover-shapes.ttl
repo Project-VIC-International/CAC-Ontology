@@ -519,6 +519,12 @@ cacontology-undercover:OperationCrossReferenceShape rdf:type sh:NodeShape ;
     rdfs:label "Operation Cross Reference Shape"@en ;
     rdfs:comment "Validates cross-references between operation and related entities."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-undercover" ;
+                sh:namespace "https://cacontology.projectvic.org/undercover#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Undercover operation must use at least one identity and follow a plan."@en ;
         sh:select """
             SELECT $this
@@ -537,6 +543,12 @@ cacontology-undercover:PlanApprovalValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Plan Approval Validation Shape"@en ;
     rdfs:comment "Validates operation plan approval requirements."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-undercover" ;
+                sh:namespace "https://cacontology.projectvic.org/undercover#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "High-risk operations require higher approval levels."@en ;
         sh:select """
             SELECT $this
@@ -554,6 +566,12 @@ cacontology-undercover:EvidenceChainValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Evidence Chain Validation Shape"@en ;
     rdfs:comment "Validates evidence chain of custody requirements."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-undercover" ;
+                sh:namespace "https://cacontology.projectvic.org/undercover#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "All undercover evidence must maintain chain of custody."@en ;
         sh:select """
             SELECT $this
@@ -573,6 +591,12 @@ cacontology-undercover:TemporalValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Temporal Validation Shape"@en ;
     rdfs:comment "Validates temporal consistency in undercover operations."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "uco-core" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Start time must be before end time when both are specified."@en ;
         sh:select """
             SELECT $this
@@ -589,6 +613,12 @@ cacontology-undercover:CollectionDateValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Collection Date Validation Shape"@en ;
     rdfs:comment "Validates evidence collection date consistency."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-undercover" ;
+                sh:namespace "https://cacontology.projectvic.org/undercover#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Evidence collection date should not be in the future."@en ;
         sh:select """
             SELECT $this

@@ -816,6 +816,12 @@ cacontology-custodial:TemporalValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Temporal Validation Shape"@en ;
     rdfs:comment "Validates temporal consistency in custodial relationships."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "uco-core" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Start time must be before end time when both are specified."@en ;
         sh:select """
             SELECT $this
@@ -832,6 +838,12 @@ cacontology-custodial:BackgroundCheckValidityShape rdf:type sh:NodeShape ;
     rdfs:label "Background Check Validity Shape"@en ;
     rdfs:comment "Validates background check temporal consistency."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-custodial" ;
+                sh:namespace "https://cacontology.projectvic.org/custodial#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Check date must be before expiration date when both are specified."@en ;
         sh:select """
             SELECT $this

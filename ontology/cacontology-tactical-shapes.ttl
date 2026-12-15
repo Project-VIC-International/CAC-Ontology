@@ -661,6 +661,12 @@ cacontology-tactical:TacticalOperationCrossReferenceShape rdf:type sh:NodeShape 
     rdfs:label "Tactical Operation Cross Reference Shape"@en ;
     rdfs:comment "Validates cross-references between tactical operations and related entities."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-tactical" ;
+                sh:namespace "https://cacontology.projectvic.org/tactical#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Tactical operation must have executing team, plan, and briefing."@en ;
         sh:select """
             SELECT $this
@@ -680,6 +686,12 @@ cacontology-tactical:RiskAssessmentValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Risk Assessment Validation Shape"@en ;
     rdfs:comment "Validates risk assessment consistency in tactical plans."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-tactical" ;
+                sh:namespace "https://cacontology.projectvic.org/tactical#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "High-risk operations should have contingency plans."@en ;
         sh:select """
             SELECT $this
@@ -696,6 +708,12 @@ cacontology-tactical:TeamCertificationShape rdf:type sh:NodeShape ;
     rdfs:label "Team Certification Shape"@en ;
     rdfs:comment "Validates tactical team certification requirements."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-tactical" ;
+                sh:namespace "https://cacontology.projectvic.org/tactical#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "SWAT teams should have advanced certification and adequate training."@en ;
         sh:select """
             SELECT $this
@@ -717,6 +735,12 @@ cacontology-tactical:TemporalValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Temporal Validation Shape"@en ;
     rdfs:comment "Validates temporal consistency in tactical operations."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "uco-core" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Operation start time must be before end time when both are specified."@en ;
         sh:select """
             SELECT $this
@@ -733,6 +757,16 @@ cacontology-tactical:BriefingTimingShape rdf:type sh:NodeShape ;
     rdfs:label "Briefing Timing Shape"@en ;
     rdfs:comment "Validates operation briefing timing."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-tactical" ;
+                sh:namespace "https://cacontology.projectvic.org/tactical#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "uco-core" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Pre-operation briefings should occur before operation start time."@en ;
         sh:select """
             SELECT $this
@@ -751,6 +785,12 @@ cacontology-tactical:MaintenanceTimingShape rdf:type sh:NodeShape ;
     rdfs:label "Maintenance Timing Shape"@en ;
     rdfs:comment "Validates equipment maintenance timing."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-tactical" ;
+                sh:namespace "https://cacontology.projectvic.org/tactical#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Equipment should not be overdue for maintenance."@en ;
         sh:select """
             SELECT $this

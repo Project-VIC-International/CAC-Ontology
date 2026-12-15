@@ -515,6 +515,12 @@ cacontology-taskforce:TaskForceCrossReferenceShape rdf:type sh:NodeShape ;
     rdfs:label "Task Force Cross Reference Shape"@en ;
     rdfs:comment "Validates cross-references between task force and related entities."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-taskforce" ;
+                sh:namespace "https://cacontology.projectvic.org/taskforce#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Task force must have at least one member and resource allocation."@en ;
         sh:select """
             SELECT $this
@@ -533,6 +539,12 @@ cacontology-taskforce:MembershipValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Membership Validation Shape"@en ;
     rdfs:comment "Validates task force membership consistency."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-taskforce" ;
+                sh:namespace "https://cacontology.projectvic.org/taskforce#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Full-time members should have completed training."@en ;
         sh:select """
             SELECT $this
@@ -548,6 +560,12 @@ cacontology-taskforce:CommanderValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Commander Validation Shape"@en ;
     rdfs:comment "Validates task force commander requirements."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-taskforce" ;
+                sh:namespace "https://cacontology.projectvic.org/taskforce#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Task force commander should have significant experience."@en ;
         sh:select """
             SELECT $this
@@ -567,6 +585,12 @@ cacontology-taskforce:TemporalValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Temporal Validation Shape"@en ;
     rdfs:comment "Validates temporal consistency in task force memberships."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-taskforce" ;
+                sh:namespace "https://cacontology.projectvic.org/taskforce#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Membership start date must be before end date when both are specified."@en ;
         sh:select """
             SELECT $this
@@ -583,6 +607,12 @@ cacontology-taskforce:CertificationValidityShape rdf:type sh:NodeShape ;
     rdfs:label "Certification Validity Shape"@en ;
     rdfs:comment "Validates certification date consistency."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-taskforce" ;
+                sh:namespace "https://cacontology.projectvic.org/taskforce#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Certification date must be before expiration date."@en ;
         sh:select """
             SELECT $this
@@ -599,6 +629,12 @@ cacontology-taskforce:EstablishmentDateValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Establishment Date Validation Shape"@en ;
     rdfs:comment "Validates task force establishment date."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-taskforce" ;
+                sh:namespace "https://cacontology.projectvic.org/taskforce#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Task force establishment date should not be in the future."@en ;
         sh:select """
             SELECT $this

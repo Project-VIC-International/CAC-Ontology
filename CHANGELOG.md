@@ -5,6 +5,12 @@ All notable changes to the CAC ontology family will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- SHACL-SPARQL constraints declare the prefix names their queries use (`sh:prefixes` / `sh:declare`). Turtle `@prefix` lines are not SPARQL prefixes, so those constraints did not parse under pySHACL (#77). Queries with illegal SPARQL syntax remain #47 and #57.
+
 ## [3.1.0] - 2026-08-09
 
 ### Added - Conditioning Phase (offense-trajectory macro phase)

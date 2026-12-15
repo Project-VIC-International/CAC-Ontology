@@ -517,6 +517,12 @@ cacontology-infrastructure:InfrastructureHostingCrossReferenceShape rdf:type sh:
     rdfs:label "Infrastructure Hosting Cross Reference Shape"@en ;
     rdfs:comment "Validates that platform infrastructure has hosting relationships."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-infrastructure" ;
+                sh:namespace "https://cacontology.projectvic.org/infrastructure#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Platform infrastructure should have hosting provider relationships."@en ;
         sh:select """
             SELECT $this
@@ -535,6 +541,12 @@ cacontology-infrastructure:TakedownTargetCrossReferenceShape rdf:type sh:NodeSha
     rdfs:label "Takedown Target Cross Reference Shape"@en ;
     rdfs:comment "Validates that takedown operations target infrastructure."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-infrastructure" ;
+                sh:namespace "https://cacontology.projectvic.org/infrastructure#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Infrastructure takedown should target specific infrastructure."@en ;
         sh:select """
             SELECT $this
@@ -553,6 +565,12 @@ cacontology-infrastructure:AnalysisSubjectCrossReferenceShape rdf:type sh:NodeSh
     rdfs:label "Analysis Subject Cross Reference Shape"@en ;
     rdfs:comment "Validates that infrastructure analysis has subject infrastructure."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-infrastructure" ;
+                sh:namespace "https://cacontology.projectvic.org/infrastructure#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Infrastructure analysis should analyze specific infrastructure."@en ;
         sh:select """
             SELECT $this
@@ -571,6 +589,12 @@ cacontology-infrastructure:PaymentSystemCrossReferenceShape rdf:type sh:NodeShap
     rdfs:label "Payment System Cross Reference Shape"@en ;
     rdfs:comment "Validates payment system relationships for monetized platforms."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-infrastructure" ;
+                sh:namespace "https://cacontology.projectvic.org/infrastructure#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Monetized platform infrastructure should have payment processing systems."@en ;
         sh:select """
             SELECT $this
@@ -602,6 +626,12 @@ cacontology-infrastructure:TemporalValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Temporal Validation Shape"@en ;
     rdfs:comment "Validates temporal consistency for infrastructure operations."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "uco-core" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Start time must be before end time when both are specified."@en ;
         sh:select """
             SELECT $this
@@ -618,6 +648,16 @@ cacontology-infrastructure:TakedownSequenceValidationShape rdf:type sh:NodeShape
     rdfs:label "Takedown Sequence Validation Shape"@en ;
     rdfs:comment "Validates that infrastructure analysis occurs after takedown operations."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-infrastructure" ;
+                sh:namespace "https://cacontology.projectvic.org/infrastructure#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "uco-core" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Infrastructure analysis should occur after takedown operations when analyzing seized infrastructure."@en ;
         sh:select """
             SELECT $this
@@ -666,6 +706,12 @@ cacontology-infrastructure:CapacityValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Capacity Validation Shape"@en ;
     rdfs:comment "Validates infrastructure capacity specifications."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-infrastructure" ;
+                sh:namespace "https://cacontology.projectvic.org/infrastructure#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Large-scale infrastructure should have appropriate capacity specifications."@en ;
         sh:select """
             SELECT $this
@@ -690,6 +736,12 @@ cacontology-infrastructure:SecurityConsistencyValidationShape rdf:type sh:NodeSh
     rdfs:label "Security Consistency Validation Shape"@en ;
     rdfs:comment "Validates security infrastructure consistency."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-infrastructure" ;
+                sh:namespace "https://cacontology.projectvic.org/infrastructure#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "High-anonymity infrastructure should use appropriate obfuscation methods."@en ;
         sh:select """
             SELECT $this
@@ -709,6 +761,12 @@ cacontology-infrastructure:FinancialConsistencyValidationShape rdf:type sh:NodeS
     rdfs:label "Financial Consistency Validation Shape"@en ;
     rdfs:comment "Validates financial processing consistency."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-infrastructure" ;
+                sh:namespace "https://cacontology.projectvic.org/infrastructure#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "High-revenue platforms should have multiple payment methods."@en ;
         sh:select """
             SELECT $this
@@ -729,6 +787,12 @@ cacontology-infrastructure:TakedownEffectivenessValidationShape rdf:type sh:Node
     rdfs:label "Takedown Effectiveness Validation Shape"@en ;
     rdfs:comment "Validates takedown operation effectiveness metrics."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-infrastructure" ;
+                sh:namespace "https://cacontology.projectvic.org/infrastructure#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Large-scale takedown operations should have significant seizure metrics."@en ;
         sh:select """
             SELECT $this
@@ -756,6 +820,16 @@ cacontology-infrastructure-shapes:InfrastructureObjectTypeValidationShape rdf:ty
     rdfs:label "Infrastructure Object Type Validation Shape"@en ;
     rdfs:comment "Validates gUFO Object type consistency for platform infrastructure."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "uco-observable" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/observable/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Infrastructure objects must be properly typed as gUFO Object and extend UCO Observable."@en ;
         sh:select """
             SELECT $this
@@ -774,6 +848,16 @@ cacontology-infrastructure-shapes:TakedownEventTypeValidationShape rdf:type sh:N
     rdfs:label "Takedown Event Type Validation Shape"@en ;
     rdfs:comment "Validates gUFO Event type consistency for takedown events."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "uco-action" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/action/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Takedown events must be properly typed as gUFO Event and extend UCO Action."@en ;
         sh:select """
             SELECT $this
@@ -792,6 +876,16 @@ cacontology-infrastructure-shapes:AnalysisEventTypeValidationShape rdf:type sh:N
     rdfs:label "Analysis Event Type Validation Shape"@en ;
     rdfs:comment "Validates gUFO Event type consistency for analysis events."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "uco-action" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/action/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Analysis events must be properly typed as gUFO Event and extend UCO Action."@en ;
         sh:select """
             SELECT $this
@@ -810,6 +904,16 @@ cacontology-infrastructure-shapes:InfrastructurePhaseTypeValidationShape rdf:typ
     rdfs:label "Infrastructure Phase Type Validation Shape"@en ;
     rdfs:comment "Validates gUFO Phase type consistency for infrastructure phases."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-infrastructure" ;
+                sh:namespace "https://cacontology.projectvic.org/infrastructure#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Infrastructure phases must be properly typed as gUFO Phase and extend infrastructure classes."@en ;
         sh:select """
             SELECT $this
@@ -827,6 +931,16 @@ cacontology-infrastructure-shapes:TechnicalRoleTypeValidationShape rdf:type sh:N
     rdfs:label "Technical Role Type Validation Shape"@en ;
     rdfs:comment "Validates gUFO Role type consistency for technical roles."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cac-core" ;
+                sh:namespace "https://cacontology.projectvic.org/core#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Technical roles must be properly typed as gUFO Role and extend UCO Identity."@en ;
         sh:select """
             SELECT $this
@@ -865,6 +979,12 @@ cacontology-infrastructure-shapes:InfrastructureTemporalShape rdf:type sh:NodeSh
         sh:message "Infrastructure may have end point timestamp."@en
     ] ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-infrastructure" ;
+                sh:namespace "https://cacontology.projectvic.org/infrastructure#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Infrastructure end must be after begin when both are specified (gUFO temporal constraint)."@en ;
         sh:select """
             SELECT $this
@@ -881,6 +1001,12 @@ cacontology-infrastructure-shapes:TakedownEventTemporalShape rdf:type sh:NodeSha
     rdfs:label "Takedown Event Temporal Shape"@en ;
     rdfs:comment "Validates gUFO temporal constraints for takedown events."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-infrastructure" ;
+                sh:namespace "https://cacontology.projectvic.org/infrastructure#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "gUFO Events must have consistent temporal boundaries with end after start."@en ;
         sh:select """
             SELECT $this
@@ -897,6 +1023,12 @@ cacontology-infrastructure-shapes:AnalysisEventTemporalShape rdf:type sh:NodeSha
     rdfs:label "Analysis Event Temporal Shape"@en ;
     rdfs:comment "Validates gUFO temporal constraints for analysis events."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-infrastructure" ;
+                sh:namespace "https://cacontology.projectvic.org/infrastructure#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Analysis events must have consistent temporal boundaries with end after start."@en ;
         sh:select """
             SELECT $this
@@ -925,6 +1057,12 @@ cacontology-infrastructure-shapes:InfrastructurePhaseTemporalShape rdf:type sh:N
         sh:message "Infrastructure phase may have end point timestamp."@en
     ] ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-infrastructure" ;
+                sh:namespace "https://cacontology.projectvic.org/infrastructure#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Phase end must be after begin when both are specified."@en ;
         sh:select """
             SELECT $this
@@ -953,6 +1091,12 @@ cacontology-infrastructure-shapes:TechnicalRoleTemporalShape rdf:type sh:NodeSha
         sh:message "Technical role may have end point timestamp."@en
     ] ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-infrastructure" ;
+                sh:namespace "https://cacontology.projectvic.org/infrastructure#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Role end must be after begin when both are specified."@en ;
         sh:select """
             SELECT $this
@@ -1127,6 +1271,16 @@ cacontology-infrastructure-shapes:InfrastructureParticipationShape rdf:type sh:N
     rdfs:label "Infrastructure Participation Shape"@en ;
     rdfs:comment "Validates gUFO participation constraints for platform infrastructure."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-infrastructure" ;
+                sh:namespace "https://cacontology.projectvic.org/infrastructure#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Platform infrastructure must be associated with hosting providers or management roles (gUFO participation constraint)."@en ;
         sh:select """
             SELECT $this
@@ -1145,6 +1299,16 @@ cacontology-infrastructure-shapes:TakedownParticipationShape rdf:type sh:NodeSha
     rdfs:label "Takedown Participation Shape"@en ;
     rdfs:comment "Validates gUFO participation constraints for takedown operations."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-infrastructure" ;
+                sh:namespace "https://cacontology.projectvic.org/infrastructure#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "uco-action" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/action/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Takedown operations must involve takedown operators (gUFO participation constraint)."@en ;
         sh:select """
             SELECT $this
@@ -1163,6 +1327,16 @@ cacontology-infrastructure-shapes:AnalysisParticipationShape rdf:type sh:NodeSha
     rdfs:label "Analysis Participation Shape"@en ;
     rdfs:comment "Validates gUFO participation constraints for analysis operations."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-infrastructure" ;
+                sh:namespace "https://cacontology.projectvic.org/infrastructure#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "uco-action" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/action/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Analysis operations must involve analyst roles (gUFO participation constraint)."@en ;
         sh:select """
             SELECT $this
@@ -1185,6 +1359,12 @@ cacontology-infrastructure-shapes:InfrastructureCompositionShape rdf:type sh:Nod
     rdfs:label "Infrastructure Composition Shape"@en ;
     rdfs:comment "Validates gUFO part-whole relationships for infrastructure composition."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-infrastructure" ;
+                sh:namespace "https://cacontology.projectvic.org/infrastructure#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Infrastructure containment relationships must be consistent with gUFO part-whole constraints."@en ;
         sh:select """
             SELECT $this
@@ -1204,6 +1384,12 @@ cacontology-infrastructure-shapes:HighPerformanceInfrastructureRule rdf:type sh:
     rdfs:label "High Performance Infrastructure Rule"@en ;
     rdfs:comment "Advanced gUFO business rule: High performance infrastructure should have excellent reliability and low vulnerability."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-infrastructure" ;
+                sh:namespace "https://cacontology.projectvic.org/infrastructure#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Excellent or optimal performance infrastructure must have high reliability and low vulnerability (gUFO business rule)."@en ;
         sh:select """
             SELECT $this
@@ -1230,6 +1416,12 @@ cacontology-infrastructure-shapes:StrongSecurityRule rdf:type sh:NodeShape ;
     rdfs:label "Strong Security Rule"@en ;
     rdfs:comment "Advanced gUFO business rule: Strong security requires advanced obfuscation and high anonymity effectiveness."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-infrastructure" ;
+                sh:namespace "https://cacontology.projectvic.org/infrastructure#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Strong or military-grade security must have advanced obfuscation and high anonymity effectiveness (gUFO business rule)."@en ;
         sh:select """
             SELECT $this
@@ -1256,6 +1448,12 @@ cacontology-infrastructure-shapes:EffectiveTakedownRule rdf:type sh:NodeShape ;
     rdfs:label "Effective Takedown Rule"@en ;
     rdfs:comment "Advanced gUFO business rule: Highly effective takedowns should have high completeness and fast speed."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-infrastructure" ;
+                sh:namespace "https://cacontology.projectvic.org/infrastructure#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Highly effective takedowns must have high completeness and appropriate speed (gUFO business rule)."@en ;
         sh:select """
             SELECT $this
@@ -1282,6 +1480,12 @@ cacontology-infrastructure-shapes:ComprehensiveAnalysisRule rdf:type sh:NodeShap
     rdfs:label "Comprehensive Analysis Rule"@en ;
     rdfs:comment "Advanced gUFO business rule: Comprehensive analysis requires high accuracy and appropriate timeliness."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-infrastructure" ;
+                sh:namespace "https://cacontology.projectvic.org/infrastructure#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Comprehensive or exhaustive analysis must have high accuracy and good timeliness (gUFO business rule)."@en ;
         sh:select """
             SELECT $this
@@ -1308,6 +1512,12 @@ cacontology-infrastructure-shapes:SophisticatedFinancialRule rdf:type sh:NodeSha
     rdfs:label "Sophisticated Financial Rule"@en ;
     rdfs:comment "Advanced gUFO business rule: Sophisticated financial systems should have low traceability."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-infrastructure" ;
+                sh:namespace "https://cacontology.projectvic.org/infrastructure#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Sophisticated or highly sophisticated financial systems must have low traceability (gUFO business rule)."@en ;
         sh:select """
             SELECT $this
@@ -1327,6 +1537,12 @@ cacontology-infrastructure-shapes:VulnerabilityAssessmentRule rdf:type sh:NodeSh
     rdfs:label "Vulnerability Assessment Rule"@en ;
     rdfs:comment "Advanced gUFO business rule: High vulnerability infrastructure should have enhanced security measures."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-infrastructure" ;
+                sh:namespace "https://cacontology.projectvic.org/infrastructure#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "High or critical vulnerability infrastructure must be protected by strong security systems (gUFO business rule)."@en ;
         sh:select """
             SELECT $this
@@ -1370,6 +1586,12 @@ cacontology-infrastructure-shapes:InfrastructureDataQualityShape rdf:type sh:Nod
     ] ;
     # gUFO Quality Consistency Rules
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-infrastructure" ;
+                sh:namespace "https://cacontology.projectvic.org/infrastructure#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Infrastructure performance and reliability should be correlated (gUFO quality consistency)."@en ;
         sh:select """
             SELECT $this
@@ -1387,6 +1609,12 @@ cacontology-infrastructure-shapes:InfrastructureDataQualityShape rdf:type sh:Nod
         """
     ] ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-infrastructure" ;
+                sh:namespace "https://cacontology.projectvic.org/infrastructure#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Infrastructure vulnerability and security should be inversely correlated (gUFO quality consistency)."@en ;
         sh:select """
             SELECT $this

@@ -579,6 +579,12 @@ cacontology-platforms:PlatformOperatorCrossReferenceShape rdf:type sh:NodeShape 
     rdfs:label "Platform Operator Cross Reference Shape"@en ;
     rdfs:comment "Validates that platforms have associated operators."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-platforms" ;
+                sh:namespace "https://cacontology.projectvic.org/platforms#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Platform should have an associated electronic service provider operator."@en ;
         sh:select """
             SELECT $this
@@ -604,6 +610,12 @@ cacontology-platforms:ContentModerationCrossReferenceShape rdf:type sh:NodeShape
     rdfs:label "Content Moderation Cross Reference Shape"@en ;
     rdfs:comment "Validates that content platforms have moderation capabilities."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-platforms" ;
+                sh:namespace "https://cacontology.projectvic.org/platforms#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Content platforms should have associated content moderation capabilities."@en ;
         sh:select """
             SELECT $this
@@ -625,6 +637,12 @@ cacontology-platforms:DataRetentionCrossReferenceShape rdf:type sh:NodeShape ;
     rdfs:label "Data Retention Cross Reference Shape"@en ;
     rdfs:comment "Validates that service providers have data retention policies."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-platforms" ;
+                sh:namespace "https://cacontology.projectvic.org/platforms#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Electronic service providers should have associated data retention policies."@en ;
         sh:select """
             SELECT $this
@@ -652,6 +670,12 @@ cacontology-platforms:TemporalValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Temporal Validation Shape"@en ;
     rdfs:comment "Validates temporal consistency for platform actions."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "uco-core" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Start time must be before end time when both are specified."@en ;
         sh:select """
             SELECT $this
@@ -668,6 +692,12 @@ cacontology-platforms:RetentionPeriodValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Retention Period Validation Shape"@en ;
     rdfs:comment "Validates logical consistency of retention periods."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-platforms" ;
+                sh:namespace "https://cacontology.projectvic.org/platforms#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Anonymous user data retention should not exceed general user data retention."@en ;
         sh:select """
             SELECT $this
@@ -716,6 +746,12 @@ cacontology-platforms:LegalComplianceValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Legal Compliance Validation Shape"@en ;
     rdfs:comment "Validates legal compliance capabilities for service providers."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-platforms" ;
+                sh:namespace "https://cacontology.projectvic.org/platforms#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Service providers that accept legal process should have contact information."@en ;
         sh:select """
             SELECT $this

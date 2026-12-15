@@ -503,6 +503,12 @@ cacontology-registry:OffenderRegistrationCrossReferenceShape rdf:type sh:NodeSha
     rdfs:label "Offender Registration Cross Reference Shape"@en ;
     rdfs:comment "Validates that registered offenders have required registration records."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-registry" ;
+                sh:namespace "https://cacontology.projectvic.org/sex-offender-registry#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Registered sex offender must have at least one registration record."@en ;
         sh:select """
             SELECT $this
@@ -521,6 +527,12 @@ cacontology-registry:RegistrationOffenseCrossReferenceShape rdf:type sh:NodeShap
     rdfs:label "Registration Offense Cross Reference Shape"@en ;
     rdfs:comment "Validates that registration records are based on convicting offenses."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-registry" ;
+                sh:namespace "https://cacontology.projectvic.org/sex-offender-registry#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Registration record must be based on at least one convicting offense."@en ;
         sh:select """
             SELECT $this
@@ -539,6 +551,12 @@ cacontology-registry:AddressVerificationCrossReferenceShape rdf:type sh:NodeShap
     rdfs:label "Address Verification Cross Reference Shape"@en ;
     rdfs:comment "Validates that registered offenders have current address information."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-registry" ;
+                sh:namespace "https://cacontology.projectvic.org/sex-offender-registry#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Registered sex offender must have at least one registered address."@en ;
         sh:select """
             SELECT $this
@@ -563,6 +581,12 @@ cacontology-registry:TemporalValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Temporal Validation Shape"@en ;
     rdfs:comment "Validates temporal consistency for registry actions and records."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "uco-core" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Start time must be before end time when both are specified."@en ;
         sh:select """
             SELECT $this
@@ -579,6 +603,12 @@ cacontology-registry:RegistrationDateValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Registration Date Validation Shape"@en ;
     rdfs:comment "Validates that registration dates are logical and consistent."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-registry" ;
+                sh:namespace "https://cacontology.projectvic.org/sex-offender-registry#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Registration date must be after conviction date."@en ;
         sh:select """
             SELECT $this
@@ -592,6 +622,12 @@ cacontology-registry:RegistrationDateValidationShape rdf:type sh:NodeShape ;
         """
     ] ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-registry" ;
+                sh:namespace "https://cacontology.projectvic.org/sex-offender-registry#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Expiration date must be after registration date when specified."@en ;
         sh:select """
             SELECT $this
@@ -633,6 +669,12 @@ cacontology-registry:RegistrationFrequencyValidationShape rdf:type sh:NodeShape 
     rdfs:label "Registration Frequency Validation Shape"@en ;
     rdfs:comment "Validates registration frequency requirements based on tier."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-registry" ;
+                sh:namespace "https://cacontology.projectvic.org/sex-offender-registry#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Tier 1 offenders should register annually."@en ;
         sh:select """
             SELECT $this
@@ -644,6 +686,12 @@ cacontology-registry:RegistrationFrequencyValidationShape rdf:type sh:NodeShape 
         """
     ] ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-registry" ;
+                sh:namespace "https://cacontology.projectvic.org/sex-offender-registry#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Tier 2 offenders should register semi-annually."@en ;
         sh:select """
             SELECT $this
@@ -655,6 +703,12 @@ cacontology-registry:RegistrationFrequencyValidationShape rdf:type sh:NodeShape 
         """
     ] ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-registry" ;
+                sh:namespace "https://cacontology.projectvic.org/sex-offender-registry#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Tier 3 offenders should register quarterly."@en ;
         sh:select """
             SELECT $this
@@ -671,6 +725,12 @@ cacontology-registry:AgeValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Age Validation Shape"@en ;
     rdfs:comment "Validates age-related constraints for registered offenders."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-registry" ;
+                sh:namespace "https://cacontology.projectvic.org/sex-offender-registry#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Offender must be at least 18 years old at time of registration."@en ;
         sh:select """
             SELECT $this
@@ -704,6 +764,12 @@ cacontology-registry:RecidivismPostRegistrationBusinessRule rdf:type sh:NodeShap
     rdfs:label "Recidivism Post-Registration Business Rule"@en ;
     rdfs:comment "Business rule: a recidivist sex offender SHOULD have at least one postRegistrationEvent linked to post-registration abuse/CSAM incidents."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-registry" ;
+                sh:namespace "https://cacontology.projectvic.org/sex-offender-registry#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Recidivist sex offenders should have at least one postRegistrationEvent representing post-registration abuse or CSAM incidents."@en ;
         sh:select """
             SELECT $this

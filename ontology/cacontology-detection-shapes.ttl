@@ -655,6 +655,14 @@ cacontology-detection:DetectionWorkflowTemporalShape rdf:type sh:NodeShape ;
         sh:message "Manual classification should follow automated detection"@en ;
         sh:prefixes [
             sh:declare [
+                sh:prefix "uco-action" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/action/"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "uco-core" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
                 sh:prefix "cacontology-detection" ;
                 sh:namespace "https://cacontology.projectvic.org/detection#"^^xsd:anyURI
             ]
@@ -689,6 +697,10 @@ cacontology-detection:DetectionActionResultCrossReferenceShape rdf:type sh:NodeS
         sh:message "Automated detection action should produce detection results"@en ;
         sh:prefixes [
             sh:declare [
+                sh:prefix "uco-action" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/action/"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
                 sh:prefix "cacontology-detection" ;
                 sh:namespace "https://cacontology.projectvic.org/detection#"^^xsd:anyURI
             ]
@@ -715,6 +727,14 @@ cacontology-detection:HashingActionResultCrossReferenceShape rdf:type sh:NodeSha
     sh:sparql [
         sh:message "Content hashing action should produce hash results"@en ;
         sh:prefixes [
+            sh:declare [
+                sh:prefix "uco-action" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/action/"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "uco-types" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/types/"^^xsd:anyURI ;
+            ] ;
             sh:declare [
                 sh:prefix "cacontology-detection" ;
                 sh:namespace "https://cacontology.projectvic.org/detection#"^^xsd:anyURI
@@ -749,6 +769,10 @@ cacontology-detection:ClassificationActionResultCrossReferenceShape rdf:type sh:
         sh:message "Manual classification action should produce classification results"@en ;
         sh:prefixes [
             sh:declare [
+                sh:prefix "uco-action" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/action/"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
                 sh:prefix "cacontology-detection" ;
                 sh:namespace "https://cacontology.projectvic.org/detection#"^^xsd:anyURI
             ]
@@ -773,6 +797,14 @@ cacontology-detection:DatabaseMatchInputCrossReferenceShape rdf:type sh:NodeShap
     sh:sparql [
         sh:message "Database match action should have hash inputs for comparison"@en ;
         sh:prefixes [
+            sh:declare [
+                sh:prefix "uco-action" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/action/"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "uco-types" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/types/"^^xsd:anyURI ;
+            ] ;
             sh:declare [
                 sh:prefix "cacontology-detection" ;
                 sh:namespace "https://cacontology.projectvic.org/detection#"^^xsd:anyURI
@@ -810,6 +842,10 @@ cacontology-detection:DetectionRoleParticipationShape rdf:type sh:NodeShape ;
     sh:sparql [
         sh:message "Person in detection role must participate in appropriate detection actions"@en ;
         sh:prefixes [
+            sh:declare [
+                sh:prefix "uco-action" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/action/"^^xsd:anyURI ;
+            ] ;
             sh:declare [
                 sh:prefix "cacontology-detection" ;
                 sh:namespace "https://cacontology.projectvic.org/detection#"^^xsd:anyURI

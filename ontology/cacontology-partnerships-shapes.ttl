@@ -40,6 +40,16 @@ cacontology-partnerships-shapes:CooperationEventTypeValidationShape rdf:type sh:
     rdfs:label "Cooperation Event Type Validation Shape"@en ;
     rdfs:comment "Validates gUFO Event type consistency for cooperation events."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "uco-action" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/action/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Cooperation events must be properly typed as gUFO Event and extend UCO Action."@en ;
         sh:select """
             SELECT $this
@@ -58,6 +68,16 @@ cacontology-partnerships-shapes:PartnershipPhaseTypeValidationShape rdf:type sh:
     rdfs:label "Partnership Phase Type Validation Shape"@en ;
     rdfs:comment "Validates gUFO Phase type consistency for partnership phases."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-partnerships" ;
+                sh:namespace "https://cacontology.projectvic.org/partnerships#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Partnership phases must be properly typed as gUFO Phase and extend partnership classes."@en ;
         sh:select """
             SELECT $this
@@ -76,6 +96,16 @@ cacontology-partnerships-shapes:PartnerRoleTypeValidationShape rdf:type sh:NodeS
     rdfs:label "Partner Role Type Validation Shape"@en ;
     rdfs:comment "Validates gUFO Role type consistency for partner roles."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cac-core" ;
+                sh:namespace "https://cacontology.projectvic.org/core#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Partner roles must be properly typed as gUFO Role and extend cac-core:Role."@en ;
         sh:select """
             SELECT $this
@@ -119,6 +149,12 @@ cacontology-partnerships-shapes:PartnershipTemporalShape rdf:type sh:NodeShape ;
         sh:message "Partnership may have end point timestamp."@en
     ] ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-partnerships" ;
+                sh:namespace "https://cacontology.projectvic.org/partnerships#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Partnership end must be after begin when both are specified (gUFO temporal constraint)."@en ;
         sh:select """
             SELECT $this
@@ -135,6 +171,12 @@ cacontology-partnerships-shapes:CooperationEventTemporalShape rdf:type sh:NodeSh
     rdfs:label "Cooperation Event Temporal Shape"@en ;
     rdfs:comment "Validates gUFO temporal constraints for cooperation events."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "gUFO Events must have consistent temporal boundaries with end after start."@en ;
         sh:select """
             SELECT $this
@@ -163,6 +205,12 @@ cacontology-partnerships-shapes:PartnershipPhaseTemporalShape rdf:type sh:NodeSh
         sh:message "Partnership phase may have end point timestamp."@en
     ] ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-partnerships" ;
+                sh:namespace "https://cacontology.projectvic.org/partnerships#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Phase end must be after begin when both are specified."@en ;
         sh:select """
             SELECT $this
@@ -191,6 +239,12 @@ cacontology-partnerships-shapes:PartnerRoleTemporalShape rdf:type sh:NodeShape ;
         sh:message "Partner role may have end point timestamp."@en
     ] ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-partnerships" ;
+                sh:namespace "https://cacontology.projectvic.org/partnerships#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Role end must be after begin when both are specified."@en ;
         sh:select """
             SELECT $this
@@ -969,6 +1023,12 @@ cacontology-partnerships-shapes:PartnershipParticipationShape rdf:type sh:NodeSh
     rdfs:label "Partnership Participation Shape"@en ;
     rdfs:comment "Validates gUFO participation constraints for partnerships."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-partnerships" ;
+                sh:namespace "https://cacontology.projectvic.org/partnerships#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Partnership must have at least 2 participating organizations (gUFO participation constraint)."@en ;
         sh:select """
             SELECT $this
@@ -991,6 +1051,12 @@ cacontology-partnerships-shapes:TechCooperationParticipationShape rdf:type sh:No
     rdfs:label "Tech Cooperation Participation Shape"@en ;
     rdfs:comment "Validates gUFO participation constraints for technology cooperation."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-partnerships" ;
+                sh:namespace "https://cacontology.projectvic.org/partnerships#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Tech cooperation must include at least one technology partner and one law enforcement partner (gUFO participation constraint)."@en ;
         sh:select """
             SELECT $this
@@ -1015,6 +1081,12 @@ cacontology-partnerships-shapes:MultiStakeholderParticipationShape rdf:type sh:N
     rdfs:label "Multi-Stakeholder Participation Shape"@en ;
     rdfs:comment "Validates gUFO participation constraints for multi-stakeholder initiatives."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-partnerships" ;
+                sh:namespace "https://cacontology.projectvic.org/partnerships#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Multi-stakeholder initiative must include at least 3 different types of partners (gUFO participation constraint)."@en ;
         sh:select """
             SELECT $this
@@ -1044,6 +1116,12 @@ cacontology-partnerships-shapes:PartnershipCompositionShape rdf:type sh:NodeShap
     rdfs:label "Partnership Composition Shape"@en ;
     rdfs:comment "Validates gUFO part-whole relationships for partnership composition."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-partnerships" ;
+                sh:namespace "https://cacontology.projectvic.org/partnerships#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Partnership composition must include complementary organizational capabilities (gUFO part-whole constraint)."@en ;
         sh:select """
             SELECT $this
@@ -1068,6 +1146,12 @@ cacontology-partnerships-shapes:TechnologyCooperationCompositionShape rdf:type s
     rdfs:label "Technology Cooperation Composition Shape"@en ;
     rdfs:comment "Validates gUFO part-whole relationships for technology cooperation composition."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-partnerships" ;
+                sh:namespace "https://cacontology.projectvic.org/partnerships#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Technology cooperation must include both technical and operational components (gUFO part-whole constraint)."@en ;
         sh:select """
             SELECT $this
@@ -1086,6 +1170,12 @@ cacontology-partnerships-shapes:InformationSharingCompositionShape rdf:type sh:N
     rdfs:label "Information Sharing Composition Shape"@en ;
     rdfs:comment "Validates gUFO part-whole relationships for information sharing composition."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-partnerships" ;
+                sh:namespace "https://cacontology.projectvic.org/partnerships#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Information sharing framework must be composed of technical and legal components (gUFO part-whole constraint)."@en ;
         sh:select """
             SELECT $this
@@ -1110,6 +1200,16 @@ cacontology-partnerships-shapes:QualifiedPartnershipParticipationShape rdf:type 
     rdfs:label "Qualified Partnership Participation Shape"@en ;
     rdfs:comment "Validates gUFO qualified participation situations in partnerships."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-partnerships" ;
+                sh:namespace "https://cacontology.projectvic.org/partnerships#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Qualified participation must involve appropriate partnership roles and organizations (gUFO qualified relation)."@en ;
         sh:select """
             SELECT $this
@@ -1135,6 +1235,12 @@ cacontology-partnerships-shapes:HighEffectivenessPartnershipRule rdf:type sh:Nod
     rdfs:label "High Effectiveness Partnership Rule"@en ;
     rdfs:comment "Advanced gUFO business rule: Highly effective partnerships should have high trust and coordination levels."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-partnerships" ;
+                sh:namespace "https://cacontology.projectvic.org/partnerships#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Highly effective partnerships must have high trust levels and enhanced coordination (gUFO business rule)."@en ;
         sh:select """
             SELECT $this
@@ -1160,6 +1266,12 @@ cacontology-partnerships-shapes:TechnologyMaturityImplementationRule rdf:type sh
     rdfs:label "Technology Maturity Implementation Rule"@en ;
     rdfs:comment "Advanced gUFO business rule: Mature technology should have fast implementation and high reliability."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-partnerships" ;
+                sh:namespace "https://cacontology.projectvic.org/partnerships#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Mature technology cooperation must have fast implementation speed and high reliability (gUFO business rule)."@en ;
         sh:select """
             SELECT $this
@@ -1185,6 +1297,12 @@ cacontology-partnerships-shapes:CrowdsourcingEffectivenessRule rdf:type sh:NodeS
     rdfs:label "Crowdsourcing Effectiveness Rule"@en ;
     rdfs:comment "Advanced gUFO business rule: High engagement effectiveness requires high participation and response quality."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-partnerships" ;
+                sh:namespace "https://cacontology.projectvic.org/partnerships#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "High engagement effectiveness requires high participation level and excellent response quality (gUFO business rule)."@en ;
         sh:select """
             SELECT $this
@@ -1211,6 +1329,12 @@ cacontology-partnerships-shapes:InformationSharingSecurityRule rdf:type sh:NodeS
     rdfs:label "Information Sharing Security Rule"@en ;
     rdfs:comment "Advanced gUFO business rule: High data quality requires enhanced security levels."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-partnerships" ;
+                sh:namespace "https://cacontology.projectvic.org/partnerships#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Excellent or verified data quality requires enhanced or high security levels (gUFO business rule)."@en ;
         sh:select """
             SELECT $this
@@ -1230,6 +1354,12 @@ cacontology-partnerships-shapes:PartnerRoleCapabilityCommitmentRule rdf:type sh:
     rdfs:label "Partner Role Capability Commitment Rule"@en ;
     rdfs:comment "Advanced gUFO business rule: High role effectiveness requires advanced capabilities and high commitment."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-partnerships" ;
+                sh:namespace "https://cacontology.projectvic.org/partnerships#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "High role effectiveness requires advanced capabilities and high commitment levels (gUFO business rule)."@en ;
         sh:select """
             SELECT $this
@@ -1256,6 +1386,12 @@ cacontology-partnerships-shapes:MultiStakeholderComplexityRule rdf:type sh:NodeS
     rdfs:label "Multi-Stakeholder Complexity Rule"@en ;
     rdfs:comment "Advanced gUFO business rule: Multi-stakeholder initiatives with many partners need comprehensive coordination."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-partnerships" ;
+                sh:namespace "https://cacontology.projectvic.org/partnerships#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Multi-stakeholder initiatives with 5+ partners need comprehensive coordination level (gUFO business rule)."@en ;
         sh:select """
             SELECT $this
@@ -1304,6 +1440,12 @@ cacontology-partnerships-shapes:PartnershipDataQualityShape rdf:type sh:NodeShap
     ] ;
     # gUFO Quality Consistency Rules
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-partnerships" ;
+                sh:namespace "https://cacontology.projectvic.org/partnerships#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Partnership effectiveness and success rate should be consistent (gUFO quality consistency)."@en ;
         sh:select """
             SELECT $this
@@ -1325,6 +1467,12 @@ cacontology-partnerships-shapes:PartnershipDataQualityShape rdf:type sh:NodeShap
         """
     ] ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-partnerships" ;
+                sh:namespace "https://cacontology.projectvic.org/partnerships#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Trust level and collaboration intensity should be correlated (gUFO quality consistency)."@en ;
         sh:select """
             SELECT $this

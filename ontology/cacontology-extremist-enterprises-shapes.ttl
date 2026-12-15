@@ -67,8 +67,13 @@ cacontology-enterprises:GufoTemporalConsistencyShape rdf:type sh:NodeShape ;
         sh:maxCount 1 ;
         sh:message "Enterprise must have at most one operational end date."@en     ] ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-enterprises" ;
+                sh:namespace "https://cacontology.projectvic.org/extremist-enterprises#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Operational end date must be after begin date."@en ;
-        sh:prefixes cacontology-enterprises: ;
         sh:select """
             SELECT $this WHERE {
                 $this cacontology-enterprises:hasOperationalBeginDate ?begin .
@@ -529,8 +534,13 @@ cacontology-enterprises:InnerCoreAccessValidationShape rdf:type sh:NodeShape ;
 cacontology-enterprises:NetworkSizeConsistencyShape rdf:type sh:NodeShape ;
     sh:targetClass cacontology-enterprises:NihilisticViolentExtremismNetwork ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-enterprises" ;
+                sh:namespace "https://cacontology.projectvic.org/extremist-enterprises#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Network size must be consistent with inner core size and leadership count."@en ;
-        sh:prefixes cacontology-enterprises: ;
         sh:select """
             SELECT $this WHERE {
                 $this cacontology-enterprises:networkSize ?networkSize .
@@ -545,8 +555,13 @@ cacontology-enterprises:NetworkSizeConsistencyShape rdf:type sh:NodeShape ;
 cacontology-enterprises:CoercionSeverityConsistencyShape rdf:type sh:NodeShape ;
     sh:targetClass cacontology-enterprises:SelfHarmCoercion ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-enterprises" ;
+                sh:namespace "https://cacontology.projectvic.org/extremist-enterprises#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Extreme coercion severity must have degradation level of severe or extreme."@en ;
-        sh:prefixes cacontology-enterprises: ;
         sh:select """
             SELECT $this WHERE {
                 $this cacontology-enterprises:coercionSeverity "extreme" .
@@ -559,8 +574,13 @@ cacontology-enterprises:CoercionSeverityConsistencyShape rdf:type sh:NodeShape ;
 cacontology-enterprises:PlatformCoordinationConsistencyShape rdf:type sh:NodeShape ;
     sh:targetClass cacontology-enterprises:CrossPlatformCoordination ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-enterprises" ;
+                sh:namespace "https://cacontology.projectvic.org/extremist-enterprises#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Platform count must be consistent with encrypted channel count."@en ;
-        sh:prefixes cacontology-enterprises: ;
         sh:select """
             SELECT $this WHERE {
                 $this cacontology-enterprises:platformCount ?platformCount .
@@ -623,8 +643,13 @@ cacontology-enterprises:InvestigationQualityBusinessRule rdf:type sh:NodeShape ;
 cacontology-enterprises:GufoKindIdentityBusinessRule rdf:type sh:NodeShape ;
     sh:targetClass gufo:Kind ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "gUFO Kinds cannot be subclasses of other Kinds - violates identity principle."@en ;
-        sh:prefixes gufo: ;
         sh:select """
             SELECT $this WHERE {
                 $this rdf:type gufo:Kind .
@@ -637,8 +662,13 @@ cacontology-enterprises:GufoKindIdentityBusinessRule rdf:type sh:NodeShape ;
 cacontology-enterprises:GufoRoleAntiRigidityRule rdf:type sh:NodeShape ;
     sh:targetClass cac-core:Role ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "gUFO Roles are anti-rigid and cannot be essential to their instances."@en ;
-        sh:prefixes gufo: ;
         sh:select """
             SELECT $this WHERE {
                 $this rdf:type gufo:Role .
@@ -680,8 +710,13 @@ cacontology-enterprises:GufoModeInherentRule rdf:type sh:NodeShape ;
 cacontology-enterprises:GufoSituationFactualRule rdf:type sh:NodeShape ;
     sh:targetClass cac-core:Situation ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "gUFO Situations must be factual and include at least one object or event."@en ;
-        sh:prefixes gufo: ;
         sh:select """
             SELECT $this WHERE {
                 $this rdf:type gufo:Situation .
@@ -700,8 +735,13 @@ cacontology-enterprises:GufoSituationFactualRule rdf:type sh:NodeShape ;
 cacontology-enterprises:GufoRelatorMediationRule rdf:type sh:NodeShape ;
     sh:targetClass gufo:Relator ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "gUFO Relators must mediate relationships between at least two distinct objects."@en ;
-        sh:prefixes gufo: ;
         sh:select """
             SELECT $this WHERE {
                 $this rdf:type gufo:Relator .
@@ -720,8 +760,17 @@ cacontology-enterprises:GufoRelatorMediationRule rdf:type sh:NodeShape ;
 cacontology-enterprises:GufoEnterpriseStructureValidation rdf:type sh:NodeShape ;
     sh:targetClass cacontology-enterprises:ChildExploitationEnterprise ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-enterprises" ;
+                sh:namespace "https://cacontology.projectvic.org/extremist-enterprises#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Enterprise as functional complex must have proper part-whole relationships with its hierarchy."@en ;
-        sh:prefixes cacontology-enterprises: , gufo: ;
         sh:select """
             SELECT $this WHERE {
                 $this rdf:type cacontology-enterprises:ChildExploitationEnterprise .
@@ -736,8 +785,17 @@ cacontology-enterprises:GufoEnterpriseStructureValidation rdf:type sh:NodeShape 
 cacontology-enterprises:GufoNetworkCellValidation rdf:type sh:NodeShape ;
     sh:targetClass cacontology-enterprises:ExtremistNetworkCell ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-enterprises" ;
+                sh:namespace "https://cacontology.projectvic.org/extremist-enterprises#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Network cells must be proper components of their parent network."@en ;
-        sh:prefixes cacontology-enterprises: , gufo: ;
         sh:select """
             SELECT $this WHERE {
                 $this rdf:type cacontology-enterprises:ExtremistNetworkCell .
@@ -751,8 +809,21 @@ cacontology-enterprises:GufoNetworkCellValidation rdf:type sh:NodeShape ;
 cacontology-enterprises:GufoCoercionEventValidation rdf:type sh:NodeShape ;
     sh:targetClass cacontology-enterprises:SelfHarmCoercion ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-enterprises" ;
+                sh:namespace "https://cacontology.projectvic.org/extremist-enterprises#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "uco-identity" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/identity/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Coercion events must create situations and involve participant objects."@en ;
-        sh:prefixes cacontology-enterprises: , gufo: , uco-identity: ;
         sh:select """
             SELECT $this WHERE {
                 $this rdf:type cacontology-enterprises:SelfHarmCoercion .
@@ -774,8 +845,13 @@ cacontology-enterprises:GufoCoercionEventValidation rdf:type sh:NodeShape ;
 cacontology-enterprises:GufoTemporalConsistencyValidation rdf:type sh:NodeShape ;
     sh:targetClass cacontology-enterprises:ChildExploitationEnterprise ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-enterprises" ;
+                sh:namespace "https://cacontology.projectvic.org/extremist-enterprises#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Enterprise temporal boundaries must be consistent with member participation events."@en ;
-        sh:prefixes cacontology-enterprises: , gufo: ;
         sh:select """
             SELECT $this WHERE {
                 $this cacontology-enterprises:hasOperationalBeginDate ?begin .
@@ -790,8 +866,21 @@ cacontology-enterprises:GufoTemporalConsistencyValidation rdf:type sh:NodeShape 
 cacontology-enterprises:GufoRoleInstantiationValidation rdf:type sh:NodeShape ;
     sh:targetClass cacontology-enterprises:EnterpriseRole ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-enterprises" ;
+                sh:namespace "https://cacontology.projectvic.org/extremist-enterprises#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "uco-identity" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/identity/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Enterprise roles must be properly instantiated by persons within enterprise context."@en ;
-        sh:prefixes cacontology-enterprises: , gufo: , uco-identity: ;
         sh:select """
             SELECT $this WHERE {
                 $this rdf:type cacontology-enterprises:EnterpriseRole .
@@ -818,8 +907,13 @@ cacontology-enterprises:GufoObjectExistenceRule rdf:type sh:NodeShape ;
 cacontology-enterprises:GufoEventDurationRule rdf:type sh:NodeShape ;
     sh:targetClass cac-core:Event ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "gUFO Events with both begin and end dates must have positive duration."@en ;
-        sh:prefixes gufo: ;
         sh:select """
             SELECT $this WHERE {
                 $this rdf:type gufo:Event .

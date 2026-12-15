@@ -589,6 +589,10 @@ cacontology-forensics:ChainOfCustodyIntegrityBusinessRule rdf:type sh:NodeShape 
         sh:message "Chain of custody gaps compromise evidence integrity"@en ;
         sh:prefixes [
             sh:declare [
+                sh:prefix "xsd" ;
+                sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
                 sh:prefix "cacontology-forensics" ;
                 sh:namespace "https://cacontology.projectvic.org/forensics#"^^xsd:anyURI             ] ;
             sh:declare [
@@ -633,6 +637,10 @@ cacontology-forensics:EvidenceVerificationCompletenessBusinessRule rdf:type sh:N
     sh:sparql [
         sh:message "Failed evidence verification requires re-acquisition"@en ;
         sh:prefixes [
+            sh:declare [
+                sh:prefix "uco-core" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
+            ] ;
             sh:declare [
                 sh:prefix "cacontology-forensics" ;
                 sh:namespace "https://cacontology.projectvic.org/forensics#"^^xsd:anyURI             ]         ] ;

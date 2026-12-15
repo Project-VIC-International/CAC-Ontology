@@ -514,6 +514,12 @@ cacontology-grooming:SexualConsequenceGameBusinessRule rdf:type sh:NodeShape ;
     rdfs:label "Sexual Consequence Game Business Rule"@en ;
     rdfs:comment "Business rule: when multiple juveniles participate in a sexual consequence game, a gameContext SHOULD be recorded (Utah Christensen case modeling)."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-grooming" ;
+                sh:namespace "https://cacontology.projectvic.org/grooming#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Sexual consequence games with more than one juvenile participant SHOULD specify a gameContext (e.g., sleepover, peer_group)."@en ;
         sh:select """
             SELECT $this
