@@ -83,9 +83,18 @@ cacontology-asset-forfeiture:AssetForfeitureActionShape rdf:type sh:NodeShape ;
         a sh:SPARQLRule ;
         sh:severity sh:Violation ;
         sh:message "Forfeiture end time must be after begin time"@en ;
-        sh:prefixes cacontology-asset-forfeiture: ;
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-asset-forfeiture" ;
+                sh:namespace "https://cacontology.projectvic.org/asset-forfeiture#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "cacontology-gufo" ;
+                sh:namespace "https://cacontology.projectvic.org/gufo#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:construct """
-            INSERT { $this a cacontology-asset-forfeiture:TemporalInconsistencyError . }
+            CONSTRUCT { $this a cacontology-asset-forfeiture:TemporalInconsistencyError . }
             WHERE {
                 $this cacontology-gufo:forfeitureBeginTime ?begin .
                 $this cacontology-gufo:forfeitureEndTime ?end .
@@ -111,9 +120,14 @@ cacontology-asset-forfeiture:PropertyRestraintActionShape rdf:type sh:NodeShape 
         a sh:SPARQLRule ;
         sh:severity sh:Violation ;
         sh:message "Property restraint should transition to restraint phase"@en ;
-        sh:prefixes cacontology-asset-forfeiture: ;
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-asset-forfeiture" ;
+                sh:namespace "https://cacontology.projectvic.org/asset-forfeiture#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:construct """
-            INSERT { $this a cacontology-asset-forfeiture:PhaseTransitionError . }
+            CONSTRUCT { $this a cacontology-asset-forfeiture:PhaseTransitionError . }
             WHERE {
                 $this a cacontology-asset-forfeiture:PropertyRestraintAction .
                 FILTER NOT EXISTS { 
@@ -320,9 +334,14 @@ cacontology-asset-forfeiture:RestraintPhaseShape rdf:type sh:NodeShape ;
         a sh:SPARQLRule ;
         sh:severity sh:Violation ;
         sh:message "Restraint phase should follow asset identification phase"@en ;
-        sh:prefixes cacontology-asset-forfeiture: ;
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-asset-forfeiture" ;
+                sh:namespace "https://cacontology.projectvic.org/asset-forfeiture#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:construct """
-            INSERT { $this a cacontology-asset-forfeiture:PhaseSequenceError . }
+            CONSTRUCT { $this a cacontology-asset-forfeiture:PhaseSequenceError . }
             WHERE {
                 $this a cacontology-asset-forfeiture:RestraintPhase ;
                 ?action cacontology-asset-forfeiture:currentPhase $this .
@@ -343,9 +362,14 @@ cacontology-asset-forfeiture:LegalProceedingsPhaseShape rdf:type sh:NodeShape ;
         a sh:SPARQLRule ;
         sh:severity sh:Violation ;
         sh:message "Legal proceedings phase must involve court proceedings"@en ;
-        sh:prefixes cacontology-asset-forfeiture: ;
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-asset-forfeiture" ;
+                sh:namespace "https://cacontology.projectvic.org/asset-forfeiture#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:construct """
-            INSERT { $this a cacontology-asset-forfeiture:CourtInvolvementError . }
+            CONSTRUCT { $this a cacontology-asset-forfeiture:CourtInvolvementError . }
             WHERE {
                 $this a cacontology-asset-forfeiture:LegalProceedingsPhase .
                 FILTER NOT EXISTS { 
@@ -365,9 +389,14 @@ cacontology-asset-forfeiture:RecoveryPhaseShape rdf:type sh:NodeShape ;
         a sh:SPARQLRule ;
         sh:severity sh:Violation ;
         sh:message "Recovery phase must have completed legal proceedings"@en ;
-        sh:prefixes cacontology-asset-forfeiture: ;
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-asset-forfeiture" ;
+                sh:namespace "https://cacontology.projectvic.org/asset-forfeiture#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:construct """
-            INSERT { $this a cacontology-asset-forfeiture:LegalCompletionError . }
+            CONSTRUCT { $this a cacontology-asset-forfeiture:LegalCompletionError . }
             WHERE {
                 $this a cacontology-asset-forfeiture:RecoveryPhase ;
                 ?action cacontology-asset-forfeiture:currentPhase $this .
@@ -402,9 +431,14 @@ cacontology-asset-forfeiture:MultiStateForfeitureShape rdf:type sh:NodeShape ;
         a sh:SPARQLRule ;
         sh:severity sh:Violation ;
         sh:message "Multi-state forfeiture must involve multiple jurisdictions"@en ;
-        sh:prefixes cacontology-asset-forfeiture: ;
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-asset-forfeiture" ;
+                sh:namespace "https://cacontology.projectvic.org/asset-forfeiture#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:construct """
-            INSERT { $this a cacontology-asset-forfeiture:JurisdictionalError . }
+            CONSTRUCT { $this a cacontology-asset-forfeiture:JurisdictionalError . }
             WHERE {
                 $this a cacontology-asset-forfeiture:MultiStateForfeiture .
                 {
@@ -434,9 +468,18 @@ cacontology-asset-forfeiture:JurisdictionalCoordinationShape rdf:type sh:NodeSha
         a sh:SPARQLRule ;
         sh:severity sh:Violation ;
         sh:message "Jurisdictional coordination must involve multiple legal authorities"@en ;
-        sh:prefixes cacontology-asset-forfeiture: ;
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cac-core" ;
+                sh:namespace "https://cacontology.projectvic.org/core#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "cacontology-asset-forfeiture" ;
+                sh:namespace "https://cacontology.projectvic.org/asset-forfeiture#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:construct """
-            INSERT { $this a cacontology-asset-forfeiture:CoordinationValidationError . }
+            CONSTRUCT { $this a cacontology-asset-forfeiture:CoordinationValidationError . }
             WHERE {
                 $this a cacontology-asset-forfeiture:JurisdictionalCoordination .
                 {
@@ -460,9 +503,14 @@ cacontology-asset-forfeiture:LegalProceedingsSituationShape rdf:type sh:NodeShap
         a sh:SPARQLRule ;
         sh:severity sh:Violation ;
         sh:message "Legal proceedings must involve courts, legal counsel, and enforcement agencies"@en ;
-        sh:prefixes cacontology-asset-forfeiture: ;
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-asset-forfeiture" ;
+                sh:namespace "https://cacontology.projectvic.org/asset-forfeiture#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:construct """
-            INSERT { $this a cacontology-asset-forfeiture:LegalParticipationError . }
+            CONSTRUCT { $this a cacontology-asset-forfeiture:LegalParticipationError . }
             WHERE {
                 $this a cacontology-asset-forfeiture:LegalProceedingsSituation .
                 FILTER NOT EXISTS { 

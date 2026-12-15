@@ -61,9 +61,18 @@ cacontology-case:CaseManagementShape rdf:type sh:NodeShape ;
         a sh:SPARQLRule ;
         sh:severity sh:Violation ;
         sh:message "Case management must have proper gUFO Object properties"@en ;
-        sh:prefixes cacontology-case: ;
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-case" ;
+                sh:namespace "https://cacontology.projectvic.org/case-management#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:construct """
-            INSERT { $this a cacontology-case:ObjectConsistencyError . }
+            CONSTRUCT { $this a cacontology-case:ObjectConsistencyError . }
             WHERE {
                 $this a cacontology-case:CaseManagement .
                 FILTER NOT EXISTS { 
@@ -112,9 +121,18 @@ cacontology-case:CaseWorkflowShape rdf:type sh:NodeShape ;
         a sh:SPARQLRule ;
         sh:severity sh:Violation ;
         sh:message "Workflow end time must be after begin time"@en ;
-        sh:prefixes cacontology-case: ;
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-case" ;
+                sh:namespace "https://cacontology.projectvic.org/case-management#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "cacontology-gufo" ;
+                sh:namespace "https://cacontology.projectvic.org/gufo#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:construct """
-            INSERT { $this a cacontology-case:TemporalInconsistencyError . }
+            CONSTRUCT { $this a cacontology-case:TemporalInconsistencyError . }
             WHERE {
                 $this cacontology-gufo:workflowBeginTime ?begin .
                 $this cacontology-gufo:workflowEndTime ?end .
@@ -203,9 +221,18 @@ cacontology-case:CaseInitiationPhaseShape rdf:type sh:NodeShape ;
         a sh:SPARQLRule ;
         sh:severity sh:Violation ;
         sh:message "Case initiation phases must demonstrate anti-rigidity (duration varies based on case complexity)"@en ;
-        sh:prefixes cacontology-case: ;
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-case" ;
+                sh:namespace "https://cacontology.projectvic.org/case-management#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "cacontology-gufo" ;
+                sh:namespace "https://cacontology.projectvic.org/gufo#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:construct """
-            INSERT { $this a cacontology-case:AntiRigidityError . }
+            CONSTRUCT { $this a cacontology-case:AntiRigidityError . }
             WHERE {
                 $this a cacontology-case:CaseInitiationPhase .
                 FILTER NOT EXISTS { 
@@ -224,9 +251,14 @@ cacontology-case:ActiveInvestigationPhaseShape rdf:type sh:NodeShape ;
         a sh:SPARQLRule ;
         sh:severity sh:Violation ;
         sh:message "Active investigation phase should follow case initiation phase"@en ;
-        sh:prefixes cacontology-case: ;
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-case" ;
+                sh:namespace "https://cacontology.projectvic.org/case-management#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:construct """
-            INSERT { $this a cacontology-case:PhaseSequenceError . }
+            CONSTRUCT { $this a cacontology-case:PhaseSequenceError . }
             WHERE {
                 $this a cacontology-case:ActiveInvestigationPhase ;
                 ?caseManagement cacontology-case:currentPhase $this .
@@ -251,9 +283,14 @@ cacontology-case:CaseManagerRoleShape rdf:type sh:NodeShape ;
         a sh:SPARQLRule ;
         sh:severity sh:Violation ;
         sh:message "Case manager roles must have appropriate management competency"@en ;
-        sh:prefixes cacontology-case: ;
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-case" ;
+                sh:namespace "https://cacontology.projectvic.org/case-management#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:construct """
-            INSERT { $this a cacontology-case:RoleCompetencyError . }
+            CONSTRUCT { $this a cacontology-case:RoleCompetencyError . }
             WHERE {
                 $this a cacontology-case:CaseManagerRole .
                 FILTER NOT EXISTS { 
@@ -396,9 +433,14 @@ cacontology-case:MultiJurisdictionalCaseManagementShape rdf:type sh:NodeShape ;
         a sh:SPARQLRule ;
         sh:severity sh:Violation ;
         sh:message "Multi-jurisdictional case management must involve multiple jurisdictions"@en ;
-        sh:prefixes cacontology-case: ;
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-case" ;
+                sh:namespace "https://cacontology.projectvic.org/case-management#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:construct """
-            INSERT { $this a cacontology-case:JurisdictionCoordinationError . }
+            CONSTRUCT { $this a cacontology-case:JurisdictionCoordinationError . }
             WHERE {
                 $this a cacontology-case:MultiJurisdictionalCaseManagement .
                 {
@@ -480,9 +522,18 @@ cacontology-case:GUFODataQualityShape rdf:type sh:NodeShape ;
         a sh:SPARQLRule ;
         sh:severity sh:Violation ;
         sh:message "Case management entities must be properly typed as gUFO foundational entities"@en ;
-        sh:prefixes cacontology-case: ;
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-case" ;
+                sh:namespace "https://cacontology.projectvic.org/case-management#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:construct """
-            INSERT { $this a cacontology-case:FoundationalTypeError . }
+            CONSTRUCT { $this a cacontology-case:FoundationalTypeError . }
             WHERE {
                 {
                     $this a ?managementType ;
