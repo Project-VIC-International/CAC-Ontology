@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Comprehensive end-to-end validation for CAC Ontology v3.1.0.
+Comprehensive end-to-end validation for CAC Ontology v3.2.0.
 Validates: Turtle syntax, SHACL shapes syntax, version consistency,
 stale references, ICAC naming compliance, cross-references, imports,
 prefix consistency, and SPARQL query files.
@@ -30,7 +30,7 @@ results = {
 }
 
 print("=" * 70)
-print("  CAC Ontology v3.1.0 — Comprehensive Validation")
+print("  CAC Ontology v3.2.0 — Comprehensive Validation")
 print("=" * 70)
 
 # ============================================================
@@ -141,7 +141,7 @@ for f in sorted(glob.glob(os.path.join('ontology', '*.ttl'))):
     bn = os.path.basename(f)
     
     if 'owl:Ontology' in content:
-        if 'owl:versionInfo "3.1.0"' not in content:
+        if 'owl:versionInfo "3.2.0"' not in content:
             version_issues.append(bn)
             results['version_fail'] += 1
         else:
@@ -151,7 +151,7 @@ if version_issues:
     for v in version_issues:
         print(f"  MISSING: {v}")
 else:
-    print(f"  ALL OK: {results['version_ok']} modules have owl:versionInfo 3.1.0")
+    print(f"  ALL OK: {results['version_ok']} modules have owl:versionInfo 3.2.0")
 
 # ============================================================
 # Stage 4: Stale references
@@ -349,7 +349,7 @@ for f in sorted(glob.glob(os.path.join('ontology', '*.ttl'))):
                 if iri != 'http://purl.org/nemo/gufo#/1.0.0':
                     imports_issues.append(f'{bn}: gUFO import not pinned to 1.0.0: {iri}')
         elif iri.startswith('https://cacontology.projectvic.org/'):
-            if iri == 'https://cacontology.projectvic.org/gufo/3.1.0':
+            if iri == 'https://cacontology.projectvic.org/gufo/3.2.0':
                 imports_issues.append(f'{bn}: Import references non-existent gufo module: {iri}')
 
 if imports_issues:
@@ -388,9 +388,9 @@ else:
     print("  ALL OK: No stale cross-references to renamed classes")
 
 # ============================================================
-# Stage 11: v3.1.0 artifact migration checks
+# Stage 11: v3.2.0 artifact migration checks
 # ============================================================
-print("\n[Stage 11] Checking v3.1.0 artifact migration...")
+print("\n[Stage 11] Checking v3.2.0 artifact migration...")
 artifact_issues = []
 artifact_roots = [
     'analytics_demonstration',
@@ -419,7 +419,7 @@ if artifact_issues:
     for issue in artifact_issues:
         print(f"  ISSUE: {issue}")
 else:
-    print("  ALL OK: v3.1.0 artifact migrations are complete")
+    print("  ALL OK: v3.2.0 artifact migrations are complete")
 
 # ============================================================
 # SUMMARY
@@ -462,7 +462,7 @@ print(f"  v3.1 artifacts:    {'PASS' if not artifact_issues else f'{len(artifact
 print()
 
 if total_issues == 0:
-    print("  >>> ALL TESTS PASS - READY FOR PUBLICATION <<<")
+    print("  >>> Static checks passed. Run testing/validate_release.py for all gates. <<<")
 else:
     print(f"  >>> {total_issues} ISSUES REMAINING <<<")
 

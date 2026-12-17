@@ -1,139 +1,195 @@
-#!/usr/bin/env python3
-"""Report vocabulary terms used in data graphs that no loaded ontology defines.
+"""Validate references by role across schema, shapes, data, contexts and queries.
 
-RDF parsing accepts any IRI, so a misspelled or never-declared term parses and
-is skipped by every shape. This lists each predicate and rdf:type object in a
-CAC, UCO, CASE or gUFO namespace that the ontology closure does not define.
-
-case_validate (CASE-Utilities-Python) runs the same check for UCO and CASE
-IRIs only. This script extends it to the CAC namespaces.
-
-The closure is every ontology/*.ttl file plus the pinned UCO 1.5.0,
-CASE 1.5.0 and gUFO 1.0.0 releases, fetched once into testing/.cache/.
-
-Usage:
-  python3 testing/check_undefined_terms.py                      # examples, compared to baseline
-  python3 testing/check_undefined_terms.py FILE.ttl ...         # specific files
-  python3 testing/check_undefined_terms.py --no-baseline        # report every undefined term
-  python3 testing/check_undefined_terms.py --write-baseline     # record current state
-
-Exit status is 1 when a file uses an undefined term that the baseline does not list.
+Run with no paths to scan the release. Explicit paths check individual data graphs.
+There is no baseline or exemption for vocabulary redeclared by an example.
 """
-
 import argparse
-import glob
 import json
-import os
+from pathlib import Path
 import sys
-import urllib.request
 
-import rdflib
-from rdflib import RDF, URIRef
+from rdflib import BNode, Graph, OWL, RDF, RDFS, SH, URIRef
+from rdflib.plugins.shared.jsonld.context import Context
 
-REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-CACHE = os.path.join(REPO, "testing", ".cache", "upstream")
-BASELINE = os.path.join(REPO, "testing", "undefined_terms_baseline.json")
+from query_terms import collection, embedded, terms
+from upstream import CHECKED_NAMESPACES, fetch_upstream
 
-CHECKED_NAMESPACES = (
-    "https://cacontology.projectvic.org",
-    "https://ontology.unifiedcyberontology.org/",
-    "https://ontology.caseontology.org/",
-    "http://purl.org/nemo/gufo#",
-)
-
-UCO_MODULES = [
-    "action", "analysis", "configuration", "core", "identity", "location", "marking",
-    "observable", "pattern", "role", "time", "tool", "types", "victim", "vocabulary",
-]
-UPSTREAM = {
-    **{
-        f"uco-{m}.ttl": f"https://raw.githubusercontent.com/ucoProject/UCO/1.5.0/ontology/uco/{m}/{m}.ttl"
-        for m in UCO_MODULES
-    },
-    "case-investigation.ttl": "https://raw.githubusercontent.com/casework/CASE/1.5.0/ontology/investigation/investigation.ttl",
-    "case-vocabulary.ttl": "https://raw.githubusercontent.com/casework/CASE/1.5.0/ontology/vocabulary/vocabulary.ttl",
-    "gufo.ttl": "https://raw.githubusercontent.com/nemo-ufes/gufo/v1.0.0/gufo.ttl",
-}
+ROOT = Path(__file__).resolve().parents[1]
+VERSION = "3.2.0"
+CLASSES = {RDFS.Class, OWL.Class, RDFS.Datatype}
+PROPERTIES = {RDF.Property, OWL.ObjectProperty, OWL.DatatypeProperty, OWL.AnnotationProperty,
+              OWL.TransitiveProperty, OWL.SymmetricProperty, OWL.AsymmetricProperty,
+              OWL.ReflexiveProperty, OWL.IrreflexiveProperty, OWL.FunctionalProperty,
+              OWL.InverseFunctionalProperty}
+CLASS_REFS = {RDF.type, RDFS.domain, RDFS.range, RDFS.subClassOf, OWL.equivalentClass,
+              OWL.disjointWith, OWL.onClass, OWL.allValuesFrom, OWL.someValuesFrom,
+              SH.targetClass, SH["class"], SH.datatype}
+PROPERTY_REFS = {RDFS.subPropertyOf, OWL.equivalentProperty, OWL.inverseOf, OWL.onProperty,
+                 OWL.annotatedProperty, SH.targetSubjectsOf, SH.targetObjectsOf,
+                 SH.equals, SH.disjoint, SH.lessThan, SH.lessThanOrEquals}
+PATH_OPERATORS = {SH.inversePath, SH.zeroOrMorePath, SH.oneOrMorePath, SH.zeroOrOnePath}
 
 
-def fetch_upstream():
-    os.makedirs(CACHE, exist_ok=True)
-    paths = []
-    for name, url in UPSTREAM.items():
-        path = os.path.join(CACHE, name)
-        if not os.path.exists(path):
-            with urllib.request.urlopen(url, timeout=60) as r, open(path, "wb") as f:
-                f.write(r.read())
-        paths.append(path)
-    return paths
+def tracked(node):
+    return isinstance(node, URIRef) and str(node).startswith(CHECKED_NAMESPACES)
 
 
-def defined_terms():
-    g = rdflib.Graph()
-    for path in glob.glob(os.path.join(REPO, "ontology", "*.ttl")) + fetch_upstream():
-        g.parse(path, format="turtle")
-    return {s for s in g.subjects() if isinstance(s, URIRef)}
+class Vocabulary:
+    def __init__(self):
+        self.classes = set()
+        self.properties = set()
+        self.terms = set()
+        self.versions = {URIRef(str(SH))}
+
+    def register(self, graph, local=True):
+        # A CAC stub must never authorize an invented external identifier.
+        for subject, kind in graph.subject_objects(RDF.type):
+            if not tracked(subject) or str(subject).startswith(CHECKED_NAMESPACES[0]) != local:
+                continue
+            if kind in CLASSES:
+                self.classes.add(subject)
+            if kind in PROPERTIES:
+                self.properties.add(subject)
+            if kind in CLASSES | PROPERTIES or kind == OWL.NamedIndividual or tracked(kind):
+                self.terms.add(subject)
+        self.versions.update(graph.objects(None, OWL.versionIRI))
+
+    def check(self, node, kind="term"):
+        allowed = {"class": self.classes, "property": self.properties, "term": self.terms}[kind]
+        if tracked(node) and node not in allowed:
+            yield f"undeclared {kind} <{node}>"
+
+    def path(self, graph, node, ancestors=()):
+        if node in ancestors:
+            raise ValueError("Recursive SHACL path")
+        if not isinstance(node, BNode):
+            yield from self.check(node, "property")
+            return
+        parents = (*ancestors, node)
+        for op in PATH_OPERATORS:
+            for value in graph.objects(node, op):
+                yield from self.path(graph, value, parents)
+        for group in [node, *graph.objects(node, SH.alternativePath)]:
+            for child in graph.items(group):
+                yield from self.path(graph, child, parents)
+
+    def audit(self, graph, schema=False):
+        for s, p, o in graph:
+            yield from self.check(p, "property")
+            if p == RDF.type or schema and p in CLASS_REFS:
+                yield from self.check(o, "class")
+            if p == OWL.imports and o not in self.versions:
+                yield f"unresolved import <{o}>"
+            if not schema:
+                continue
+            if p in PROPERTY_REFS:
+                yield from self.check(o, "property")
+            if p == SH.path:
+                yield from self.path(graph, o)
+            if p in (OWL.unionOf, OWL.intersectionOf, OWL.disjointUnionOf):
+                for member in graph.items(o):
+                    yield from self.check(member, "class")
+            if p in (RDFS.subClassOf, OWL.equivalentClass):
+                yield from self.check(s, "class")
+            if p in (RDFS.subPropertyOf, RDFS.domain, RDFS.range, OWL.inverseOf):
+                yield from self.check(s, "property")
+
+    def queries(self, operations):
+        for key, operation in operations:
+            for iri in set(terms(operation.algebra)):
+                # Prefix strings used for namespace comparisons are not vocabulary.
+                if str(iri).endswith(("#", "/")):
+                    continue
+                for problem in self.check(iri):
+                    yield f"{key}: {problem}"
 
 
-def default_files():
-    patterns = ["examples_knowledge_graphs/*.ttl", "analytics_demonstration/**/*.ttl"]
-    return sorted(p for pat in patterns for p in glob.glob(os.path.join(REPO, pat), recursive=True))
+def local_json(path):
+    """Restrict JSON-LD inputs to inline contexts, including nested nodes."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+
+    def visit(node):
+        if isinstance(node, dict):
+            for key, value in node.items():
+                if key == "@import" or key == "@context" and not isinstance(value, dict):
+                    raise ValueError(f"{path}: use only inline JSON-LD context objects")
+                visit(value)
+        elif isinstance(node, list):
+            for value in node:
+                visit(value)
+    if isinstance(data, dict) and isinstance(data.get("@context"), str):
+        target = (path.parent / data["@context"]).resolve()
+        if target.parent != (ROOT / "contexts").resolve() or target.suffix != ".jsonld":
+            raise ValueError(f"{path}: expected a shipped JSON-LD context")
+        data["@context"] = json.loads(target.read_text(encoding="utf-8"))["@context"]
+    visit(data)
+    return data
 
 
-def undefined_in(path, defined):
-    data = rdflib.Graph()
-    data.parse(path, format="turtle")
-    local = set(data.subjects())  # terms a file declares for itself
-    used = set(data.predicates()) | set(data.objects(None, RDF.type))
-    return sorted(
-        str(t) for t in used
-        if isinstance(t, URIRef)
-        and str(t).startswith(CHECKED_NAMESPACES)
-        and t not in defined
-        and t not in local
-    )
+def data_graph(path):
+    if path.suffix == ".jsonld":
+        return Graph().parse(data=json.dumps(local_json(path)), format="json-ld")
+    return Graph().parse(path, format="turtle")
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("files", nargs="*")
-    ap.add_argument("--no-baseline", action="store_true")
-    ap.add_argument("--write-baseline", action="store_true")
-    args = ap.parse_args()
+def audit_context(vocab, path):
+    context = Context(local_json(path)["@context"])
+    for name, definition in context.terms.items():
+        if definition.id and not definition.id.endswith(("#", "/")):
+            yield from vocab.check(URIRef(definition.id))
+        if definition.type and isinstance(definition.type, str):
+            yield from vocab.check(URIRef(definition.type), "class")
 
-    files = [os.path.abspath(f) for f in args.files] or default_files()
-    defined = defined_terms()
-    baseline = {}
-    if not args.no_baseline and not args.write_baseline and os.path.exists(BASELINE):
-        with open(BASELINE, encoding="utf-8") as f:
-            baseline = json.load(f)
 
-    report, new = {}, 0
-    for path in files:
-        rel = os.path.relpath(path, REPO)
-        terms = undefined_in(path, defined)
-        if terms:
-            report[rel] = terms
-        known = set(baseline.get(rel, []))
-        for t in terms:
-            if t not in known:
-                new += 1
-                print(f"{rel}: undefined term {t}")
+def run(paths):
+    vocab = Vocabulary()
+    for path in fetch_upstream():
+        vocab.register(Graph().parse(path), local=False)
+    modules = {}
+    for path in sorted((ROOT / "ontology").rglob("*.ttl")):
+        graph = Graph().parse(path)
+        modules[path] = graph
+        if not path.name.endswith("-shapes.ttl"):
+            vocab.register(graph)
+    problems = set()
 
-    uses = sum(len(v) for v in report.values())
-    distinct = len({t for v in report.values() for t in v})
-    print(f"\n{uses} undefined term uses ({distinct} distinct IRIs) in {len(report)}/{len(files)} files.")
-    if baseline:
-        print(f"{new} not in baseline.")
+    def add(path, errors):
+        label = path.relative_to(ROOT) if path.is_relative_to(ROOT) else path
+        problems.update(f"{label}: {error}" for error in errors)
 
-    if args.write_baseline:
-        with open(BASELINE, "w", encoding="utf-8") as f:
-            json.dump(report, f, indent=1, sort_keys=True)
-            f.write("\n")
-        print(f"Wrote {os.path.relpath(BASELINE, REPO)}.")
-        return 0
-    return 1 if new else 0
+    if not paths:
+        seen = {}
+        for path, graph in modules.items():
+            ontology, = graph.subjects(RDF.type, OWL.Ontology)
+            version, = graph.objects(ontology, OWL.versionIRI)
+            info, = graph.objects(ontology, OWL.versionInfo)
+            if str(info) != VERSION or str(version) != f"{ontology}/{VERSION}" or version in seen:
+                add(path, [f"duplicate or inconsistent ontology version {version} ({info})"])
+            seen[version] = path
+        vocab.versions.update(seen)
+        for path, graph in modules.items():
+            add(path, vocab.audit(graph, schema=True))
+            add(path, vocab.queries(embedded(graph)))
+        for path in sorted((ROOT / "example_SPARQL_queries").rglob("*.rq")):
+            add(path, vocab.queries(collection(path.read_text(encoding="utf-8"))))
+        for path in sorted((ROOT / "contexts").rglob("*.jsonld")):
+            add(path, audit_context(vocab, path))
+        paths = sorted(ROOT.glob("*.ttl"))
+        for folder in ("examples_knowledge_graphs", "analytics_demonstration"):
+            for pattern in ("*.ttl", "*.jsonld"):
+                paths.extend(sorted((ROOT / folder).rglob(pattern)))
+    if not paths or not modules or not vocab.classes or not vocab.properties:
+        raise ValueError("Required release inputs missing")
+    for path in paths:
+        add(path, vocab.audit(data_graph(path)))
+    for problem in sorted(problems):
+        print(problem)
+    print(f"{len(modules)} modules, {len(paths)} data files, {len(problems)} reference errors")
+    return int(bool(problems))
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--no-baseline", action="store_true", help="Always enforced")
+    parser.add_argument("files", nargs="*", type=Path)
+    sys.exit(run(parser.parse_args().files))
