@@ -1,14 +1,14 @@
-# CAC Ontology Family - Product Requirements Document
+# CAC Ontology product requirements
 
-> **Document role:** This PRD records requirements and targets for CAC Ontology. It is not an implementation-completeness or benchmark report. The current release is **v3.1.0**; the semantic spine was introduced in **v3.0.0**; CASE/UCO imports are pinned to **1.5.0**. For shipped artifact counts and user guidance, start at [the documentation index](README.md).
+This document records requirements and longer-term targets. For shipped functionality and test coverage, see the [user guide](user_doc.md), [validation guide](validation.md) and [changelog](../CHANGELOG.md).
 
 ## Overview
-Crimes Against Children community language and data sets are often siloed across organizations and jurisdictions. CAC Ontology provides a modular, interoperable framework for representing child-exploitation investigations, operations, and analysis. CAC v3.1.0 ships 50 ontology/alignment Turtle modules and 47 SHACL shape files. It extends UCO, CASE, and gUFO; its requirements cover investigation, digital-forensics, operational, and legal-process modeling.
 
-The ontology family now includes comprehensive gUFO (Unified Foundational Ontology) integration, providing enhanced semantic precision, temporal modeling, and validation capabilities for law enforcement investigations.
+CAC Ontology v3.2.0 describes information exchanged among investigators, forensic examiners, advocates and other participants in Crimes Against Children cases. The release includes 53 ontology and alignment modules, 50 SHACL shape files, 67 top-level Turtle examples, 44 SPARQL files and six JSON-LD contexts. It retains the semantic spine introduced in v3.0.0 and pins CASE and UCO to 1.5.0 and gUFO to 1.0.0.
 
 ## Target Users
-The goal is to support the full Crimes Against Children domain of discourse, including but not limited to:
+
+The project serves the following groups.
 
 1. Investigators
 2. Forensic examiners
@@ -26,6 +26,7 @@ The goal is to support the full Crimes Against Children domain of discourse, inc
 ## Core Requirements
 
 ### 1. Ontology Structure
+
 - Must support modular design with clear separation of concerns across specialized modules
 - Must maintain compatibility with UCO (Unified Cyber Ontology)
 - Must support versioning and backward compatibility
@@ -36,49 +37,53 @@ The goal is to support the full Crimes Against Children domain of discourse, inc
 - Must provide anti-rigid modeling for phases and roles
 - Must distinguish between Events (actions) and Situations (states)
 - Must support temporal constraints and validation
-- The semantic spine introduced in v3.0.0 (`cac-core:` namespace) is the mediating layer; domain modules anchor to spine branches (`cac-core:Phase`, `cac-core:Role`, `cac-core:Event`, `cac-core:Artifact`, etc.)
+- Anchor domain concepts to appropriate semantic spine branches such as `cac-core:Phase`, `cac-core:Role`, `cac-core:Event` and `cac-core:Artifact`.
 
 ### 2. Data Representation
-- Must support representation of:
-  - Hotline reports and their lifecycle
-  - Evidence items (images, videos, URLs)
-  - Investigation workflows
-  - Cross-border information sharing
-  - Automated reporting systems
-  - Classification schemes
-  - Status tracking
-  - Athletic coaching exploitation patterns
-  - Physical training coercion mechanisms
-  - Team dynamics and authority abuse
-  - Educational institution vulnerabilities
-  - Parent network discovery patterns
-  - Investigation phases as anti-rigid sortals with temporal constraints
-  - Role assignments with conflict prevention and temporal boundaries
-  - Investigation lifecycle with suspension/resumption patterns
-  - Multi-jurisdiction coordination scenarios
-  - Performance metrics and efficiency tracking
+
+The model should cover the following areas.
+
+- Hotline reports and their lifecycle
+- Evidence items (images, videos, URLs)
+- Investigation workflows
+- Cross-border information sharing
+- Automated reporting systems
+- Classification schemes
+- Status tracking
+- Athletic coaching exploitation patterns
+- Physical training coercion mechanisms
+- Team dynamics and authority abuse
+- Educational institution vulnerabilities
+- Parent network discovery patterns
+- Investigation phases as anti-rigid sortals with temporal constraints
+- Contextual role assignments with temporal boundaries, including non-culpable participation under coercion
+- Investigation lifecycle with suspension/resumption patterns
+- Multi-jurisdiction coordination scenarios
+- Performance metrics and efficiency tracking
+- [Missing-child response](missing-child.md), including decision records, investigative leads and explicit negative search results
+- [Analytic claims and communication review](analytic-claims.md), with distinct propositions and supporting evidence
+- [Safeguarding](safeguarding.md), including non-charging instruments and prevention audiences
 
 ### 3. Interoperability
+
 - Must support export to CASE (Cyber-investigation Analysis Standard Expression)
 - Must provide clear mapping to existing standards
 - Must support multiple serialization formats (Turtle, JSON-LD, RDF/XML)
 - Must include validation tools for data quality
 - Must integrate with educational and athletic institution systems
 - Must maintain backward compatibility with existing CAC ontologies to the extent possible after version 2.1.0
-- v3.1.0 is the current version; it retains the semantic spine architecture introduced in v3.0.0 and pins CASE/UCO imports to 1.5.0
+- Keep term namespaces stable across module versions and document changes that affect previously accepted data
 - Must provide equivalence mappings between original and gUFO-enhanced classes
 - Must support parallel operation of original and enhanced models
 
-### 4. Security & Privacy
-- Must support anonymous reporting
-- Must include data minimization principles
-- Must encode confidentiality tier (TLP-*) so middleware can block export of TLP-RED nodes
-- All triples containing depictsChild must default to TLP-RED; leakage is a critical-severity bug
-- Must maintain audit trails
-- Must protect sensitive information
-- Must support institutional investigation confidentiality
+### 4. Security and privacy requirements for consuming systems
+
+Applications must support anonymous reporting where applicable, minimize sensitive data, protect records, log authorized access and control disclosure. A deployment that uses Traffic Light Protocol (TLP) markings must define how markings, missing values and related records affect access and export. Review the complete exchange under the applicable sharing policy.
+
+The ontology provides no automatic TLP assignment or access-control service. The [sample open reports query](../example_SPARQL_queries/find_open_reports.rq) filters directly marked reports. A query returning a record does not authorize its release.
 
 ### 5. Developer Experience
+
 - Must provide clear documentation
 - Must include example data
 - Must offer testing tools
@@ -92,6 +97,7 @@ The goal is to support the full Crimes Against Children domain of discourse, inc
 ## Technical Requirements
 
 ### 1. Ontology Components
+
 - Core CAC ontology
 - Hotline operations ontology
 - Investigation workflow ontology
@@ -104,18 +110,14 @@ The goal is to support the full Crimes Against Children domain of discourse, inc
 - Integration strategy across all modules (`cacontology-integration-patterns.ttl`)
 - Advanced analytics query library (`example_SPARQL_queries/gufo-enhanced-analytics.rq`)
 
-### 2. Supporting Technologies
-- SHACL validation engine
-- JSON-LD context processor
-- Testing framework
-- Documentation generator
-- Example data generator
-- Docker compose (Fuseki + pySHACL + ROBOT) MUST validate every PR (see testing/docker-compose.yaml)
-- gUFO validation engine for anti-rigidity and temporal constraints
-- Machine learning frameworks (scikit-learn, networkx)
-- Advanced analytics and visualization tools
+### 2. Supporting technologies
 
-### 3. Integration Requirements
+Use Python 3.13 or 3.14, [pinned dependencies](../testing/requirements.txt), RDFLib and pySHACL for release validation. Run `python testing/validate_release.py`. The [validation guide](validation.md) defines the workflow. Docker, Fuseki, ROBOT, model runtimes and visualization tools are separate deployment choices.
+
+### 3. Integration requirements for consuming applications
+
+The following are targets for applications built on this vocabulary. The repository distributes ontology artifacts and validation tools.
+
 - Must support SPARQL queries
 - Must provide REST API endpoints
 - Must support bulk data operations
@@ -128,21 +130,19 @@ The goal is to support the full Crimes Against Children domain of discourse, inc
 
 ## Quality Requirements
 
-### 1. Validation
-- Must validate ontology structure
-- Must validate instance data
-- Must check for consistency
-- Must verify cross-references
-- Must ensure proper typing
-- Must validate athletic exploitation patterns
-- Must validate gUFO anti-rigidity constraints
-- Must detect role conflicts automatically
-- Must validate temporal constraints and phase dependencies
-- Must ensure investigation lifecycle consistency
+### 1. Release validation
+
+- Require syntax checks and reference resolution across shipped schemas, shapes, data, contexts and queries in the supported namespaces.
+- Reject references that do not match the expected kind of term. Compare external terms with the pinned sources.
+- Check that a shape targets the intended class and accepts unrelated data. Use positive and negative examples to exercise constraints and preserve the original failure as a regression test.
+- Keep analytical propositions, interpretations, citations and uncertainty distinguishable. Review evidence and source quality separately from automated checks.
+- Exercise applicable domain profiles and cross-module interactions. Record any limitations and remaining work.
 
 ### 2. Performance
-- SPARQL query Q1 (find all open HotlineReports) on 5 M triples MUST return in ≤ 500 ms on 16 GB heap Fuseki
-  - See `example_SPARQL_queries/find_open_reports.rq` for the exact query
+
+The following historical targets apply to consumer deployments. They require separate benchmarks and do not describe measured performance in v3.2.0.
+
+- Evaluate a 500 ms target on five million triples with a 16 GB Fuseki heap. Record the precise workload. The current [open reports query](../example_SPARQL_queries/find_open_reports.rq) has a 100-result limit, filters direct markings and groups by report, status and creation time. An unrestricted workload needs its own benchmark.
 - Must support large datasets (up to 100 M triples)
 - Must handle 10 k new reports per day
 - Must provide efficient querying
@@ -155,7 +155,8 @@ The goal is to support the full Crimes Against Children domain of discourse, inc
 - Phase validation MUST complete in ≤ 50 ms per investigation
 - AI model inference MUST complete in ≤ 200 ms per investigation
 
-### 3. Reliability
+### 3. Consumer reliability targets
+
 - Must maintain data integrity
 - Must support backup and recovery
 - Must handle errors gracefully
@@ -168,6 +169,7 @@ The goal is to support the full Crimes Against Children domain of discourse, inc
 ## Future Requirements
 
 ### 1. Extensibility
+
 - Must support new evidence types
 - Must accommodate new workflows
 - Must allow for regional variations
@@ -179,6 +181,7 @@ The goal is to support the full Crimes Against Children domain of discourse, inc
 - Must support domain-specific role hierarchies
 
 ### 2. Integration
+
 - Must support new data sources
 - Must enable new analysis tools
 - Must accommodate new reporting systems
@@ -189,7 +192,10 @@ The goal is to support the full Crimes Against Children domain of discourse, inc
 - Must enable real-time investigation analytics
 - Must support predictive modeling and risk assessment
 
-## Success Criteria
+## Historical success criteria
+
+The following are evaluation goals. Tool compatibility needs an integration test for each version. Percentage targets require a defined baseline, representative dataset and documented measurement method. This release makes no claim to have achieved these results.
+
 1. Successful integration with existing systems
 2. Positive feedback from user community
 3. Successful validation of example data
@@ -199,7 +205,7 @@ The goal is to support the full Crimes Against Children domain of discourse, inc
 7. Effective support for investigations
 8. Reliable operation in production
 9. At least three external tools (Autopsy, Griffeye, PhotoDNA Service) ingest JSON-LD without modification
-   - Note: Adapters allowed so long as no ontology changes required
+   - Adapters may be used if they require no ontology changes.
 10. Successful modeling of athletic coaching exploitation cases
 11. Effective parent network discovery and institutional coordination
 12. gUFO integration achieves >60% improvement in semantic precision
@@ -208,6 +214,7 @@ The goal is to support the full Crimes Against Children domain of discourse, inc
 15. AI analytics provide actionable insights in >80% of cases
 
 ## Support Requirements
+
 - Documentation updates
 - User support
 - Bug fixes

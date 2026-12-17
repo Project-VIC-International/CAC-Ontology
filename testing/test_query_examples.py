@@ -81,4 +81,3 @@ class TestRangeAlignment(unittest.TestCase):
                         self.assertIsNone(graph.value(node, SH["class"]), f"{path.name}: {prop}")
                         if datatype:
                             self.assertEqual(datatype, declared, f"{path.name}: {prop}")
-

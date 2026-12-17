@@ -42,4 +42,3 @@ def terms(expression):
     elif isinstance(expression, (list, tuple, set)):
         for value in expression:
             yield from terms(value)
-

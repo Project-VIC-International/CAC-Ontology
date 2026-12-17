@@ -1,6 +1,6 @@
 # Namespaces and prefixes
 
-This reference describes CAC Ontology v3.1.0. Prefixes are conveniences; IRIs carry the semantics.
+This reference describes CAC Ontology v3.2.0. Prefixes are conveniences; IRIs carry the semantics.
 
 ## CAC namespaces
 
@@ -12,6 +12,9 @@ This reference describes CAC Ontology v3.1.0. Prefixes are conveniences; IRIs ca
 | `cac-sextortion:` | `https://cacontology.projectvic.org/sextortion#` | Sextortion module |
 | `cac-platforms:` | `https://cacontology.projectvic.org/platforms#` | Platforms module |
 | `cac-temporal:` | `https://cacontology.projectvic.org/temporal#` | Temporal module |
+| `mc:` | `https://cacontology.projectvic.org/missing-child#` | Missing-child response |
+| `cl:` | `https://cacontology.projectvic.org/claims#` | Analytic claims |
+| `c:` | `https://cacontology.projectvic.org/communications#` | Communication analysis |
 
 Most domain modules follow `https://cacontology.projectvic.org/{module}#`, but consumers must verify the declarations in each Turtle file. Filenames, local prefix choices, and namespace path segments are not guaranteed to be identical.
 
@@ -28,7 +31,7 @@ Common unversioned term namespaces include:
 @prefix gufo: <http://purl.org/nemo/gufo#> .
 ```
 
-CAC v3.1.0 pins CASE/UCO imports to **1.5.0 version IRIs** and gUFO
+CAC v3.2.0 pins CASE/UCO imports to **1.5.0 version IRIs** and gUFO
 imports to its **1.0.0 version IRI**, even though term prefixes use the stable
 namespaces above. Examples of versioned imports include:
 

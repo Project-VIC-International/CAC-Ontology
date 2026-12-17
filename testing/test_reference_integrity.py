@@ -95,4 +95,3 @@ class TestReferenceIntegrity(unittest.TestCase):
                 if (term, RDF.type, OWL.ObjectProperty) in graph or (term, RDF.type, OWL.DatatypeProperty) in graph:
                     self.assertTrue(any(graph.objects(term, RDFS.domain)), "missing domain")
                     self.assertTrue(any(graph.objects(term, RDFS.range)), "missing range")
-

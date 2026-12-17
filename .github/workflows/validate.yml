@@ -25,18 +25,53 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
           check-latest: true
-      - name: Inspect optional demonstration dependencies
-        run: |
-          python -m pip install --ignore-installed --only-binary=:all: --dry-run --report optional.json requests PyYAML beautifulsoup4 networkx pandas scikit-learn
-          python - <<'PY'
-          import json
-          for row in json.load(open("optional.json"))["install"]:
-              print("LOCK", row["metadata"]["name"], row["metadata"]["version"], row["download_info"]["archive_info"]["hashes"]["sha256"])
-          PY
-      - name: Check support, advisories and locked wheels
+      - name: Check package support, advisories and wheel hashes
         run: |
           python -VV
-          python testing/audit_dependencies.py testing/requirements.txt
+          python testing/audit_dependencies.py testing/bootstrap.txt testing/requirements.txt testing/analytics-linux.txt
+          python -m pip install --only-binary=:all: --require-hashes -r testing/bootstrap.txt
           python -m pip install --only-binary=:all: --require-hashes -r testing/requirements.txt
           python -m pip check
-      - run: python testing/validate_release.py
+      - name: Verify SHACL rule outputs on this interpreter
+        run: python -m unittest discover -s testing -p test_sparql_rules.py
+      - name: Check optional analytics dependencies
+        run: |
+          python -m pip install --only-binary=:all: --require-hashes -r testing/analytics-linux.txt
+          python -m pip check
+          python -c "import bs4, networkx, pandas, requests, sklearn, yaml"
+          python -m compileall -q testing analytics_demonstration
+      - name: Run all release checks
+        run: python testing/validate_release.py --parallel
+  publish-3-2-0:
+    needs: validation
+    if: >-
+      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+      github.repository == 'Project-VIC-International/CAC-Ontology' &&
+      startsWith(github.event.head_commit.message, 'Release CAC Ontology v3.2.0 (')
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Package the exact tested commit and verify the published assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          bundle="CAC-Ontology-3.2.0-vocabulary.zip"
+          git archive --format=zip --prefix=CAC-Ontology-3.2.0/ --output="$bundle" "$GITHUB_SHA" ontology contexts license.md
+          unzip -tq "$bundle"
+          sha256sum "$bundle" > SHA256SUMS
+          awk '/^## \[3\.2\.0\]/{p=1;next} /^## \[/{p=0} p' CHANGELOG.md |
+            sed "s#(docs/#(https://github.com/$GITHUB_REPOSITORY/blob/v3.2.0/docs/#g; s#(testing/#(https://github.com/$GITHUB_REPOSITORY/blob/v3.2.0/testing/#g" > notes.md
+          test -s notes.md
+          printf '\nThe vocabulary bundle contains the ontology, shapes, JSON-LD contexts and license. Use the full source archive for examples, migration records and tests.\n\n[Validation run](%s/%s/actions/runs/%s)\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" >> notes.md
+          gh release create v3.2.0 "$bundle" SHA256SUMS --target "$GITHUB_SHA" --title "CAC Ontology v3.2.0" --notes-file notes.md
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v3.2.0" --jq .object.sha)" = "$GITHUB_SHA"
+          gh release view v3.2.0 --json url,isDraft,isPrerelease,assets --jq '{url,isDraft,isPrerelease,assets:[.assets[].name]}'
+          gh release download v3.2.0 --dir verify
+          (cd verify && sha256sum -c SHA256SUMS)

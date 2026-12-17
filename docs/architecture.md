@@ -1,10 +1,10 @@
 # CAC Ontology Family Architecture
 
-> **Current baseline:** CAC Ontology **v3.1.0**. The semantic spine was introduced in **v3.0.0**. CASE/UCO imports are pinned to **1.5.0**.
+> **Current baseline:** CAC Ontology **v3.2.0**. The semantic spine was introduced in **v3.0.0**. CASE/UCO imports are pinned to **1.5.0**.
 
 ## Semantic Spine Architecture
 
-CAC Ontology v3.1.0 uses the **semantic spine** introduced in v3.0.0 — a stable, top-level class hierarchy rooted at `cac-core:Entity` and organized by ontological kind. The spine lives in `ontology/cacontology-core-spine.ttl` (with SHACL shapes in `ontology/cacontology-core-spine-shapes.ttl`) and serves three purposes:
+CAC Ontology v3.2.0 uses the **semantic spine** introduced in v3.0.0 — a stable, top-level class hierarchy rooted at `cac-core:Entity` and organized by ontological kind. The spine lives in `ontology/cacontology-core-spine.ttl` (with SHACL shapes in `ontology/cacontology-core-spine-shapes.ttl`) and serves three purposes:
 
 1. **Anchoring domain modules** — domain classes are designed to subclass an appropriate spine branch, giving the family a coherent top-level taxonomy.
 2. **Mediating external alignment** — bridge files map spine branches to gUFO, UCO, and CASE so that downstream consumers get foundational-ontology semantics without domain modules importing those external vocabularies directly.
@@ -41,20 +41,23 @@ graph TD
 | Spine Branch | gUFO Alignment | UCO / CASE Alignment |
 |---|---|---|
 | `cac-core:EnduringEntity` | `gufo:Object` | `uco-core:UcoObject` |
-| `cac-core:Event` | `gufo:Event` | `uco-action:Action` |
+| `cac-core:Event` | `gufo:Event` | No blanket action alignment |
+| `cac-core:InvestigativeAction` | `gufo:Event` | `uco-action:Action`, `case-investigation:InvestigativeAction` |
 | `cac-core:Role` | `gufo:Role` | — |
 | `cac-core:Phase` | `gufo:Phase` | — |
 | `cac-core:Situation` | `gufo:Situation` | — |
 | `cac-core:Artifact` | `gufo:Object` | `uco-observable:ObservableObject` |
-| `cac-core:PersonLikeEntity` | `gufo:Object` | `uco-identity:Person` |
+| `cac-core:PersonLikeEntity` | `gufo:Object` | `uco-core:UcoObject` |
 
-These mappings are maintained in three dedicated bridge files: `cacontology-bridge-gufo.ttl`, `cacontology-bridge-uco.ttl`, and `cacontology-bridge-case.ttl`.
+The subclass paths above are asserted in `cacontology-core-spine.ttl`. In v3.2.0, `cacontology:ChildSexualAbuseEvent` and `cacontology-production:ProductionOffense` are also explicitly subclasses of `uco-action:Action`. Domain roles specialize the CAC victim and offender roles and inherit `uco-role:Role` through the spine. Use the namespace IRIs for types and predicates, reserving version IRIs for imports.
+
+Additional mappings and migration notes are in `cacontology-bridge-gufo.ttl`, `cacontology-bridge-uco.ttl`, and `cacontology-bridge-case.ttl`.
 
 ---
 
 ## gUFO Foundational Ontology Integration
 
-CAC v3.1.0 ships a semantic spine, gUFO bridge, temporal module, and integration-pattern module. The “phase” labels below are retained only to explain the historical implementation sequence:
+CAC v3.2.0 ships a semantic spine, gUFO bridge, temporal module, and integration-pattern module. The “phase” labels below are retained only to explain the historical implementation sequence:
 
 ### Core investigation modeling
 **Shipped files**: `ontology/cacontology-bridge-gufo.ttl`, `ontology/cacontology-core-spine.ttl`
@@ -277,7 +280,7 @@ graph TD
 
 ### Release Versioning Policy
 
-- The CAC Ontology family uses a **global release version** recorded in `CHANGELOG.md` (currently `v3.1.0`) to describe the state of the full suite.
+- The CAC Ontology family uses a **global release version** recorded in `CHANGELOG.md` (currently `v3.2.0`) to describe the state of the full suite.
 - Individual ontology modules (and their SHACL shapes) retain **module-specific `owl:versionIRI` values**, which are only incremented when that particular module’s semantics change.
 - This approach avoids churn in ontology IRIs while still providing a clear project-wide release history for implementers and downstream tools.
 
@@ -585,7 +588,7 @@ graph TD
 
 ## Complete Ontology Module Reference
 
-CAC v3.1.0 ships 50 ontology, spine, bridge, and integration Turtle modules plus 47 SHACL shape files. The selected module reference below is organized by domain; the complete inventory is in [CAC-Ontology-List](CAC-Ontology-List).
+CAC v3.2.0 ships 53 ontology, spine, bridge, and integration Turtle modules plus 50 SHACL shape files. The selected module reference below is organized by domain; the complete inventory is in [CAC-Ontology-List](CAC-Ontology-List).
 
 ### Semantic Spine & Bridges (5 modules)
 - **`cacontology-core-spine.ttl`:** Stable top-level class hierarchy (Entity → EnduringEntity, Occurrent, Role, Phase, Situation); includes `cac-core:ConditioningPhase`, `cac-core:conditioningMode`, and `cac-core:precedes` for offense-trajectory state machines
@@ -636,7 +639,7 @@ CAC v3.1.0 ships 50 ontology, spine, bridge, and integration Turtle modules plus
 - **`cacontology-core-shapes.ttl`:** Core validation shapes
 - **`cacontology-hotlines-shapes.ttl`:** Hotline validation shapes
 - **`cacontology-forensics-shapes.ttl`:** Forensic validation shapes
-- 47 SHACL shape files are shipped; coverage and constraint depth vary by module
+- 50 SHACL shape files are shipped; coverage and constraint depth vary by module
 
 ## UCO/CASE Integration
 
@@ -657,7 +660,7 @@ CAC reuses UCO and CASE concepts where their semantics fit:
 ## Context Files and API Integration
 
 ### JSON-LD contexts
-Five contexts currently ship under `contexts/`, covering grooming, sextortion, platforms, legal outcomes, and state-machine extensions. Broader context coverage is a future requirement, not a shipped v3.1.0 capability.
+Six contexts currently ship under `contexts/`, covering grooming, sextortion, platforms, legal outcomes, US-NCMEC, and state-machine extensions. Broader context coverage is a future requirement, not a shipped v3.2.0 capability.
 
 ### Example Data Sets (selected files)
 - **`hotline-lifecycle.ttl`:** Basic hotline workflow
@@ -694,10 +697,10 @@ The project includes a complete Docker Compose environment with:
 - Automated CI/CD validation pipeline
 
 ### Quality Assurance
-The following are project requirements or targets, not v3.1.0 completion or benchmark claims:
+The following are project requirements or targets, not v3.2.0 completion or benchmark claims:
 - ≥ 95% SHACL coverage requirement for object & datatype properties
 - Automated validation in CI/CD pipeline
 - Performance benchmarks (Q1 query ≤ 500ms on 5M triples)
 - Cross-reference validation between ontology modules
 
-See [Glossary](glossary.md) for acronyms and key terms. 
+See [Glossary](glossary.md) for acronyms and key terms.

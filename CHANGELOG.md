@@ -5,6 +5,35 @@ All notable changes to the CAC ontology family will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.2.0] - 2026-12-17
+
+### Upgrade guidance
+
+CAC 3.2.0 keeps all 4,635 previously declared CAC vocabulary identifiers in the compatibility inventory. Import the new version IRIs, keep stable namespace prefixes, and review constraint and query changes before migrating. CASE and UCO remain at 1.5.0 and gUFO at 1.0.0.
+
+- **Example data changed.** The [decision ledger](docs/example-migration.csv) accounts for 1,009 previously undefined identifiers across 1,138 file/term pairs (#82). For 555 identifiers without a defensible mapping, the source fields survive as comments and no longer return as RDF assertions. Other mappings may be less specific. Review the [migration guide](docs/example-migration.md) before comparing results between releases.
+- **Shape coverage changed.** Of 621 formerly undeclared CAC paths and 115 targets, 203 paths and 8 targets retain the same reference with a declaration. Others were replaced or retired. Review the [per-module breakdown](docs/reference-review.md), especially if you implemented local terms around 3.1 shapes. Deprecated or undefined terms in example queries may change result columns or counts.
+- **Example completeness varies.** The [file inventory](docs/example-profiles.md) lists 29 conforming examples and 44 partial records under the combined shapes. Partial graphs retain 420 documented violations. Their source material does not support filling in every required field. All examples must resolve their vocabulary without exceptions.
+
+### Added
+
+- [Missing-child response](docs/missing-child.md) includes last-seen and reporting timelines, reclassification, NCIC entries, alert decisions, lead assignment and disposition, search segments, negative findings, canvasses and vehicle records (#69–72).
+- [Analytic claims and communications](docs/analytic-claims.md) separate detector identity, generator hypotheses, artifacts, activity, reconstruction and attribution. Communication findings carry evidence references and quote spans. Coded-language interpretations and solicitation messages have separate records (#52–55).
+- [Safeguarding](docs/safeguarding.md) adds coerced participation, criminal exploitation events, non-charging legal instruments and a temporary, source-stated gender property. Prevention resources support multiple audiences. Peer enterprises can be recorded without inventing a hierarchy (#51, #59, #64–66, #76).
+
+### Corrected
+
+- Repaired UCO superclass and property references, channel service ranges, action timestamps, custody collection and transfer, and stable CASE/UCO namespace prefixes (#46, #67, #68, #81).
+- Scoped participation and action requirements, separated class declarations from individual records, reconciled label and time datatypes, and fixed statute and legal compliance validation. Provider contact properties belong on the compliance capability. The UCO bridge uses a blank-node axiom (#58, #62, #63, #74, PR #73).
+- Corrected SHACL-SPARQL separators and prefix declarations, converted supported rules to CONSTRUCT, retained 32 grounded rules and retired 27 unsupported rules. The [rule review](docs/shacl-review.md) lists the decisions (#47, #57, #77, #79).
+- Reworked analytics joins and removed filters based on nonexistent confidentiality terms. Run queries only on an authorized input graph.
+
+### Validation and maintenance
+
+The [release gate](docs/validation.md) checks reference roles, source metadata, data values, JSON-LD contexts, import closure, query preparation, Meta-SHACL, rule execution and cross-module regressions. It uses Python 3.13 and 3.14, hash-locked packages and advisory checks. The [optional container setup](testing/DOCKER_README.md) now requires reviewed image digests.
+
+Integrated PRs #48, #50, #60, #61, #73, #75, #78, #80, #83 and #84. The release keeps the v3 semantic spine. The v4 alignment proposal remains separate.
+
 ## [3.1.0] - 2026-08-09
 
 ### Added - Conditioning Phase (offense-trajectory macro phase)

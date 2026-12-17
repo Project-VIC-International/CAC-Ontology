@@ -108,4 +108,3 @@ class ReferenceSemantics(unittest.TestCase):
         self.check(g, self.abduction)
         g.set((EX.event, ABDUCTION.reportedTime, timestamp(7)))
         self.check(g, self.abduction, violation=ABDUCTION.TemporalValidationShape)
-

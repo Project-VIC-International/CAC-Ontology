@@ -13,7 +13,7 @@ try:
     import rdflib
     from pyshacl import validate
 except ImportError:
-    print("ERROR: rdflib and pyshacl required. Run: pip install rdflib pyshacl")
+    print("ERROR: rdflib and pyshacl required. Run: python -m pip install --require-hashes -r testing/requirements.txt")
     sys.exit(1)
 
 print("=" * 70)

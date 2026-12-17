@@ -117,4 +117,3 @@ class TestExampleValues(unittest.TestCase):
         self.assertTrue(bookings)
         for booking in bookings:
             self.assertIn((booking, RDF.type, TACTICAL.BookingAction), data)
-

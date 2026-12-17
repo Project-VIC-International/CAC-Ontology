@@ -1,6 +1,6 @@
 # Glossary
 
-This glossary applies to **CAC Ontology v3.1.0**. The semantic spine entries identify their v3.0.0 introduction as historical release context. See [Namespaces and prefixes](namespaces-and-prefixes.md) for canonical IRIs.
+This glossary applies to **CAC Ontology v3.2.0**. The semantic spine entries identify their v3.0.0 introduction as historical release context. See [Namespaces and prefixes](namespaces-and-prefixes.md) for canonical IRIs.
 
 ## Acronyms
 
@@ -44,6 +44,8 @@ The stable top-level class hierarchy introduced in v3.0.0 (`cac-core:` namespace
 - **cac-core:Artifact**: An inspectable, storable, or evidentiary enduring entity (e.g., forensic images, hash values, digital evidence).
 
 ### Core Classes
+
+- **Person gender** (`cacontology:gender`) records one explicit source value on a `uco-identity:Person`. The values are `Male`, `Female` and `Unknown`. Omit it when the source is silent. See [safeguarding examples](safeguarding.md).
 - **HotlineReport**: A report of potential child exploitation material
 - **EvidenceItem**: Digital evidence associated with a report
 - **HotlineAction**: An action taken in processing a report
@@ -53,6 +55,9 @@ The stable top-level class hierarchy introduced in v3.0.0 (`cac-core:` namespace
 - **URLReference**: Reference to a URL containing potential CSAM
 
 ### Core Investigation Classes (semantic spine)
+
+- **Coerced participant** (`cacontology:CoercedParticipantRole`) records participation under pressure without attributing culpability. A person can also bear a victim role.
+- **Non-charging instrument** (`cacontology-legal-outcomes:NonChargingInstrument`) records an order or notice independently of any charge or sentence. Specializations include `ProtectiveOrder` and `PreventiveOrder`.
 - **Investigation** (`cacontology:CACInvestigation`): Core investigation class; subclass of `cac-core:EnduringEntity` in the semantic spine.
 - **InitialPhase** (`cacontology:InitialPhase`): Initial investigation phase; subclass of `cac-core:Phase`
 - **AnalysisPhase** (`cacontology:AnalysisPhase`): Evidence analysis phase with temporal dependencies; subclass of `cac-core:Phase`
@@ -67,6 +72,8 @@ The stable top-level class hierarchy introduced in v3.0.0 (`cac-core:` namespace
 - **RescuerRole** (`cacontology:RescuerRole`): Rescue operation role with temporal dynamics; subclass of `cac-core:Role`
 
 ### Criminal Activity Classes
+
+- **Child criminal exploitation** (`cacontology:ChildCriminalExploitationEvent`) records exploitation of a child to carry out criminal activity.
 - **ProductionOffense**: Child sexual abuse material production activity
 - **CustodialRelationship**: Trust relationship involving authority over children
 - **GroomingSolicitation**: Grooming or solicitation of children for sexual purposes
@@ -268,4 +275,4 @@ See the individual ontology modules and their SKOS concept schemes for complete 
 
 ## License
 
-This project is licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). 
+This project is licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).

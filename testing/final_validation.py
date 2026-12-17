@@ -14,7 +14,7 @@ try:
     import rdflib
     from rdflib.plugins.sparql.processor import prepareQuery
 except ImportError:
-    print("ERROR: rdflib not installed. Run: pip install rdflib")
+    print("ERROR: rdflib not installed. Run: python -m pip install --require-hashes -r testing/requirements.txt")
     sys.exit(1)
 
 results = {

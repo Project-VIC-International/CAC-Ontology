@@ -2,16 +2,24 @@
 
 The CAC Ontology is a family of RDF/OWL vocabularies for representing crimes-against-children investigations, reporting, legal process, offender behavior, victim services, and digital-forensics activity. Project VIC International stewards the project under the Apache License 2.0.
 
-The current project release is **CAC v3.1.0**. The semantic spine was introduced in **v3.0.0** and remains the stable CAC-facing hierarchy in v3.1.0. CASE and UCO imports are pinned to **1.5.0**.
+The current project release is **CAC v3.2.0**. The semantic spine was introduced in **v3.0.0** and remains the stable CAC-facing hierarchy in v3.2.0. CASE and UCO imports are pinned to **1.5.0**.
 
-## What ships in v3.1.0
+## Upgrading to v3.2.0
+
+Start with the [migration notes](CHANGELOG.md) and [validation guide](docs/validation.md). New modules cover [missing-child response](docs/missing-child.md) and [analytic claims and communications](docs/analytic-claims.md). The [safeguarding guide](docs/safeguarding.md) covers roles, legal instruments, enterprise structure and prevention.
+
+**Check your queries before migrating.** The [example review](docs/example-migration.md) traces 1,009 previously undefined identifiers. Fields without a defensible mapping survive as source notes. A query cannot retrieve those notes as RDF assertions. The [shape review](docs/reference-review.md) explains replaced and retired requirements.
+
+For a working end-to-end example, start with the [fictional response timeline](examples_knowledge_graphs/missing-child-response.ttl) and [timeline query](example_SPARQL_queries/missing-child-timeline.rq). The [example inventory](docs/example-profiles.md) distinguishes conforming graphs from partial records.
+
+## What ships in v3.2.0
 
 The repository currently contains:
 
-- 50 ontology, spine, bridge, and integration Turtle modules
-- 47 SHACL shape files
-- 61 Turtle example graphs
-- 32 SPARQL query files
+- 53 ontology, spine, bridge, and integration Turtle modules
+- 50 SHACL shape files
+- 67 Turtle example graphs
+- 44 SPARQL query files
 - six JSON-LD contexts (grooming, sextortion, platforms, legal outcomes, US-NCMEC, and state-machine extensions)
 
 Counts describe this repository checkout, not a promise that every ontology module has a one-to-one shapes or JSON-LD context file.
@@ -44,33 +52,22 @@ Dedicated bridges align those branches to gUFO, CASE, and UCO. Applications shou
 ## Quick start
 
 ```bash
-git clone https://github.com/Project-VIC-International/CAC-Ontology.git
+git clone --branch v3.2.0 https://github.com/Project-VIC-International/CAC-Ontology.git
 cd CAC-Ontology
-pip install rdflib pyshacl
+# In a fresh Python 3.13 or 3.14 virtual environment
+python testing/audit_dependencies.py
+python -m pip install --only-binary=:all: --require-hashes -r testing/requirements.txt
+python testing/validate_release.py
 ```
 
-Use repository-relative paths when loading ontology files:
-
-```turtle
-@prefix cac: <https://cacontology.projectvic.org#> .
-@prefix cac-core: <https://cacontology.projectvic.org/core#> .
-@prefix ex: <https://example.org/> .
-
-ex:investigation-001 a cac:CACInvestigation .
-ex:action-001 a cac:ReceiveCybertipAction .
-```
-
-Validate instance data against the relevant shapes:
+Validation downloads the pinned external vocabularies on first use and checks their SHA-256 digests. To check a graph you wrote, run both its vocabulary and application checks. For a missing-child record, use the following commands.
 
 ```bash
-pyshacl -s ontology/cacontology-core-shapes.ttl -d your-data.ttl
+python testing/check_undefined_terms.py examples_knowledge_graphs/missing-child-response.ttl
+python -m pyshacl -s ontology/cacontology-missing-child-shapes.ttl examples_knowledge_graphs/missing-child-response.ttl
 ```
 
-The Docker-based development environment is under `testing/`:
-
-```bash
-docker compose -f testing/docker-compose.yaml up -d
-```
+The [optional container setup](testing/DOCKER_README.md) requires reviewed image digests. The release checks run without a triple store.
 
 ## Documentation
 

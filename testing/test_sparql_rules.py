@@ -3,7 +3,7 @@ from pathlib import Path
 import unittest
 
 from pyshacl import shacl_rules
-from rdflib import Graph, Literal, Namespace, RDF, URIRef, XSD
+from rdflib import Dataset, Graph, Literal, Namespace, RDF, URIRef, XSD
 
 ONTOLOGY = Path(__file__).resolve().parents[1] / "ontology"
 BASE = "https://cacontology.projectvic.org/"
@@ -18,8 +18,13 @@ class SparqlRuleConstructTest(unittest.TestCase):
         before = set(data)
         derived = shacl_rules(data, shacl_graph=shapes, inplace=False, iterate_rules=True)
         self.assertEqual(before, set(data))
-        self.assertTrue(all(predicate == FINDING for _, predicate, _ in set(derived) - before))
-        return set(map(str, derived.objects(SUBJECT, FINDING)))
+        # pySHACL 0.40 returns a Dataset. Check the union of all its contexts
+        # so that a derived triple in a named graph cannot evade the test.
+        triples = ({(s, p, o) for s, p, o, _ in derived.quads()}
+                   if isinstance(derived, Dataset) else set(derived))
+        self.assertTrue(before <= triples)
+        self.assertTrue(all(predicate == FINDING for _, predicate, _ in triples - before))
+        return {str(o) for s, p, o in triples if s == SUBJECT and p == FINDING}
 
     def test_hotline_missing_and_present_capability(self):
         data = Graph()
