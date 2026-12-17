@@ -17,18 +17,18 @@
 <https://cacontology.projectvic.org/multi-jurisdiction> rdf:type owl:Ontology ;
     rdfs:label "CAC Multi-Jurisdictional Operations Ontology"@en ;
     rdfs:comment "An ontology for representing multi-jurisdictional investigations, inter-agency coordination, resource sharing, and jurisdictional challenges in Internet Crimes Against Children cases, extending UCO and CASE with gUFO foundational ontology enhancements."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/multi-jurisdiction/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/multi-jurisdiction/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
     dcterms:issued "2024-12-19"^^xsd:date ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
     owl:imports <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/identity/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/observable/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/action/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/location/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/role/1.5.0> ,
-                <https://cacontology.projectvic.org/3.1.0> ,
+                <https://cacontology.projectvic.org/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> .
 
 # =============================================================================
@@ -1214,4 +1214,83 @@ cacontology-multi:involvesFBIFieldOffice rdf:type owl:ObjectProperty ;
     rdfs:label "involves FBI field office"@en ;
     rdfs:comment "Links operation to participating FBI field office."@en ;
     rdfs:domain cacontology-multi:AllFBIFieldOfficesOperation ;
-    rdfs:range uco-identity:Organization . 
+    rdfs:range uco-identity:Organization .
+
+# Vocabulary for constraints and relationships in this module (#67, #68).
+
+cacontology-multi:borderType a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-multi-jurisdiction-shapes.ttl#L258> ;
+    rdfs:label "border type"@en ;
+    rdfs:comment "Category of boundary crossed in the operation."@en ;
+    rdfs:domain cacontology-multi:CrossBorderOperation ;
+    rdfs:range xsd:string .
+
+cacontology-multi:legalFramework a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-multi-jurisdiction-shapes.ttl#L274> ;
+    rdfs:label "legal framework"@en ;
+    rdfs:comment "Jurisdictional framework recorded for the cross-border operation."@en ;
+    rdfs:domain cacontology-multi:CrossBorderOperation ;
+    rdfs:range xsd:string .
+
+cacontology-multi:classificationLevel a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-multi-jurisdiction-shapes.ttl#L368> ;
+    rdfs:label "classification level"@en ;
+    rdfs:comment "Handling classification assigned to the shared information."@en ;
+    rdfs:domain cacontology-multi:InformationSharing ;
+    rdfs:range xsd:string .
+
+cacontology-multi:reciprocityRequired a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-multi-jurisdiction-shapes.ttl#L384> ;
+    rdfs:label "reciprocity required"@en ;
+    rdfs:comment "Whether the arrangement calls for reciprocal sharing."@en ;
+    rdfs:domain cacontology-multi:InformationSharing ;
+    rdfs:range xsd:boolean .
+
+cacontology-multi:sharingDate a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-multi-jurisdiction-shapes.ttl#L391> ;
+    rdfs:label "sharing date"@en ;
+    rdfs:comment "Date and time of the exchange."@en ;
+    rdfs:domain cacontology-multi:InformationSharing ;
+    rdfs:range xsd:dateTime .
+
+cacontology-multi:sharingMechanism a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-multi-jurisdiction-shapes.ttl#L376> ;
+    rdfs:label "sharing mechanism"@en ;
+    rdfs:comment "Method used to exchange the information."@en ;
+    rdfs:domain cacontology-multi:InformationSharing ;
+    rdfs:range xsd:string .
+
+cacontology-multi:sharingType a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-multi-jurisdiction-shapes.ttl#L360> ;
+    rdfs:label "sharing type"@en ;
+    rdfs:comment "Nature of the information exchange."@en ;
+    rdfs:domain cacontology-multi:InformationSharing ;
+    rdfs:range xsd:string .
+
+cacontology-multi:coordinationLevel a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-multi-jurisdiction-shapes.ttl#L184> ;
+    rdfs:label "coordination level"@en ;
+    rdfs:comment "Organizational level at which the operation was coordinated."@en ;
+    rdfs:domain cacontology-multi:NamedMultiJurisdictionalOperation ;
+    rdfs:range xsd:string .
+
+cacontology-multi:leadAgency a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-multi-jurisdiction-shapes.ttl#L176> ;
+    rdfs:label "lead agency"@en ;
+    rdfs:comment "Name of the agency coordinating the operation."@en ;
+    rdfs:domain cacontology-multi:NamedMultiJurisdictionalOperation ;
+    rdfs:range xsd:string .
+
+cacontology-multi:operationType a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-multi-jurisdiction-shapes.ttl#L159> ;
+    rdfs:label "operation type"@en ;
+    rdfs:comment "Category assigned to the named operation."@en ;
+    rdfs:domain cacontology-multi:NamedMultiJurisdictionalOperation ;
+    rdfs:range xsd:string .
+
+cacontology-multi:costSharing a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-multi-jurisdiction-shapes.ttl#L491> ;
+    rdfs:label "cost sharing"@en ;
+    rdfs:comment "Allocation of costs among those providing or using the resource."@en ;
+    rdfs:domain cacontology-multi:ResourceSharing ;
+    rdfs:range xsd:string .

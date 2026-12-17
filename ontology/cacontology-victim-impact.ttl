@@ -1,3 +1,4 @@
+@prefix cacontology: <https://cacontology.projectvic.org#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -18,17 +19,17 @@
 <https://cacontology.projectvic.org/victim-impact> rdf:type owl:Ontology ;
     rdfs:label "CAC Victim Impact Assessment Ontology"@en ;
     rdfs:comment "An ontology for representing victim impact assessments, psychological harm, trauma indicators, therapeutic interventions, and recovery processes in Internet Crimes Against Children investigations, extending UCO and CASE with gUFO foundational ontology enhancements."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/victim-impact/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/victim-impact/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
     dcterms:issued "2024-12-19"^^xsd:date ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
     owl:imports <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/identity/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/observable/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/action/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/role/1.5.0> ,
-                <https://cacontology.projectvic.org/3.1.0> ,
+                <https://cacontology.projectvic.org/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> .
 
 # =============================================================================
@@ -86,7 +87,7 @@ cacontology-impact:LongTermMonitoringPhase rdf:type owl:Class ;
 cacontology-impact:PsychologicalHarm rdf:type owl:Class ;
     rdfs:label "Psychological Harm"@en ;
     rdfs:comment "Mental or emotional harm experienced by child victims."@en ;
-    rdfs:subClassOf uco-observable:ObservableObject, gufo:IntrinsicMoment .
+    rdfs:subClassOf uco-observable:ObservableObject, gufo:IntrinsicAspect .
 
 cacontology-impact:AcuteTrauma rdf:type owl:Class ;
     rdfs:label "Acute Trauma"@en ;
@@ -241,7 +242,7 @@ cacontology-impact:LongTermEffect rdf:type owl:Class ;
 cacontology-impact:ResilienceFactors rdf:type owl:Class ;
     rdfs:label "Resilience Factors"@en ;
     rdfs:comment "Protective factors that promote victim resilience and recovery."@en ;
-    rdfs:subClassOf uco-observable:ObservableObject, gufo:IntrinsicMoment .
+    rdfs:subClassOf uco-observable:ObservableObject, gufo:IntrinsicAspect .
 
 # =============================================================================
 # VICTIM ROLES (gUFO Role anti-rigid modeling)
@@ -250,12 +251,12 @@ cacontology-impact:ResilienceFactors rdf:type owl:Class ;
 cacontology-impact:TraumatizedVictim rdf:type owl:Class, gufo:Role ;
     rdfs:label "Traumatized Victim"@en ;
     rdfs:comment "Role of a child victim experiencing psychological trauma. Where age at time of victimization or at time of assessment is analytically relevant, that age SHOULD be expressed via cacontology-temporal:AgeAtTimeSituation rather than ad-hoc age literals."@en ;
-    rdfs:subClassOf uco-role:VictimRole , cac-core:Role .
+    rdfs:subClassOf cacontology:VictimRole .
 
 cacontology-impact:VictimInRecovery rdf:type owl:Class, gufo:Role ;
     rdfs:label "Victim in Recovery"@en ;
     rdfs:comment "Role of a victim actively engaged in recovery process."@en ;
-    rdfs:subClassOf uco-role:VictimRole , cac-core:Role .
+    rdfs:subClassOf cacontology:VictimRole .
 
 cacontology-impact:TherapyParticipant rdf:type owl:Class, gufo:Role ;
     rdfs:label "Therapy Participant"@en ;
@@ -523,7 +524,7 @@ cacontology-impact:resultedFrom rdf:type owl:ObjectProperty ;
     rdfs:label "resulted from"@en ;
     rdfs:comment "Links psychological harm to the criminal action that caused it."@en ;
     rdfs:domain cacontology-impact:PsychologicalHarm ;
-    rdfs:range uco-action:Crime .
+    rdfs:range uco-action:Action .
 
 # Treatment Relationships
 cacontology-impact:addressesHarm rdf:type owl:ObjectProperty ;
@@ -1028,3 +1029,123 @@ cacontology-impact:informsPreventionIntervention rdf:type owl:ObjectProperty ;
     rdfs:comment "Links a vulnerability context to prevention, outreach, safeguarding, or service-referral actions it informs."@en ;
     rdfs:domain cacontology-impact:VulnerabilityContext ;
     rdfs:range uco-core:UcoObject .
+
+# Vocabulary for constraints and relationships in this module (#67, #68).
+
+cacontology-impact:VictimBehavior a owl:Class ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-victim-impact.ttl#L586> ;
+    rdfs:label "Victim Behavior"@en ;
+    rdfs:comment "An action by a person affected by victimization, including a request for help."@en ;
+    rdfs:subClassOf cac-core:Event .
+
+cacontology-impact:MentalHealthProfessional a owl:Class ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-victim-impact.ttl#L513> ;
+    rdfs:label "Mental Health Professional"@en ;
+    rdfs:comment "A person providing professional mental health assessment or care."@en ;
+    rdfs:subClassOf cac-core:PersonLikeEntity .
+
+cacontology-impact:RecoveryBarriers a owl:Class ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-victim-impact.ttl#L564> ;
+    rdfs:label "Recovery Barriers"@en ;
+    rdfs:comment "Circumstances documented as hindering recovery."@en ;
+    rdfs:subClassOf cac-core:Situation .
+
+# Vocabulary for constraints and relationships in this module (#67, #68).
+
+cacontology-impact:assessmentDuration a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-victim-impact-shapes.ttl#L63> ;
+    rdfs:label "assessment duration"@en ;
+    rdfs:comment "Recorded duration of the assessment in hours."@en ;
+    rdfs:domain cacontology-impact:VictimImpactAssessment ;
+    rdfs:range xsd:decimal .
+
+cacontology-impact:assessorCredentials a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-victim-impact-shapes.ttl#L55> ;
+    rdfs:label "assessor credentials"@en ;
+    rdfs:comment "Qualifications documented for the assessor."@en ;
+    rdfs:domain cacontology-impact:VictimImpactAssessment ;
+    rdfs:range xsd:string .
+
+cacontology-impact:assessmentDomains a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-victim-impact-shapes.ttl#L77> ;
+    rdfs:label "assessment domains"@en ;
+    rdfs:comment "Number of domains covered in the assessment."@en ;
+    rdfs:domain cacontology-impact:ComprehensiveImpactAssessment ;
+    rdfs:range xsd:nonNegativeInteger .
+
+cacontology-impact:standardizedInstruments a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-victim-impact-shapes.ttl#L86> ;
+    rdfs:label "standardized instruments"@en ;
+    rdfs:comment "Whether standardized instruments were used."@en ;
+    rdfs:domain cacontology-impact:ComprehensiveImpactAssessment ;
+    rdfs:range xsd:boolean .
+
+cacontology-impact:ageAtImpact a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-victim-impact-shapes.ttl#L444> ;
+    rdfs:label "age at impact"@en ;
+    rdfs:comment "Age in years at the time of the reported developmental impact."@en ;
+    rdfs:domain cacontology-impact:DevelopmentalImpact ;
+    rdfs:range xsd:nonNegativeInteger .
+
+cacontology-impact:developmentalDomain a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-victim-impact-shapes.ttl#L436> ;
+    rdfs:label "developmental domain"@en ;
+    rdfs:comment "Area of development addressed in the assessment."@en ;
+    rdfs:domain cacontology-impact:DevelopmentalImpact ;
+    rdfs:range xsd:string .
+
+cacontology-impact:effectDuration a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-victim-impact-shapes.ttl#L415> ;
+    rdfs:label "effect duration"@en ;
+    rdfs:comment "Documented duration of the reported effect in years."@en ;
+    rdfs:domain cacontology-impact:LongTermEffect ;
+    rdfs:range xsd:decimal .
+
+cacontology-impact:effectType a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-victim-impact-shapes.ttl#L399> ;
+    rdfs:label "effect type"@en ;
+    rdfs:comment "Type of reported long-term effect."@en ;
+    rdfs:domain cacontology-impact:LongTermEffect ;
+    rdfs:range xsd:string .
+
+cacontology-impact:effectSeverity a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-victim-impact-shapes.ttl#L407> ;
+    rdfs:label "effect severity"@en ;
+    rdfs:comment "Recorded severity of this long-term effect."@en ;
+    rdfs:domain cacontology-impact:LongTermEffect ;
+    rdfs:range xsd:string .
+
+cacontology-impact:harmType a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-victim-impact-shapes.ttl#L102> ;
+    rdfs:label "harm type"@en ;
+    rdfs:comment "Category of harm described by the source."@en ;
+    rdfs:domain cacontology-impact:PsychologicalHarm ;
+    rdfs:range xsd:string .
+
+cacontology-impact:timeInRecovery a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-victim-impact-shapes.ttl#L342> ;
+    rdfs:label "time in recovery"@en ;
+    rdfs:comment "Reported time in recovery, in years."@en ;
+    rdfs:domain cacontology-impact:RecoveryProcess ;
+    rdfs:range xsd:decimal .
+
+cacontology-impact:recoveryMilestones a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-victim-impact-shapes.ttl#L351> ;
+    rdfs:label "recovery milestones"@en ;
+    rdfs:comment "Count of recovery milestones documented."@en ;
+    rdfs:domain cacontology-impact:RecoveryProcess ;
+    rdfs:range xsd:nonNegativeInteger .
+
+cacontology-impact:traumaFocused a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-victim-impact-shapes.ttl#L253> ;
+    rdfs:label "trauma focused"@en ;
+    rdfs:comment "Whether the intervention was described as trauma-focused."@en ;
+    rdfs:domain cacontology-impact:TraumaTherapy ;
+    rdfs:range xsd:boolean .
+
+cacontology-impact:evidenceBased a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-victim-impact-shapes.ttl#L261> ;
+    rdfs:label "evidence based"@en ;
+    rdfs:comment "Whether the source describes the intervention as evidence-based."@en ;
+    rdfs:domain cacontology-impact:TraumaTherapy ;
+    rdfs:range xsd:boolean .

@@ -1,3 +1,5 @@
+# Partial example. Unmapped source fields below are comments, not RDF assertions.
+# See docs/example-migration.md for the review record and original graph.
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -6,15 +8,15 @@
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 
-@prefix uco-action: <https://ontology.unifiedcyberontology.org/uco/action/1.5.0> .
-@prefix uco-analysis: <https://ontology.unifiedcyberontology.org/uco/analysis/1.5.0> .
-@prefix uco-core: <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> .
+@prefix uco-action: <https://ontology.unifiedcyberontology.org/uco/action/> .
+@prefix uco-analysis: <https://ontology.unifiedcyberontology.org/uco/analysis/> .
+@prefix uco-core: <https://ontology.unifiedcyberontology.org/uco/core/> .
 @prefix uco-identity: <https://ontology.unifiedcyberontology.org/uco/identity/> .
-@prefix uco-observable: <https://ontology.unifiedcyberontology.org/uco/observable/1.5.0> .
-@prefix uco-tool: <https://ontology.unifiedcyberontology.org/uco/tool/1.5.0> .
+@prefix uco-observable: <https://ontology.unifiedcyberontology.org/uco/observable/> .
+@prefix uco-tool: <https://ontology.unifiedcyberontology.org/uco/tool/> .
 @prefix uco-types: <https://ontology.unifiedcyberontology.org/uco/types/> .
 
-@prefix investigation: <https://ontology.caseontology.org/case/investigation/1.5.0> .
+@prefix investigation: <https://ontology.caseontology.org/case/investigation/> .
 
 @prefix cacontology: <https://cacontology.projectvic.org#> .
 @prefix cacontology-forensics: <https://cacontology.projectvic.org/forensics#> .
@@ -44,8 +46,8 @@
         <https://ontology.unifiedcyberontology.org/uco/tool/1.5.0> ,
         <https://ontology.unifiedcyberontology.org/uco/analysis/1.5.0> ,
         <https://ontology.caseontology.org/case/investigation/1.5.0> ,
-        <https://cacontology.projectvic.org/forensics/3.1.0> ,
-        <https://cacontology.projectvic.org/detection/3.1.0> .
+        <https://cacontology.projectvic.org/forensics/3.2.0> ,
+        <https://cacontology.projectvic.org/detection/3.2.0> .
 
 # =============================================================================
 # FUTURE AUTOPSY (CASE/UCO) OUTPUT — UTAH ICAC TASK FORCE DF EXAMINATION
@@ -72,8 +74,8 @@ kb:org-utah-icac-task-force a uco-identity:Organization ;
     rdfs:label "Utah ICAC Task Force"@en .
 
 kb:person-examiner-7b3b4a87-3c7a-4f4d-9f4e-2d1c17c8288a a uco-identity:Person ;
-    uco-core:name "Utah ICAC DF Examiner (example persona)"@en ;
-    uco-core:hasRole kb:role-taskforce-forensic-examiner-8c5e3c76-1bf8-4b3d-a842-6e4cc5b1f060 ;
+    uco-core:name "Utah ICAC DF Examiner (example persona)" ;
+    cacontology:playsRole kb:role-taskforce-forensic-examiner-8c5e3c76-1bf8-4b3d-a842-6e4cc5b1f060 ;
     uco-core:description "Examiner identity used to anchor actions/provenance in this demo output." .
 
 kb:role-taskforce-forensic-examiner-8c5e3c76-1bf8-4b3d-a842-6e4cc5b1f060 a cacontology-taskforce:TaskForceForensicExaminer ,
@@ -142,7 +144,7 @@ kb:forensic-image-5d72e5f6-8c5c-4b21-a2f9-b1c9c8a6cf9b a cacontology-forensics:F
                      kb:facet-image-hash-2f6b1a73-6b09-4ce4-9235-65ae7b4d2a2b ;
     cacontology-forensics:sourceHash kb:hash-source-3f2b7d5a-9d57-4c1a-8c5b-e8db3aa6a7d1 ;
     cacontology-forensics:verificationHash kb:hash-verify-6a4a09a9-1d4f-4c8b-8e1e-5dd9b61f2c66 ;
-    cacontology-forensics:evidenceLocation "Utah ICAC digital forensics lab evidence locker (demo)"@en ;
+    cacontology-forensics:evidenceLocation "Utah ICAC digital forensics lab evidence locker (demo)" ;
     prov:wasDerivedFrom kb:observable-seized-device-3aa5dc29-6eaf-4fb7-a8a3-63c87e0f4fd6 .
 
 kb:facet-image-file-0ef8d9e4-1f78-4c8f-9af7-8c8b71edcbd7 a uco-observable:FileFacet ;
@@ -157,12 +159,12 @@ kb:facet-image-hash-2f6b1a73-6b09-4ce4-9235-65ae7b4d2a2b a uco-observable:Conten
 kb:hash-source-3f2b7d5a-9d57-4c1a-8c5b-e8db3aa6a7d1 a uco-types:Hash ;
     rdfs:label "Hash: source media SHA-256"@en ;
     uco-types:hashMethod "SHA-256" ;
-    uco-types:hashValue "1fd0b1a6c8a5d3f0e2b1c4d8a7f0e1d2c3b4a5968778695a4b3c2d1e0f9a8b7c" .
+    uco-types:hashValue "1fd0b1a6c8a5d3f0e2b1c4d8a7f0e1d2c3b4a5968778695a4b3c2d1e0f9a8b7c"^^xsd:hexBinary .
 
 kb:hash-verify-6a4a09a9-1d4f-4c8b-8e1e-5dd9b61f2c66 a uco-types:Hash ;
     rdfs:label "Hash: forensic image verification SHA-256"@en ;
     uco-types:hashMethod "SHA-256" ;
-    uco-types:hashValue "1fd0b1a6c8a5d3f0e2b1c4d8a7f0e1d2c3b4a5968778695a4b3c2d1e0f9a8b7c" .
+    uco-types:hashValue "1fd0b1a6c8a5d3f0e2b1c4d8a7f0e1d2c3b4a5968778695a4b3c2d1e0f9a8b7c"^^xsd:hexBinary .
 
 # Acquisition action (explicitly separate from Autopsy processing)
 kb:tool-imager-8c0f6c2b-0b3d-4f6f-85d1-9c5f2c1e4a12 a cacontology-forensics:ForensicImagingTool ;
@@ -204,9 +206,9 @@ kb:action-autopsy-processing-9eac7f3a-4c2d-4d8a-a4f5-92a88a7b3c0e a cacontology-
 
 kb:analysis-autopsy-run-7f2c0d3e-7d1d-4f2d-a89c-7f9a6d4c2e10 a uco-analysis:Analysis ;
     rdfs:label "Autopsy analysis run record (demo)"@en ;
-    uco-analysis:usedTool kb:tool-autopsy-20260115 ;
-    uco-analysis:result <http://example.org/kb/container/case-root-1d92a2b8-6c2d-4c26-b81f-2dd9b6f2c9c1> ;
-    uco-core:createdTime "2026-01-16T02:15:46Z"^^xsd:dateTime ;
+    uco-action:instrument kb:tool-autopsy-20260115 ;
+    uco-action:result <http://example.org/kb/container/case-root-1d92a2b8-6c2d-4c26-b81f-2dd9b6f2c9c1> ;
+    uco-core:objectCreatedTime "2026-01-16T02:15:46Z"^^xsd:dateTime ;
     dcterms:description "Analysis object mirroring the sample Autopsy JSON-LD export pattern (tool + result + createdTime)."@en .
 
 # A simple containment relationship (root -> forensic image)
@@ -282,19 +284,14 @@ kb:relationship-thread-participant-counterpart-9f8e7d6c-5b4a-3928-1706-f5e4d3c2b
 
 kb:message-telegram-1b3a3f7c-6d86-4b1c-9f6a-7c9d2a4a0e12 a uco-observable:Message ;
     rdfs:label "Recovered message (demo) — excerpt from chat thread"@en ;
-    uco-core:createdTime "2025-08-21T13:40:12Z"^^xsd:dateTime ;
+    uco-core:objectCreatedTime "2025-08-21T13:40:12Z"^^xsd:dateTime ;
     dcterms:description "Example message object associated with the recovered thread. Content is not included; instead a hash is provided for correlation without exposing sensitive text."@en ;
     uco-core:hasFacet kb:facet-message-contenthash-28d66d2a-1c4f-4a9f-ae7b-2c9d6b1e3f77 ;
     prov:wasDerivedFrom kb:forensic-image-5d72e5f6-8c5c-4b21-a2f9-b1c9c8a6cf9b .
 
 kb:facet-message-contenthash-28d66d2a-1c4f-4a9f-ae7b-2c9d6b1e3f77 a uco-observable:ContentDataFacet ;
     rdfs:label "ContentDataFacet: message-content hash (redacted content)"@en ;
-    uco-observable:hash kb:hash-message-content-0e2f1a3b-4c5d-6e7f-8091-a2b3c4d5e6f7 .
-
-kb:hash-message-content-0e2f1a3b-4c5d-6e7f-8091-a2b3c4d5e6f7 a uco-types:Hash ;
-    rdfs:label "Hash: redacted message content SHA-256"@en ;
-    uco-types:hashMethod "SHA-256" ;
-    uco-types:hashValue "sha256-of-redacted-message-content" .
+    rdfs:comment "The example supplies no measured digest for this content." .
 
 kb:relationship-thread-contains-message-4d2f6c0b-0aa0-4f6f-a3a6-4b1f7d9c8e01 a uco-core:Relationship ;
     rdfs:label "Thread contains message"@en ;
@@ -333,7 +330,7 @@ kb:facet-filehash-3b2a1908-7c6d-4e5f-8a9b-0c1d2e3f4a5b a uco-observable:ContentD
 kb:hash-imagefile-8b7a6c5d-4e3f-2a1b-0c9d-8e7f6a5b4c3d a uco-types:Hash ;
     rdfs:label "Hash: recovered image file SHA-256"@en ;
     uco-types:hashMethod "SHA-256" ;
-    uco-types:hashValue "6b2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f809" .
+    uco-types:hashValue "6b2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f809"^^xsd:hexBinary .
 
 # Optional perceptual hash for cross-case matching (demo)
 kb:hash-photodna-1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d a cacontology-detection:PhotoDNAHash ;
@@ -345,7 +342,7 @@ kb:detection-result-image-9c2d3e4f-5a6b-4c7d-8e9f-0a1b2c3d4e5f a cacontology-det
     rdfs:label "Detection result: suspected illicit image"@en ;
     cacontology-detection:confidenceScore 0.92 ;
     cacontology-detection:sarClassification cacontology-detection:sar-4 ;
-    cacontology-detection:ageEstimate "approximately 12-14 (demo)"@en ;
+    cacontology-detection:ageEstimate "approximately 12-14 (demo)" ;
     dcterms:description "Demo detection result based on hash/perceptual hash comparison and manual review. Values are illustrative."@en .
 
 kb:relationship-detection-classifies-image-6e7f8091-a2b3-4c5d-8e9f-0a1b2c3d4e5f a uco-core:Relationship ;
@@ -409,12 +406,7 @@ kb:facet-query-content-0b1c2d3e-4f5a-4b6c-8d7e-9f0a1b2c3d4e a uco-observable:Con
 
 kb:facet-query-hash-1b2c3d4e-5f60-4a7b-8c9d-0e1f2a3b4c5d a uco-observable:ContentDataFacet ;
     rdfs:label "ContentDataFacet: SPARQL query SHA-256"@en ;
-    uco-observable:hash kb:hash-query-2c3d4e5f-6071-4a82-93a4-b5c6d7e8f901 .
-
-kb:hash-query-2c3d4e5f-6071-4a82-93a4-b5c6d7e8f901 a uco-types:Hash ;
-    rdfs:label "Hash: SPARQL query SHA-256 (demo)"@en ;
-    uco-types:hashMethod "SHA-256" ;
-    uco-types:hashValue "sha256-of-sparql-query-text" .
+    rdfs:comment "The example supplies no measured digest for this content." .
 
 kb:action-cross-graph-enrichment-0e5a1c2d-3b4c-4d5e-8f90-1a2b3c4d5e6f a cacontology-forensics:CrossReferenceAnalysis ;
     rdfs:label "Cross-graph enrichment of Autopsy findings against police intelligence graph"@en ;
@@ -439,8 +431,9 @@ kb:prov-link-suspect-to-intel-2d3c4b5a-6f70-4a1b-9c2d-3e4f5a6b7c8d a investigati
     uco-core:object kb:person-suspect-local-3f8e4a3d-8a0a-4c2f-bc35-2c6c7f5b8a9d ,
                     ex:11f53d30-a75c-500d-b7d4-f73aab63d796 ;
     uco-core:object kb:action-cross-graph-enrichment-0e5a1c2d-3b4c-4d5e-8f90-1a2b3c4d5e6f ;
-    cacontology:confidence "high" ;
     dcterms:description "Linked via matching personal name + corroborating device account correlation (email + Telegram username). Evidence pointer: Autopsy-derived account artifacts + cross-graph query result set."@en .
+    # Unmapped source fields
+    # Confidence = "high"
 
 kb:match-confidence-suspect-7b8c9d0e-1f2a-4b3c-9d8e-0f1a2b3c4d5e a cacontology-detection:DetectionResult ;
     rdfs:label "Match confidence: local suspect -> intel person (demo)"@en ;
@@ -459,8 +452,9 @@ kb:prov-link-account-to-intel-7c8d9e0f-1a2b-4c3d-9e8f-0a1b2c3d4e5f a investigati
     uco-core:object kb:account-email-6b7bb6b3-efb6-4f5a-9a7f-7b2a1c2e1137 ,
                     ex:c7af5f45-2475-5a1c-bb2a-f48142f190ce ;
     uco-core:object kb:action-cross-graph-enrichment-0e5a1c2d-3b4c-4d5e-8f90-1a2b3c4d5e6f ;
-    cacontology:confidence "high" ;
     dcterms:description "Linked via matching account identifier (email) returned by cross-graph query. Evidence pointer: recovered AccountFacet + intel graph account entity."@en .
+    # Unmapped source fields
+    # Confidence = "high"
 
 # Enrichment claim modeled directly in this report for demonstration (already present in intel graph)
 ex:11f53d30-a75c-500d-b7d4-f73aab63d796 rdf:type cacontology-registry:RecidivistSexOffender ;
@@ -470,8 +464,9 @@ kb:prov-recividist-assertion-9a8b7c6d-5e4f-4a3b-9c2d-1e0f9a8b7c6d a investigatio
     rdfs:label "Provenance: recidivist status enrichment claim imported from intel graph"@en ;
     uco-core:object ex:11f53d30-a75c-500d-b7d4-f73aab63d796 ;
     uco-core:object kb:action-cross-graph-enrichment-0e5a1c2d-3b4c-4d5e-8f90-1a2b3c4d5e6f ;
-    cacontology:confidence "high" ;
     dcterms:description "Evidence pointer: police intelligence graph classification `cacontology-registry:RecidivistSexOffender` on Dominic Christensen record; retrieved during cross-reference analysis."@en .
+    # Unmapped source fields
+    # Confidence = "high"
 
 # =============================================================================
 # (DEMO) SPARQL QUERY TEMPLATES

@@ -1,3 +1,4 @@
+@prefix cacontology-legal-outcomes: <https://cacontology.projectvic.org/legal-outcomes#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -24,7 +25,7 @@
 ex:network_764 rdf:type cacontology-enterprises:NihilisticViolentExtremismNetwork ;
     rdfs:label "764 Network"@en ;
     rdfs:comment "Nihilistic violent extremism network engaging in child exploitation with accelerationist goals to destroy civilized society through corruption and exploitation of vulnerable populations."@en ;
-    cacontology-enterprises:networkSize 50 ; # Estimated network size
+    cacontology-enterprises:networkSize "50"^^xsd:nonNegativeInteger ; # Estimated network size
     cacontology-enterprises:operationalScope "international" ;
     cacontology-enterprises:ideologicalFramework "nihilistic" ;
     cacontology-enterprises:networkNotoriety "international" ;
@@ -35,10 +36,12 @@ ex:764_inferno_cell rdf:type cacontology-enterprises:ExtremistNetworkCell ;
     rdfs:label "764 Inferno Cell"@en ;
     rdfs:comment "Elite inner core operational cell with access to restricted private group 764 Inferno on encrypted messaging platform."@en .
 
+# Partial record. This source does not assert the member and relator links
+# required to evaluate a complete ChildExploitationEnterprise record.
 ex:child_exploitation_enterprise_764 rdf:type cacontology-enterprises:ChildExploitationEnterprise ;
     rdfs:label "764 Child Exploitation Enterprise"@en ;
     rdfs:comment "Criminal enterprise engaging in coordinated child exploitation activities as defined in 18 U.S.C. § 2252A(g) with multiple participants and systematic operations."@en ;
-    cacontology-enterprises:leadershipCount 3 ; # Nepal, Varagiannis, and Co-Conspirator 1 (Fail)
+    cacontology-enterprises:leadershipCount "3"^^xsd:nonNegativeInteger ; # Nepal, Varagiannis, and Co-Conspirator 1 (Fail)
     cacontology-enterprises:membershipRequirements "Content quality and notoriety based recruitment with demonstrated capability to produce high-value exploitative material" ;
     cacontology-enterprises:hasHierarchy ex:enterprise_hierarchy_764 ;
     cacontology-enterprises:hasInnerCore ex:inner_core_764_inferno ;
@@ -49,7 +52,7 @@ ex:child_exploitation_enterprise_764 rdf:type cacontology-enterprises:ChildExplo
 # ENTERPRISE HIERARCHY AND STRUCTURE
 # =============================================================================
 
-ex:enterprise_hierarchy_764 rdf:type cacontology-enterprises:LeadershipStructure ;
+ex:enterprise_hierarchy_764 rdf:type cacontology-enterprises:LeadershipStructure, cacontology-enterprises:EnterpriseHierarchy ;
     rdfs:label "764 Enterprise Leadership Structure"@en ;
     rdfs:comment "Leadership structure with multiple leaders coordinating different aspects of enterprise operations."@en ;
     cacontology-enterprises:hierarchyComplexity "complex" .
@@ -57,7 +60,7 @@ ex:enterprise_hierarchy_764 rdf:type cacontology-enterprises:LeadershipStructure
 ex:inner_core_764_inferno rdf:type cacontology-enterprises:InnerCore ;
     rdfs:label "764 Inferno Inner Core"@en ;
     rdfs:comment "Elite inner core with access to restricted 764 Inferno channel for advanced coordination and content sharing."@en ;
-    cacontology-enterprises:innerCoreSize 12 . # Estimated inner core size
+    cacontology-enterprises:innerCoreSize "12"^^xsd:nonNegativeInteger . # Estimated inner core size
 
 ex:membership_tier_leader rdf:type cacontology-enterprises:MembershipTier ;
     rdfs:label "Leader Tier"@en ;
@@ -74,24 +77,24 @@ ex:membership_tier_inner_core rdf:type cacontology-enterprises:MembershipTier ;
 # =============================================================================
 
 ex:prasan_nepal rdf:type uco-identity:Person ;
-    uco-identity:fullName "Prasan Nepal"@en ;
+    uco-core:name "Prasan Nepal" ;
     rdfs:label "Prasan Nepal (aka Trippy)"@en ;
-    uco-identity:birthDate "2005-02-24"^^xsd:date ; # Age 20 in 2025
-    uco-location:hasLocation ex:high_point_nc_location ;
+    uco-core:hasFacet <urn:uuid:612a6d43-eff3-510d-8db8-ec12b1807516> ;
+    cacontology:located_at ex:high_point_nc_location ;
     cacontology-enterprises:holdsLeadershipRole ex:nepal_leader_role ;
     cacontology-enterprises:participatesInInnerCore ex:inner_core_764_inferno ;
     cacontology-enterprises:maintainsAltAccounts ex:nepal_alt_account_system .
 
 ex:leonidas_varagiannis rdf:type uco-identity:Person ;
-    uco-identity:fullName "Leonidas Varagiannis"@en ;
+    uco-core:name "Leonidas Varagiannis" ;
     rdfs:label "Leonidas Varagiannis (aka War)"@en ;
-    uco-location:hasLocation ex:thessaloniki_greece_location ;
+    cacontology:located_at ex:thessaloniki_greece_location ;
     cacontology-enterprises:holdsLeadershipRole ex:varagiannis_leader_role ;
     cacontology-enterprises:participatesInInnerCore ex:inner_core_764_inferno ;
     cacontology-enterprises:maintainsAltAccounts ex:varagiannis_alt_account_system .
 
 ex:co_conspirator_1_fail rdf:type uco-identity:Person ;
-    uco-identity:fullName "Co-Conspirator 1"@en ;
+    uco-core:name "Co-Conspirator 1" ;
     rdfs:label "Co-Conspirator 1 (aka Fail)"@en ;
     cacontology-enterprises:holdsLeadershipRole ex:fail_leader_role ;
     cacontology-enterprises:participatesInInnerCore ex:inner_core_764_inferno .
@@ -125,7 +128,7 @@ ex:content_compilation_system_764 rdf:type cacontology-enterprises:ContentCompil
 ex:mv8_lorebook rdf:type cacontology-enterprises:VictimContentCompilation ;
     rdfs:label "MV-8 Lorebook"@en ;
     rdfs:comment "Edited compilation of victim content from minor victim MV-8 including images and videos of coerced self-harm and exploitation."@en ;
-    cacontology-enterprises:contentVolumeItems 5 ; # 3 images + 1 video + personal information
+    cacontology-enterprises:contentVolumeItems "5"^^xsd:nonNegativeInteger ; # 3 images + 1 video + personal information
     cacontology-enterprises:compilationComplexity "moderate" ;
     cacontology-enterprises:contentNotoriety "high" ;
     cacontology-enterprises:containsVictimContent ex:mv8_victim_content ;
@@ -217,13 +220,13 @@ ex:victim_profile_development rdf:type cacontology-enterprises:VictimProfileDeve
 ex:cross_platform_coordination rdf:type cacontology-enterprises:CrossPlatformCoordination ;
     rdfs:label "764 Cross-Platform Coordination"@en ;
     rdfs:comment "Coordination of enterprise activities across multiple encrypted messaging platforms and channels."@en ;
-    cacontology-enterprises:platformCount 4 . # Platform A, Platform B, Platform C, Platform D
+    cacontology-enterprises:platformCount "4"^^xsd:nonNegativeInteger . # Platform A, Platform B, Platform C, Platform D
 
 ex:encrypted_channel_network rdf:type cacontology-enterprises:EncryptedChannelNetwork ;
     rdfs:label "764 Encrypted Channel Network"@en ;
     rdfs:comment "Network of encrypted messaging channels including 764 Inferno for enterprise coordination and content sharing."@en ;
     cacontology-enterprises:encryptionLevel "strong" ;
-    cacontology-enterprises:channelCount 8 . # Multiple channels across platforms
+    cacontology-enterprises:channelCount "8"^^xsd:nonNegativeInteger . # Multiple channels across platforms
 
 ex:inferno_private_group rdf:type cacontology-enterprises:PrivateGroupManagement ;
     rdfs:label "764 Inferno Private Group Management"@en ;
@@ -232,12 +235,12 @@ ex:inferno_private_group rdf:type cacontology-enterprises:PrivateGroupManagement
 ex:nepal_alt_account_system rdf:type cacontology-enterprises:AlternateAccountSystem ;
     rdfs:label "Nepal Alt Account System"@en ;
     rdfs:comment "System of alternate accounts used by Nepal across platforms to evade restrictions and maintain operations."@en ;
-    cacontology-enterprises:altAccountCount 4 . # Multiple usernames and accounts
+    cacontology-enterprises:altAccountCount "4"^^xsd:nonNegativeInteger . # Multiple usernames and accounts
 
 ex:varagiannis_alt_account_system rdf:type cacontology-enterprises:AlternateAccountSystem ;
     rdfs:label "Varagiannis Alt Account System"@en ;
     rdfs:comment "System of alternate accounts used by Varagiannis including War764, War, and variations."@en ;
-    cacontology-enterprises:altAccountCount 3 .
+    cacontology-enterprises:altAccountCount "3"^^xsd:nonNegativeInteger .
 
 ex:platform_migration_strategy rdf:type cacontology-enterprises:PlatformMigrationStrategy ;
     rdfs:label "764 Platform Migration Strategy"@en ;
@@ -375,14 +378,23 @@ ex:thessaloniki_greece_location rdf:type uco-location:Location ;
 # CRIMINAL CHARGES
 # =============================================================================
 
-ex:child_exploitation_enterprise_charge rdf:type cacontology:ChildExploitationEnterpriseCharge ;
+ex:child_exploitation_enterprise_charge rdf:type cacontology-legal-outcomes:FederalCharge ;
+    uco-core:informalType "Child Exploitation Enterprise Charge" ;
     rdfs:label "18 U.S.C. § 2252A(g) Child Exploitation Enterprise"@en ;
     rdfs:comment "Federal charge for operating criminal enterprise engaging in child exploitation with multiple participants and systematic operations."@en .
 
-ex:nepal_enterprise_charge rdf:type cacontology:ChildExploitationEnterpriseCharge ;
+ex:nepal_enterprise_charge rdf:type cacontology-legal-outcomes:FederalCharge ;
+    uco-core:informalType "Child Exploitation Enterprise Charge" ;
     rdfs:label "Nepal Enterprise Charge"@en ;
     rdfs:comment "Child exploitation enterprise charge against Prasan Nepal for leadership role in 764 network."@en .
 
-ex:varagiannis_enterprise_charge rdf:type cacontology:ChildExploitationEnterpriseCharge ;
+ex:varagiannis_enterprise_charge rdf:type cacontology-legal-outcomes:FederalCharge ;
+    uco-core:informalType "Child Exploitation Enterprise Charge" ;
     rdfs:label "Varagiannis Enterprise Charge"@en ;
-    rdfs:comment "Child exploitation enterprise charge against Leonidas Varagiannis for leadership role in 764 network."@en . 
+    rdfs:comment "Child exploitation enterprise charge against Leonidas Varagiannis for leadership role in 764 network."@en .
+
+# Date-only birth records
+
+<urn:uuid:612a6d43-eff3-510d-8db8-ec12b1807516> a uco-identity:BirthInformationFacet ;
+    rdf:value "2005-02-24"^^xsd:date ;
+    rdfs:comment "Only the calendar date is given. Time of birth is unspecified." .

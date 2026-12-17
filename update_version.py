@@ -4,11 +4,11 @@ import argparse
 import os
 from pathlib import Path
 
-OLD_VERSION = "3.0.0"
-NEW_VERSION = "3.1.0"
+OLD_VERSION = "3.1.0"
+NEW_VERSION = "3.2.0"
 
 TTL_EXTENSION = ".ttl"
-SKIP_DIRS = {".git", ".idea", ".vscode", "__pycache__", "node_modules"}
+SKIP_DIRS = {".git", ".cache", ".idea", ".vscode", "__pycache__", "node_modules"}
 
 
 def update_versions(root: Path, dry_run: bool = False) -> int:
@@ -41,7 +41,7 @@ def update_versions(root: Path, dry_run: bool = False) -> int:
                   f"({replacements} replacement{'s' if replacements != 1 else ''})")
 
             if not dry_run:
-                file_path.write_text(new_content, encoding="utf-8")
+                file_path.write_text(new_content, encoding="utf-8", newline="\n")
 
             total_replacements += replacements
 

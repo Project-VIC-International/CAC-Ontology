@@ -1,148 +1,34 @@
-# Query: Q8 find_rescue_statistics - Enhanced for CAC Ontology v3.1.0
-# Purpose: Management dashboard - victim rescue metrics and trends with specialized units support
-# Parameters: ?from (dateTime), ?to (dateTime), ?limit (integer), ?organizationURI (optional)
-# Security: TLP-RED content excluded by default
+# Distinct rescue actions and people per investigation, then per recorded performer.
+# Use an authorized input graph. Direct marking checks cannot enforce access policy.
+PREFIX cac: <https://cacontology.projectvic.org#>
+PREFIX hot: <https://cacontology.projectvic.org/hotlines#>
+PREFIX action: <https://ontology.unifiedcyberontology.org/uco/action/>
+PREFIX core: <https://ontology.unifiedcyberontology.org/uco/core/>
 
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
-PREFIX uco-core: <https://ontology.unifiedcyberontology.org/uco/core/>
-PREFIX uco-observable: <https://ontology.unifiedcyberontology.org/uco/observable/>
-PREFIX uco-confidentiality: <https://ontology.unifiedcyberontology.org/uco/confidentiality/>
-PREFIX cacontology-hotlines: <https://cacontology.projectvic.org/hotlines#>
-PREFIX cacontology-core: <https://cacontology.projectvic.org#>
-PREFIX cacontology-multi: <https://cacontology.projectvic.org/multi-jurisdiction#>
-PREFIX cacontology-specialized: <https://cacontology.projectvic.org/specialized-units#>
-PREFIX cacontology-victim: <https://cacontology.projectvic.org/victim-impact#>
-
-SELECT ?organization ?yearMonth
-       (COUNT(DISTINCT ?report) AS ?totalReportsLinkedToRescue)
-       (COUNT(DISTINCT ?rescueAction) AS ?rescueActionCount)
-       (COUNT(DISTINCT ?victim) AS ?rescuedVictimCount)
-       (AVG(?cycleTimeDays) AS ?avgCycleTimeDays)
-       (MIN(?cycleTimeDays) AS ?minCycleTimeDays)
-       (MAX(?cycleTimeDays) AS ?maxCycleTimeDays)
-       
-       # Enhanced rescue metrics
-       (COUNT(DISTINCT ?childRescueUnit) AS ?specializedUnitsInvolved)
-       (AVG(?emergencyResponseTime) AS ?avgEmergencyResponseTime)
-       (COUNT(DISTINCT ?multiStateRescue) AS ?multiStateRescueCount)
-       (COUNT(DISTINCT ?ongoingAbuse) AS ?ongoingAbuseCases)
-       
+SELECT ?investigation (COUNT(DISTINCT ?rescue) AS ?actions) (COUNT(DISTINCT ?person) AS ?people)
 WHERE {
-    # Parameter defaults
-    VALUES (?from ?to ?limit ?organizationURI) {
-        ("2025-01-01T00:00:00Z"^^xsd:dateTime "2025-12-31T23:59:59Z"^^xsd:dateTime 100 UNDEF)
-    }
-    
-    ?report cacontology-hotlines:receivedBy ?organization ;
-            cacontology-hotlines:createdTime ?reportTime ;
-            cacontology-hotlines:triggersAction ?rescueAction .
-    
-    ?rescueAction a cacontology-core:VictimRescueAction ;
-                  uco-core:startTime ?rescueTime ;
-                  cacontology-core:rescuedVictim ?victim ;
-                  cacontology-core:outcome cacontology-core:outcome-success .
-
-    # Filter by specific organization if URI is provided
-    FILTER(!BOUND(?organizationURI) || (?organization = ?organizationURI))
-
-    # Group by YearMonth of rescue time for charting
-    BIND(STRDT(CONCAT(STR(YEAR(?rescueTime)), "-", 
-                     IF(MONTH(?rescueTime) < 10, "0", ""), 
-                     STR(MONTH(?rescueTime))), xsd:gYearMonth) AS ?yearMonth)
-    
-    # Calculate cycle time from report creation to rescue start
-    BIND((?rescueTime - ?reportTime) / (24 * 60 * 60) AS ?cycleTimeDays)
-    
-    FILTER(?rescueTime >= ?from && ?rescueTime <= ?to) # Filter by rescue time
-
-    # Enhanced rescue operations analysis
-    OPTIONAL {
-        ?childRescueUnit rdf:type cacontology-specialized:ChildRescueUnit ;
-            cacontology-specialized:participatedInRescue ?rescueAction .
-        
-        OPTIONAL {
-            ?childRescueUnit cacontology-specialized:emergencyResponseTime ?emergencyResponseTime .
-        }
-    }
-    
-    # Multi-state rescue coordination
-    OPTIONAL {
-        ?multiStateRescue rdf:type cacontology-multi:ChildRescueCoordination ;
-            cacontology-multi:rescueAction ?rescueAction ;
-            cacontology-multi:childrenRescued ?rescueCount .
-        FILTER(?rescueCount > 0)
-    }
-    
-    # Ongoing abuse rescue cases
-    OPTIONAL {
-        ?victim cacontology-victim:currentlyInDanger true .
-        BIND(?victim AS ?ongoingAbuse)
-    }
-
-    # Security filter
-    FILTER NOT EXISTS {
-        ?report uco-confidentiality:confidentialityLevel "TLP-RED" .
-    }
-    FILTER NOT EXISTS {
-        ?victim uco-confidentiality:confidentialityLevel "TLP-RED" .
-    }
+    ?report hot:linkedInvestigation ?investigation .
+    ?investigation cac:hasStep ?rescue .
+    ?rescue a cac:VictimRescueAction ; cac:rescuedVictim ?person .
+    FILTER NOT EXISTS { ?report core:objectMarking ?mark }
+    FILTER NOT EXISTS { ?investigation core:objectMarking ?mark }
+    FILTER NOT EXISTS { ?rescue core:objectMarking ?mark }
+    FILTER NOT EXISTS { ?person core:objectMarking ?mark }
 }
-GROUP BY ?organization ?yearMonth
-ORDER BY ?organization DESC(?yearMonth)
-LIMIT 100
-
-# Additional query for rescue operation effectiveness by specialized units
+GROUP BY ?investigation
+ORDER BY DESC(?people)
 ;
-
-SELECT 
-    ?specializedUnitType
-    (COUNT(DISTINCT ?rescueAction) AS ?rescueOperations)
-    (COUNT(DISTINCT ?victim) AS ?victimsRescued)
-    (AVG(?emergencyResponseTime) AS ?avgResponseTime)
-    (MIN(?emergencyResponseTime) AS ?minResponseTime)
-    (MAX(?emergencyResponseTime) AS ?maxResponseTime)
-    (AVG(?cycleTime) AS ?avgCycleTime)
-    (COUNT(DISTINCT ?multiState) AS ?multiStateOperations)
-    
+SELECT ?performer (COUNT(DISTINCT ?rescue) AS ?actions) (COUNT(DISTINCT ?person) AS ?people)
 WHERE {
-    # Parameter defaults for date range
-    VALUES (?from ?to) {
-        ("2025-01-01T00:00:00Z"^^xsd:dateTime "2025-12-31T23:59:59Z"^^xsd:dateTime)
-    }
-    
-    ?rescueAction rdf:type cacontology-core:VictimRescueAction ;
-                  uco-core:startTime ?rescueTime ;
-                  cacontology-core:rescuedVictim ?victim .
-    
-    ?specializedUnit rdf:type ?specializedUnitType ;
-        cacontology-specialized:participatedInRescue ?rescueAction .
-    
-    # Response time analysis
-    OPTIONAL {
-        ?specializedUnit cacontology-specialized:emergencyResponseTime ?emergencyResponseTime .
-    }
-    
-    # Cycle time from initial report
-    OPTIONAL {
-        ?report cacontology-hotlines:triggersAction ?rescueAction ;
-                cacontology-hotlines:createdTime ?reportTime .
-        BIND((?rescueTime - ?reportTime) / (24 * 60 * 60) AS ?cycleTime)
-    }
-    
-    # Multi-state operations
-    OPTIONAL {
-        ?multiState rdf:type cacontology-multi:ChildRescueCoordination ;
-            cacontology-multi:rescueAction ?rescueAction .
-    }
-    
-    FILTER(?rescueTime >= ?from && ?rescueTime <= ?to)
-    FILTER(?specializedUnitType IN (
-        cacontology-specialized:ChildRescueUnit,
-        cacontology-specialized:TacticalUnit,
-        cacontology-specialized:VictimServiceUnit,
-        cacontology-specialized:EmergencyResponseUnit
-    ))
+    ?report hot:linkedInvestigation ?investigation .
+    ?investigation cac:hasStep ?rescue .
+    ?rescue a cac:VictimRescueAction ; cac:rescuedVictim ?person .
+    FILTER NOT EXISTS { ?report core:objectMarking ?mark }
+    FILTER NOT EXISTS { ?investigation core:objectMarking ?mark }
+    FILTER NOT EXISTS { ?rescue core:objectMarking ?mark }
+    FILTER NOT EXISTS { ?person core:objectMarking ?mark }
+    ?rescue action:performer ?performer .
+    FILTER NOT EXISTS { ?performer core:objectMarking ?mark }
 }
-GROUP BY ?specializedUnitType
-ORDER BY DESC(?victimsRescued) DESC(?rescueOperations) 
+GROUP BY ?performer
+ORDER BY DESC(?people)

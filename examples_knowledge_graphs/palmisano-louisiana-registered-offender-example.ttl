@@ -1,3 +1,6 @@
+# Partial example. Unmapped source fields below are comments, not RDF assertions.
+# See docs/example-migration.md for the review record and original graph.
+@prefix cacontology: <https://cacontology.projectvic.org#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -27,8 +30,8 @@
 <> rdf:type owl:Ontology ;
     rdfs:label "Nicolas James Palmisano Case Example"@en ;
     rdfs:comment "Comprehensive example modeling the Nicolas James Palmisano case demonstrating registered sex offender recidivism, cross-state digital exploitation, and compliance-based arrest coordination."@en ;
-    owl:imports <https://cacontology.projectvic.org/sex-offender-registry/3.1.0> ,
-                <https://cacontology.projectvic.org/3.1.0> ,
+    owl:imports <https://cacontology.projectvic.org/sex-offender-registry/3.2.0> ,
+                <https://cacontology.projectvic.org/3.2.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> ,
                 <https://ontology.caseontology.org/case/investigation/1.5.0> .
 
@@ -39,15 +42,15 @@
 palmisano-case:nicolas-james-palmisano rdf:type cacontology-registry:RecidivistSexOffender ;
     rdfs:label "Nicolas James Palmisano"@en ;
     rdfs:comment "45-year-old registered sex offender from Destrehan, Louisiana who reoffended with digital exploitation of Martin County, Florida minor."@en ;
-    uco-identity:birthDate "1979-01-01"^^xsd:date ; # Estimated based on age 45 in 2024
+    rdfs:comment "The original example estimated the year of birth from age 45 in 2024." ;
     cacontology-registry:fullName "Nicolas James Palmisano" ;
     cacontology-registry:race "White" ; # Estimated
     cacontology-registry:sex "Male" ;
     cacontology-registry:tier "Tier II" ; # Estimated based on prior juvenile offense
-    cacontology-registry:priorConvictionCount 1 ;
+    cacontology-registry:priorConvictionCount "1"^^xsd:nonNegativeInteger ;
     cacontology-registry:yearsBetweenOffenses 5.0 ; # 2019 conviction, released ~2023, 2024 new offense
     cacontology-registry:sentenceServed "4 years prison" ;
-    cacontology-registry:mandatoryMinimumYears 35 ;
+    cacontology-registry:mandatoryMinimumYears "35"^^xsd:nonNegativeInteger ;
     cacontology-registry:maximumSentenceYears "life" ;
     cacontology-registry:lifetimeSupervision true ;
     cacontology-registry:registeredIn palmisano-case:st-charles-parish-registry ;
@@ -68,16 +71,16 @@ palmisano-case:st-charles-parish-registry rdf:type cacontology-registry:SexOffen
 palmisano-case:st-charles-parish-sheriffs-office rdf:type cacontology-registry:RegistryAgency ;
     rdfs:label "St. Charles Parish Sheriff's Office"@en ;
     rdfs:comment "Law enforcement agency responsible for maintaining sex offender registry in St. Charles Parish, Louisiana."@en ;
-    uco-location:address "St. Charles Parish, Louisiana" .
+    cacontology:located_at [ a uco-location:Location ; uco-core:name "St. Charles Parish, Louisiana" ] .
 
 palmisano-case:palmisano-registration-record rdf:type cacontology-registry:RegistrationRecord ;
     rdfs:label "Palmisano Registration Record"@en ;
     rdfs:comment "Official sex offender registration record for Nicolas James Palmisano in Louisiana."@en ;
     cacontology-registry:registrationNumber "SCP-2023-001234" ; # Estimated
-    cacontology-registry:registrationDate "2023-06-01"^^xsd:date ; # Estimated upon release
+    rdfs:comment "Registration date was estimated in the example. No precise timestamp is available." ;
     cacontology-registry:registrationFrequency "annual" ;
     cacontology-registry:lifetimeRegistration true ;
-    cacontology-registry:lastUpdate "2024-08-01"^^xsd:date ; # Date of annual review when arrested
+    rdfs:comment "Annual review on 2024-08-01. Update time unspecified." ;
     cacontology-registry:basedOnOffense palmisano-case:prior-juvenile-offense .
 
 palmisano-case:prior-juvenile-offense rdf:type cacontology-registry:ConvictingOffense ;
@@ -93,8 +96,8 @@ palmisano-case:prior-juvenile-offense rdf:type cacontology-registry:ConvictingOf
 palmisano-case:destrehan-louisiana-residence rdf:type cacontology-registry:RegisteredAddress ;
     rdfs:label "Destrehan, Louisiana Residence"@en ;
     rdfs:comment "Registered address of Nicolas James Palmisano in Destrehan, Louisiana."@en ;
-    uco-location:addressLine1 "Destrehan" ;
-    uco-location:administrativeArea "Louisiana" ;
+    uco-location:street "Destrehan" ;
+    uco-location:region "Louisiana" ;
     uco-location:country "United States" .
 
 # =============================================================================
@@ -118,13 +121,13 @@ palmisano-case:digital-recidivism-pattern rdf:type cacontology-registry:DigitalR
 palmisano-case:age-aware-exploitation rdf:type cacontology-registry:AgeAwareExploitation ;
     rdfs:label "Age-Aware Continuing Exploitation"@en ;
     rdfs:comment "Exploitation where Palmisano explicitly acknowledged victim was 15 years old but continued sending sexually explicit content."@en ;
-    cacontology-registry:victimAgeAcknowledged 15 ;
+    cacontology-registry:victimAgeAcknowledged "15"^^xsd:nonNegativeInteger ;
     cacontology-registry:ageAcknowledgmentMethod "direct_communication" .
 
 palmisano-case:high-volume-exploitation rdf:type cacontology-registry:HighVolumeDigitalExploitation ;
     rdfs:label "High Volume Digital Exploitation"@en ;
     rdfs:comment "Thousands of sexually explicit messages and multiple multimedia files sent over 2+ month period."@en ;
-    cacontology-registry:messageCount 3000 ; # Estimated "thousands"
+    cacontology-registry:messageCount "3000"^^xsd:nonNegativeInteger ; # Estimated "thousands"
     cacontology-registry:involvesBidirectionalExchange palmisano-case:bidirectional-content-exchange .
 
 palmisano-case:bidirectional-content-exchange rdf:type cacontology-registry:BidirectionalContentExchange ;
@@ -140,17 +143,17 @@ palmisano-case:bidirectional-content-exchange rdf:type cacontology-registry:Bidi
 palmisano-case:martin-county-minor rdf:type uco-identity:Person ;
     rdfs:label "Martin County Minor Victim"@en ;
     rdfs:comment "15-year-old minor victim from Martin County, Florida."@en ;
-    uco-identity:birthDate "2009-01-01"^^xsd:date ; # Estimated based on 15 years old in 2024
-    uco-location:address "Martin County, Florida" .
+    rdfs:comment "Age 15 in 2024 in the original example. Exact birth date unconfirmed." ;
+    cacontology:located_at [ a uco-location:Location ; uco-core:name "Martin County, Florida" ] .
 
 palmisano-case:louisiana-location rdf:type uco-location:Location ;
     rdfs:label "Louisiana Location"@en ;
-    uco-location:administrativeArea "Louisiana" ;
+    uco-location:region "Louisiana" ;
     uco-location:country "United States" .
 
 palmisano-case:florida-location rdf:type uco-location:Location ;
     rdfs:label "Florida Location"@en ;
-    uco-location:administrativeArea "Florida" ;
+    uco-location:region "Florida" ;
     uco-location:country "United States" .
 
 # =============================================================================
@@ -168,17 +171,17 @@ palmisano-case:cross-state-investigation rdf:type cacontology-registry:CrossStat
 palmisano-case:martin-county-sheriffs-office rdf:type uco-identity:Organization ;
     rdfs:label "Martin County Sheriff's Office"@en ;
     rdfs:comment "Florida law enforcement agency that initiated investigation when minor had explicit images on cellular phone."@en ;
-    uco-location:address "Martin County, Florida" .
+    cacontology:located_at [ a uco-location:Location ; uco-core:name "Martin County, Florida" ] .
 
 palmisano-case:fbi-fort-pierce rdf:type uco-identity:Organization ;
     rdfs:label "FBI Fort Pierce"@en ;
     rdfs:comment "FBI field office that investigated the case and coordinated arrest with Louisiana authorities."@en ;
-    uco-location:address "Fort Pierce, Florida" .
+    cacontology:located_at [ a uco-location:Location ; uco-core:name "Fort Pierce, Florida" ] .
 
 palmisano-case:fbi-new-orleans rdf:type uco-identity:Organization ;
     rdfs:label "FBI New Orleans"@en ;
     rdfs:comment "FBI field office that assisted with investigation coordination in Louisiana."@en ;
-    uco-location:address "New Orleans, Louisiana" .
+    cacontology:located_at [ a uco-location:Location ; uco-core:name "New Orleans, Louisiana" ] .
 
 # =============================================================================
 # DIGITAL EVIDENCE RECOVERY
@@ -187,7 +190,7 @@ palmisano-case:fbi-new-orleans rdf:type uco-identity:Organization ;
 palmisano-case:victim-device-forensics rdf:type cacontology-registry:VictimDeviceForensics ;
     rdfs:label "Victim Cellular Phone Forensics"@en ;
     rdfs:comment "Forensic examination of Martin County minor's cellular phone that recovered messages, images, and recordings from Palmisano."@en ;
-    uco-core:startTime "2024-05-10T00:00:00Z"^^xsd:dateTime ; # Estimated
+    uco-action:startTime "2024-05-10T00:00:00Z"^^xsd:dateTime ; # Estimated
     cacontology-registry:recoversEvidence palmisano-case:multi-modal-evidence .
 
 palmisano-case:multi-modal-evidence rdf:type cacontology-registry:MultiModalDigitalEvidence ;
@@ -215,7 +218,7 @@ palmisano-case:compliance-arrest-coordination rdf:type cacontology-registry:Comp
 palmisano-case:registration-review-arrest rdf:type cacontology-registry:RegistrationReviewArrest ;
     rdfs:label "Annual Registration Review Arrest"@en ;
     rdfs:comment "Arrest of Palmisano executed when he arrived at St. Charles Parish Sheriff's Office for his annual sex offender registration review and update."@en ;
-    uco-core:startTime "2024-08-15T09:00:00Z"^^xsd:dateTime ; # Estimated arrest time
+    uco-action:startTime "2024-08-15T09:00:00Z"^^xsd:dateTime ; # Estimated arrest time
     cacontology-registry:arrestTiming "arrival" ;
     cacontology-registry:complianceType "annual_review" ;
     cacontology-registry:executedDuring palmisano-case:annual-registration-review .
@@ -234,36 +237,37 @@ palmisano-case:st-charles-parish-registry-officer rdf:type cacontology-registry:
 # FEDERAL CHARGES AND SENTENCING
 # =============================================================================
 
-palmisano-case:federal-charges rdf:type cacontology-legal-outcomes:FederalCharges ;
+palmisano-case:federal-charges uco-core:informalType "Federal Charges" ;
     rdfs:label "Palmisano Federal Charges"@en ;
     rdfs:comment "Federal charges against Nicolas James Palmisano for digital exploitation of Martin County minor."@en ;
-    cacontology-legal-outcomes:chargeCount 5 .
+    cacontology-legal-outcomes:chargeCount "5"^^xsd:nonNegativeInteger .
 
-palmisano-case:attempted-enticement-charge rdf:type cacontology-legal-outcomes:AttemptedEnticementOfMinor ;
+palmisano-case:attempted-enticement-charge uco-core:informalType "Attempted Enticement Of Minor" ;
     rdfs:label "Attempted Enticement of Minor Charge"@en ;
     rdfs:comment "Federal charge for attempted enticement of minor through digital communications."@en .
 
-palmisano-case:attempted-production-charge rdf:type cacontology-legal-outcomes:AttemptedProductionOfCSAM ;
+palmisano-case:attempted-production-charge uco-core:informalType "Attempted Production Of CSAM" ;
     rdfs:label "Attempted Production of Visual Depictions Charge"@en ;
     rdfs:comment "Federal charge for attempted production of visual depictions involving sexual exploitation of minor."@en .
 
-palmisano-case:receipt-csam-charge rdf:type cacontology-legal-outcomes:ReceiptOfCSAM ;
+palmisano-case:receipt-csam-charge uco-core:informalType "Receipt Of CSAM" ;
     rdfs:label "Receipt of Visual Depictions Charge"@en ;
     rdfs:comment "Federal charge for receipt of visual depictions involving sexual exploitation of minor."@en .
 
-palmisano-case:transfer-obscene-material-charge rdf:type cacontology-legal-outcomes:TransferOfObsceneMaterial ;
+palmisano-case:transfer-obscene-material-charge uco-core:informalType "Transfer Of Obscene Material" ;
     rdfs:label "Transfer of Obscene Material to Minor Charge"@en ;
     rdfs:comment "Federal charge for transfer of obscene material to minor victim."@en .
 
-palmisano-case:offense-by-registered-offender-charge rdf:type cacontology-legal-outcomes:OffenseByRegisteredSexOffender ;
+palmisano-case:offense-by-registered-offender-charge uco-core:informalType "Offense By Registered Sex Offender" ;
     rdfs:label "Offense by Registered Sex Offender Charge"@en ;
     rdfs:comment "Federal charge enhanced due to registered sex offender status."@en .
 
 palmisano-case:sentencing-hearing rdf:type cacontology-legal-outcomes:SentencingHearing ;
     rdfs:label "Palmisano Sentencing Hearing"@en ;
     rdfs:comment "Sentencing hearing scheduled for August 25, 2025 before U.S. District Judge Jose E. Martinez."@en ;
-    uco-core:startTime "2025-08-25T09:00:00Z"^^xsd:dateTime ;
-    cacontology-legal-outcomes:presidedBy palmisano-case:judge-jose-martinez .
+    uco-core:startTime "2025-08-25T09:00:00Z"^^xsd:dateTime .
+    # Unmapped source fields
+    # Presided by = palmisano-case:judge-jose-martinez
 
 palmisano-case:judge-jose-martinez rdf:type uco-identity:Person ;
     rdfs:label "U.S. District Judge Jose E. Martinez"@en ;
@@ -273,11 +277,13 @@ palmisano-case:judge-jose-martinez rdf:type uco-identity:Person ;
 # PROJECT SAFE CHILDHOOD INTEGRATION
 # =============================================================================
 
-palmisano-case:project-safe-childhood-case rdf:type cacontology-core:ProjectSafeChildhoodCase ;
+palmisano-case:project-safe-childhood-case rdf:type cacontology:CACInvestigation ;
+    uco-core:informalType "Project Safe Childhood Case" ;
     rdfs:label "Palmisano Project Safe Childhood Case"@en ;
-    rdfs:comment "Case brought as part of Project Safe Childhood nationwide initiative to combat child sexual exploitation."@en ;
-    cacontology-core:caseType "digital_exploitation" ;
-    cacontology-core:investigatedBy palmisano-case:cross-state-investigation .
+    rdfs:comment "Case brought as part of Project Safe Childhood nationwide initiative to combat child sexual exploitation."@en .
+    # Unmapped source fields
+    # Case type = "digital_exploitation"
+    # Investigated by = palmisano-case:cross-state-investigation
 
 # =============================================================================
 # RELATIONSHIPS AND INTEGRATION
@@ -290,7 +296,8 @@ palmisano-case:nicolas-james-palmisano cacontology-registry:triggersInvestigatio
 palmisano-case:cross-state-investigation cacontology-registry:coordinatedWithCompliance palmisano-case:registration-review-arrest .
 
 # Linking charges to recidivist offender
-palmisano-case:federal-charges cacontology-legal-outcomes:chargesOffender palmisano-case:nicolas-james-palmisano .
+# Unmapped source fields for palmisano-case:federal-charges
+# Charges offender = palmisano-case:nicolas-james-palmisano
 
 # Victim device forensics relationships
 palmisano-case:martin-county-sheriffs-office uco-action:performer palmisano-case:victim-device-forensics .
@@ -300,4 +307,4 @@ palmisano-case:registration-review-arrest uco-action:performer palmisano-case:fb
 palmisano-case:registration-review-arrest uco-action:performer palmisano-case:st-charles-parish-sheriffs-office .
 
 # Evidence correlation
-palmisano-case:multi-modal-evidence uco-core:description "Contains evidence from cellular phone number associated with Palmisano" . 
+palmisano-case:multi-modal-evidence uco-core:description "Contains evidence from cellular phone number associated with Palmisano" .

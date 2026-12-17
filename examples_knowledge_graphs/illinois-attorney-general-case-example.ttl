@@ -1,3 +1,6 @@
+# Partial example. Unmapped source fields below are comments, not RDF assertions.
+# See docs/example-migration.md for the review record and original graph.
+@prefix cac-core: <https://cacontology.projectvic.org/core#> .
 @prefix : <https://cacontology.projectvic.org/examples/illinois-attorney-general-case#> .
 @prefix cacontology-core: <https://cacontology.projectvic.org#> .
 @prefix cacontology-legal-outcomes: <https://cacontology.projectvic.org/legal-outcomes#> .
@@ -23,51 +26,58 @@
 
 # Case Investigation
 :MacoupinCountyInvestigation rdf:type cacontology-core:CACInvestigation ;
-    uco-core:name "Illinois AG v. Robert L. Jones - Macoupin County CSAM Case"@en ;
+    uco-core:name "Illinois AG v. Robert L. Jones - Macoupin County CSAM Case" ;
     uco-core:description "Multi-agency investigation and prosecution of Macoupin County man for child pornography possession and dissemination, plus failure to register as sex offender." ;
     uco-core:startTime "2023-10-01T00:00:00Z"^^xsd:dateTime ;
     case-investigation:investigationStatus "prosecution_phase" .
 
 # Defendant
 :RobertLJones rdf:type uco-identity:Person ;
-    uco-identity:fullName "Robert L. Jones"@en ;
-    uco-core:name "Robert L. Jones"@en ;
-    uco-identity:birthDate "1978-01-01"^^xsd:date ;  # Age 45 in 2023
-    cacontology-registry:registeredSexOffender true .
+    uco-core:name "Robert L. Jones" ;
+    uco-core:name "Robert L. Jones" ;
+    rdfs:comment "The original example gives no support for an exact date of birth." .
+    # Unmapped source fields
+    # Registered sex offender = true
 
 :JonesResidence rdf:type uco-location:Location ;
-    uco-location:addressLine1 "700 block South Street"@en ;
-    uco-location:locality "Gillespie"@en ;
-    uco-location:administrativeArea "Macoupin County"@en ;
-    uco-location:country "United States"@en .
+    uco-location:street "700 block South Street" ;
+    uco-location:locality "Gillespie" ;
+    uco-location:region "Macoupin County" ;
+    uco-location:country "United States" .
 
 # =============================================================================
 # ILLINOIS-SPECIFIC CRIMINAL CHARGES
 # =============================================================================
 
 # Class X Felony - Dissemination CSAM Under 13 (5 counts)
-:DisseminationCharges rdf:type cacontology-legal-outcomes:Illinois_DisseminationCSAM_Under13 ;
-    uco-core:name "Dissemination of Child Pornography Under 13"@en ;
-    cacontology-legal-outcomes:countNumber 5 ;
-    cacontology-legal-outcomes:maximumSentenceYears 30 ;
-    cacontology-legal-outcomes:victimAgeAtOffense 12 ;  # Under 13
-    cacontology-legal-outcomes:evidenceFoundOnDevice true ;
-    cacontology-legal-outcomes:evidenceFoundOnSocialMedia true .
+:DisseminationCharges rdf:type cacontology-legal-outcomes:StateCharge ;
+    uco-core:informalType "Illinois Dissemination CSAM Under13" ;
+    uco-core:name "Dissemination of Child Pornography Under 13" ;
+    cacontology-legal-outcomes:countNumber "5"^^xsd:nonNegativeInteger .
+    # Unmapped source fields
+    # Maximum sentence years = 30
+    # Victim age at offense = 12
+    # Evidence found on device = true
+    # Evidence found on social media = true
 
 # Class 1 Felony - Possession CSAM Under 13 (10 counts)
-:PossessionCharges rdf:type cacontology-legal-outcomes:Illinois_PossessionCSAM_Under13 ;
-    uco-core:name "Possession of Child Pornography Under 13"@en ;
-    cacontology-legal-outcomes:countNumber 10 ;
-    cacontology-legal-outcomes:maximumSentenceYears 15 ;
-    cacontology-legal-outcomes:victimAgeAtOffense 12 ;  # Under 13
-    cacontology-legal-outcomes:evidenceFoundOnDevice true ;
-    cacontology-legal-outcomes:evidenceFoundOnSocialMedia true .
+:PossessionCharges rdf:type cacontology-legal-outcomes:StateCharge ;
+    uco-core:informalType "Illinois Possession CSAM Under13" ;
+    uco-core:name "Possession of Child Pornography Under 13" ;
+    cacontology-legal-outcomes:countNumber "10"^^xsd:nonNegativeInteger .
+    # Unmapped source fields
+    # Maximum sentence years = 15
+    # Victim age at offense = 12
+    # Evidence found on device = true
+    # Evidence found on social media = true
 
 # Class 3 Felony - Failure to Register (3 counts)
-:FailureToRegisterCharges rdf:type cacontology-legal-outcomes:Illinois_FailureToRegister ;
-    uco-core:name "Failure to Register Under Sex Offender Act"@en ;
-    cacontology-legal-outcomes:countNumber 3 ;
-    cacontology-legal-outcomes:maximumSentenceYears 7 .
+:FailureToRegisterCharges rdf:type cacontology-legal-outcomes:StateCharge ;
+    uco-core:informalType "Illinois Failure To Register" ;
+    uco-core:name "Failure to Register Under Sex Offender Act" ;
+    cacontology-legal-outcomes:countNumber "3"^^xsd:nonNegativeInteger .
+    # Unmapped source fields
+    # Maximum sentence years = 7
 
 # Link defendant to charges
 :RobertLJones cacontology-legal-outcomes:chargedWith :DisseminationCharges ,
@@ -79,38 +89,45 @@
 # =============================================================================
 
 # Illinois Attorney General Office
-:IllinoisAttorneyGeneralOffice rdf:type cacontology-legal-outcomes:StateAttorneyGeneralOffice ;
-    uco-core:name "Illinois Attorney General Office"@en ;
-    uco-identity:organization "Office of Illinois Attorney General Kwame Raoul"@en .
+:IllinoisAttorneyGeneralOffice rdf:type cac-core:OrganizationLikeEntity ;
+    uco-core:informalType "State Attorney General Office" ;
+    uco-core:name "Illinois Attorney General Office" ;
+    uco-core:name "Office of Illinois Attorney General Kwame Raoul" .
 
 # High Tech Crimes Bureau
-:HighTechCrimesBureau rdf:type cacontology-legal-outcomes:HighTechCrimesBureau ;
-    uco-core:name "High Tech Crimes Bureau"@en ;
+:HighTechCrimesBureau rdf:type cac-core:OrganizationLikeEntity ;
+    uco-core:informalType "High Tech Crimes Bureau" ;
+    uco-core:name "High Tech Crimes Bureau" ;
     uco-core:description "Specialized prosecution unit for technology-related crimes within Illinois AG office." .
 
 # Macoupin County State's Attorney Office
-:MacoupinCountyStatesAttorneyOffice rdf:type cacontology-legal-outcomes:CountyStatesAttorneyOffice ;
-    uco-core:name "Macoupin County State's Attorney Office"@en ;
-    uco-identity:organization "Jordan Garrison, Macoupin County State's Attorney"@en .
+:MacoupinCountyStatesAttorneyOffice rdf:type cac-core:OrganizationLikeEntity ;
+    uco-core:informalType "County States Attorney Office" ;
+    uco-core:name "Macoupin County State's Attorney Office" ;
+    uco-core:name "Jordan Garrison, Macoupin County State's Attorney" .
 
 # Assistant Attorney General handling case
-:ShantikumarKulkarni rdf:type cacontology-legal-outcomes:AssistantAttorneyGeneral ;
-    uco-identity:fullName "Shantikumar Kulkarni"@en ;
-    uco-core:name "Assistant Attorney General Shantikumar Kulkarni"@en .
+:ShantikumarKulkarni uco-core:informalType "Assistant Attorney General" ;
+    uco-core:name "Shantikumar Kulkarni" ;
+    uco-core:name "Assistant Attorney General Shantikumar Kulkarni" .
 
 # Co-Prosecution between Illinois AG and County
-:CoProsecutionEffort rdf:type cacontology-legal-outcomes:CoProsecution ;
-    uco-core:name "Illinois AG - Macoupin County Co-Prosecution"@en ;
-    cacontology-legal-outcomes:leadProsecutor :IllinoisAttorneyGeneralOffice ;
-    cacontology-legal-outcomes:supportingProsecutor :MacoupinCountyStatesAttorneyOffice ;
-    cacontology-legal-outcomes:coProsecutedBy :IllinoisAttorneyGeneralOffice ,
-                                   :MacoupinCountyStatesAttorneyOffice ;
-    cacontology-legal-outcomes:handledByBureau :HighTechCrimesBureau .
+:CoProsecutionEffort uco-core:informalType "Co Prosecution" ;
+    uco-core:name "Illinois AG - Macoupin County Co-Prosecution" .
+    # Unmapped source fields
+    # Lead prosecutor = :IllinoisAttorneyGeneralOffice
+    # Supporting prosecutor = :MacoupinCountyStatesAttorneyOffice
+    # Co prosecuted by = :IllinoisAttorneyGeneralOffice ,
+    #                                    :MacoupinCountyStatesAttorneyOffice
+    # Handled by bureau = :HighTechCrimesBureau
 
 # Link charges to prosecution type
-:DisseminationCharges cacontology-legal-outcomes:prosecutionType :CoProsecutionEffort .
-:PossessionCharges cacontology-legal-outcomes:prosecutionType :CoProsecutionEffort .
-:FailureToRegisterCharges cacontology-legal-outcomes:prosecutionType :CoProsecutionEffort .
+# Unmapped source fields for :DisseminationCharges
+# Prosecution type = :CoProsecutionEffort
+# Unmapped source fields for :PossessionCharges
+# Prosecution type = :CoProsecutionEffort
+# Unmapped source fields for :FailureToRegisterCharges
+# Prosecution type = :CoProsecutionEffort
 
 # =============================================================================
 # MULTI-AGENCY INVESTIGATION COORDINATION
@@ -118,24 +135,24 @@
 
 # Federal Law Enforcement Partners
 :FederalAgencies rdf:type cacontology-taskforce:FederalLawEnforcementPartner ;
-    uco-core:name "Federal Law Enforcement Agencies"@en ;
+    uco-core:name "Federal Law Enforcement Agencies" ;
     uco-core:description "Federal agencies collaborating with Illinois AG investigation." .
 
 # Local Law Enforcement Partners
 :GillespiePolice rdf:type cacontology-taskforce:LocalLawEnforcementPartner ;
-    uco-core:name "Gillespie Police Department"@en ;
-    uco-location:locality "Gillespie"@en .
+    uco-core:name "Gillespie Police Department" ;
+    uco-location:locality "Gillespie" .
 
 :MacoupinCountySheriff rdf:type cacontology-taskforce:LocalLawEnforcementPartner ;
-    uco-core:name "Macoupin County Sheriff's Department"@en ;
-    uco-location:administrativeArea "Macoupin County"@en .
+    uco-core:name "Macoupin County Sheriff's Department" ;
+    uco-location:region "Macoupin County" .
 
 # Illinois ICAC Task Force
 :IllinoisICACtaskForce rdf:type cacontology-taskforce:IllinoisICACtaskForce ;
-    uco-core:name "Illinois ICAC Task Force"@en ;
+    uco-core:name "Illinois ICAC Task Force" ;
     cacontology-taskforce:dojGrantFunded true ;
     cacontology-taskforce:nationalTaskForceNetwork true ;
-    cacontology-taskforce:taskForceNumber 1 ;  # 1 of 61 nationwide
+    cacontology-taskforce:taskForceNumber "1"^^xsd:nonNegativeInteger ;  # 1 of 61 nationwide
     cacontology-taskforce:federalPartner :FederalAgencies ;
     cacontology-taskforce:localPartner :GillespiePolice ,
                                 :MacoupinCountySheriff .
@@ -146,19 +163,19 @@
 
 # CyberTip Processing Metrics
 :IllinoisCyberTipMetrics rdf:type cacontology-taskforce:CyberTipMetrics ;
-    cacontology-taskforce:cyberTipsSince2019 35000 ;  # 35,000+ since 2019
+    cacontology-taskforce:cyberTipsSince2019 "35000"^^xsd:nonNegativeInteger ;  # 35,000+ since 2019
     cacontology-taskforce:measuresPerformance :IllinoisICACtaskForce .
 
 # Arrest Performance Metrics
 :IllinoisArrestMetrics rdf:type cacontology-taskforce:ArrestMetrics ;
-    cacontology-taskforce:arrestsSince2019 600 ;    # 600+ arrests since 2019
-    cacontology-taskforce:arrestsSince2006 1990 ;   # 1,990+ arrests since 2006
-    cacontology-taskforce:sexualPredatorArrests 1990 ;  # Total sexual predator arrests
+    cacontology-taskforce:arrestsSince2019 "600"^^xsd:nonNegativeInteger ;    # 600+ arrests since 2019
+    cacontology-taskforce:arrestsSince2006 "1990"^^xsd:nonNegativeInteger ;   # 1,990+ arrests since 2006
+    cacontology-taskforce:sexualPredatorArrests "1990"^^xsd:nonNegativeInteger ;  # Total sexual predator arrests
     cacontology-taskforce:measuresPerformance :IllinoisICACtaskForce .
 
 # Network Performance Metrics
 :IllinoisNetworkMetrics rdf:type cacontology-taskforce:NetworkPerformance ;
-    cacontology-taskforce:partnerAgencyCount 175 ;  # Network of 175+ agencies
+    cacontology-taskforce:partnerAgencyCount "175"^^xsd:nonNegativeInteger ;  # Network of 175+ agencies
     cacontology-taskforce:coordinationLevel "multi-level" ;
     cacontology-taskforce:agencyType "local, county, state, federal" ;
     cacontology-taskforce:measuresPerformance :IllinoisICACtaskForce .
@@ -171,10 +188,10 @@
 
 # Training Reach Metrics
 :IllinoisTrainingMetrics rdf:type cacontology-taskforce:TrainingReachMetrics ;
-    cacontology-taskforce:professionalsTrained 10000 ;  # Tens of thousands of professionals
-    cacontology-taskforce:parentsEducated 25000 ;
-    cacontology-taskforce:studentsEducated 50000 ;
-    cacontology-taskforce:teachersEducated 5000 ;
+    cacontology-taskforce:professionalsTrained "10000"^^xsd:nonNegativeInteger ;  # Tens of thousands of professionals
+    cacontology-taskforce:parentsEducated "25000"^^xsd:nonNegativeInteger ;
+    cacontology-taskforce:studentsEducated "50000"^^xsd:nonNegativeInteger ;
+    cacontology-taskforce:teachersEducated "5000"^^xsd:nonNegativeInteger ;
     cacontology-taskforce:measuresPerformance :IllinoisICACtaskForce .
 
 # Link metrics to task force
@@ -190,7 +207,7 @@
 
 # Electronic Device Evidence
 :JonesElectronicDevice rdf:type cacontology-platforms:ElectronicDeviceEvidence ;
-    uco-core:name "Jones Electronic Device Evidence"@en ;
+    uco-core:name "Jones Electronic Device Evidence" ;
     cacontology-platforms:foundOnDevice true ;
     cacontology-platforms:deviceType "computer/phone" ;
     cacontology-platforms:evidenceCategory "possession, distribution" ;
@@ -198,13 +215,13 @@
 
 # Social Media Account Evidence
 :JonesSocialMediaAccount rdf:type cacontology-platforms:SocialMediaAccount ;
-    uco-core:name "Jones Social Media Account"@en ;
+    uco-core:name "Jones Social Media Account" ;
     cacontology-platforms:accountStatus "preserved" ;
     cacontology-platforms:evidenceCategory "possession, distribution" .
 
 # Social Media Evidence
 :JonesSocialMediaEvidence rdf:type cacontology-platforms:SocialMediaEvidence ;
-    uco-core:name "Jones Social Media Evidence"@en ;
+    uco-core:name "Jones Social Media Evidence" ;
     cacontology-platforms:foundOnSocialMedia true ;
     cacontology-platforms:socialMediaPlatform "multiple platforms" ;
     cacontology-platforms:contentType "image, video" ;
@@ -217,8 +234,8 @@
 
 # Cross-Platform Evidence Correlation
 :JonesCrossPlatformEvidence rdf:type cacontology-platforms:CrossPlatformEvidence ;
-    uco-core:name "Jones Cross-Platform Evidence"@en ;
-    cacontology-platforms:platformsInvestigated 3 ;  # Multiple social media platforms
+    uco-core:name "Jones Cross-Platform Evidence" ;
+    cacontology-platforms:platformsInvestigated "3"^^xsd:nonNegativeInteger ;  # Multiple social media platforms
     cacontology-platforms:correlatesWithDevice :JonesElectronicDevice .
 
 # =============================================================================
@@ -227,16 +244,16 @@
 
 # Home Search Operation
 :HomeSearchOperation rdf:type uco-action:Action ;
-    uco-core:name "Jones Residence Search"@en ;
+    uco-core:name "Jones Residence Search" ;
     uco-core:description "Search of defendant's home on 700 block South Street, Gillespie" ;
-    uco-core:startTime "2023-10-03T06:00:00Z"^^xsd:dateTime ;
-    uco-core:location :JonesResidence .
+    uco-action:startTime "2023-10-03T06:00:00Z"^^xsd:dateTime ;
+    uco-action:location :JonesResidence .
 
 # Simultaneous Search Warrant (Device + Social Media)
 :SimultaneousSearchWarrant rdf:type cacontology-platforms:SimultaneousSearchWarrant ;
-    uco-core:name "Coordinated Device and Social Media Search"@en ;
-    cacontology-platforms:devicesSearched 1 ;
-    cacontology-platforms:platformsInvestigated 3 ;
+    uco-core:name "Coordinated Device and Social Media Search" ;
+    cacontology-platforms:devicesSearched "1"^^xsd:nonNegativeInteger ;
+    cacontology-platforms:platformsInvestigated "3"^^xsd:nonNegativeInteger ;
     cacontology-platforms:coordinatedBy :IllinoisICACtaskForce .
 
 # Discovery of evidence during search
@@ -248,33 +265,38 @@
 # =============================================================================
 
 # Macoupin County Jail
-:MacoupinCountyJail rdf:type cacontology-legal-outcomes:CountyJail ;
-    uco-core:name "Macoupin County Jail"@en ;
-    uco-location:locality "Carlinville"@en ;
-    uco-location:administrativeArea "Macoupin County"@en .
+:MacoupinCountyJail rdf:type cac-core:PlaceLikeEntity ;
+    uco-core:informalType "County Jail" ;
+    uco-core:name "Macoupin County Jail" ;
+    uco-location:locality "Carlinville" ;
+    uco-location:region "Macoupin County" .
 
 # Pre-Trial Detention
-:JonesDetention rdf:type cacontology-legal-outcomes:PreTrialDetention ;
-    uco-core:name "Jones Pre-Trial Detention"@en ;
-    cacontology-legal-outcomes:detainedAt :MacoupinCountyJail ;
-    cacontology-legal-outcomes:detentionStatus "detained" ;
+:JonesDetention uco-core:informalType "Pre Trial Detention" ;
+    uco-core:name "Jones Pre-Trial Detention" ;
     uco-core:startTime "2023-10-03T12:00:00Z"^^xsd:dateTime .
+    # Unmapped source fields
+    # Detained at = :MacoupinCountyJail
+    # Detention status = "detained"
 
 # Court Scheduling
-:CourtScheduling rdf:type cacontology-legal-outcomes:CourtScheduling ;
-    uco-core:name "Jones Court Scheduling"@en ;
-    cacontology-legal-outcomes:nextCourtDate "2023-10-30T09:00:00Z"^^xsd:dateTime .
+:CourtScheduling uco-core:informalType "Court Scheduling" ;
+    uco-core:name "Jones Court Scheduling" .
+    # Unmapped source fields
+    # Next court date = "2023-10-30T09:00:00Z"^^xsd:dateTime
 
 # =============================================================================
 # SEX OFFENDER REGISTRY INTEGRATION
 # =============================================================================
 
 # Jones as Registered Sex Offender
-:JonesRegistrationRecord rdf:type cacontology-registry:SexOffenderRegistrationRecord ;
-    uco-core:name "Jones Registration Record"@en ;
-    cacontology-registry:fullName "Robert L. Jones"@en ;
-    cacontology-registry:registrationStatus "non-compliant" ;  # Due to failure to register charges
-    cacontology-registry:complianceStatus "violation" .
+:JonesRegistrationRecord rdf:type cac-core:Artifact ;
+    uco-core:informalType "Sex Offender Registration Record" ;
+    uco-core:name "Jones Registration Record" ;
+    cacontology-registry:fullName "Robert L. Jones" .
+    # Unmapped source fields
+    # Registration status = "non-compliant"
+    # Compliance status = "violation"
 
 :RobertLJones cacontology-registry:hasRegistrationRecord :JonesRegistrationRecord .
 
@@ -296,4 +318,4 @@
 # Prosecution relationships
 :CoProsecutionEffort uco-core:object :DisseminationCharges ,
                                      :PossessionCharges ,
-                                     :FailureToRegisterCharges . 
+                                     :FailureToRegisterCharges .

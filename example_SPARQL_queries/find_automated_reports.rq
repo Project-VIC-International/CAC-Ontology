@@ -1,135 +1,26 @@
-# Query: Q1 find_automated_reports - Enhanced for CAC Ontology v3.1.0
-# Purpose: Operations dashboard - reports from automated systems (ESP crawlers, etc.) with platform integration
-# Parameters: ?from (dateTime), ?to (dateTime), ?limit (integer)
-# Security: TLP-RED content excluded by default
+# Reports submitted by an automated agent, then totals by agent.
+# Use an authorized input graph. Direct marking checks cannot enforce access policy.
+PREFIX hot: <https://cacontology.projectvic.org/hotlines#>
+PREFIX core: <https://ontology.unifiedcyberontology.org/uco/core/>
 
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
-PREFIX uco-core: <https://ontology.unifiedcyberontology.org/uco/core/>
-PREFIX uco-observable: <https://ontology.unifiedcyberontology.org/uco/observable/>
-PREFIX uco-confidentiality: <https://ontology.unifiedcyberontology.org/uco/confidentiality/>
-PREFIX cacontology-hotlines: <https://cacontology.projectvic.org/hotlines#>
-PREFIX cacontology-platforms: <https://cacontology.projectvic.org/platforms#>
-PREFIX cacontology-detection: <https://cacontology.projectvic.org/detection#>
-
-SELECT DISTINCT ?report ?reporter ?softwareVersion ?vendorName 
-       ?intakeTime ?intakeChannel ?evidenceCount
-       
-       # Enhanced platform information
-       ?platformType ?esp ?detectionMethod ?confidenceScore
-       
+SELECT DISTINCT ?report ?agent ?name ?created
 WHERE {
-    # Parameter defaults
-    VALUES (?from ?to ?limit) {
-        ("2025-01-01T00:00:00Z"^^xsd:dateTime "2025-12-31T23:59:59Z"^^xsd:dateTime 100)
-    }
-    
-    # Core report data
-    ?report a cacontology-hotlines:ESPReport ;
-            cacontology-hotlines:createdTime ?createdTime ;
-            cacontology-hotlines:reportedBy ?reporter ;
-            cacontology-hotlines:hasEvidence ?evidence .
-    
-    # Reporter details
-    ?reporter a cacontology-hotlines:AutomatedReporterAgent ;
-              cacontology-hotlines:softwareVersion ?softwareVersion ;
-              cacontology-hotlines:vendorName ?vendorName .
-    
-    # Optional intake channel
-    OPTIONAL {
-        ?report cacontology-hotlines:intakeChannel ?intakeChannel .
-    }
-    
-    # Evidence count subquery
-    {
-        SELECT ?report (COUNT(?evidence) as ?evidenceCount)
-        WHERE {
-            ?report cacontology-hotlines:hasEvidence ?evidence .
-        }
-        GROUP BY ?report
-    }
-    
-    # Enhanced platform information
-    OPTIONAL {
-        ?reporter cacontology-platforms:operatedBy ?esp .
-        ?esp rdf:type cacontology-platforms:ElectronicServiceProvider .
-        
-        OPTIONAL {
-            ?platform cacontology-platforms:operatedBy ?esp ;
-                     cacontology-platforms:platformType ?platformType .
-        }
-    }
-    
-    # Detection information
-    OPTIONAL {
-        ?evidence cacontology-detection:detectedBy ?detectionMethod ;
-                 cacontology-detection:confidenceScore ?confidenceScore .
-    }
-    
-    # Human-friendly timestamp
-    BIND(STRDT(STR(?createdTime), "xsd:dateTime") AS ?intakeTime)
-    
-    # Status filter
-    VALUES ?status { cacontology-hotlines:status-new cacontology-hotlines:status-in-progress cacontology-hotlines:status-in-review }
-    ?report cacontology-hotlines:status ?status .
-    
-    # Date range filter
-    FILTER(?createdTime >= ?from && ?createdTime <= ?to)
-    
-    # Security filter
-    FILTER NOT EXISTS {
-        ?report uco-confidentiality:confidentialityLevel "TLP-RED" .
-    }
+    ?report hot:reportedBy ?agent .
+    ?agent a hot:AutomatedReporterAgent .
+    OPTIONAL { ?agent core:name ?name }
+    OPTIONAL { ?report core:objectCreatedTime ?created }
+    FILTER NOT EXISTS { ?report core:objectMarking ?mark }
+    FILTER NOT EXISTS { ?agent core:objectMarking ?mark }
 }
-ORDER BY DESC(?createdTime) DESC(?confidenceScore)
+ORDER BY ?created ?report
 LIMIT 100
-
-# Additional query for automated reporting effectiveness by platform
 ;
-
-SELECT 
-    ?platformType
-    ?vendorName
-    (COUNT(DISTINCT ?report) AS ?reportCount)
-    (AVG(?confidenceScore) AS ?avgConfidenceScore)
-    (AVG(?evidenceCount) AS ?avgEvidencePerReport)
-    (COUNT(DISTINCT ?esp) AS ?espCount)
-    
+SELECT ?agent (COUNT(DISTINCT ?report) AS ?reports)
 WHERE {
-    VALUES (?from ?to) {
-        ("2025-01-01T00:00:00Z"^^xsd:dateTime "2025-12-31T23:59:59Z"^^xsd:dateTime)
-    }
-    
-    ?report a cacontology-hotlines:ESPReport ;
-            cacontology-hotlines:createdTime ?createdTime ;
-            cacontology-hotlines:reportedBy ?reporter .
-    
-    ?reporter a cacontology-hotlines:AutomatedReporterAgent ;
-              cacontology-hotlines:vendorName ?vendorName ;
-              cacontology-platforms:operatedBy ?esp .
-    
-    ?platform cacontology-platforms:operatedBy ?esp ;
-             cacontology-platforms:platformType ?platformType .
-    
-    # Evidence count
-    {
-        SELECT ?report (COUNT(?evidence) as ?evidenceCount)
-        WHERE {
-            ?report cacontology-hotlines:hasEvidence ?evidence .
-        }
-        GROUP BY ?report
-    }
-    
-    OPTIONAL {
-        ?report cacontology-hotlines:hasEvidence ?evidence .
-        ?evidence cacontology-detection:confidenceScore ?confidenceScore .
-    }
-    
-    FILTER(?createdTime >= ?from && ?createdTime <= ?to)
-    
-    FILTER NOT EXISTS {
-        ?report uco-confidentiality:confidentialityLevel "TLP-RED" .
-    }
+    ?report hot:reportedBy ?agent .
+    ?agent a hot:AutomatedReporterAgent .
+    FILTER NOT EXISTS { ?report core:objectMarking ?mark }
+    FILTER NOT EXISTS { ?agent core:objectMarking ?mark }
 }
-GROUP BY ?platformType ?vendorName
-ORDER BY DESC(?avgConfidenceScore) DESC(?reportCount) 
+GROUP BY ?agent
+ORDER BY DESC(?reports)

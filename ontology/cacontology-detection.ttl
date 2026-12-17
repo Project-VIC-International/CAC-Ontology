@@ -15,19 +15,19 @@
 
 # Ontology Declaration
 <https://cacontology.projectvic.org/detection> rdf:type owl:Ontology ;
-    rdfs:label "CAC CSAM Detection & Classification Ontology"@en ;
-    rdfs:comment "An ontology for representing Child Sexual Abuse Material detection and classification systems with gUFO foundational ontology enhancements for improved semantic precision, temporal modeling, and validation capabilities, extending UCO and CASE. This ontology covers automated detection tools, hash matching, machine learning models, and classification scales used in CSAM identification."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/detection/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    rdfs:label "CAC Detection and Classification Ontology"@en ;
+    rdfs:comment "Detection and human review of possible child exploitation indicators in media or written communications. This module covers analytic tools, hash matching, machine learning models, assessment results and classification schemes."@en ;
+    owl:versionIRI <https://cacontology.projectvic.org/detection/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
     dcterms:issued "2024-12-19"^^xsd:date ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
     owl:imports <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/observable/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/action/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/tool/1.5.0> ,
-                <https://cacontology.projectvic.org/3.1.0> ,
-                <https://cacontology.projectvic.org/core/3.1.0> ,
+                <https://cacontology.projectvic.org/3.2.0> ,
+                <https://cacontology.projectvic.org/core/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> .
 
 # =============================================================================
@@ -114,7 +114,7 @@ cacontology-detection:ContentHashingTool rdf:type owl:Class ;
 
 cacontology-detection:MachineLearningDetectionTool rdf:type owl:Class ;
     rdfs:label "Machine Learning Detection Tool"@en ;
-    rdfs:comment "A tool using machine learning algorithms to detect CSAM content (e.g., Google's CSAI Classifier, Facebook's neural networks). Modeled as gUFO Object."@en ;
+    rdfs:comment "A machine learning tool used to identify potential indicators in media or written communications. Its identity identifies the analysis tool only."@en ;
     rdfs:subClassOf uco-tool:AnalyticTool, cac-core:DigitalSystemEntity .
 
 cacontology-detection:ManualReviewTool rdf:type owl:Class ;
@@ -139,12 +139,12 @@ cacontology-detection:ContentHashingAction rdf:type owl:Class ;
 
 cacontology-detection:AutomatedDetectionAction rdf:type owl:Class ;
     rdfs:label "Automated Detection Action"@en ;
-    rdfs:comment "The action of using automated systems to detect potential CSAM content. Modeled as gUFO Event."@en ;
+    rdfs:comment "Automated screening of media or written communications for potential indicators that require evaluation."@en ;
     rdfs:subClassOf cac-core:DetectionEvent .
 
 cacontology-detection:ManualClassificationAction rdf:type owl:Class ;
     rdfs:label "Manual Classification Action"@en ;
-    rdfs:comment "The action of human review and classification of suspected CSAM content. Modeled as gUFO Event."@en ;
+    rdfs:comment "Human review and classification of media, written communications or the corresponding detection results."@en ;
     rdfs:subClassOf cac-core:DetectionEvent .
 
 cacontology-detection:DatabaseMatchAction rdf:type owl:Class ;
@@ -181,7 +181,7 @@ cacontology-detection:PerceptualHash rdf:type owl:Class ;
 
 cacontology-detection:DetectionResult rdf:type owl:Class ;
     rdfs:label "Detection Result"@en ;
-    rdfs:comment "The result of a content detection action including confidence scores and classification."@en ;
+    rdfs:comment "A provisional finding about media or written communications, including a confidence score. Human review may contradict this finding."@en ;
     rdfs:subClassOf cac-core:AssessmentResult .
 
 cacontology-detection:ClassificationResult rdf:type owl:Class ;
@@ -409,12 +409,12 @@ cacontology-detection:modelVersion rdf:type owl:DatatypeProperty ;
 cacontology-detection:sarClassification rdf:type owl:ObjectProperty ;
     rdfs:label "SAR classification"@en ;
     rdfs:comment "Links content to its SAR (1-5) classification level."@en ;
-    rdfs:range cacontology-detection:SARClassificationScheme .
+    rdfs:range skos:Concept .
 
 cacontology-detection:copineClassification rdf:type owl:ObjectProperty ;
     rdfs:label "COPINE classification"@en ;
     rdfs:comment "Links content to its COPINE classification level."@en ;
-    rdfs:range cacontology-detection:COPINEClassificationScheme .
+    rdfs:range skos:Concept .
 
 cacontology-detection:ageEstimate rdf:type owl:DatatypeProperty ;
     rdfs:label "age estimate"@en ;
@@ -453,14 +453,14 @@ cacontology-detection:reviewedBy rdf:type owl:ObjectProperty ;
 
 cacontology-detection:reviewDecision rdf:type owl:DatatypeProperty ;
     rdfs:label "review decision"@en ;
-    rdfs:comment "The decision made during manual review (e.g., 'confirmed', 'rejected', 'uncertain')."@en ;
+    rdfs:comment "The decision made during manual review, such as confirmed, rejected or inconclusive."@en ;
     rdfs:domain cacontology-detection:ManualClassificationAction ;
     rdfs:range xsd:string .
 
 cacontology-detection:falsePositiveReason rdf:type owl:DatatypeProperty ;
     rdfs:label "false positive reason"@en ;
-    rdfs:comment "The reason why content was determined to be a false positive."@en ;
-    rdfs:domain cacontology-detection:FalsePositiveAnalysisAction ;
+    rdfs:comment "Reason a reviewer rejected a finding as a false positive."@en ;
+    rdfs:domain [ owl:unionOf ( cacontology-detection:FalsePositiveAnalysisAction cacontology-detection:ManualClassificationAction ) ] ;
     rdfs:range xsd:string .
 
 # Content Analysis Properties
@@ -499,4 +499,4 @@ cacontology-detection:generatedHash rdf:type owl:ObjectProperty ;
     rdfs:label "generated hash"@en ;
     rdfs:comment "Links a hashing action to the hash that was generated."@en ;
     rdfs:domain cacontology-detection:ContentHashingAction ;
-    rdfs:range uco-types:Hash . 
+    rdfs:range uco-types:Hash .

@@ -1,10 +1,10 @@
 @prefix : <http://raven.us/ontology#> .
-@prefix cac: <https://cacontology.projectvic.org#> .
+@prefix legal: <https://cacontology.projectvic.org/legal-harmonization#> .
+@prefix taskforce: <https://cacontology.projectvic.org/taskforce#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix gufo: <http://purl.org/nemo/gufo#> .
 @prefix uco-identity: <https://ontology.unifiedcyberontology.org/uco/identity/> .
 @prefix uco-core: <https://ontology.unifiedcyberontology.org/uco/core/> .
 @prefix uco-location: <https://ontology.unifiedcyberontology.org/uco/location/> .
@@ -12,14 +12,16 @@
 @prefix cac-core: <https://cacontology.projectvic.org/core#> .
 
 # Raven U.S. Legislative Extensions to CAC Ontology
-# Version: 3.1.0
+# Version: 3.2.0
 # Includes ICAC legal harmonization extensions with jurisdiction annotations
 
 :RavenUSExtensions a owl:Ontology ;
     rdfs:label "Raven U.S. Legislative Extensions" ;
     rdfs:comment "Extensions to the CAC legal-harmonization ontology for U.S. legislative tracking and ICAC legal harmonization" ;
-    owl:imports <https://cacontology.projectvic.org/3.1.0> ,
-               <https://cacontology.projectvic.org/core/3.1.0> .
+    owl:imports <https://cacontology.projectvic.org/3.2.0> ,
+               <https://cacontology.projectvic.org/legal-harmonization/3.2.0> ,
+               <https://cacontology.projectvic.org/taskforce/3.2.0> ,
+               <https://cacontology.projectvic.org/core/3.2.0> .
 
 #################################################################
 # Jurisdiction Scope Annotations
@@ -44,7 +46,7 @@
 #################################################################
 
 :USFederalAgency a owl:Class ;
-    rdfs:subClassOf cac:Organization, gufo:Organization, uco-identity:Organization ;
+    rdfs:subClassOf cac-core:OrganizationLikeEntity, uco-identity:Organization ;
     rdfs:label "U.S. Federal Agency" ;
     rdfs:comment "United States Federal Government agency" ;
     :jurisdictionScope "US" ;
@@ -98,7 +100,7 @@
     :acronym "USPS-OIG" ;
     :jurisdictionScope "US" .
 
-:NCMEC a cac:Organization ;
+:NCMEC a uco-identity:Organization ;
     rdfs:label "National Center for Missing & Exploited Children" ;
     :acronym "NCMEC" ;
     :organizationType "nonprofit" ;
@@ -152,7 +154,7 @@
 #################################################################
 
 :USStateAgency a owl:Class ;
-    rdfs:subClassOf gufo:Organization, uco-identity:Organization ;
+    rdfs:subClassOf cac-core:OrganizationLikeEntity, uco-identity:Organization ;
     rdfs:label "U.S. State Agency" ;
     rdfs:comment "Agency of a U.S. state government" ;
     :jurisdictionScope "US" ;
@@ -176,7 +178,7 @@
     :isCountrySpecific true .
 
 :USStateICACtaskForce a owl:Class ;
-    rdfs:subClassOf cac:ICACtaskForce ;
+    rdfs:subClassOf taskforce:ICACtaskForce ;
     rdfs:label "U.S. State ICAC Task Force" ;
     rdfs:comment "State-level ICAC Task Force in the United States" ;
     :jurisdictionScope "US" ;
@@ -189,7 +191,7 @@
 
 :acronym a owl:DatatypeProperty ;
     rdfs:label "Acronym" ;
-    rdfs:domain cac:Organization ;
+    rdfs:domain uco-identity:Organization ;
     rdfs:range xsd:string .
 
 :parentAgency a owl:ObjectProperty ;
@@ -199,7 +201,7 @@
 
 :organizationType a owl:DatatypeProperty ;
     rdfs:label "Organization Type" ;
-    rdfs:domain cac:Organization ;
+    rdfs:domain uco-identity:Organization ;
     rdfs:range xsd:string ;
     rdfs:comment "Values: federal, state, nonprofit, private" .
 
@@ -214,7 +216,7 @@
 #################################################################
 
 :LegislativeStage a owl:Class ;
-    rdfs:subClassOf gufo:Phase ;
+    rdfs:subClassOf cac-core:Phase ;
     rdfs:label "Legislative Stage" ;
     rdfs:comment "Stage in the U.S. legislative process" ;
     :jurisdictionScope "US" ;
@@ -341,7 +343,7 @@
     rdfs:range xsd:string .
 
 :expressesFundingNeed a owl:ObjectProperty ;
-    rdfs:domain cac:ICACtaskForce ;
+    rdfs:domain taskforce:ICACtaskForce ;
     rdfs:range :FundingNeed ;
     rdfs:comment "Links a task force to its funding needs" .
 
@@ -431,25 +433,25 @@
 
 :hasRole a owl:ObjectProperty ;
     rdfs:label "Has Role" ;
-    rdfs:domain cac:Actor ;
+    rdfs:domain uco-identity:Identity ;
     rdfs:range :LegislativeRole ;
     rdfs:comment "Links an actor to their legislative role" .
 
 :representsJurisdiction a owl:ObjectProperty ;
     rdfs:label "Represents Jurisdiction" ;
-    rdfs:domain cac:Actor ;
+    rdfs:domain uco-identity:Identity ;
     rdfs:range :Jurisdiction ;
     rdfs:comment "Links an actor to the jurisdiction they represent" .
 
 :affiliatedWith a owl:ObjectProperty ;
     rdfs:label "Affiliated With" ;
-    rdfs:domain cac:Actor ;
-    rdfs:range cac:Organization ;
+    rdfs:domain uco-identity:Identity ;
+    rdfs:range uco-identity:Organization ;
     rdfs:comment "Links an actor to an organization they are affiliated with" .
 
 :servesOn a owl:ObjectProperty ;
     rdfs:label "Serves On" ;
-    rdfs:domain cac:Actor ;
+    rdfs:domain uco-identity:Identity ;
     rdfs:range :USCongressionalCommittee ;
     rdfs:comment "Links a legislator to committees they serve on" ;
     :jurisdictionScope "US" .
@@ -604,29 +606,30 @@
 #################################################################
 
 :LegalHarmonization a owl:Class ;
-    rdfs:subClassOf cac-core:Situation ;
+    rdfs:subClassOf cac-core:LegalEvent ;
     rdfs:label "Legal Harmonization" ;
     rdfs:comment "Alignment of laws across jurisdictions to ensure consistent protections" ;
-    owl:equivalentClass cac:PolicyHarmonization ;
+    owl:equivalentClass legal:PolicyHarmonization ;
     :isCountrySpecific false .
 
 :ModelLaw a owl:Class ;
     rdfs:label "Model Law" ;
     rdfs:comment "Template legislation designed for adoption across jurisdictions" ;
-    rdfs:subClassOf cac:CSAMModelLaw, gufo:Norm ;
+    rdfs:subClassOf cac-core:Artifact ;
+    rdfs:seeAlso legal:CSAMModelLaw ;
     :isCountrySpecific false .
 
 :JurisdictionalGap a owl:Class ;
     rdfs:label "Jurisdictional Gap" ;
     rdfs:comment "Gap in legal protections within a jurisdiction" ;
-    rdfs:subClassOf cac:LegalFrameworkGap, cac-core:Situation ;
+    rdfs:subClassOf legal:LegalFrameworkGap ;
     :isCountrySpecific false .
 
 :HarmonizationProgress a owl:Class ;
-    rdfs:subClassOf cac-core:Situation ;
+    rdfs:subClassOf cac-core:AssessmentResult ;
     rdfs:label "Harmonization Progress" ;
     rdfs:comment "Progress toward legal harmonization" ;
-    owl:equivalentClass cac:HarmonizationProgress ;
+    owl:equivalentClass legal:HarmonizationProgress ;
     :isCountrySpecific false .
 
 :HarmonizationInitiative a owl:Class ;
@@ -642,7 +645,7 @@
     :isCountrySpecific false .
 
 :Statute a owl:Class ;
-    rdfs:subClassOf gufo:Norm ;
+    rdfs:subClassOf legal:Statute ;
     rdfs:label "Statute" ;
     rdfs:comment "Enacted law within a jurisdiction" ;
     :isCountrySpecific false .
@@ -657,62 +660,62 @@
     rdfs:comment "Category of laws protecting children - applicable across jurisdictions" ;
     :isCountrySpecific false .
 
-:CSAMLaw a :ChildSafetyLawType ;
+:CSAMLaw a owl:Class, :ChildSafetyLawType ;
     rdfs:label "CSAM Criminalization Law" ;
     rdfs:comment "Laws criminalizing child sexual abuse material" ;
-    rdfs:subClassOf cac:CSAMCriminalization ;
+    rdfs:subClassOf legal:CSAMCriminalization ;
     :isCountrySpecific false .
 
-:OnlineGroomingLaw a :ChildSafetyLawType ;
+:OnlineGroomingLaw a owl:Class, :ChildSafetyLawType ;
     rdfs:label "Online Grooming Law" ;
     rdfs:comment "Laws addressing online grooming of children" ;
-    owl:equivalentClass cac:OnlineGroomingLaw ;
+    owl:equivalentClass legal:OnlineGroomingLaw ;
     :isCountrySpecific false .
 
-:ChildTraffickingLaw a :ChildSafetyLawType ;
+:ChildTraffickingLaw a owl:Class, :ChildSafetyLawType ;
     rdfs:label "Child Trafficking Law" ;
     rdfs:comment "Laws addressing child trafficking" ;
-    owl:equivalentClass cac:ChildTraffickingLaw ;
+    owl:equivalentClass legal:ChildTraffickingLaw ;
     :isCountrySpecific false .
 
-:MandatoryReportingLaw a :ChildSafetyLawType ;
+:MandatoryReportingLaw a owl:Class, :ChildSafetyLawType ;
     rdfs:label "Mandatory Reporting Law" ;
     rdfs:comment "Laws requiring reporting of child abuse" ;
-    owl:equivalentClass cac:MandatoryReportingLaw ;
+    owl:equivalentClass legal:MandatoryReportingLaw ;
     :isCountrySpecific false .
 
-:VictimProtectionLaw a :ChildSafetyLawType ;
+:VictimProtectionLaw a owl:Class, :ChildSafetyLawType ;
     rdfs:label "Victim Protection Law" ;
     rdfs:comment "Laws protecting child victims" ;
-    owl:equivalentClass cac:VictimProtectionLaw ;
+    owl:equivalentClass legal:VictimProtectionLaw ;
     :isCountrySpecific false .
 
-:SextortionLaw a :ChildSafetyLawType ;
+:SextortionLaw a owl:Class, :ChildSafetyLawType ;
     rdfs:label "Sextortion Law" ;
     rdfs:comment "Laws addressing sextortion of children" ;
     :isCountrySpecific false .
 
-:AgeVerificationLaw a :ChildSafetyLawType ;
+:AgeVerificationLaw a owl:Class, :ChildSafetyLawType ;
     rdfs:label "Age Verification Law" ;
     rdfs:comment "Laws requiring age verification for online services" ;
     :isCountrySpecific false .
 
-:PlatformAccountabilityLaw a :ChildSafetyLawType ;
+:PlatformAccountabilityLaw a owl:Class, :ChildSafetyLawType ;
     rdfs:label "Platform Accountability Law" ;
     rdfs:comment "Laws holding online platforms accountable for child safety" ;
     :isCountrySpecific false .
 
-:OnlineSafetyLaw a :ChildSafetyLawType ;
+:OnlineSafetyLaw a owl:Class, :ChildSafetyLawType ;
     rdfs:label "Online Safety Law" ;
     rdfs:comment "General laws addressing online child safety" ;
     :isCountrySpecific false .
 
-:ChildExploitationLaw a :ChildSafetyLawType ;
+:ChildExploitationLaw a owl:Class, :ChildSafetyLawType ;
     rdfs:label "Child Exploitation Law" ;
     rdfs:comment "Laws addressing child exploitation" ;
     :isCountrySpecific false .
 
-:DataProtectionForMinorsLaw a :ChildSafetyLawType ;
+:DataProtectionForMinorsLaw a owl:Class, :ChildSafetyLawType ;
     rdfs:label "Data Protection for Minors Law" ;
     rdfs:comment "Laws protecting children's personal data" ;
     :isCountrySpecific false .
@@ -803,17 +806,17 @@
 #################################################################
 
 :ComplianceMetric a owl:Class ;
-    rdfs:subClassOf gufo:Quality ;
+    rdfs:subClassOf cac-core:AssessmentResult ;
     rdfs:label "Compliance Metric" ;
     rdfs:comment "Metric for measuring legal compliance" ;
-    owl:equivalentClass cac:ComplianceMetrics ;
+    owl:equivalentClass legal:ComplianceMetrics ;
     :isCountrySpecific false .
 
 :MinimumStandard a owl:Class ;
-    rdfs:subClassOf gufo:Norm ;
+    rdfs:subClassOf cac-core:Artifact ;
     rdfs:label "Minimum Standard" ;
     rdfs:comment "Minimum legal standard for child protection" ;
-    owl:equivalentClass cac:MinimumStandard ;
+    owl:equivalentClass legal:MinimumStandard ;
     :isCountrySpecific false .
 
 :hasComplianceScore a owl:DatatypeProperty ;
@@ -882,14 +885,14 @@
 
 :advocatesFor a owl:ObjectProperty ;
     rdfs:label "Advocates For" ;
-    rdfs:domain cac:Actor ;
+    rdfs:domain uco-identity:Identity ;
     rdfs:range :LegislativeInstrument ;
     rdfs:comment "Links an actor to legislation they advocate for" ;
     :isCountrySpecific false .
 
 :providesTestimony a owl:ObjectProperty ;
     rdfs:label "Provides Testimony" ;
-    rdfs:domain cac:Actor ;
+    rdfs:domain uco-identity:Identity ;
     rdfs:range :LegislativeInstrument ;
     rdfs:comment "Links an actor to legislation they testified about" ;
     :isCountrySpecific false .

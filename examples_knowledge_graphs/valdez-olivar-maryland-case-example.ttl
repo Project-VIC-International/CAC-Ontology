@@ -1,3 +1,4 @@
+@prefix cac-core: <https://cacontology.projectvic.org/core#> .
 @prefix ex: <urn:uuid:> .
 @prefix cacontology: <https://cacontology.projectvic.org#> .
 @prefix cacontology-taskforce: <https://cacontology.projectvic.org/taskforce#> .
@@ -73,20 +74,20 @@ ex:d98a1446-43e5-5457-8158-1d28c4115067 rdf:type cacontology-taskforce:StateLoca
 ex:3f692c6b-5ee0-5736-ad27-b3837c64b9cf rdf:type cacontology-legal-outcomes:CSAM_CausingProduction ;
     rdfs:label "Causing Production of Child Sexual Abuse Material"@en ;
     uco-core:description "Felony charge for causing production of CSAM" ;
-    cacontology-legal-outcomes:chargeLevel "felony"@en ;
-    cacontology-legal-outcomes:countNumber 10 .
+    uco-core:informalType "felony"@en ;
+    cacontology-legal-outcomes:countNumber "10"^^xsd:nonNegativeInteger .
 
 ex:1ea3e651-87cb-5c97-837f-9be770083bba rdf:type cacontology-legal-outcomes:CSAM_AccessingAndViewing ;
     rdfs:label "Accessing and Viewing Child Sexual Abuse Material"@en ;
     uco-core:description "Felony charge for intentionally accessing and viewing CSAM" ;
-    cacontology-legal-outcomes:chargeLevel "felony"@en ;
-    cacontology-legal-outcomes:countNumber 5 .
+    uco-core:informalType "felony"@en ;
+    cacontology-legal-outcomes:countNumber "5"^^xsd:nonNegativeInteger .
 
 ex:5c1ca3a8-e26f-5bf8-9778-0b804788ac51 rdf:type cacontology-legal-outcomes:CSAM_ReceivingOnCellularDevice ;
     rdfs:label "Receiving CSAM on Cellular Device"@en ;
     uco-core:description "Felony charge for receiving CSAM on cellular phone" ;
-    cacontology-legal-outcomes:chargeLevel "felony"@en ;
-    cacontology-legal-outcomes:countNumber 5 .
+    uco-core:informalType "felony"@en ;
+    cacontology-legal-outcomes:countNumber "5"^^xsd:nonNegativeInteger .
 
 # =============================================================================
 # DIGITAL EVIDENCE
@@ -96,7 +97,8 @@ ex:90c9af3e-65fc-569c-a383-97fba54f77ca rdf:type uco-observable:MobileDevice ;
     rdfs:label "Suspect Cellular Phone"@en ;
     uco-core:description "Cellular phone containing digital evidence of child sexual abuse material" .
 
-ex:bdf2423a-780d-593e-9aef-6cb1df0c9f42 rdf:type cacontology-forensics:MobileDeviceForensics ;
+ex:bdf2423a-780d-593e-9aef-6cb1df0c9f42 rdf:type cac-core:InvestigativeAction ;
+    uco-core:informalType "Mobile Device Forensics" ;
     rdfs:label "Cellular Phone Forensic Analysis"@en ;
     uco-core:description "Forensic analysis of cellular phone revealing child sexual abuse images" .
 

@@ -1,84 +1,60 @@
 # Interoperability
 
-CAC Ontology v3.1.0 extends the CASE, UCO, and gUFO ecosystems without replacing them. CASE and UCO imports are pinned to **1.5.0**, and gUFO imports are pinned to **1.0.0**.
+CAC Ontology v3.2.0 uses CASE 1.5.0, UCO 1.5.0 and gUFO 1.0.0. Check the application’s actual import set, inference mode and validation profile before exchanging data.
 
 ## Ontology identity and versions
 
-CAC uses stable, unversioned ontology document IRIs as the subjects of
-`owl:Ontology` declarations. A release-specific `owl:versionIRI` identifies the
-immutable release:
+Use the stable ontology IRI as the subject of `owl:Ontology`. The version IRI identifies a release. This is an excerpt from the [core declaration](../ontology/cacontology-core.ttl).
 
 ```turtle
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
 <https://cacontology.projectvic.org> a owl:Ontology ;
-    owl:versionIRI <https://cacontology.projectvic.org/3.1.0> ;
-    owl:versionInfo "3.1.0" .
+    owl:versionIRI <https://cacontology.projectvic.org/3.2.0> ;
+    owl:versionInfo "3.2.0" .
 ```
 
-Individual term namespaces are also unversioned. Do not build class or property
-IRIs from an ontology version IRI. External imports are intentionally different:
-CAC pins CASE/UCO to their 1.5.0 version IRIs and gUFO to its 1.0.0 version IRI
-for a reproducible import closure, while continuing to use stable term
-namespaces.
+Use the version IRIs for pinned ontology imports. Use the unversioned term namespaces in data and queries. A release-specific prefix can create a new, unresolved term even if the local name is correct.
+
+| Vocabulary | Term namespace | Example term |
+| --- | --- | --- |
+| CAC core | `https://cacontology.projectvic.org#` | `CACInvestigation` |
+| CAC semantic spine | `https://cacontology.projectvic.org/core#` | `InvestigativeAction` |
+| CASE investigation | `https://ontology.caseontology.org/case/investigation/` | `Investigation` |
+| UCO action | `https://ontology.unifiedcyberontology.org/uco/action/` | `startTime` |
+| UCO core | `https://ontology.unifiedcyberontology.org/uco/core/` | `objectCreatedTime` |
+| gUFO | `http://purl.org/nemo/gufo#` | `Event` |
+
+### Migrating data from 3.1.0
+
+1. Preserve the original graph and the source and version of each mapping. Expand JSON-LD terms and compare complete IRIs. Correct version segments in term prefixes while preserving pinned imports.
+2. Check intended meaning, domain and range before changing predicates. For example, action times use `uco-action:startTime` and `uco-action:endTime`. UCO event times use the corresponding `uco-core:` properties. The creation time of an object is a separate fact.
+3. Inspect channels and service links. The [platform module](../ontology/cacontology-platforms.ttl) uses `uco-observable:OnlineService` for migration endpoints. Review whether the original observation describes a service or something else.
+4. Resolve any remaining unknown terms against the [current vocabulary](../ontology/). If the source cannot support a mapping, flag the record for review and keep the original evidence. Avoid declaring new terms in CASE or UCO namespaces.
+5. Re-run the old and new application queries on representative data. Check expected rows, inferred types, missing values and shape results. Document any loss of precision, new warnings or incompatible assumptions.
 
 ## Alignment model
 
-CAC domain classes first anchor to the semantic spine introduced in v3.0.0.
-The v3.1 reference layer directly carries its established gUFO, UCO, and CASE
-alignment axioms. Dedicated bridge modules document additional or legacy
-alignments:
+The [semantic spine](../ontology/cacontology-core-spine.ttl), introduced in v3.0.0, directly carries gUFO, UCO and CASE alignment axioms. The [gUFO bridge](../ontology/cacontology-bridge-gufo.ttl), [UCO bridge](../ontology/cacontology-bridge-uco.ttl) and [CASE bridge](../ontology/cacontology-bridge-case.ttl) contain additional mappings. Load a bridge when your profile needs those mappings.
 
-```mermaid
-flowchart LR
-    Domain["CAC domain modules"] --> Spine["cac-core semantic spine"]
-    Spine --> Gufo["gUFO 1.0.0"]
-    Spine --> Uco["UCO 1.5.0"]
-    Spine --> Case["CASE 1.5.0"]
-    GufoBridge["gUFO bridge"] --> Spine
-    UcoBridge["UCO bridge"] --> Spine
-    CaseBridge["CASE bridge"] --> Spine
-```
+Use a specific CAC domain class for each supported fact. Add explicit types when a validation profile requires them or when exchanging with a system that lacks the relevant class hierarchy. Inspect the [design](design.md) before changing the role and phase alignments, since this could change existing entailments.
 
-The shipped bridge files are:
-
-- `ontology/cacontology-bridge-gufo.ttl`
-- `ontology/cacontology-bridge-uco.ttl`
-- `ontology/cacontology-bridge-case.ttl`
-
-The direct gUFO dependency is part of CAC v3.1 semantics; it is not supplied by
-UCO itself. The separate
-[UCO gUFO Profile](https://github.com/ucoProject/UCO-Profile-gufo) is an
-exploratory alignment ontology and is not imported by CAC v3.1. Importing both
-CAC and that profile does not duplicate terms, but the profile adds stronger
-alignment and disjointness axioms that can expose inconsistencies. Consumers
-that opt into it should run OWL consistency checks over their complete graph.
-
-Changing the Role/Phase alignment model or moving gUFO out of the reference
-layer would alter existing entailments and is therefore reserved for a future
-major release. CAC 3.1 version IRIs remain the compatibility target for
-existing adopters.
-
-## Authoring guidance
-
-1. Use the most specific CAC domain class that matches the fact being represented.
-2. Use a `cac-core:` class directly only when no appropriate domain class exists or when writing cross-domain tooling.
-3. Do not add redundant CASE, UCO, or gUFO types merely to reproduce an inference already supplied by the ontology.
-4. Load an additional bridge only when its documented legacy or extended alignment is needed; the v3.1 spine already contains its reference alignments.
-5. Keep CASE/UCO dependencies at 1.5.0 and gUFO at 1.0.0 unless a future CAC release explicitly changes the pin.
+The separate [UCO gUFO Profile](https://github.com/ucoProject/UCO-Profile-gufo) is outside the pinned CAC dependency set. If an application includes other profiles, test the resulting OWL axioms and SHACL constraints together. Extra disjointness or hierarchy axioms can change which records are valid.
 
 ## Serialization and validation
 
-Turtle ontology and shapes files are the broadest shipped representations. JSON-LD context coverage is currently limited to six contexts under `contexts/`; do not assume one context per ontology module.
+The release includes 53 ontology and alignment modules, 50 SHACL shape files, 67 top-level Turtle examples, 44 SPARQL files and six [JSON-LD contexts](../contexts/). Check the selected context’s expansion before relying on a compact name. Preserve datatypes, language tags, IRIs and distinct sources in round trips.
 
-Validate data against the relevant SHACL files and test the actual import closure used by your application. Compatibility describes ontology alignment; it does not guarantee that every external tool can ingest every CAC graph without configuration.
+Use Python 3.13 or 3.14 from the repository root.
+
+```bash
+python testing/audit_dependencies.py
+python -m pip install --require-hashes --only-binary=:all: -r testing/requirements.txt
+python testing/validate_release.py
+```
+
+For an external Turtle graph, pass its path to `python testing/check_undefined_terms.py` and run pySHACL with the relevant profiles. See the [validation guide](validation.md) for the scope of the checks and the [user guide](user_doc.md) for a worked example. A successful reference check cannot establish support for a graph in a particular external application.
 
 ## Integration tooling
 
-The [CASE-UCO-SDK](https://github.com/vulnmaster/CASE-UCO-SDK) provides typed
-graph builders and an MCP server that discovers CASE/UCO, CAC and other
-extensions, upper-ontology profiles, modeling recipes, worked examples, and
-source-specific mapping guidance. It can route investigation material, process
-documents into bounded drafts, validate graphs with SHACL and concept coverage,
-help create local extension ontologies, and prepare governed upstream change
-proposals. Repository-specific AI-agent workflow, trust boundaries, version-skew
-handling, and human approval requirements are defined in
-[agent.md](../agent.md).
+The [CASE-UCO-SDK](https://github.com/vulnmaster/CASE-UCO-SDK) can assist with term discovery and graph construction. Compare the SDK’s bundled vocabulary version with this release. If they differ, verify each term against the checked-out declarations and validate the resulting graph locally. See [agent guidance](../agent.md) for source handling, trust boundaries and human review.

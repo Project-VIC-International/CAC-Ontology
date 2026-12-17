@@ -3,14 +3,14 @@
 #          AffordanceMisuse, AccountReplacementEvent) for CaseLinker graph review
 # Data: examples_knowledge_graphs/caselinker-state-machine-extensions-example.ttl
 #       examples_knowledge_graphs/caselinker-account-replacement-example.ttl
-# Security: TLP-RED content excluded by default
+# Use an authorized input graph. Skip directly marked nodes of any classification.
 
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX cacontology-sextortion: <https://cacontology.projectvic.org/sextortion#>
 PREFIX cacontology-platforms: <https://cacontology.projectvic.org/platforms#>
 PREFIX cacontology-grooming: <https://cacontology.projectvic.org/grooming#>
-PREFIX uco-confidentiality: <https://ontology.unifiedcyberontology.org/uco/confidentiality/>
+PREFIX uco-core: <https://ontology.unifiedcyberontology.org/uco/core/>
 
 SELECT ?node ?nodeType ?label ?detail
 WHERE {
@@ -32,7 +32,7 @@ WHERE {
         ?node cacontology-grooming:triggeredBy ?detail
     }
     FILTER NOT EXISTS {
-        ?node uco-confidentiality:TLP-RED ?whatever .
+        ?node uco-core:objectMarking ?whatever .
     }
 }
 ORDER BY ?nodeType ?node

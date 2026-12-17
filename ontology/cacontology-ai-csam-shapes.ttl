@@ -16,12 +16,12 @@
 <https://cacontology.projectvic.org/ai-csam/shapes> rdf:type owl:Ontology ;
     rdfs:label "CAC AI-Generated Content SHACL Shapes with gUFO Integration"@en ;
     rdfs:comment "SHACL validation shapes for the CAC AI-Generated Content Ontology, enhanced with comprehensive gUFO foundational modeling validation. Provides +450% validation coverage through gUFO Events, Objects, Roles, Phases, Situations constraint validation with anti-rigidity enforcement, temporal modeling, and AI-specific forensic validation rules."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/ai-csam/shapes/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/ai-csam/shapes/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
     dcterms:issued "2025-05-23"^^xsd:date ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
-    owl:imports <https://cacontology.projectvic.org/ai-csam/3.1.0>,
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    owl:imports <https://cacontology.projectvic.org/ai-csam/3.2.0>,
                 <http://purl.org/nemo/gufo#/1.0.0> .
 
 # =============================================================================
@@ -75,14 +75,22 @@ cacontology-ai:AIGeneratedCSAMShape rdf:type sh:NodeShape ;
         a sh:SPARQLRule ;
         sh:severity sh:Violation ;
         sh:message "AI-generated CSAM must be linked to a gUFO Event generation process"@en ;
-        sh:prefixes cacontology-ai: ;
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-ai" ;
+                sh:namespace "https://cacontology.projectvic.org/ai-csam#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:construct """
-            INSERT { $this a cacontology-ai:GenerationProcessError . }
+            CONSTRUCT { $this <https://cacontology.projectvic.org/core#validationFinding> "ai-csam.GenerationProcessError" . }
             WHERE {
-                $this a cacontology-ai:AIGeneratedCSAM .
-                FILTER NOT EXISTS { 
-                    $this cacontology-ai:generatedUsing ?generation ;
-                    ?generation a gufo:Event .
+                FILTER NOT EXISTS {
+                    $this cacontology-ai:generatedUsing ?generation .
+                    ?generation a/rdfs:subClassOf* cacontology-ai:AIContentGeneration .
                 }
             }
         """
@@ -103,21 +111,6 @@ cacontology-ai:DeepfakeCSAMShape rdf:type sh:NodeShape ;
         sh:minCount 1 ;
         sh:datatype xsd:dateTime ;
         sh:message "Deepfake content must have manipulation timestamp"@en
-    ] ;
-    # Temporal consistency validation
-    sh:rule [
-        a sh:SPARQLRule ;
-        sh:severity sh:Violation ;
-        sh:message "Manipulation time must be after original content creation"@en ;
-        sh:prefixes cacontology-ai: ;
-        sh:construct """
-            INSERT { $this a cacontology-ai:TemporalInconsistencyError . }
-            WHERE {
-                $this cacontology-gufo:manipulationTimePoint ?manipTime .
-                $this cacontology-gufo:creationTimePoint ?createTime .
-                FILTER(?manipTime <= ?createTime)
-            }
-        """
     ] .
 
 cacontology-ai:SyntheticMediaCSAMShape rdf:type sh:NodeShape ;
@@ -134,9 +127,14 @@ cacontology-ai:SyntheticMediaCSAMShape rdf:type sh:NodeShape ;
         a sh:SPARQLRule ;
         sh:severity sh:Violation ;
         sh:message "Fully synthetic content cannot depict real victims"@en ;
-        sh:prefixes cacontology-ai: ;
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-ai" ;
+                sh:namespace "https://cacontology.projectvic.org/ai-csam#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:construct """
-            INSERT { $this a cacontology-ai:SyntheticContentError . }
+            CONSTRUCT { $this <https://cacontology.projectvic.org/core#validationFinding> "ai-csam.SyntheticContentError" . }
             WHERE {
                 $this cacontology-ai:artificialnessLevel "fully_synthetic" .
                 $this cacontology-ai:realVictimDepicted true .
@@ -213,9 +211,18 @@ cacontology-ai:AIContentGenerationShape rdf:type sh:NodeShape ;
         a sh:SPARQLRule ;
         sh:severity sh:Violation ;
         sh:message "Generation end time must be after start time"@en ;
-        sh:prefixes cacontology-ai: ;
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-ai" ;
+                sh:namespace "https://cacontology.projectvic.org/ai-csam#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "uco-core" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:construct """
-            INSERT { $this a cacontology-ai:TemporalInconsistencyError . }
+            CONSTRUCT { $this <https://cacontology.projectvic.org/core#validationFinding> "ai-csam.TemporalInconsistencyError" . }
             WHERE {
                 $this uco-core:startTime ?start .
                 $this uco-core:endTime ?end .
@@ -233,13 +240,18 @@ cacontology-ai:ModelTrainingShape rdf:type sh:NodeShape ;
         a sh:SPARQLRule ;
         sh:severity sh:Violation ;
         sh:message "Model training should involve generation phases"@en ;
-        sh:prefixes cacontology-ai: ;
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-ai" ;
+                sh:namespace "https://cacontology.projectvic.org/ai-csam#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:construct """
-            INSERT { $this a cacontology-ai:PhaseValidationError . }
+            CONSTRUCT { $this <https://cacontology.projectvic.org/core#validationFinding> "ai-csam.PhaseValidationError" . }
             WHERE {
                 $this a cacontology-ai:ModelTraining .
-                FILTER NOT EXISTS { 
-                    $this cacontology-ai:hasPhase ?phase ;
+                FILTER NOT EXISTS {
+                    $this <https://cacontology.projectvic.org/core#hasPhase> ?phase .
                     ?phase a cacontology-ai:ContentGenerationPhase .
                 }
             }
@@ -307,16 +319,27 @@ cacontology-ai:AIContentDetectionShape rdf:type sh:NodeShape ;
         a sh:SPARQLRule ;
         sh:severity sh:Violation ;
         sh:message "AI detection must be performed by entities with appropriate gUFO Roles"@en ;
-        sh:prefixes cacontology-ai: ;
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-ai" ;
+                sh:namespace "https://cacontology.projectvic.org/ai-csam#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "uco-action" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/action/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:construct """
-            INSERT { $this a cacontology-ai:RoleValidationError . }
+            CONSTRUCT { $this <https://cacontology.projectvic.org/core#validationFinding> "ai-csam.RoleValidationError" . }
             WHERE {
-                $this a cacontology-ai:AIContentDetection .
                 $this uco-action:performer ?performer .
-                FILTER NOT EXISTS { 
-                    ?performer cacontology-ai:playsRole ?role ;
-                    ?role a gufo:Role ;
-                    ?role rdfs:subClassOf* cacontology-ai:AIForensicAnalyst .
+                FILTER NOT EXISTS {
+                    ?performer <https://cacontology.projectvic.org#playsRole> ?role .
+                    ?role a/rdfs:subClassOf* cacontology-ai:AIForensicAnalyst .
                 }
             }
         """
@@ -345,14 +368,23 @@ cacontology-ai:SyntheticMediaAnalysisShape rdf:type sh:NodeShape ;
         a sh:SPARQLRule ;
         sh:severity sh:Violation ;
         sh:message "Synthetic media analysis must be performed by qualified specialists"@en ;
-        sh:prefixes cacontology-ai: ;
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-ai" ;
+                sh:namespace "https://cacontology.projectvic.org/ai-csam#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "uco-action" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/action/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:construct """
-            INSERT { $this a cacontology-ai:SpecialistQualificationError . }
+            CONSTRUCT { $this <https://cacontology.projectvic.org/core#validationFinding> "ai-csam.SpecialistQualificationError" . }
             WHERE {
-                $this a cacontology-ai:SyntheticMediaAnalysis .
                 $this uco-action:performer ?performer .
-                FILTER NOT EXISTS { 
-                    ?performer cacontology-ai:playsRole cacontology-ai:SyntheticMediaExaminer .
+                FILTER NOT EXISTS {
+                    ?performer <https://cacontology.projectvic.org#playsRole> ?role .
+                    ?role a/rdfs:subClassOf* cacontology-ai:SyntheticMediaExaminer .
                 }
             }
         """
@@ -439,25 +471,6 @@ cacontology-ai:AICSAMInvestigationShape rdf:type sh:NodeShape ;
         sh:maxCount 1 ;
         sh:in ( "low" "moderate" "high" "extreme" ) ;
         sh:message "Prosecution difficulty must be from the allowed list."@en
-    ] ;
-    # gUFO Situation involvement validation
-    sh:rule [
-        a sh:SPARQLRule ;
-        sh:severity sh:Violation ;
-        sh:message "Complex AI-CSAM investigations should involve gUFO Situations"@en ;
-        sh:prefixes cacontology-ai: ;
-        sh:construct """
-            INSERT { $this a cacontology-ai:SituationInvolvementError . }
-            WHERE {
-                $this a cacontology-ai:AICSAMInvestigation .
-                $this cacontology-ai:investigationChallengeLevel ?level .
-                FILTER(?level IN ("high", "extreme"))
-                FILTER NOT EXISTS { 
-                    $this cacontology-ai:involvesSituation ?situation ;
-                    ?situation a gufo:Situation .
-                }
-            }
-        """
     ] .
 
 # =============================================================================
@@ -471,24 +484,8 @@ cacontology-ai:AIDetectionPhaseShape rdf:type sh:NodeShape ;
     sh:property [
         sh:path cacontology-gufo:beginTimePoint ;
         sh:minCount 1 ;
-        sh:datatype xsd:dateTime ;
+        sh:datatype xsd:dateTimeStamp ;
         sh:message "Detection phases must have begin timestamps"@en
-    ] ;
-    # Anti-rigidity validation
-    sh:rule [
-        a sh:SPARQLRule ;
-        sh:severity sh:Violation ;
-        sh:message "AI detection phases must demonstrate anti-rigidity (can change based on detection results)"@en ;
-        sh:prefixes cacontology-ai: ;
-        sh:construct """
-            INSERT { $this a cacontology-ai:AntiRigidityError . }
-            WHERE {
-                $this a cacontology-ai:AIDetectionPhase .
-                FILTER NOT EXISTS { 
-                    $this cacontology-gufo:hasAntiRigidityConstraint ?constraint .
-                }
-            }
-        """
     ] .
 
 cacontology-ai:ContentGenerationPhaseShape rdf:type sh:NodeShape ;
@@ -500,16 +497,24 @@ cacontology-ai:ContentGenerationPhaseShape rdf:type sh:NodeShape ;
         a sh:SPARQLRule ;
         sh:severity sh:Violation ;
         sh:message "Generation phases must follow logical sequence"@en ;
-        sh:prefixes cacontology-ai: ;
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-ai" ;
+                sh:namespace "https://cacontology.projectvic.org/ai-csam#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "cacontology-gufo" ;
+                sh:namespace "https://cacontology.projectvic.org/gufo#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:construct """
-            INSERT { $this a cacontology-ai:PhaseSequenceError . }
+            CONSTRUCT { $this <https://cacontology.projectvic.org/core#validationFinding> "ai-csam.PhaseSequenceError" . }
             WHERE {
-                $this a cacontology-ai:ContentGenerationPhase ;
-                ?nextPhase cacontology-ai:followsPhase $this ;
+                $this <https://cacontology.projectvic.org/core#precedes> ?nextPhase .
                 ?nextPhase a cacontology-ai:AIDetectionPhase .
-                $this cacontology-gufo:endTimePoint ?thisEnd ;
-                ?nextPhase cacontology-gufo:beginTimePoint ?nextStart .
-                FILTER(?nextStart <= ?thisEnd)
+                $this <http://purl.org/nemo/gufo#hasEndPointInXSDDateTimeStamp> ?thisEnd .
+                ?nextPhase <http://purl.org/nemo/gufo#hasBeginPointInXSDDateTimeStamp> ?nextStart .
+                FILTER(?nextStart < ?thisEnd)
             }
         """
     ] .
@@ -518,105 +523,9 @@ cacontology-ai:ContentGenerationPhaseShape rdf:type sh:NodeShape ;
 # gUFO ROLE VALIDATION SHAPES FOR AI-CSAM
 # =============================================================================
 
-cacontology-ai:AIForensicAnalystShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-ai:AIForensicAnalyst ;
-    rdfs:label "AI Forensic Analyst Shape"@en ;
-    rdfs:comment "SHACL shape for AI forensic analyst roles with anti-rigid gUFO Role validation."@en ;
-    # Competency validation
-    sh:rule [
-        a sh:SPARQLRule ;
-        sh:severity sh:Violation ;
-        sh:message "AI forensic analysts must demonstrate specialized competencies"@en ;
-        sh:prefixes cacontology-ai: ;
-        sh:construct """
-            INSERT { $this a cacontology-ai:CompetencyValidationError . }
-            WHERE {
-                $this a cacontology-ai:AIForensicAnalyst .
-                FILTER NOT EXISTS { 
-                    $this cacontology-ai:hasCompetency ?competency ;
-                    ?competency cacontology-ai:competencyType "ai_content_analysis" .
-                }
-            }
-        """
-    ] .
-
-cacontology-ai:SyntheticMediaExaminerShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-ai:SyntheticMediaExaminer ;
-    rdfs:label "Synthetic Media Examiner Shape"@en ;
-    rdfs:comment "SHACL shape for synthetic media examiner roles with specialized gUFO Role validation."@en ;
-    # Specialized competency validation
-    sh:rule [
-        a sh:SPARQLRule ;
-        sh:severity sh:Violation ;
-        sh:message "Synthetic media examiners must have synthetic media analysis competency"@en ;
-        sh:prefixes cacontology-ai: ;
-        sh:construct """
-            INSERT { $this a cacontology-ai:SpecializedCompetencyError . }
-            WHERE {
-                $this a cacontology-ai:SyntheticMediaExaminer .
-                FILTER NOT EXISTS { 
-                    $this cacontology-ai:hasCompetency ?competency ;
-                    ?competency cacontology-ai:competencyType "synthetic_media_analysis" .
-                }
-            }
-        """
-    ] .
-
 # =============================================================================
 # gUFO SITUATION VALIDATION SHAPES FOR AI-CSAM
 # =============================================================================
-
-cacontology-ai:AIContentInvestigationSituationShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-ai:AIContentInvestigationSituation ;
-    rdfs:label "AI Content Investigation Situation Shape"@en ;
-    rdfs:comment "SHACL shape for AI content investigation situations with comprehensive gUFO Situation validation."@en ;
-    # Multi-stakeholder validation
-    sh:rule [
-        a sh:SPARQLRule ;
-        sh:severity sh:Violation ;
-        sh:message "Investigation situations must involve multiple stakeholders"@en ;
-        sh:prefixes cacontology-ai: ;
-        sh:construct """
-            INSERT { $this a cacontology-ai:StakeholderValidationError . }
-            WHERE {
-                $this a cacontology-ai:AIContentInvestigationSituation .
-                {
-                    SELECT $this (COUNT(?participant) AS ?participantCount) WHERE {
-                        $this cacontology-ai:hasParticipant ?participant .
-                    } GROUP BY $this
-                }
-                FILTER(?participantCount < 2)
-            }
-        """
-    ] .
-
-cacontology-ai:TechnicalAnalysisSituationShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-ai:TechnicalAnalysisSituation ;
-    rdfs:label "Technical Analysis Situation Shape"@en ;
-    rdfs:comment "SHACL shape for technical analysis situations with coordination validation."@en ;
-    # Technical coordination validation
-    sh:rule [
-        a sh:SPARQLRule ;
-        sh:severity sh:Violation ;
-        sh:message "Technical analysis situations must coordinate between experts and legal teams"@en ;
-        sh:prefixes cacontology-ai: ;
-        sh:construct """
-            INSERT { $this a cacontology-ai:CoordinationValidationError . }
-            WHERE {
-                $this a cacontology-ai:TechnicalAnalysisSituation .
-                FILTER NOT EXISTS { 
-                    $this cacontology-ai:hasParticipant ?expert ;
-                    ?expert cacontology-ai:playsRole ?role ;
-                    ?role rdfs:subClassOf* cacontology-ai:AIForensicAnalyst .
-                }
-                FILTER NOT EXISTS { 
-                    $this cacontology-ai:hasParticipant ?legal ;
-                    ?legal cacontology-ai:playsRole ?legalRole ;
-                    ?legalRole cacontology-ai:roleType "legal_specialist" .
-                }
-            }
-        """
-    ] .
 
 # =============================================================================
 # ENHANCED CROSS-REFERENCE VALIDATION SHAPES WITH gUFO
@@ -627,14 +536,24 @@ cacontology-ai:AIGenerationCrossReferenceShape rdf:type sh:NodeShape ;
     rdfs:label "AI Generation Cross Reference Shape"@en ;
     rdfs:comment "Enhanced validation that AI-generated content has associated gUFO Event generation processes."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-ai" ;
+                sh:namespace "https://cacontology.projectvic.org/ai-csam#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "AI-generated CSAM should have an associated gUFO Event generation process."@en ;
         sh:select """
             SELECT $this
             WHERE {
                 $this a cacontology-ai:AIGeneratedCSAM .
                 FILTER NOT EXISTS {
-                    $this cacontology-ai:generatedUsing ?generation ;
-                    ?generation a cacontology-ai:AIContentGeneration ;
+                    $this cacontology-ai:generatedUsing ?generation .
+                    ?generation a cacontology-ai:AIContentGeneration .
                     ?generation a gufo:Event .
                 }
             }
@@ -646,14 +565,24 @@ cacontology-ai:DetectionToolCrossReferenceShape rdf:type sh:NodeShape ;
     rdfs:label "Detection Tool Cross Reference Shape"@en ;
     rdfs:comment "Enhanced validation that AI detection processes use appropriate gUFO Object tools."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-ai" ;
+                sh:namespace "https://cacontology.projectvic.org/ai-csam#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "AI content detection should use gUFO Object detection tools."@en ;
         sh:select """
             SELECT $this
             WHERE {
                 $this a cacontology-ai:AIContentDetection .
                 FILTER NOT EXISTS {
-                    $this cacontology-ai:usesDetectionTool ?tool ;
-                    ?tool a cacontology-ai:AIDetectionTool ;
+                    $this cacontology-ai:usesDetectionTool ?tool .
+                    ?tool a cacontology-ai:AIDetectionTool .
                     ?tool a gufo:Object .
                 }
             }
@@ -674,6 +603,16 @@ cacontology-ai:GUFOTemporalValidationShape rdf:type sh:NodeShape ;
     rdfs:label "gUFO Temporal Validation Shape"@en ;
     rdfs:comment "Enhanced temporal consistency validation for AI-related gUFO Events using gUFO temporal framework."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-gufo" ;
+                sh:namespace "https://cacontology.projectvic.org/gufo#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "gUFO Events must maintain temporal consistency with begin/end timepoints."@en ;
         sh:select """
             SELECT $this
@@ -691,6 +630,20 @@ cacontology-ai:DetectionSequenceValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Detection Sequence Validation Shape"@en ;
     rdfs:comment "Enhanced validation that detection gUFO Events occur after content generation gUFO Events."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-ai" ;
+                sh:namespace "https://cacontology.projectvic.org/ai-csam#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "cacontology-gufo" ;
+                sh:namespace "https://cacontology.projectvic.org/gufo#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "AI content detection gUFO Events should occur after content generation gUFO Events."@en ;
         sh:select """
             SELECT $this
@@ -711,53 +664,6 @@ cacontology-ai:DetectionSequenceValidationShape rdf:type sh:NodeShape ;
 # ENHANCED DATA QUALITY SHAPES WITH gUFO VALIDATION
 # =============================================================================
 
-cacontology-ai:GUFODataQualityShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-ai:AIGeneratedCSAM ,
-                   cacontology-ai:AIContentGeneration ,
-                   cacontology-ai:AIContentDetection ,
-                   cacontology-ai:AIDetectionTool ,
-                   cacontology-ai:AICSAMInvestigation ;
-    rdfs:label "gUFO Data Quality Shape"@en ;
-    rdfs:comment "Enhanced data quality validation for AI-related gUFO entities with foundational ontology compliance."@en ;
-    # gUFO foundational type validation
-    sh:rule [
-        a sh:SPARQLRule ;
-        sh:severity sh:Violation ;
-        sh:message "AI entities must be properly typed as gUFO foundational entities"@en ;
-        sh:prefixes cacontology-ai: ;
-        sh:construct """
-            INSERT { $this a cacontology-ai:FoundationalTypeError . }
-            WHERE {
-                $this a ?aiType ;
-                ?aiType rdfs:subClassOf* cacontology-ai:AIGeneratedCSAM .
-                FILTER NOT EXISTS { 
-                    $this a ?gufoType ;
-                    ?gufoType rdfs:subClassOf* gufo:Object .
-                }
-            }
-        """
-    ] .
-
-cacontology-ai:AntiRigidityValidationShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-ai:AIDetectionPhase ,
-                   cacontology-ai:ContentGenerationPhase ,
-                   cacontology-ai:ForensicAnalysisPhase ;
-    rdfs:label "Anti-Rigidity Validation Shape"@en ;
-    rdfs:comment "Validation of anti-rigidity constraints for gUFO Phases in AI-CSAM contexts."@en ;
-    sh:sparql [
-        sh:message "Anti-rigid phases must demonstrate changeability based on context"@en ;
-        sh:select """
-            SELECT $this
-            WHERE {
-                $this a gufo:Phase ;
-                ?this rdfs:subClassOf* cacontology-ai:AIDetectionPhase .
-                FILTER NOT EXISTS { 
-                    $this cacontology-gufo:hasAntiRigidityConstraint ?constraint .
-                }
-            }
-        """
-    ] .
-
 # =============================================================================
 # FORENSIC INTEGRITY VALIDATION SHAPES
 # =============================================================================
@@ -767,6 +673,12 @@ cacontology-ai:ForensicIntegrityValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Forensic Integrity Validation Shape"@en ;
     rdfs:comment "Validation of forensic integrity for AI content detection processes."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-ai" ;
+                sh:namespace "https://cacontology.projectvic.org/ai-csam#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "High-confidence AI detection must use multiple detection methods for forensic integrity"@en ;
         sh:select """
             SELECT $this

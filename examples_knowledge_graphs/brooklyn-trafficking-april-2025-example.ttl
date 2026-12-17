@@ -1,3 +1,6 @@
+# Partial example. Unmapped source fields below are comments, not RDF assertions.
+# See docs/example-migration.md for the review record and original graph.
+@prefix cac-core: <https://cacontology.projectvic.org/core#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -21,12 +24,14 @@
 # =============================================================================
 
 # Main Investigation
-:brooklyn_april_2025_investigation rdf:type cacontology-trafficking:TraffickingInvestigation ;
+:brooklyn_april_2025_investigation rdf:type cacontology:CACInvestigation ;
+    uco-core:informalType "Trafficking Investigation" ;
     rdfs:label "Brooklyn April 2025 Sex Trafficking Investigation"@en ;
     rdfs:comment "Investigation into sex trafficking ring involving 5 defendants and 2 victims across Brooklyn, North Carolina, and Albany/Troy region."@en ;
     uco-core:startTime "2024-10-05T00:00:00Z"^^xsd:dateTime ;
-    case-investigation:investigationStatus "prosecution_phase" ;
-    cacontology-trafficking:investigatesNetwork :april_2025_trafficking_ring .
+    case-investigation:investigationStatus "prosecution_phase" .
+    # Unmapped source fields
+    # Investigates network = :april_2025_trafficking_ring
 
 # =============================================================================
 # TRAFFICKING ENTERPRISE STRUCTURE
@@ -34,111 +39,118 @@
 
 :april_2025_trafficking_ring rdf:type cacontology-trafficking:TraffickingRing ;
     rdfs:label "Brooklyn April 2025 Trafficking Ring"@en ;
-    rdfs:comment "Coordinated group of 5 traffickers (3 men, 2 women) operating across Brooklyn, North Carolina, and Albany/Troy with 2 victims."@en ;
-    cacontology-trafficking:memberCount 5 ;
-    cacontology-trafficking:operationalDuration "P4M"^^xsd:duration ; # 4 months (October 2024 - February 2025)
-    cacontology-trafficking:hasHierarchy :april_2025_hierarchy ;
-    cacontology-trafficking:conductsOperation :multi_state_april_operation .
+    rdfs:comment "Coordinated group of 5 traffickers (3 men, 2 women) operating across Brooklyn, North Carolina, and Albany/Troy with 2 victims."@en .
+    # Unmapped source fields
+    # Member count = 5
+    # Operational duration = "P4M"^^xsd:duration
+    # Has hierarchy = :april_2025_hierarchy
+    # Conducts operation = :multi_state_april_operation
 
 :april_2025_hierarchy rdf:type cacontology-trafficking:TraffickingHierarchy ;
-    rdfs:label "April 2025 Ring Hierarchy"@en ;
-    cacontology-trafficking:hierarchyLevels 2 .
+    rdfs:label "April 2025 Ring Hierarchy"@en .
+    # Unmapped source fields
+    # Hierarchy levels = 2
 
 # =============================================================================
 # DEFENDANTS AND ROLES
 # =============================================================================
 
 :layquan_highsmith rdf:type uco-identity:Person ;
-    uco-identity:fullName "Layquan Highsmith"@en ;
-    uco-identity:birthDate "1995-01-01"^^xsd:date ; # Age 30 in 2025
-    uco-location:hasLocation :brooklyn_location ;
-    cacontology-trafficking:operatesEnterprise :april_2025_trafficking_ring ;
-    cacontology-trafficking:participatesInConspiracy :april_2025_conspiracy ;
+    uco-core:name "Layquan Highsmith" ;
+    rdfs:comment "Age 30 in 2025 in the original example. Exact birth date unconfirmed." ;
+    cacontology:located_at :brooklyn_location ;
     cacontology:leadsConspiracy :april_2025_conspiracy .
+    # Unmapped source fields
+    # Operates enterprise = :april_2025_trafficking_ring
+    # Participates in conspiracy = :april_2025_conspiracy
 
 :ronasia_robinson rdf:type uco-identity:Person ;
-    uco-identity:fullName "Ronasia Robinson"@en ;
-    uco-identity:birthDate "1994-01-01"^^xsd:date ; # Age 31 in 2025
-    uco-location:hasLocation :troy_ny_location ;
-    cacontology-trafficking:participatesInEnterprise :april_2025_trafficking_ring ;
-    cacontology-trafficking:participatesInConspiracy :april_2025_conspiracy .
+    uco-core:name "Ronasia Robinson" ;
+    rdfs:comment "Age 31 in 2025 in the original example. Exact birth date unconfirmed." ;
+    cacontology:located_at :troy_ny_location .
+    # Unmapped source fields
+    # Participates in enterprise = :april_2025_trafficking_ring
+    # Participates in conspiracy = :april_2025_conspiracy
 
 :tyshawn_crawford rdf:type uco-identity:Person ;
-    uco-identity:fullName "Tyshawn Crawford"@en ;
-    uco-identity:birthDate "1996-01-01"^^xsd:date ; # Age 29 in 2025
-    uco-location:hasLocation :brooklyn_location ;
-    cacontology-trafficking:participatesInEnterprise :april_2025_trafficking_ring ;
-    cacontology-trafficking:participatesInConspiracy :april_2025_conspiracy .
+    uco-core:name "Tyshawn Crawford" ;
+    rdfs:comment "Age 29 in 2025 in the original example. Exact birth date unconfirmed." ;
+    cacontology:located_at :brooklyn_location .
+    # Unmapped source fields
+    # Participates in enterprise = :april_2025_trafficking_ring
+    # Participates in conspiracy = :april_2025_conspiracy
 
 :richard_baker rdf:type uco-identity:Person ;
-    uco-identity:fullName "Richard Baker"@en ;
-    uco-identity:birthDate "1980-01-01"^^xsd:date ; # Age 45 in 2025
-    uco-location:hasLocation :brooklyn_location ;
-    cacontology-trafficking:participatesInEnterprise :april_2025_trafficking_ring .
+    uco-core:name "Richard Baker" ;
+    rdfs:comment "Age 45 in 2025 in the original example. Exact birth date unconfirmed." ;
+    cacontology:located_at :brooklyn_location .
+    # Unmapped source fields
+    # Participates in enterprise = :april_2025_trafficking_ring
 
 :eyecess_chapman rdf:type uco-identity:Person ;
-    uco-identity:fullName "Eyecess Chapman"@en ;
-    uco-identity:birthDate "2001-01-01"^^xsd:date ; # Age 24 in 2025
-    uco-location:hasLocation :brooklyn_location ;
-    cacontology-trafficking:participatesInEnterprise :april_2025_trafficking_ring .
+    uco-core:name "Eyecess Chapman" ;
+    rdfs:comment "Age 24 in 2025 in the original example. Exact birth date unconfirmed." ;
+    cacontology:located_at :brooklyn_location .
+    # Unmapped source fields
+    # Participates in enterprise = :april_2025_trafficking_ring
 
 # =============================================================================
 # LOCATIONS
 # =============================================================================
 
 :brooklyn_location rdf:type uco-location:Location ;
-    uco-location:addressLine1 "Brooklyn"@en ;
-    uco-location:administrativeArea "New York"@en ;
-    uco-location:country "United States"@en .
+    uco-location:street "Brooklyn" ;
+    uco-location:region "New York" ;
+    uco-location:country "United States" .
 
 :crown_heights_apartment rdf:type uco-location:Location ;
-    uco-location:addressLine1 "Crown Heights Apartment"@en ;
-    uco-location:locality "Brooklyn"@en ;
-    uco-location:administrativeArea "New York"@en ;
-    uco-location:country "United States"@en .
+    uco-location:street "Crown Heights Apartment" ;
+    uco-location:locality "Brooklyn" ;
+    uco-location:region "New York" ;
+    uco-location:country "United States" .
 
 :times_square_location rdf:type uco-location:Location ;
-    uco-location:addressLine1 "Times Square"@en ;
-    uco-location:locality "Manhattan"@en ;
-    uco-location:administrativeArea "New York"@en ;
-    uco-location:country "United States"@en .
+    uco-location:street "Times Square" ;
+    uco-location:locality "Manhattan" ;
+    uco-location:region "New York" ;
+    uco-location:country "United States" .
 
 :troy_ny_location rdf:type uco-location:Location ;
-    uco-location:addressLine1 "Troy"@en ;
-    uco-location:administrativeArea "New York"@en ;
-    uco-location:country "United States"@en .
+    uco-location:street "Troy" ;
+    uco-location:region "New York" ;
+    uco-location:country "United States" .
 
 :albany_region_location rdf:type uco-location:Location ;
-    uco-location:addressLine1 "Albany/Troy Region"@en ;
-    uco-location:administrativeArea "New York"@en ;
-    uco-location:country "United States"@en .
+    uco-location:street "Albany/Troy Region" ;
+    uco-location:region "New York" ;
+    uco-location:country "United States" .
 
 :wilmington_nc_location rdf:type uco-location:Location ;
-    uco-location:addressLine1 "Wilmington"@en ;
-    uco-location:administrativeArea "North Carolina"@en ;
-    uco-location:country "United States"@en .
+    uco-location:street "Wilmington" ;
+    uco-location:region "North Carolina" ;
+    uco-location:country "United States" .
 
 :red_roof_inn_wilmington rdf:type uco-location:Location ;
-    uco-location:addressLine1 "Red Roof Inn"@en ;
-    uco-location:locality "Wilmington"@en ;
-    uco-location:administrativeArea "North Carolina"@en ;
-    uco-location:country "United States"@en .
+    uco-location:street "Red Roof Inn" ;
+    uco-location:locality "Wilmington" ;
+    uco-location:region "North Carolina" ;
+    uco-location:country "United States" .
 
 :port_authority_terminal rdf:type uco-location:Location ;
-    uco-location:addressLine1 "Port Authority Bus Terminal"@en ;
-    uco-location:locality "Manhattan"@en ;
-    uco-location:administrativeArea "New York"@en ;
-    uco-location:country "United States"@en .
+    uco-location:street "Port Authority Bus Terminal" ;
+    uco-location:locality "Manhattan" ;
+    uco-location:region "New York" ;
+    uco-location:country "United States" .
 
 :upstate_ny_hometown rdf:type uco-location:Location ;
-    uco-location:addressLine1 "Upstate New York Hometown"@en ;
-    uco-location:administrativeArea "New York"@en ;
-    uco-location:country "United States"@en .
+    uco-location:street "Upstate New York Hometown" ;
+    uco-location:region "New York" ;
+    uco-location:country "United States" .
 
 :florida_location rdf:type uco-location:Location ;
-    uco-location:addressLine1 "Florida"@en ;
-    uco-location:administrativeArea "Florida"@en ;
-    uco-location:country "United States"@en .
+    uco-location:street "Florida" ;
+    uco-location:region "Florida" ;
+    uco-location:country "United States" .
 
 # =============================================================================
 # VICTIMS
@@ -146,44 +158,53 @@
 
 :victim_19_year_old rdf:type uco-identity:Person ;
     rdfs:label "19-Year-Old Victim"@en ;
-    uco-identity:birthDate "2005-01-01"^^xsd:date ; # 19 in 2024
-    uco-location:hasLocation :upstate_ny_hometown .
+    rdfs:comment "Age 19 in 2024 in the original example. Exact birth date unconfirmed." ;
+    cacontology:located_at :upstate_ny_hometown .
 
 :victim_15_year_old rdf:type uco-identity:Person ;
     rdfs:label "15-Year-Old Missing Victim"@en ;
-    uco-identity:birthDate "2009-01-01"^^xsd:date ; # 15 in 2024
-    uco-location:hasLocation :brooklyn_location ;
-    cacontology-trafficking:previouslyReportedMissing :missing_person_status .
+    rdfs:comment "Age 15 in 2024 in the original example. Exact birth date unconfirmed." ;
+    cacontology:located_at :brooklyn_location .
+    # Unmapped source fields
+    # Previously reported missing = :missing_person_status
 
-:missing_person_status rdf:type cacontology-trafficking:MissingPersonTraffickingVictim ;
-    rdfs:label "Missing Person Status for 15-Year-Old"@en ;
-    cacontology-trafficking:missingPersonReportDate "2024-10-01T00:00:00Z"^^xsd:dateTime .
+:missing_person_status rdf:type cacontology-trafficking:TraffickingVictimRole ;
+    uco-core:informalType "Missing Person Trafficking Victim" ;
+    rdfs:label "Missing Person Status for 15-Year-Old"@en .
+    # Unmapped source fields
+    # Missing person report date = "2024-10-01T00:00:00Z"^^xsd:dateTime
 
 # =============================================================================
 # VICTIM RECRUITMENT AND INITIAL CONTACT
 # =============================================================================
 
-:times_square_recruitment rdf:type cacontology-trafficking:PublicVenueRecruitment ;
+:times_square_recruitment rdf:type cacontology-trafficking:VictimRecruitment ;
+    uco-core:informalType "Public Venue Recruitment" ;
     rdfs:label "Times Square Concert Recruitment"@en ;
     rdfs:comment "Recruitment of 19-year-old victim at Times Square concert on October 5, 2024."@en ;
-    uco-core:startTime "2024-10-05T20:00:00Z"^^xsd:dateTime ;
-    cacontology-trafficking:recruitmentVenue "concert" ;
-    cacontology-trafficking:recruitedAt :times_square_location ;
-    cacontology-trafficking:followedByTransport :immediate_transport_to_brooklyn .
+    uco-core:startTime "2024-10-05T20:00:00Z"^^xsd:dateTime .
+    # Unmapped source fields
+    # Recruitment venue = "concert"
+    # Recruited at = :times_square_location
+    # Followed by transport = :immediate_transport_to_brooklyn
 
-:weapon_display_recruitment rdf:type cacontology-trafficking:WeaponDisplayRecruitment ;
+:weapon_display_recruitment rdf:type cacontology-trafficking:VictimRecruitment ;
+    uco-core:informalType "Weapon Display Recruitment" ;
     rdfs:label "Firearm Display During Recruitment"@en ;
     rdfs:comment "Layquan Highsmith displayed firearm and told victim to get into car with group."@en ;
-    cacontology-trafficking:weaponDisplayed "firearm" ;
     uco-core:startTime "2024-10-05T20:30:00Z"^^xsd:dateTime .
+    # Unmapped source fields
+    # Weapon displayed = "firearm"
 
-:immediate_transport_to_brooklyn rdf:type cacontology-trafficking:ImmediateTransportationRecruitment ;
+:immediate_transport_to_brooklyn rdf:type cacontology-trafficking:VictimRecruitment ;
+    uco-core:informalType "Immediate Transportation Recruitment" ;
     rdfs:label "Immediate Transport to Brooklyn"@en ;
     rdfs:comment "Victim driven to Crown Heights apartment immediately after recruitment."@en ;
-    cacontology-trafficking:recruitmentToTransportTime 30.0 ; # 30 minutes
-    cacontology-trafficking:originatesFrom :times_square_location ;
-    cacontology-trafficking:destinationTo :crown_heights_apartment ;
     uco-core:startTime "2024-10-05T20:30:00Z"^^xsd:dateTime .
+    # Unmapped source fields
+    # Recruitment to transport time = 30.0
+    # Originates from = :times_square_location
+    # Destination to = :crown_heights_apartment
 
 # =============================================================================
 # TRAFFICKING OPERATIONS
@@ -191,15 +212,16 @@
 
 :multi_state_april_operation rdf:type cacontology-trafficking:MultiStateTraffickingConspiracy ;
     rdfs:label "April 2025 Multi-State Trafficking Operation"@en ;
-    rdfs:comment "Coordinated trafficking operation spanning Brooklyn, North Carolina, and Albany/Troy region with 2 victims."@en ;
-    cacontology-trafficking:victimCount 2 ;
-    cacontology-trafficking:minorVictimCount 1 ;
-    cacontology-trafficking:adultVictimCount 1 ;
-    cacontology-trafficking:victimAgeRange "15-19" ;
-    cacontology-trafficking:jurisdictionsSpanned 3 ;
-    cacontology-trafficking:primaryOperationLocation "Brooklyn, NY" ;
-    cacontology-trafficking:involvesVictim :victim_19_year_old ,
-                                   :victim_15_year_old .
+    rdfs:comment "Coordinated trafficking operation spanning Brooklyn, North Carolina, and Albany/Troy region with 2 victims."@en .
+    # Unmapped source fields
+    # Victim count = 2
+    # Minor victim count = 1
+    # Adult victim count = 1
+    # Victim age range = "15-19"
+    # Jurisdictions spanned = 3
+    # Primary operation location = "Brooklyn, NY"
+    # Involves victim = :victim_19_year_old ,
+    #                                    :victim_15_year_old
 
 # Initial Brooklyn Exploitation
 :brooklyn_initial_exploitation rdf:type cacontology-trafficking:CommercialSexualExploitation ;
@@ -207,34 +229,40 @@
     rdfs:comment "Initial forced sexual exploitation of 19-year-old victim in Crown Heights apartment."@en ;
     uco-core:startTime "2024-10-05T22:00:00Z"^^xsd:dateTime ;
     uco-core:endTime "2024-10-10T00:00:00Z"^^xsd:dateTime ;
-    cacontology-trafficking:exploitsVictim :victim_19_year_old ;
-    cacontology-trafficking:generatesEarnings :brooklyn_earnings ;
-    uco-location:hasLocation :crown_heights_apartment .
+    cacontology:located_at :crown_heights_apartment .
+    # Unmapped source fields
+    # Exploits victim = :victim_19_year_old
+    # Generates earnings = :brooklyn_earnings
 
 # North Carolina Hotel Operations
-:nc_hotel_operations rdf:type cacontology-trafficking:HotelBasedOperation ;
+:nc_hotel_operations rdf:type cacontology-trafficking:TraffickingOperation ;
+    uco-core:informalType "Hotel Based Operation" ;
     rdfs:label "North Carolina Hotel Operations"@en ;
     rdfs:comment "Multi-hotel trafficking operations across several North Carolina cities."@en ;
-    cacontology-trafficking:hotelChain "various" ;
-    cacontology-trafficking:hotelCount 3 ;
-    cacontology-trafficking:cityCount 3 ;
     uco-core:startTime "2024-10-10T00:00:00Z"^^xsd:dateTime ;
-    uco-core:endTime "2024-10-31T00:00:00Z"^^xsd:dateTime ;
-    cacontology-trafficking:operatesInHotel :red_roof_inn_wilmington .
+    uco-core:endTime "2024-10-31T00:00:00Z"^^xsd:dateTime .
+    # Unmapped source fields
+    # Hotel chain = "various"
+    # Hotel count = 3
+    # City count = 3
+    # Operates in hotel = :red_roof_inn_wilmington
 
-:multi_hotel_network rdf:type cacontology-trafficking:MultiHotelNetwork ;
+:multi_hotel_network uco-core:informalType "Multi Hotel Network" ;
     rdfs:label "North Carolina Multi-Hotel Network"@en ;
-    rdfs:comment "Network of hotels used systematically for trafficking operations across three North Carolina cities."@en ;
-    cacontology-trafficking:hotelCount 3 ;
-    cacontology-trafficking:cityCount 3 .
+    rdfs:comment "Network of hotels used systematically for trafficking operations across three North Carolina cities."@en .
+    # Unmapped source fields
+    # Hotel count = 3
+    # City count = 3
 
-:red_roof_inn_exploitation rdf:type cacontology-trafficking:HotelRoomExploitation ;
+:red_roof_inn_exploitation rdf:type cacontology-trafficking:CommercialSexualExploitation ;
+    uco-core:informalType "Hotel Room Exploitation" ;
     rdfs:label "Red Roof Inn Exploitation"@en ;
     rdfs:comment "Commercial sexual exploitation conducted at Red Roof Inn, Wilmington, NC."@en ;
     uco-core:startTime "2024-11-01T00:00:00Z"^^xsd:dateTime ;
     uco-core:endTime "2024-11-06T00:00:00Z"^^xsd:dateTime ;
-    cacontology-trafficking:exploitsVictim :victim_19_year_old ;
-    uco-location:hasLocation :red_roof_inn_wilmington .
+    cacontology:located_at :red_roof_inn_wilmington .
+    # Unmapped source fields
+    # Exploits victim = :victim_19_year_old
 
 # Albany/Troy Operations
 :albany_troy_operations rdf:type cacontology-trafficking:CommercialSexualExploitation ;
@@ -242,9 +270,10 @@
     rdfs:comment "Trafficking operations in Albany/Troy region with both victims."@en ;
     uco-core:startTime "2024-10-15T00:00:00Z"^^xsd:dateTime ;
     uco-core:endTime "2024-11-30T00:00:00Z"^^xsd:dateTime ;
-    cacontology-trafficking:exploitsVictim :victim_19_year_old ,
-                                   :victim_15_year_old ;
-    uco-location:hasLocation :albany_region_location .
+    cacontology:located_at :albany_region_location .
+    # Unmapped source fields
+    # Exploits victim = :victim_19_year_old ,
+    #                                    :victim_15_year_old
 
 # =============================================================================
 # EARNINGS AND FINANCIAL EXPLOITATION
@@ -252,38 +281,43 @@
 
 :brooklyn_earnings rdf:type cacontology-trafficking:EarningsCollection ;
     rdfs:label "Brooklyn Earnings Collection"@en ;
-    rdfs:comment "Collection of all money earned by 19-year-old victim during Brooklyn exploitation."@en ;
-    cacontology-trafficking:earningsRetentionRate 1.0 ; # 100% retained by traffickers
+    rdfs:comment "Collection of all money earned by 19-year-old victim during Brooklyn exploitation."@en ; # 100% retained by traffickers
     uco-core:startTime "2024-10-05T00:00:00Z"^^xsd:dateTime ;
     uco-core:endTime "2024-10-10T00:00:00Z"^^xsd:dateTime .
+    # Unmapped source fields
+    # Earnings retention rate = 1.0
 
 # Baker and Chapman collected earnings, with cut going to Highsmith
-:richard_baker cacontology-trafficking:collectsEarnings :brooklyn_earnings .
-:eyecess_chapman cacontology-trafficking:collectsEarnings :brooklyn_earnings .
-:layquan_highsmith cacontology-trafficking:collectsEarnings :brooklyn_earnings .
+# Unmapped source fields for :richard_baker
+# Collects earnings = :brooklyn_earnings
+# Unmapped source fields for :eyecess_chapman
+# Collects earnings = :brooklyn_earnings
+# Unmapped source fields for :layquan_highsmith
+# Collects earnings = :brooklyn_earnings
 
 # =============================================================================
 # EMERGENCY RESPONSE AND VICTIM RESCUE
 # =============================================================================
 
-:red_roof_inn_911_call rdf:type cacontology-trafficking:HotelEmergencyCall ;
+:red_roof_inn_911_call uco-core:informalType "Hotel Emergency Call" ;
     rdfs:label "Red Roof Inn 911 Call"@en ;
     rdfs:comment "19-year-old victim used hotel phone to call 911 reporting being suicidal on November 6, 2024."@en ;
     cacontology-impact:emergencyCallLocation "Red Roof Inn, Wilmington, North Carolina" ;
     cacontology-impact:reportedSituation "suicidal ideation" ;
-    cacontology-impact:hotelPhoneUsed true ;
     uco-core:startTime "2024-11-06T14:00:00Z"^^xsd:dateTime .
+    # Unmapped source fields
+    # Hotel phone used = true
 
 :wilmington_police_response rdf:type cacontology-impact:EmergencyResponse ;
     rdfs:label "Wilmington Police Emergency Response"@en ;
     rdfs:comment "Wilmington Police Department response to 911 call from trafficking victim."@en ;
     cacontology-impact:responseTime 10.0 ; # 10 minutes response time
-    uco-core:startTime "2024-11-06T14:10:00Z"^^xsd:dateTime .
+    uco-action:startTime "2024-11-06T14:10:00Z"^^xsd:dateTime .
 
 :suicidal_ideation_response rdf:type cacontology-impact:SuicidalIdeationResponse ;
     rdfs:label "Suicidal Ideation Emergency Response"@en ;
     rdfs:comment "Emergency response to trafficking victim reporting suicidal thoughts."@en ;
-    uco-core:startTime "2024-11-06T14:10:00Z"^^xsd:dateTime .
+    uco-action:startTime "2024-11-06T14:10:00Z"^^xsd:dateTime .
 
 :hospital_intervention rdf:type cacontology-impact:HospitalIntervention ;
     rdfs:label "Wilmington Hospital Intervention"@en ;
@@ -291,7 +325,7 @@
     cacontology-impact:hospitalName "Wilmington Hospital" ;
     cacontology-impact:admissionReason "suicidal_ideation" ;
     cacontology-impact:hospitalStayDuration 4.0 ; # 4 days
-    uco-core:startTime "2024-11-06T15:00:00Z"^^xsd:dateTime .
+    uco-action:startTime "2024-11-06T15:00:00Z"^^xsd:dateTime .
 
 :medical_trauma_assessment rdf:type cacontology-impact:MedicalTraumaAssessment ;
     rdfs:label "Medical Trauma Assessment"@en ;
@@ -317,68 +351,76 @@
 # PORT AUTHORITY INTERVENTION
 # =============================================================================
 
-:port_authority_intervention rdf:type cacontology-trafficking:PortAuthorityIntervention ;
+:port_authority_intervention uco-core:informalType "Port Authority Intervention" ;
     rdfs:label "Port Authority Bus Terminal Intervention"@en ;
     rdfs:comment "Port Authority police approached victim at bus terminal while looking for gate."@en ;
-    cacontology-trafficking:transportationHubType "bus_terminal" ;
-    cacontology-trafficking:ticketDestination "upstate New York hometown" ;
-    uco-core:startTime "2024-11-10T16:00:00Z"^^xsd:dateTime ;
-    cacontology-trafficking:interceptedAt :port_authority_terminal .
+    uco-core:startTime "2024-11-10T16:00:00Z"^^xsd:dateTime .
+    # Unmapped source fields
+    # Transportation hub type = "bus_terminal"
+    # Ticket destination = "upstate New York hometown"
+    # Intercepted at = :port_authority_terminal
 
-:victim_disclosure_port_authority rdf:type cacontology-trafficking:VictimDisclosureAtTransportHub ;
+:victim_disclosure_port_authority uco-core:informalType "Victim Disclosure At Transport Hub" ;
     rdfs:label "Victim Disclosure at Port Authority"@en ;
     rdfs:comment "Victim disclosed being trafficked in Brooklyn, Albany/Troy and North Carolina to Port Authority police."@en ;
     cacontology-impact:reportedSituation "trafficked in Brooklyn, Albany/Troy and North Carolina" ;
-    cacontology-impact:disclosureVoluntary true ;
-    uco-core:startTime "2024-11-10T16:15:00Z"^^xsd:dateTime ;
-    cacontology-trafficking:disclosedTo :port_authority_youth_services .
+    uco-core:startTime "2024-11-10T16:15:00Z"^^xsd:dateTime .
+    # Unmapped source fields
+    # Disclosure voluntary = true
+    # Disclosed to = :port_authority_youth_services
 
 # =============================================================================
 # MISSING PERSON RECOVERY
 # =============================================================================
 
-:missing_person_recovery rdf:type cacontology-trafficking:AdvertisementBasedRecovery ;
+:missing_person_recovery rdf:type cacontology-trafficking:TraffickingVictimRescue ;
+    uco-core:informalType "Advertisement Based Recovery" ;
     rdfs:label "15-Year-Old Missing Person Recovery"@en ;
     rdfs:comment "Recovery of missing 15-year-old through discovery of prostitution advertisements in Troy, NY."@en ;
-    cacontology-trafficking:missingDuration 128 ; # 128 days missing
-    cacontology-trafficking:recoveryMethod "advertisement_discovery" ;
     uco-core:startTime "2025-02-06T00:00:00Z"^^xsd:dateTime .
+    # Unmapped source fields
+    # Missing duration = 128
+    # Recovery method = "advertisement_discovery"
 
-:troy_prostitution_ads rdf:type cacontology-trafficking:VictimAdvertisement ;
+:troy_prostitution_ads rdf:type cac-core:Artifact ;
+    uco-core:informalType "Victim Advertisement" ;
     rdfs:label "Troy Prostitution Advertisements"@en ;
     rdfs:comment "Prostitution advertisements discovered with images of missing 15-year-old victim and Robinson."@en ;
-    uco-core:createdTime "2025-02-06T00:00:00Z"^^xsd:dateTime ;
-    uco-location:hasLocation :troy_ny_location .
+    uco-core:objectCreatedTime "2025-02-06T00:00:00Z"^^xsd:dateTime ;
+    cacontology:located_at :troy_ny_location .
 
 :nys_police_search_warrant rdf:type uco-action:Action ;
     rdfs:label "New York State Police Search Warrant"@en ;
     rdfs:comment "NYS Police obtained search warrant and recovered missing minor, placing Robinson under arrest."@en ;
-    uco-core:startTime "2025-02-06T08:00:00Z"^^xsd:dateTime .
+    uco-action:startTime "2025-02-06T08:00:00Z"^^xsd:dateTime .
 
 # =============================================================================
 # FUGITIVE OPERATIONS
 # =============================================================================
 
-:crawford_interstate_flight rdf:type cacontology-trafficking:InterstateFlightFromProsecution ;
+:crawford_interstate_flight rdf:type cacontology-multi:InterstateFlightFromProsecution ;
     rdfs:label "Crawford Flight to Florida"@en ;
     rdfs:comment "Tyshawn Crawford fled to Florida to avoid prosecution on arrest warrant."@en ;
-    cacontology-trafficking:flightDestination "Florida" ;
-    uco-core:startTime "2025-01-27T00:00:00Z"^^xsd:dateTime ;
-    cacontology-trafficking:fledTo :florida_location .
+    uco-core:startTime "2025-01-27T00:00:00Z"^^xsd:dateTime .
+    # Unmapped source fields
+    # Flight destination = "Florida"
+    # Fled to = :florida_location
 
-:us_marshal_apprehension rdf:type cacontology-trafficking:USMarshalApprehension ;
+:us_marshal_apprehension uco-core:informalType "US Marshal Apprehension" ;
     rdfs:label "US Marshal Apprehension in Florida"@en ;
     rdfs:comment "US Marshal Service Fugitive Task Force apprehended Crawford in Florida on February 21, 2025."@en ;
-    cacontology-trafficking:apprehensionAgency "US Marshal Service Fugitive Task Force" ;
-    uco-core:startTime "2025-02-21T00:00:00Z"^^xsd:dateTime ;
-    cacontology-trafficking:apprehendedBy :us_marshal_service .
+    uco-core:startTime "2025-02-21T00:00:00Z"^^xsd:dateTime .
+    # Unmapped source fields
+    # Apprehension agency = "US Marshal Service Fugitive Task Force"
+    # Apprehended by = :us_marshal_service
 
-:crawford_extradition rdf:type cacontology-trafficking:ExtraditionProcess ;
+:crawford_extradition uco-core:informalType "Extradition Process" ;
     rdfs:label "Crawford Extradition to New York"@en ;
-    rdfs:comment "Extradition of Crawford from Florida to New York City for prosecution."@en ;
-    cacontology-trafficking:extraditionDuration 7 ; # 7 days
-    uco-core:startTime "2025-02-21T00:00:00Z"^^xsd:dateTime ;
-    cacontology-trafficking:extraditedfrom :florida_location .
+    rdfs:comment "Extradition of Crawford from Florida to New York City for prosecution."@en ; # 7 days
+    uco-core:startTime "2025-02-21T00:00:00Z"^^xsd:dateTime .
+    # Unmapped source fields
+    # Extradition duration = 7
+    # Extraditedfrom = :florida_location
 
 # =============================================================================
 # CRIMINAL CONSPIRACY
@@ -387,9 +429,9 @@
 :april_2025_conspiracy rdf:type cacontology:ConspiracyToCommitCSA ;
     rdfs:label "April 2025 Sex Trafficking Conspiracy"@en ;
     rdfs:comment "Criminal conspiracy involving 5 defendants coordinating sex trafficking activities across multiple states."@en ;
-    cacontology:conspiracyMemberCount 5 ;
+    cacontology:conspiracyMemberCount "5"^^xsd:nonNegativeInteger ;
     cacontology:conspiracyDuration "P4M"^^xsd:duration ; # 4 months
-    uco-core:startTime "2024-10-05T00:00:00Z"^^xsd:dateTime ;
+    uco-action:startTime "2024-10-05T00:00:00Z"^^xsd:dateTime ;
     cacontology:resultsInIndictment :fourteen_count_indictment .
 
 # =============================================================================
@@ -399,25 +441,27 @@
 :fourteen_count_indictment rdf:type cacontology:MultiDefendantIndictment ;
     rdfs:label "14-Count Indictment"@en ;
     rdfs:comment "14-count indictment charging 5 defendants variously with conspiracy, sex trafficking, sex trafficking of a child, promoting prostitution and related charges."@en ;
-    cacontology:indictmentCounts 14 ;
-    uco-core:createdTime "2025-04-11T00:00:00Z"^^xsd:dateTime .
+    cacontology:indictmentCounts "14"^^xsd:nonNegativeInteger ;
+    uco-core:objectCreatedTime "2025-04-11T00:00:00Z"^^xsd:dateTime .
 
 # =============================================================================
 # CRIMINAL CHARGES
 # =============================================================================
 
-:conspiracy_charges rdf:type cacontology-legal-outcomes:SexTraffickingConspiracy ;
+:conspiracy_charges uco-core:informalType "Sex Trafficking Conspiracy" ;
     rdfs:label "Fourth and Fifth Degree Conspiracy"@en ;
-    rdfs:comment "Conspiracy charges for coordinated sex trafficking enterprise."@en ;
-    cacontology-legal-outcomes:coDefendantCount 5 .
+    rdfs:comment "Conspiracy charges for coordinated sex trafficking enterprise."@en .
+    # Unmapped source fields
+    # Co defendant count = 5
 
-:sex_trafficking_charges rdf:type cacontology-legal-outcomes:SexTraffickingOfMinor ;
+:sex_trafficking_charges uco-core:informalType "Sex Trafficking Of Minor" ;
     rdfs:label "Sex Trafficking and Sex Trafficking of Child"@en ;
-    rdfs:comment "Sex trafficking charges including trafficking of 15-year-old child."@en ;
-    cacontology-legal-outcomes:traffickingVictimCount 2 ;
-    cacontology-legal-outcomes:traffickingDuration 4.0 .
+    rdfs:comment "Sex trafficking charges including trafficking of 15-year-old child."@en .
+    # Unmapped source fields
+    # Trafficking victim count = 2
+    # Trafficking duration = 4.0
 
-:promoting_prostitution_charges rdf:type cacontology-legal-outcomes:PromotingProstitutionOfMinor ;
+:promoting_prostitution_charges uco-core:informalType "Promoting Prostitution Of Minor" ;
     rdfs:label "Second, Third and Fourth Degree Promoting Prostitution"@en ;
     rdfs:comment "Various degrees of promoting prostitution charges."@en .
 
@@ -476,14 +520,14 @@
 :multi_agency_victim_response rdf:type cacontology-impact:MultiAgencyVictimResponse ;
     rdfs:label "Multi-Agency Victim Response"@en ;
     rdfs:comment "Coordinated victim assistance involving multiple agencies across jurisdictions."@en ;
-    cacontology-impact:agencyCount 7 ;
-    cacontology-impact:jurisdictionsInvolved 3 ;
+    cacontology-impact:agencyCount "7"^^xsd:nonNegativeInteger ;
+    cacontology-impact:jurisdictionsInvolved "3"^^xsd:nonNegativeInteger ;
     cacontology-impact:coordinatedBy :brooklyn_da_human_trafficking_unit .
 
 :interstate_victim_services rdf:type cacontology-impact:InterstateVictimServices ;
     rdfs:label "Interstate Victim Services Coordination"@en ;
     rdfs:comment "Victim services coordination across New York and North Carolina."@en ;
-    cacontology-impact:jurisdictionsInvolved 2 .
+    cacontology-impact:jurisdictionsInvolved "2"^^xsd:nonNegativeInteger .
 
 # =============================================================================
 # VICTIM REINTEGRATION
@@ -510,20 +554,26 @@
 # EVIDENCE CHAIN
 # =============================================================================
 
-:victim_phone_destruction rdf:type cacontology-trafficking:VictimControlEvidence ;
+:victim_phone_destruction rdf:type cac-core:Artifact ;
+    uco-core:informalType "Victim Control Evidence" ;
     rdfs:label "Victim Phone Destruction"@en ;
-    rdfs:comment "Crawford took victim's phone and broke it when she was trying to contact family."@en ;
-    cacontology-trafficking:documentsOperation :multi_state_april_operation .
+    rdfs:comment "Crawford took victim's phone and broke it when she was trying to contact family."@en .
+    # Unmapped source fields
+    # Documents operation = :multi_state_april_operation
 
-:violence_evidence rdf:type cacontology-trafficking:VictimControlEvidence ;
+:violence_evidence rdf:type cac-core:Artifact ;
+    uco-core:informalType "Victim Control Evidence" ;
     rdfs:label "Violence Against Victims"@en ;
-    rdfs:comment "Evidence of Highsmith and Crawford being violent with 19-year-old and beating her when she wanted to leave."@en ;
-    cacontology-trafficking:documentsOperation :multi_state_april_operation .
+    rdfs:comment "Evidence of Highsmith and Crawford being violent with 19-year-old and beating her when she wanted to leave."@en .
+    # Unmapped source fields
+    # Documents operation = :multi_state_april_operation
 
-:explicit_photos_evidence rdf:type cacontology-trafficking:VictimAdvertisement ;
+:explicit_photos_evidence rdf:type cac-core:Artifact ;
+    uco-core:informalType "Victim Advertisement" ;
     rdfs:label "Sexually Explicit Photos for Advertisements"@en ;
-    rdfs:comment "Sexually explicit photos of victims used for online advertisements posted by defendants."@en ;
-    cacontology-trafficking:documentsOperation :multi_state_april_operation .
+    rdfs:comment "Sexually explicit photos of victims used for online advertisements posted by defendants."@en .
+    # Unmapped source fields
+    # Documents operation = :multi_state_april_operation
 
 # =============================================================================
 # RELATIONSHIP LINKS
@@ -536,12 +586,16 @@
 :hospital_discharge cacontology-impact:includesTransportation :greyhound_transportation .
 
 # Missing Person Recovery Chain
-:victim_15_year_old cacontology-trafficking:recoveredThrough :missing_person_recovery .
-:missing_person_recovery cacontology-trafficking:documentsOperation :troy_prostitution_ads .
+# Unmapped source fields for :victim_15_year_old
+# Recovered through = :missing_person_recovery
+# Unmapped source fields for :missing_person_recovery
+# Documents operation = :troy_prostitution_ads
 
 # Fugitive Operations Chain
-:tyshawn_crawford cacontology-trafficking:fledTo :florida_location .
-:tyshawn_crawford cacontology-trafficking:apprehendedBy :us_marshal_service .
+# Unmapped source fields for :tyshawn_crawford
+# Fled to = :florida_location
+# Unmapped source fields for :tyshawn_crawford
+# Apprehended by = :us_marshal_service
 
 # Multi-Agency Coordination
 :brooklyn_da_human_trafficking_unit cacontology-impact:participatesInResponse :multi_agency_victim_response .
@@ -554,4 +608,4 @@
 
 # Victim Support
 :fearless_hudson_valley cacontology-impact:providesSpecializedSupport :victim_reintegration .
-:fearless_hudson_valley cacontology-impact:facilitatesReintegration :hometown_return . 
+:fearless_hudson_valley cacontology-impact:facilitatesReintegration :hometown_return .

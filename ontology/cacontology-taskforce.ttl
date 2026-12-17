@@ -16,17 +16,17 @@
 <https://cacontology.projectvic.org/taskforce> rdf:type owl:Ontology ;
     rdfs:label "CAC Task Force Organization Ontology"@en ;
     rdfs:comment "An ontology for representing CAC task force structures, specialized units, coordination mechanisms, resource sharing, and joint operations in Internet Crimes Against Children investigations, extending UCO and CASE with gUFO foundational ontology enhancements."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/taskforce/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/taskforce/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
     dcterms:issued "2024-12-19"^^xsd:date ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
     owl:imports <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/identity/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/observable/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/action/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/role/1.5.0> ,
-                <https://cacontology.projectvic.org/3.1.0> ,
+                <https://cacontology.projectvic.org/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> .
 
 # =============================================================================
@@ -1139,4 +1139,118 @@ cacontology-taskforce:coordinatesWithCivilian rdf:type owl:ObjectProperty ;
     rdfs:domain cacontology-taskforce:MilitaryICACtaskForce ;
     rdfs:range cacontology-taskforce:ICACtaskForce ;
     rdfs:label "coordinates with civilian"@en ;
-    rdfs:comment "Links military task force to civilian task forces for coordination."@en . 
+    rdfs:comment "Links military task force to civilian task forces for coordination."@en .
+
+# Vocabulary for constraints and relationships in this module (#67, #68).
+
+cacontology-taskforce:TaskForceTraining a owl:Class ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-taskforce.ttl#L417> ;
+    rdfs:label "Task Force Training"@en ;
+    rdfs:comment "Instruction provided to participants in a task force."@en ;
+    rdfs:subClassOf cac-core:SupportEvent .
+
+cacontology-taskforce:CertificationProgram a owl:Class ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-taskforce.ttl#L435> ;
+    rdfs:label "Certification Program"@en ;
+    rdfs:comment "A program assessing an individual against stated criteria for certification."@en ;
+    rdfs:subClassOf cac-core:SupportEvent .
+
+cacontology-taskforce:LocalLawEnforcementPartner a owl:Class ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-taskforce.ttl#L752> ;
+    rdfs:label "Local Law Enforcement Partner"@en ;
+    rdfs:comment "A local law enforcement agency working with the task force."@en ;
+    rdfs:subClassOf cac-core:OrganizationLikeEntity .
+
+cacontology-taskforce:FederalLawEnforcementPartner a owl:Class ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-taskforce.ttl#L746> ;
+    rdfs:label "Federal Law Enforcement Partner"@en ;
+    rdfs:comment "A federal law enforcement agency working with the task force."@en ;
+    rdfs:subClassOf cac-core:OrganizationLikeEntity .
+
+# Vocabulary for constraints and relationships in this module (#67, #68).
+
+cacontology-taskforce:leadTaskForce a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-taskforce-shapes.ttl#L247> ;
+    rdfs:label "lead task force"@en ;
+    rdfs:comment "Name of the task force coordinating the joint operation."@en ;
+    rdfs:domain cacontology-taskforce:JointOperation ;
+    rdfs:range xsd:string .
+
+cacontology-taskforce:commandAuthority a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-taskforce-shapes.ttl#L168> ;
+    rdfs:label "command authority"@en ;
+    rdfs:comment "Scope of authority of the task force commander."@en ;
+    rdfs:domain cacontology-taskforce:TaskForceCommander ;
+    rdfs:range xsd:string .
+
+cacontology-taskforce:yearsExperience a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-taskforce-shapes.ttl#L176> ;
+    rdfs:label "years experience"@en ;
+    rdfs:comment "Recorded experience in years of the commander."@en ;
+    rdfs:domain cacontology-taskforce:TaskForceCommander ;
+    rdfs:range xsd:decimal .
+
+cacontology-taskforce:membershipEndDate a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-taskforce-shapes.ttl#L156> ;
+    rdfs:label "membership end date"@en ;
+    rdfs:comment "Date and time when this membership ended."@en ;
+    rdfs:domain cacontology-taskforce:TaskForceMember ;
+    rdfs:range xsd:dateTime .
+
+cacontology-taskforce:membershipStartDate a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-taskforce-shapes.ttl#L149> ;
+    rdfs:label "membership start date"@en ;
+    rdfs:comment "Date and time when this membership began."@en ;
+    rdfs:domain cacontology-taskforce:TaskForceMember ;
+    rdfs:range xsd:dateTime .
+
+cacontology-taskforce:membershipType a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-taskforce-shapes.ttl#L126> ;
+    rdfs:label "membership type"@en ;
+    rdfs:comment "Type of association between the member and task force."@en ;
+    rdfs:domain cacontology-taskforce:TaskForceMember ;
+    rdfs:range xsd:string .
+
+cacontology-taskforce:trainingCompleted a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-taskforce-shapes.ttl#L142> ;
+    rdfs:label "training completed"@en ;
+    rdfs:comment "Whether the required training was completed by the member."@en ;
+    rdfs:domain cacontology-taskforce:TaskForceMember ;
+    rdfs:range xsd:boolean .
+
+cacontology-taskforce:operationScope a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-taskforce-shapes.ttl#L202> ;
+    rdfs:label "operation scope"@en ;
+    rdfs:comment "Geographic or organizational scope of the task force operation."@en ;
+    rdfs:domain cacontology-taskforce:TaskForceOperation ;
+    rdfs:range xsd:string .
+
+cacontology-taskforce:participatingAgencies a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-taskforce-shapes.ttl#L210> ;
+    rdfs:label "participating agencies"@en ;
+    rdfs:comment "Number of participating agencies in the operation."@en ;
+    rdfs:domain cacontology-taskforce:TaskForceOperation ;
+    rdfs:range xsd:nonNegativeInteger .
+
+# Vocabulary for constraints and relationships in this module (#67, #68).
+
+cacontology-taskforce:icacRegion a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-taskforce-shapes.ttl#L84> ;
+    rdfs:label "icac region"@en ;
+    rdfs:comment "Region used to classify an ICAC task force."@en ;
+    rdfs:domain cacontology-taskforce:ICACtaskForce ;
+    rdfs:range xsd:string .
+
+cacontology-taskforce:grantNumber a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-taskforce-shapes.ttl#L92> ;
+    rdfs:label "grant number"@en ;
+    rdfs:comment "Grant identifier documented for the task force."@en ;
+    rdfs:domain cacontology-taskforce:ICACtaskForce ;
+    rdfs:range xsd:string .
+
+cacontology-taskforce:complianceStatus a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-taskforce-shapes.ttl#L101> ;
+    rdfs:label "compliance status"@en ;
+    rdfs:comment "Assessed status against the requirements of the program."@en ;
+    rdfs:domain cacontology-taskforce:ICACtaskForce ;
+    rdfs:range xsd:string .

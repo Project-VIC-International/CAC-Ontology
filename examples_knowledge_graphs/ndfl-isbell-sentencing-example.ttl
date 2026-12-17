@@ -37,14 +37,14 @@ ex:f1a2b3c4-d5e6-5f7a-8b9c-0d1e2f3a4b5c a uco-observable:ContentDataFacet ;
     uco-observable:mimeType "text/html" .
 
 ex:f2b3c4d5-e6f7-5a8b-9c0d-1e2f3a4b5c6d a uco-observable:URLFacet ;
-    uco-observable:url <https://www.justice.gov/usao-ndfl/pr/tallahassee-man-sentenced-twenty-years-federal-prison-child-exploitation-crime> .
+    uco-observable:fullValue "https://www.justice.gov/usao-ndfl/pr/tallahassee-man-sentenced-twenty-years-federal-prison-child-exploitation-crime" .
 
 ex:f3c4d5e6-f7a8-5b9c-0d1e-2f3a4b5c6d7e a uco-observable:ContentDataFacet ;
     uco-observable:hash ex:h1a2b3c4-d5e6-5f7a-8b9c-0d1e2f3a4b5c .
 
 ex:h1a2b3c4-d5e6-5f7a-8b9c-0d1e2f3a4b5c a uco-types:Hash ;
     uco-types:hashMethod "SHA-256" ;
-    uco-types:hashValue "72d619874021101fc6062a834d8eb070033f09722602142dc5ba5a5f96ef4581" .
+    uco-types:hashValue "72d619874021101fc6062a834d8eb070033f09722602142dc5ba5a5f96ef4581"^^xsd:hexBinary .
 
 # Collection Agent
 ex:a1b2c3d4-e5f6-5a7b-8c9d-0e1f2a3b4c5d a uco-core:UcoObject ;
@@ -73,11 +73,7 @@ ex:d0e1f2a3-b4c5-5d6e-7f8a-9b0c1d2e3f4a a investigation:ProvenanceRecord ;
 # Defendant: Ryan Isbell
 ex:01def123-4567-5890-abcd-ef0123456789 a uco-identity:Person ;
     rdfs:label "Ryan Isbell"@en ;
-    uco-core:description "Defendant, age 36, of Tallahassee, Florida. Sentenced to 20 years federal prison for CSAM production." ;
-    uco-core:hasFacet ex:01def123-facet-birth .
-
-ex:01def123-facet-birth a uco-identity:BirthInformationFacet ;
-    uco-identity:birthdate "1990-01-01"^^xsd:date .  # Approximate based on age 36 in 2026
+    uco-core:description "Defendant, age 36, of Tallahassee, Florida. Sentenced to 20 years federal prison for CSAM production." .
 
 # U.S. Attorney Jason R. Heekin
 ex:02usa456-7890-5abc-def0-123456789abc a uco-identity:Person ;
@@ -194,7 +190,8 @@ ex:51seiz56-7890-5123-4567-890123456789 a investigation:InvestigativeAction ;
     uco-core:description "Law enforcement seized multiple electronic devices during warrant execution." .
 
 # Forensic Examination
-ex:52for890-1234-5567-8901-234567890123 a investigation:ForensicAction ;
+ex:52for890-1234-5567-8901-234567890123 a investigation:InvestigativeAction ;
+    uco-core:informalType "Forensic examination" ;
     rdfs:label "Forensic Examination of Seized Devices"@en ;
     uco-action:object ex:40dev678-9012-5345-6789-012345678901 ;
     uco-action:performer ex:12hsi678-9012-5345-6789-012345678901 ;

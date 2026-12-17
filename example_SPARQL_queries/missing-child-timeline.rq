@@ -1,0 +1,19 @@
+PREFIX mc: <https://cacontology.projectvic.org/missing-child#>
+PREFIX uco-core: <https://ontology.unifiedcyberontology.org/uco/core/>
+PREFIX uco-action: <https://ontology.unifiedcyberontology.org/uco/action/>
+
+# Sighting, discovery, receipt and NCIC Missing Person File entry.
+# An unbound ?entered indicates no corresponding timestamp in the supplied graph.
+SELECT ?report ?child ?lastSeen ?discovered ?received ?entered ?officer WHERE {
+    ?report a mc:MissingChildReport ; mc:missingChild ?child ; uco-action:startTime ?received .
+    OPTIONAL {
+        ?report mc:reportsLastSeenEvent ?sighting .
+        ?sighting mc:missingChild ?child ; uco-core:startTime ?lastSeen .
+    }
+    OPTIONAL { ?report mc:discoveredMissingTime ?discovered }
+    OPTIONAL {
+        ?entry a mc:NCICEntryAction ; mc:entryForReport ?report ; mc:ncicFile "missing_person" ;
+            uco-action:startTime ?entered ; uco-action:performer ?officer .
+    }
+}
+ORDER BY ?report ?child ?received ?entered

@@ -1,3 +1,6 @@
+# Partial example. Unmapped source fields below are comments, not RDF assertions.
+# See docs/example-migration.md for the review record and original graph.
+@prefix uco-action: <https://ontology.unifiedcyberontology.org/uco/action/> .
 @prefix : <https://cacontology.projectvic.org/examples/sex-offender-registry-integration#> .
 @prefix cacontology-core: <https://cacontology.projectvic.org#> .
 @prefix cacontology-multi: <https://cacontology.projectvic.org/multi-jurisdiction#> .
@@ -191,7 +194,7 @@
 :compliance_visit_offender_12345 rdf:type cacontology-multi:SexOffenderComplianceCheck ;
     rdfs:label "Compliance Visit - Offender 12345" ;
     rdfs:comment "Individual compliance check as part of statewide operation" ;
-    uco-core:startTime "2024-04-15T14:00:00Z"^^xsd:dateTime .
+    uco-action:startTime "2024-04-15T14:00:00Z"^^xsd:dateTime .
 
 # =============================================================================
 # REGISTRY STATUS TRACKING
@@ -283,12 +286,13 @@
 # =============================================================================
 
 # Connection to sentencing ontology
-:offender_12345 cacontology-legal-outcomes:sexOffenderRegistry true .
+# Unmapped source fields for :offender_12345
+# Sex offender registry = true
 
 # Connection to multi-jurisdictional operations
-:arkansas_compliance_operation cacontology-multi:complianceVisitsCount 1600 .
+:arkansas_compliance_operation cacontology-multi:complianceVisitsCount "1600"^^xsd:nonNegativeInteger .
 
 # Connection to investigation lifecycle
 :registry_compliance_investigation rdf:type cacontology-core:CACInvestigation ;
     rdfs:label "Registry Compliance Investigation" ;
-    rdfs:comment "Investigation of registry compliance violations" . 
+    rdfs:comment "Investigation of registry compliance violations" .

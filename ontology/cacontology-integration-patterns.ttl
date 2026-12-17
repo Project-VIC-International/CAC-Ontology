@@ -14,15 +14,15 @@
 <https://cacontology.projectvic.org/integration-patterns> rdf:type owl:Ontology ;
     rdfs:label "CAC gUFO Integration Strategy - Phase 3"@en ;
     rdfs:comment "Phase 3 gUFO integration strategy for extending foundational concepts across all 26 CAC ontology modules. Provides comprehensive patterns, validation frameworks, and integration guidelines."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/integration-patterns/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/integration-patterns/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
     dcterms:issued "2025-01-03"^^xsd:date ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
     dcterms:description "Comprehensive strategy for Phase 3 full integration of gUFO across CAC ontology family, including validation patterns, module mapping, and integration guidelines."@en ;
-    owl:imports <https://cacontology.projectvic.org/bridge/gufo/3.1.0> ,
-                <https://cacontology.projectvic.org/temporal/3.1.0> ,
-                <https://cacontology.projectvic.org/core/3.1.0> ,
+    owl:imports <https://cacontology.projectvic.org/bridge/gufo/3.2.0> ,
+                <https://cacontology.projectvic.org/temporal/3.2.0> ,
+                <https://cacontology.projectvic.org/core/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> .
 
 # =============================================================================
@@ -33,7 +33,7 @@
 cacontology-integration:ModuleIntegrationStrategy rdf:type owl:Class ;
     rdfs:label "Module Integration Strategy"@en ;
     rdfs:comment "Framework for systematically integrating gUFO concepts into CAC ontology modules. Defines patterns, priorities, and validation approaches."@en ;
-    rdfs:subClassOf gufo:Plan .
+    rdfs:subClassOf gufo:AbstractIndividual .
 
 # Module Integration Priority Levels
 cacontology-integration:HighPriorityModule rdf:type owl:Class ;
@@ -131,7 +131,7 @@ cacontology-integration:EvidenceObjectPattern rdf:type owl:Class ;
 cacontology-integration:ForensicsLifecyclePattern rdf:type owl:Class ;
     rdfs:label "Forensics Lifecycle Pattern"@en ;
     rdfs:comment "gUFO pattern for modeling forensics process lifecycle with acquisition, analysis, and presentation phases."@en ;
-    rdfs:subClassOf gufo:Process .
+    rdfs:subClassOf cac-core:Event .
 
 # Coordination and Jurisdiction Patterns
 cacontology-integration:CoordinationSituationPattern rdf:type owl:Class ;
@@ -175,7 +175,7 @@ cacontology-integration:SpecializedRolePattern rdf:type owl:Class ;
 cacontology-integration:CapabilityPattern rdf:type owl:Class ;
     rdfs:label "Capability Pattern"@en ;
     rdfs:comment "gUFO pattern for modeling specialized capabilities as intrinsic properties of organizations or individuals."@en ;
-    rdfs:subClassOf gufo:IntrinsicMoment .
+    rdfs:subClassOf gufo:IntrinsicAspect .
 
 # Registry and Compliance Patterns
 cacontology-integration:RegistrationPattern rdf:type owl:Class ;
@@ -197,7 +197,7 @@ cacontology-integration:PreventiveActionPattern rdf:type owl:Class ;
 cacontology-integration:EducationalPattern rdf:type owl:Class ;
     rdfs:label "Educational Pattern"@en ;
     rdfs:comment "gUFO pattern for modeling educational interventions as processes with learning outcomes and effectiveness measures."@en ;
-    rdfs:subClassOf gufo:Process .
+    rdfs:subClassOf cac-core:Event .
 
 # International Coordination Patterns
 cacontology-integration:CrossBorderPattern rdf:type owl:Class ;
@@ -208,13 +208,13 @@ cacontology-integration:CrossBorderPattern rdf:type owl:Class ;
 cacontology-integration:TreatyPattern rdf:type owl:Class ;
     rdfs:label "Treaty Pattern"@en ;
     rdfs:comment "gUFO pattern for modeling international treaties and agreements as normative frameworks governing cooperation."@en ;
-    rdfs:subClassOf gufo:Norm .
+    rdfs:subClassOf gufo:AbstractIndividual .
 
 # Advanced Technology Patterns
 cacontology-integration:AIGenerationPattern rdf:type owl:Class ;
     rdfs:label "AI Generation Pattern"@en ;
     rdfs:comment "gUFO pattern for modeling AI generation processes creating synthetic CSAM with algorithmic characteristics."@en ;
-    rdfs:subClassOf gufo:Process .
+    rdfs:subClassOf cac-core:Event .
 
 cacontology-integration:SyntheticArtifactPattern rdf:type owl:Class ;
     rdfs:label "Synthetic Artifact Pattern"@en ;
@@ -230,7 +230,7 @@ cacontology-integration:CriminalOrganizationPattern rdf:type owl:Class ;
 cacontology-integration:IdeologyPattern rdf:type owl:Class ;
     rdfs:label "Ideology Pattern"@en ;
     rdfs:comment "gUFO pattern for modeling extremist ideologies as belief systems influencing criminal behavior."@en ;
-    rdfs:subClassOf gufo:AbstractArtifact .
+    rdfs:subClassOf gufo:AbstractIndividual .
 
 # =============================================================================
 # PHASE 3: VALIDATION AND CONSISTENCY FRAMEWORK
@@ -240,7 +240,7 @@ cacontology-integration:IdeologyPattern rdf:type owl:Class ;
 cacontology-integration:ValidationStrategy rdf:type owl:Class ;
     rdfs:label "Validation Strategy"@en ;
     rdfs:comment "Framework for validating gUFO integration across CAC modules ensuring consistency and correctness."@en ;
-    rdfs:subClassOf gufo:Plan .
+    rdfs:subClassOf gufo:AbstractIndividual .
 
 # Consistency Validation Types
 cacontology-integration:OntologicalConsistency rdf:type owl:Class ;

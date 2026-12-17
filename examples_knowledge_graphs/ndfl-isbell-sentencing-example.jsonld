@@ -48,19 +48,15 @@
     },
     "exhibitNumber": "investigation:exhibitNumber",
     "mimeType": "uco-observable:mimeType",
-    "url": {
-      "@id": "uco-observable:url",
-      "@type": "@id"
-    },
+    "url": "uco-observable:fullValue",
     "hash": {
       "@id": "uco-observable:hash",
       "@type": "@id"
     },
     "hashMethod": "uco-types:hashMethod",
-    "hashValue": "uco-types:hashValue",
-    "birthdate": {
-      "@id": "uco-identity:birthdate",
-      "@type": "xsd:date"
+    "hashValue": {
+      "@id": "uco-types:hashValue",
+      "@type": "xsd:hexBinary"
     },
     "deviceType": "uco-observable:deviceType",
     "sentenceDurationMonths": {
@@ -80,7 +76,8 @@
         "@value": "SHA-256"
       },
       "https://ontology.unifiedcyberontology.org/uco/types/hashValue": {
-        "@value": "72d619874021101fc6062a834d8eb070033f09722602142dc5ba5a5f96ef4581"
+        "@value": "72d619874021101fc6062a834d8eb070033f09722602142dc5ba5a5f96ef4581",
+        "@type": "http://www.w3.org/2001/XMLSchema#hexBinary"
       }
     },
     {
@@ -92,14 +89,6 @@
       },
       "https://ontology.unifiedcyberontology.org/uco/core/description": {
         "@value": "HSI Tallahassee Assistant Special Agent in Charge."
-      }
-    },
-    {
-      "@id": "urn:uuid:01def123-facet-birth",
-      "@type": "https://ontology.unifiedcyberontology.org/uco/identity/BirthInformationFacet",
-      "https://ontology.unifiedcyberontology.org/uco/identity/birthdate": {
-        "@type": "http://www.w3.org/2001/XMLSchema#date",
-        "@value": "1990-01-01"
       }
     },
     {
@@ -387,9 +376,7 @@
     {
       "@id": "urn:uuid:f2b3c4d5-e6f7-5a8b-9c0d-1e2f3a4b5c6d",
       "@type": "https://ontology.unifiedcyberontology.org/uco/observable/URLFacet",
-      "https://ontology.unifiedcyberontology.org/uco/observable/url": {
-        "@id": "https://www.justice.gov/usao-ndfl/pr/tallahassee-man-sentenced-twenty-years-federal-prison-child-exploitation-crime"
-      }
+      "https://ontology.unifiedcyberontology.org/uco/observable/fullValue": "https://www.justice.gov/usao-ndfl/pr/tallahassee-man-sentenced-twenty-years-federal-prison-child-exploitation-crime"
     },
     {
       "@id": "urn:uuid:33sor345-6789-5012-3456-789012345678",
@@ -476,7 +463,8 @@
     },
     {
       "@id": "urn:uuid:52for890-1234-5567-8901-234567890123",
-      "@type": "https://ontology.caseontology.org/case/investigation/ForensicAction",
+      "@type": "https://ontology.caseontology.org/case/investigation/InvestigativeAction",
+      "https://ontology.unifiedcyberontology.org/uco/core/informalType": "Forensic examination",
       "http://www.w3.org/2000/01/rdf-schema#label": {
         "@language": "en",
         "@value": "Forensic Examination of Seized Devices"
@@ -500,9 +488,6 @@
       },
       "https://ontology.unifiedcyberontology.org/uco/core/description": {
         "@value": "Defendant, age 36, of Tallahassee, Florida. Sentenced to 20 years federal prison for CSAM production."
-      },
-      "https://ontology.unifiedcyberontology.org/uco/core/hasFacet": {
-        "@id": "urn:uuid:01def123-facet-birth"
       }
     },
     {

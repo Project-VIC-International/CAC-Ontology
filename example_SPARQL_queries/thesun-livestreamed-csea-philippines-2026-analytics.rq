@@ -26,7 +26,7 @@ SELECT ?doc ?label ?url WHERE {
        rdfs:label ?label ;
        uco-core:hasFacet ?urlFacet .
   ?urlFacet a uco-observable:URLFacet ;
-           uco-observable:url ?url .
+           uco-observable:fullValue ?url .
 }
 
 #################################################################
@@ -42,13 +42,13 @@ SELECT ?doc ?hashValue WHERE {
 }
 
 #################################################################
-# Q3: List LiveProductionEvent nodes + streamingPlatform
+# Q3: List LiveProductionEvent nodes + service name when recorded
 #################################################################
 SELECT ?event ?label ?platform ?desc WHERE {
   ?event a cacontology-production:LiveProductionEvent ;
          rdfs:label ?label ;
-         cacontology-production:streamingPlatform ?platform ;
          uco-core:description ?desc .
+  OPTIONAL { ?event uco-action:instrument ?platform . ?platform a uco-observable:OnlineService }
 }
 
 #################################################################
@@ -97,4 +97,3 @@ SELECT ?node (COUNT(?pOut) + COUNT(?pIn) AS ?degree) WHERE {
 }
 GROUP BY ?node
 ORDER BY ?degree ?node
-

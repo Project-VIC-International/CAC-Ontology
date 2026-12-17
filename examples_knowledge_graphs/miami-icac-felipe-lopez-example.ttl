@@ -1,9 +1,12 @@
+# Partial example. Unmapped source fields below are comments, not RDF assertions.
+# See docs/example-migration.md for the review record and original graph.
 # Miami ICAC Felipe Lopez Case Example
 # This example demonstrates the CAC Ontology applied to the Miami ICAC undercover operation
 # Based on Miami Police press release: Man arrested for attempting to meet minors for sex
 # Case demonstrates: Multiple-persona undercover operations, physical evidence collection,
 # consent-based searches, Florida criminal charges, immigration holds, and bodycam identification
 
+@prefix cac-core: <https://cacontology.projectvic.org/core#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -34,11 +37,12 @@ ex:miami-icac-investigation a investigation:Investigation ;
     uco-core:name "Miami ICAC Operation December 2024" ;
     cacontology:caseNumber "MPD-ICAC-2024-1203" ;
     cacontology:investigationStatus "Arrest Made" ;
-    cacontology:startDate "2024-12-03"^^xsd:date ;
-    cacontology:leadAgency "Miami Police Department" ;
     cacontology:jurisdiction "Miami-Dade County, Florida" ;
     investigation:investigationForm "undercover" ;
     uco-core:object ex:defendant-felipe-lopez .
+    # Unmapped source fields
+    # Start date = "2024-12-03"^^xsd:date
+    # Lead agency = "Miami Police Department"
 
 # =============================================================================
 # DEFENDANT / SUSPECT
@@ -48,13 +52,14 @@ ex:defendant-felipe-lopez a uco-identity:Person ;
     rdfs:label "Enrique Gilberto Felipe Lopez"@en ;
     rdfs:comment "33-year-old Guatemalan male arrested for attempting to meet fictitious minors for sex after responding to undercover ICAC operation."@en ;
     uco-core:name "Enrique Gilberto Felipe Lopez" ;
-    cacontology:age "33"^^xsd:nonNegativeInteger ;
-    cacontology:nationality "Guatemalan" ;
-    cacontology:immigrationStatus "Subject to Immigration Hold" ;
+    rdfs:comment "Reported age 33 (reference date unspecified)" ;
     cacontology-legal-outcomes:chargedWith ex:charge-traveling-to-meet ,
                                         ex:charge-direct-promotion ,
                                         ex:charge-computer-seduce ,
                                         ex:charge-contributing-delinquency .
+    # Unmapped source fields
+    # Nationality = "Guatemalan"
+    # Immigration status = "Subject to Immigration Hold"
 
 # =============================================================================
 # UNDERCOVER OPERATION - SIBLING PERSONA OPERATION
@@ -75,17 +80,20 @@ ex:sibling-persona-operation a cacontology-undercover:SiblingPersonaOperation ,
     cacontology-undercover:operationOutcome "successful" ;
     cacontology-undercover:targetsSubject ex:defendant-felipe-lopez ;
     cacontology-undercover:utilizesPersona ex:persona-14yo-girl, ex:persona-12yo-sister ;
-    cacontology-undercover:usesIdentity ex:persona-14yo-girl ;
-    cacontology-undercover:followsPlan ex:operation-plan ;
-    uco-core:startTime "2024-12-03T00:00:00Z"^^xsd:dateTime .
+    uco-action:startTime "2024-12-03T00:00:00Z"^^xsd:dateTime .
+    # Unmapped source fields
+    # Uses identity = ex:persona-14yo-girl
+    # Follows plan = ex:operation-plan
 
-ex:operation-plan a cacontology-undercover:OperationPlan ;
+ex:operation-plan a cac-core:Artifact ;
+    uco-core:informalType "Operation Plan" ;
     rdfs:label "Miami ICAC December 2024 Operation Plan"@en ;
-    rdfs:comment "Operation plan for sibling persona undercover investigation."@en ;
-    cacontology-undercover:planningPhase "operational" ;
-    cacontology-undercover:approvalLevel "unit_commander" ;
-    cacontology-undercover:riskAssessmentCompleted true ;
-    cacontology-undercover:legalReviewCompleted true .
+    rdfs:comment "Operation plan for sibling persona undercover investigation."@en .
+    # Unmapped source fields
+    # Planning phase = "operational"
+    # Approval level = "unit_commander"
+    # Risk assessment completed = true
+    # Legal review completed = true
 
 ex:persona-14yo-girl a cacontology-undercover:ChildPersona ,
                        cacontology-undercover:UndercoverIdentity ;
@@ -93,20 +101,22 @@ ex:persona-14yo-girl a cacontology-undercover:ChildPersona ,
     rdfs:comment "Primary undercover persona - fictitious 14-year-old girl on messaging app."@en ;
     cacontology-undercover:portraysAge "14"^^xsd:integer ;
     cacontology-undercover:backstoryDetails "Teenager on messaging app" ;
-    cacontology-undercover:identityType "digital_only" ;
-    cacontology-undercover:identityComplexity "basic" ;
-    cacontology-undercover:backstoryDepth "basic" ;
-    cacontology-undercover:documentationLevel "none" .
+    cacontology-undercover:identityType "digital_only" .
+    # Unmapped source fields
+    # Identity complexity = "basic"
+    # Backstory depth = "basic"
+    # Documentation level = "none"
 
 ex:persona-12yo-sister a cacontology-undercover:ChildPersona ;
     rdfs:label "12-Year-Old Sister Persona"@en ;
     rdfs:comment "Secondary persona - fictitious 12-year-old sister of primary persona."@en ;
     cacontology-undercover:portraysAge "12"^^xsd:integer ;
     cacontology-undercover:backstoryDetails "Younger sister of primary persona" ;
-    cacontology-undercover:identityType "digital_only" ;
-    cacontology-undercover:identityComplexity "basic" ;
-    cacontology-undercover:backstoryDepth "minimal" ;
-    cacontology-undercover:documentationLevel "none" .
+    cacontology-undercover:identityType "digital_only" .
+    # Unmapped source fields
+    # Identity complexity = "basic"
+    # Backstory depth = "minimal"
+    # Documentation level = "none"
 
 ex:messaging-platform-account a cacontology-undercover:PlatformAccount ;
     rdfs:label "Undercover Messaging App Account"@en ;
@@ -309,8 +319,9 @@ ex:arrest-operation a cacontology-tactical:ArrestOperation ;
     cacontology-tactical:targetCount "1"^^xsd:nonNegativeInteger ;
     cacontology-tactical:resistanceExpected false ;
     cacontology-tactical:weaponsExpected false ;
-    uco-core:startTime "2024-12-07T00:00:00Z"^^xsd:dateTime ;
-    cacontology-tactical:involvesArrestee ex:defendant-felipe-lopez .
+    uco-action:startTime "2024-12-07T00:00:00Z"^^xsd:dateTime .
+    # Unmapped source fields
+    # Involves arrestee = ex:defendant-felipe-lopez
 
 ex:booking-action a cacontology-tactical:BookingAction ;
     rdfs:label "Turner Guilford Knight Booking"@en ;
@@ -348,24 +359,27 @@ ex:charge-direct-promotion a cacontology-legal-outcomes:DirectPromotionOfSexualP
     rdfs:comment "Florida charge for promoting sexual performance by alleged minor through explicit communications and arrangements."@en ;
     cacontology-legal-outcomes:floridaStatute "F.S. 827.071" ;
     cacontology-legal-outcomes:chargeClassification "Second Degree Felony" ;
-    cacontology-legal-outcomes:sexualPerformancePromotion true ;
     cacontology-legal-outcomes:promotionType "direct_promotion" .
+    # Unmapped source fields
+    # Sexual performance promotion = true
 
 ex:charge-computer-seduce a cacontology-legal-outcomes:ComputerSeduceSolicitLure ;
     rdfs:label "Using Computer to Seduce, Solicit, or Lure a Child"@en ;
     rdfs:comment "Florida charge for using messaging app to seduce, solicit, and lure alleged minor to engage in sexual conduct."@en ;
     cacontology-legal-outcomes:floridaStatute "F.S. 847.0135(3)" ;
     cacontology-legal-outcomes:chargeClassification "Third Degree Felony" ;
-    cacontology-legal-outcomes:computerLureMethod "messaging app" ;
     cacontology-legal-outcomes:solicitationType "multiple" .
+    # Unmapped source fields
+    # Computer lure method = "messaging app"
 
 ex:charge-contributing-delinquency a cacontology-legal-outcomes:ContributingToDelinquency ;
     rdfs:label "Contributing to the Delinquency or Dependency of a Child"@en ;
     rdfs:comment "Florida charge for contributing to delinquency by attempting to provide vape and engage minors in illegal activity."@en ;
     cacontology-legal-outcomes:floridaStatute "F.S. 827.04" ;
     cacontology-legal-outcomes:chargeClassification "First Degree Misdemeanor" ;
-    cacontology-legal-outcomes:childDelinquencyContribution true ;
     cacontology-legal-outcomes:contributionType "delinquency" .
+    # Unmapped source fields
+    # Child delinquency contribution = true
 
 # =============================================================================
 # ARREST REPORT AND PROVENANCE
@@ -385,23 +399,25 @@ ex:evidence-provenance-record a cacontology-physical:PhysicalEvidenceProvenanceR
 # INVESTIGATION METRICS
 # =============================================================================
 
-ex:investigation-metrics a cacontology:InvestigationMetrics ;
-    rdfs:label "Miami ICAC Operation Metrics"@en ;
-    cacontology:investigationDuration "P4D"^^xsd:duration ;
-    cacontology:evidenceItemsCollected "5"^^xsd:nonNegativeInteger ;
-    cacontology:undercoverOperations "1"^^xsd:nonNegativeInteger ;
-    cacontology:arrestsMade "1"^^xsd:nonNegativeInteger ;
-    cacontology:chargesFiled "4"^^xsd:nonNegativeInteger .
+ex:investigation-metrics a cac-core:AssessmentResult ;
+    uco-core:informalType "Investigation Metrics" ;
+    rdfs:label "Miami ICAC Operation Metrics"@en .
+    # Unmapped source fields
+    # Investigation duration = "P4D"^^xsd:duration
+    # Evidence items collected = "5"^^xsd:nonNegativeInteger
+    # Undercover operations = "1"^^xsd:nonNegativeInteger
+    # Arrests made = "1"^^xsd:nonNegativeInteger
+    # Charges filed = "4"^^xsd:nonNegativeInteger
 
 # =============================================================================
 # RELATIONSHIPS AND LINKAGES
 # =============================================================================
 
 # Link undercover operation to investigation
-ex:miami-icac-investigation investigation:hasObject ex:sibling-persona-operation .
+ex:miami-icac-investigation uco-core:object ex:sibling-persona-operation .
 
 # Link arrest to investigation
-ex:miami-icac-investigation investigation:hasObject ex:arrest-operation .
+ex:miami-icac-investigation uco-core:object ex:arrest-operation .
 
 # Link evidence to operation
 ex:sibling-persona-operation cacontology-undercover:evidenceCollected ex:cellphone-messages .
@@ -411,5 +427,5 @@ ex:sibling-persona-operation cacontology-undercover:leadsToArrest ex:arrest-oper
 ex:strawberry-vape cacontology-physical:seizedDuring ex:glove-compartment-search .
 ex:durex-condoms cacontology-physical:seizedDuring ex:glove-compartment-search .
 
-# Link defendant to booking and immigration
-ex:defendant-felipe-lopez cacontology-tactical:hasImmigrationHold ex:immigration-hold .
+# Link booking to immigration hold
+ex:booking-action cacontology-tactical:hasImmigrationHold ex:immigration-hold .

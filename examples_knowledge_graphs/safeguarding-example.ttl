@@ -1,0 +1,51 @@
+# Fictional safeguarding record. The report describes coercion and a possible
+# breach. Neither a conviction nor an offender role for the child is asserted.
+@prefix ex: <https://example.org/disruption/> .
+@prefix cac: <https://cacontology.projectvic.org#> .
+@prefix legal: <https://cacontology.projectvic.org/legal-outcomes#> .
+@prefix identity: <https://ontology.unifiedcyberontology.org/uco/identity/> .
+@prefix core: <https://ontology.unifiedcyberontology.org/uco/core/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:case a cac:CACInvestigation ; rdfs:label "Synthetic safeguarding investigation" .
+
+ex:child a identity:Person ;
+    cac:playsRole ex:victim , ex:coerced .
+
+ex:victim a cac:VictimRole ;
+    rdfs:label "Victim role" ;
+    cac:hasRoleBeginPoint "2026-02-01T09:00:00Z"^^xsd:dateTimeStamp ;
+    cac:participatesInInvestigation ex:case ;
+    cac:participatesInEvent ex:incident .
+
+ex:coerced a cac:CoercedParticipantRole ;
+    rdfs:label "Coerced participant role" ;
+    cac:participatesInInvestigation ex:case ;
+    cac:participatesInEvent ex:incident .
+
+ex:incident a cac:ChildCriminalExploitationEvent ;
+    rdfs:label "Child coerced to move criminal proceeds" .
+
+ex:agency a identity:Organization .
+ex:court a identity:Organization .
+ex:respondent a identity:Person .
+
+ex:order a legal:ProtectiveOrder , legal:PreventiveOrder ;
+    rdfs:label "Interim no-contact order" ;
+    legal:instrumentApplicant ex:agency ;
+    legal:instrumentIssuer ex:court ;
+    legal:instrumentSubject ex:respondent ;
+    legal:protectedPerson ex:child ;
+    legal:isInterim true ;
+    legal:effectiveFrom "2026-02-05T12:00:00Z"^^xsd:dateTime ;
+    legal:effectiveUntil "2026-02-19T12:00:00Z"^^xsd:dateTime ;
+    legal:instrumentDuration "P14D"^^xsd:duration ;
+    legal:instrumentTerm ex:term ;
+    legal:reportedBreach ex:report .
+
+ex:term a core:Assertion ;
+    core:statement "The order prohibits contact with the protected person." .
+
+ex:report a core:Assertion ;
+    core:statement "The agency reports an unconfirmed attempt to contact the protected person." .

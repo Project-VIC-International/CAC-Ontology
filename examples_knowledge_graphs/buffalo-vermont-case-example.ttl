@@ -1,3 +1,6 @@
+# Partial example. Unmapped source fields below are comments, not RDF assertions.
+# See docs/example-migration.md for the review record and original graph.
+@prefix cac-core: <https://cacontology.projectvic.org/core#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -34,22 +37,22 @@
 # Perpetrator
 <https://example.org/persons/ian-blochwitz> rdf:type cacontology-grooming:OnlinePredator ;
     rdfs:label "Ian Blochwitz"@en ;
-    uco-identity:hasName "Ian Blochwitz" ;
-    uco-location:hasLocation <https://example.org/locations/buffalo-ny> .
+    uco-core:name "Ian Blochwitz" ;
+    cacontology:located_at <https://example.org/locations/buffalo-ny> .
 
 # Victim (anonymized)
 <https://example.org/persons/victim-minor> rdf:type cacontology-grooming:ChildVictim ;
     rdfs:label "Minor Victim"@en ;
-    uco-location:hasLocation <https://example.org/locations/vermont> .
+    cacontology:located_at <https://example.org/locations/vermont> .
 
 # Locations
 <https://example.org/locations/buffalo-ny> rdf:type uco-location:Location ;
     rdfs:label "Buffalo, New York"@en ;
-    uco-location:hasLocationName "Buffalo, NY" .
+    uco-core:name "Buffalo, NY" .
 
 <https://example.org/locations/vermont> rdf:type uco-location:Location ;
     rdfs:label "Vermont"@en ;
-    uco-location:hasLocationName "Vermont" .
+    uco-core:name "Vermont" .
 
 # =============================================================================
 # ANONYMOUS PLATFORM CONTACT MODELING
@@ -84,9 +87,10 @@
     rdfs:label "Initial Anonymous Contact"@en ;
     cacontology-grooming:platformAnonymityLevel "full_anonymous" ;
     cacontology-grooming:identityVerificationRequired false ;
-    cacontology-grooming:anonymityMaintainedDuration 7 ;
     cacontology-grooming:targetsVictim <https://example.org/persons/victim-minor> ;
     cacontology-grooming:primaryPlatform <https://example.org/platforms/anonymous-chat-app> .
+    # Unmapped source fields
+    # Anonymity maintained duration = 7
 
 # Anonymous Initiation Behavior
 <https://example.org/behaviors/anonymous-initiation> rdf:type cacontology-grooming:AnonymousInitiation ;
@@ -132,18 +136,21 @@
 
 # Victim Compliance in Physical Meeting
 <https://example.org/responses/victim-compliance> rdf:type cacontology-grooming:VictimComplianceInPhysicalMeeting ;
-    rdfs:label "Victim Compliance with Meeting"@en ;
-    cacontology-grooming:victimTravelCompliance "agreed" .
+    rdfs:label "Victim Compliance with Meeting"@en .
+    # Unmapped source fields
+    # Victim travel compliance = "agreed"
 
 # Location-Specific Grooming
 <https://example.org/behaviors/location-grooming> rdf:type cacontology-grooming:LocationSpecificGrooming ;
-    rdfs:label "Vermont Location Grooming"@en ;
-    cacontology-grooming:locationControlStrategy "familiarity" .
+    rdfs:label "Vermont Location Grooming"@en .
+    # Unmapped source fields
+    # Location control strategy = "familiarity"
 
 # Offline Control Establishment
 <https://example.org/patterns/offline-control> rdf:type cacontology-grooming:OfflineControlEstablishment ;
-    rdfs:label "Offline Control Establishment"@en ;
-    cacontology-grooming:offlineControlTactic "emotional_manipulation" .
+    rdfs:label "Offline Control Establishment"@en .
+    # Unmapped source fields
+    # Offline control tactic = "emotional_manipulation"
 
 # =============================================================================
 # INTERSTATE TRANSPORTATION FRAMEWORK MODELING
@@ -157,7 +164,7 @@
     cacontology-multi:crossingDocumentation "witness_testimony" ;
     cacontology-multi:originatingState <https://example.org/locations/buffalo-ny> ;
     cacontology-multi:destinationState <https://example.org/locations/vermont> ;
-    uco-core:startTime "2024-11-15T08:00:00Z"^^xsd:dateTime .
+    uco-action:startTime "2024-11-15T08:00:00Z"^^xsd:dateTime .
 
 # Federal Jurisdiction Trigger
 <https://example.org/triggers/federal-jurisdiction> rdf:type cacontology-multi:FederalJurisdictionTrigger ;
@@ -168,7 +175,7 @@
 <https://example.org/handoffs/state-to-federal> rdf:type cacontology-multi:JurisdictionalHandoff ;
     rdfs:label "State to Federal Handoff"@en ;
     cacontology-multi:handoffType "state_to_federal" ;
-    uco-core:startTime "2024-11-16T09:00:00Z"^^xsd:dateTime .
+    uco-action:startTime "2024-11-16T09:00:00Z"^^xsd:dateTime .
 
 # Interstate Coordination
 <https://example.org/coordination/ny-vt-federal> rdf:type cacontology-multi:InterstateCoordination ;
@@ -215,18 +222,21 @@
 # Federal Charges
 <https://example.org/charges/interstate-transport> rdf:type cacontology-legal-outcomes:FederalCharge ;
     rdfs:label "Interstate Transportation of Minor"@en ;
-    cacontology-legal-outcomes:chargeCode "18_USC_2423_a" ;
-    cacontology-legal-outcomes:chargeDescription "Transportation of minor for illegal sexual activity" ;
-    cacontology-legal-outcomes:jurisdictionLevel "federal" ;
-    cacontology-legal-outcomes:maximumSentence 120 ;
-    cacontology-legal-outcomes:minimumSentence 120 .
+    uco-core:externalIdentifier "18_USC_2423_a" ;
+    uco-core:description "Transportation of minor for illegal sexual activity" .
+    # Unmapped source fields
+    # Jurisdiction level = "federal"
+    # Maximum sentence = 120
+    # Minimum sentence = 120
 
 # Transportation-Specific Sentencing
-<https://example.org/sentencing/transportation-offense> rdf:type cacontology-legal-outcomes:TransportationOffenseSentencing ;
-    rdfs:label "Transportation Offense Sentencing"@en ;
-    cacontology-legal-outcomes:transportationEnhancement true ;
-    cacontology-legal-outcomes:crossedStateBoundaries true ;
-    cacontology-legal-outcomes:victimTransported true .
+<https://example.org/sentencing/transportation-offense> rdf:type cac-core:LegalEvent ;
+    uco-core:informalType "Transportation Offense Sentencing" ;
+    rdfs:label "Transportation Offense Sentencing"@en .
+    # Unmapped source fields
+    # Transportation enhancement = true
+    # Crossed state boundaries = true
+    # Victim transported = true
 
 # =============================================================================
 # RELATIONSHIPS AND CONNECTIONS
@@ -241,8 +251,9 @@
 <https://example.org/contacts/initial-anonymous> cacontology-grooming:utilizesPlatformFeature <https://example.org/features/guest-chat> ;
     cacontology-grooming:progressesToPhysicalMeeting <https://example.org/arrangements/physical-meeting> .
 
-<https://example.org/arrangements/physical-meeting> cacontology-grooming:includesTravelArrangement <https://example.org/arrangements/travel-plan> ;
-    cacontology-grooming:elicitsVictimCompliance <https://example.org/responses/victim-compliance> .
+# Unmapped source fields for <https://example.org/arrangements/physical-meeting>
+# Includes travel arrangement = <https://example.org/arrangements/travel-plan>
+# Elicits victim compliance = <https://example.org/responses/victim-compliance>
 
 <https://example.org/arrangements/travel-plan> cacontology-grooming:involvesInterstateTransport <https://example.org/plans/interstate-transport> .
 
@@ -300,4 +311,4 @@
     rdfs:label "Victim Impact Assessment"@en ;
     cacontology-grooming:victimImpact "moderate" ;
     cacontology-grooming:distressIndicators "anxiety, trust_issues" ;
-    cacontology-grooming:seekingHelp true . 
+    cacontology-grooming:seekingHelp true .

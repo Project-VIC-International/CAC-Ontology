@@ -19,11 +19,11 @@
 <https://cacontology.projectvic.org/core> rdf:type owl:Ontology ;
     rdfs:label "CAC Ontology Semantic Spine"@en ;
     rdfs:comment "The semantic spine is the stable, top-level CAC-facing class hierarchy that all CAC Ontology modules should anchor to. It is organized by ontological kind rather than by stakeholder workflow or module-local convenience. Every class in the CAC family should have one clear ontological home, one clear identity story, and one intended modeling pattern."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/core/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/core/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
     dcterms:issued "2026-03-16"^^xsd:date ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
     owl:imports <http://purl.org/nemo/gufo#/1.0.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/action/1.5.0> ,
@@ -202,7 +202,7 @@ cac-core:precedes a owl:ObjectProperty ;
     rdfs:comment "Asserts that one exploitation phase or event directly precedes another in the documented offense timeline. Used to build temporally ordered traversal graphs for state machine analysis of case lifecycles. The subject phase occurs before the object phase in the same investigation."@en ;
     rdfs:domain cac-core:Phase ;
     rdfs:range cac-core:Phase ;
-    rdfs:isDefinedBy <https://cacontology.projectvic.org#> .
+    rdfs:isDefinedBy <https://cacontology.projectvic.org/core> .
 
 cac-core:assesses a owl:ObjectProperty ;
     rdfs:label "assesses"@en ;
@@ -229,3 +229,58 @@ cac-core:issuedAtTime a owl:DatatypeProperty ;
     rdfs:comment "The date-time at which an assessment result was issued or finalized."@en ;
     rdfs:domain cac-core:AssessmentResult ;
     rdfs:range xsd:dateTimeStamp .
+
+# Vocabulary for constraints and relationships in this module (#67, #68).
+
+@prefix cacontology-gufo: <https://cacontology.projectvic.org/gufo#> .
+
+# These CAC annotations describe modeling intent. They are not gUFO axioms.
+cacontology-gufo:hasTemporalProperty a owl:AnnotationProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-ai-csam.ttl#L42> ;
+    rdfs:label "has temporal property"@en ;
+    rdfs:comment "Points to a temporal field used to document this concept."@en .
+
+cacontology-gufo:hasAntiRigidityConstraint a owl:AnnotationProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-ai-csam-shapes.ttl#L488> ;
+    rdfs:label "anti-rigidity note"@en ;
+    rdfs:comment "Explains how a role or phase may change over time."@en .
+
+cacontology-gufo:hasValidationConstraint a owl:AnnotationProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-ai-csam.ttl#L43> ;
+    rdfs:label "validation note"@en ;
+    rdfs:comment "Describes an intended validation check in prose."@en .
+
+cacontology-gufo:hasRelationshipConstraint a owl:AnnotationProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-asset-forfeiture.ttl#L367> ;
+    rdfs:label "relationship note"@en ;
+    rdfs:comment "Describes a condition on the use of a relationship."@en .
+
+cacontology-gufo:involvesSituation a owl:AnnotationProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-ai-csam.ttl#L276> ;
+    rdfs:label "situation note"@en ;
+    rdfs:comment "Describes the circumstances associated with a concept."@en .
+
+cacontology-gufo:temporalConstraint a owl:AnnotationProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-ai-csam.ttl#L299> ;
+    rdfs:label "temporal note"@en ;
+    rdfs:comment "Describes an intended ordering or duration restriction in prose."@en .
+
+cacontology-gufo:beginTimePoint a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-ai-csam-shapes.ttl#L472> ;
+    rdfs:label "begin time point"@en ;
+    rdfs:comment "Timestamp at which an event or phase began."@en ;
+    rdfs:domain [ owl:unionOf ( cac-core:Event cac-core:Phase ) ] ;
+    rdfs:range xsd:dateTimeStamp .
+
+cacontology-gufo:endTimePoint a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-educational-exploitation-shapes.ttl#L176> ;
+    rdfs:label "end time point"@en ;
+    rdfs:comment "Timestamp at which an event or phase ended."@en ;
+    rdfs:domain [ owl:unionOf ( cac-core:Event cac-core:Phase ) ] ;
+    rdfs:range xsd:dateTimeStamp .
+
+cac-core:validationFinding a owl:AnnotationProperty ;
+    rdfs:label "validation finding"@en ;
+    rdfs:comment "Diagnostic code emitted by a CAC SHACL-AF rule in a derived validation graph. A finding identifies a record for review. It does not classify the subject, infer a fact or determine SHACL conformance."@en ;
+    rdfs:range xsd:string ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/79> .

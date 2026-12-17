@@ -19,20 +19,20 @@
 <https://cacontology.projectvic.org/custodial> rdf:type owl:Ontology ;
     rdfs:label "CAC Custodial Relationship & Position of Trust Ontology with gUFO Integration"@en ;
     rdfs:comment "An ontology for representing custodial relationships, positions of trust, and authority figure violations in Internet Crimes Against Children investigations, extending UCO and CASE with comprehensive gUFO foundational ontology enhancements for improved semantic precision, anti-rigidity modeling, temporal constraint validation, and enhanced situational modeling. Enhanced with gUFO Events, Objects, Roles, Phases, and Situations for formal ontological rigor."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/custodial/3.1.0> ;
+    owl:versionIRI <https://cacontology.projectvic.org/custodial/3.2.0> ;
     dcterms:creator "CAC Ontology Team" ;
     dcterms:issued "2024-12-19"^^xsd:date ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
     owl:imports <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/identity/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/observable/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/action/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/role/1.5.0> ,
-                <https://cacontology.projectvic.org/3.1.0> ,
-                <https://cacontology.projectvic.org/core/3.1.0> ,
+                <https://cacontology.projectvic.org/3.2.0> ,
+                <https://cacontology.projectvic.org/core/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> ;
     dcterms:description "Enhanced with gUFO foundational ontology for formal semantic modeling of custodial relationships, trust violations, authority positions, and temporal custody lifecycle management."@en ;
-    owl:versionInfo "3.1.0" .
+    owl:versionInfo "3.2.0" .
 
 # =============================================================================
 # CUSTODIAL RELATIONSHIP CLASSES (extending UCO Core with gUFO Objects)
@@ -560,4 +560,90 @@ cacontology-custodial:aggravatingFactor rdf:type owl:ObjectProperty ;
     rdfs:label "aggravating factor"@en ;
     rdfs:comment "Links trust violation to criminal offense as aggravating factor. Enhanced with gUFO causal patterns."@en ;
     rdfs:domain cacontology-custodial:TrustViolation ;
-    rdfs:range uco-action:Crime . 
+    rdfs:range uco-action:Action .
+
+# Vocabulary for constraints and relationships in this module (#67, #68).
+
+cacontology-custodial:checkDate a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-custodial-shapes.ttl#L693> ;
+    rdfs:label "check date"@en ;
+    rdfs:comment "Date and time of the background check."@en ;
+    rdfs:domain cacontology-custodial:BackgroundCheck ;
+    rdfs:range xsd:dateTime .
+
+cacontology-custodial:checkResult a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-custodial-shapes.ttl#L685> ;
+    rdfs:label "check result"@en ;
+    rdfs:comment "Reported outcome of the background check."@en ;
+    rdfs:domain cacontology-custodial:BackgroundCheck ;
+    rdfs:range xsd:string .
+
+cacontology-custodial:checkType a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-custodial-shapes.ttl#L677> ;
+    rdfs:label "check type"@en ;
+    rdfs:comment "Type of background check performed."@en ;
+    rdfs:domain cacontology-custodial:BackgroundCheck ;
+    rdfs:range xsd:string .
+
+cacontology-custodial:expirationDate a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-custodial-shapes.ttl#L700> ;
+    rdfs:label "expiration date"@en ;
+    rdfs:comment "Date and time at which the check ceases to be current."@en ;
+    rdfs:domain cacontology-custodial:BackgroundCheck ;
+    rdfs:range xsd:dateTime .
+
+cacontology-custodial:caregivingResponsibilities a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-custodial-shapes.ttl#L139> ;
+    rdfs:label "caregiving responsibilities"@en ;
+    rdfs:comment "Responsibilities associated with the documented care relationship."@en ;
+    rdfs:domain cacontology-custodial:CaregiverRelationship ;
+    rdfs:range xsd:string .
+
+cacontology-custodial:trustBasis a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-custodial-shapes.ttl#L652> ;
+    rdfs:label "trust basis"@en ;
+    rdfs:comment "Grounds for the position of trust."@en ;
+    rdfs:domain cacontology-custodial:PositionOfTrust ;
+    rdfs:range xsd:string .
+
+cacontology-custodial:trustScope a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-custodial-shapes.ttl#L660> ;
+    rdfs:label "trust scope"@en ;
+    rdfs:comment "Limits of the trust placed in the holder of the position."@en ;
+    rdfs:domain cacontology-custodial:PositionOfTrust ;
+    rdfs:range xsd:string .
+
+cacontology-custodial:failureType a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-custodial-shapes.ttl#L737> ;
+    rdfs:label "failure type"@en ;
+    rdfs:comment "Nature of the documented supervision failure."@en ;
+    rdfs:domain cacontology-custodial:SupervisionFailure ;
+    rdfs:range xsd:string .
+
+cacontology-custodial:failureSeverity a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-custodial-shapes.ttl#L745> ;
+    rdfs:label "failure severity"@en ;
+    rdfs:comment "Assessed severity of the lapse in supervision."@en ;
+    rdfs:domain cacontology-custodial:SupervisionFailure ;
+    rdfs:range xsd:string .
+
+cacontology-custodial:contributingFactors a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-custodial-shapes.ttl#L753> ;
+    rdfs:label "contributing factors"@en ;
+    rdfs:comment "Circumstances recorded as contributing to the lapse."@en ;
+    rdfs:domain cacontology-custodial:SupervisionFailure ;
+    rdfs:range xsd:string .
+
+cacontology-custodial:trustLevelBefore a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-custodial-shapes.ttl#L313> ;
+    rdfs:label "trust level before"@en ;
+    rdfs:comment "Recorded level of trust before the reported violation."@en ;
+    rdfs:domain cacontology-custodial:TrustViolation ;
+    rdfs:range xsd:string .
+
+cacontology-custodial:trustLevelAfter a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-custodial-shapes.ttl#L321> ;
+    rdfs:label "trust level after"@en ;
+    rdfs:comment "Recorded level of trust following the reported violation."@en ;
+    rdfs:domain cacontology-custodial:TrustViolation ;
+    rdfs:range xsd:string .

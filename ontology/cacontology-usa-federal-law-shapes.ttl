@@ -13,11 +13,11 @@
 <https://cacontology.projectvic.org/usa-federal-law/shapes> rdf:type owl:Ontology ;
     rdfs:label "CAC USA Federal Law SHACL Shapes with gUFO Validation"@en ;
     rdfs:comment "SHACL validation shapes for gUFO-enhanced CAC USA Federal Law ontology, including anti-rigidity constraints, temporal validation, and foundational type compliance."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/usa-federal-law/shapes/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/usa-federal-law/shapes/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
-    owl:imports <https://cacontology.projectvic.org/usa-federal-law/3.1.0> ,
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    owl:imports <https://cacontology.projectvic.org/usa-federal-law/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> .
 
@@ -45,21 +45,23 @@ cacontology-usa-federal:SubKindValidationShape rdf:type sh:NodeShape ;
 
 # Phases validation (anti-rigid temporal stages)
 cacontology-usa-federal:PhaseValidationShape rdf:type sh:NodeShape ;
-    sh:targetClass cac-core:Phase ;
-    sh:not [
-        sh:property [
-            sh:path rdfs:subClassOf ;
-            sh:class gufo:Kind         ]     ] ;
-    sh:message "Phases are anti-rigid and cannot be subclasses of rigid Kinds"@en .
+    # Check a metaclass assertion on the class, never on its instances.
+    sh:targetClass gufo:Kind ;
+    sh:property [
+        sh:path [ sh:oneOrMorePath rdfs:subClassOf ] ;
+        sh:not [ sh:in ( cac-core:Phase ) ] ;
+        sh:message "An anti-rigid subclass of cac-core:Phase cannot itself be a rigid Kind."@en
+    ] .
 
 # Roles validation (anti-rigid relationally dependent)
 cacontology-usa-federal:RoleValidationShape rdf:type sh:NodeShape ;
-    sh:targetClass cac-core:Role ;
-    sh:not [
-        sh:property [
-            sh:path rdfs:subClassOf ;
-            sh:class gufo:Kind         ]     ] ;
-    sh:message "Roles are anti-rigid and cannot be subclasses of rigid Kinds"@en .
+    # Check a metaclass assertion on the class, never on its instances.
+    sh:targetClass gufo:Kind ;
+    sh:property [
+        sh:path [ sh:oneOrMorePath rdfs:subClassOf ] ;
+        sh:not [ sh:in ( cac-core:Role ) ] ;
+        sh:message "An anti-rigid subclass of cac-core:Role cannot itself be a rigid Kind."@en
+    ] .
 
 # Event Types validation
 cacontology-usa-federal:EventTypeValidationShape rdf:type sh:NodeShape ;
@@ -398,7 +400,27 @@ cacontology-usa-federal:ProsecutionTemporalValidationShape rdf:type sh:NodeShape
 # =============================================================================
 
 cacontology-usa-federal:EventParticipationValidationShape rdf:type sh:NodeShape ;
-    sh:targetClass cac-core:Event ;
+    rdfs:comment "Require federal participation only for this module's criminal events and legal processes, including their subclasses; unrelated CAC events are outside this rule."@en ;
+    sh:targetClass cacontology-usa-federal:FederalProsecution ,
+                   cacontology-usa-federal:FederalInvestigation ,
+                   cacontology-usa-federal:ChildPornographyProduction ,
+                   cacontology-usa-federal:ChildPornographyDistribution ,
+                   cacontology-usa-federal:ChildPornographyReceipt ,
+                   cacontology-usa-federal:ChildPornographyPossession ,
+                   cacontology-usa-federal:SexTraffickingOfMinors ,
+                   cacontology-usa-federal:CommercialSexualExploitation ,
+                   cacontology-usa-federal:SexTraffickingConspiracy ,
+                   cacontology-usa-federal:AggravatedSexualAbuse ,
+                   cacontology-usa-federal:SexualAbuseOfMinor ,
+                   cacontology-usa-federal:AbusiveContactWithMinor ,
+                   cacontology-usa-federal:ChildSupportEvasion ,
+                   cacontology-usa-federal:SexTourism ,
+                   cacontology-usa-federal:ForeignCommerceExploitation ,
+                   cacontology-usa-federal:ExtraterritorialProduction ,
+                   cacontology-usa-federal:TransportationForSexualExploitation ,
+                   cacontology-usa-federal:ObscenityDistribution ,
+                   cacontology-usa-federal:ObscenityTransportation ,
+                   cacontology-usa-federal:ObscenityImportation ;
     sh:property [
         sh:path [ sh:alternativePath ( 
             cacontology-usa-federal:prosecutedBy 
@@ -486,4 +508,4 @@ cacontology-usa-federal:DigitalEvidenceBusinessRule rdf:type sh:NodeShape ;
                 $this cacontology-usa-federal:involvesDigitalEvidence true .
                 $this cacontology-usa-federal:requiresForensicAnalysis false .
             }
-        """     ] . 
+        """     ] .

@@ -15,17 +15,17 @@
 <https://cacontology.projectvic.org/partnerships> rdf:type owl:Ontology ;
     rdfs:label "CAC Public-Private Partnerships Ontology"@en ;
     rdfs:comment "An ontology for representing public-private partnerships, multi-stakeholder coordination, and collaborative frameworks in child protection with gUFO foundational ontology enhancements for improved semantic precision, temporal modeling, and validation capabilities. Based on analysis of Europol's collaborative approaches with technology companies, NGOs, and civil society organizations in initiatives like 'Stop Child Abuse - Trace an Object'."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/partnerships/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/partnerships/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
     dcterms:issued "2025-05-23"^^xsd:date ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
     owl:imports <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/identity/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/observable/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/action/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/role/1.5.0> ,
-                <https://cacontology.projectvic.org/3.1.0> ,
+                <https://cacontology.projectvic.org/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> .
 
 # =============================================================================
@@ -443,4 +443,83 @@ cacontology-partnerships:respondsToEmergency rdf:type owl:ObjectProperty ;
     rdfs:label "responds to emergency"@en ;
     rdfs:comment "Links partners to emergency coordination they participate in."@en ;
     rdfs:domain uco-identity:Organization ;
-    rdfs:range cacontology-partnerships:EmergencyCoordination . 
+    rdfs:range cacontology-partnerships:EmergencyCoordination .
+
+# Vocabulary for constraints and relationships in this module (#67, #68).
+
+cacontology-partnerships:partnerCount a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-partnerships-shapes.ttl#L214> ;
+    rdfs:label "partner count"@en ;
+    rdfs:comment "Number of participating partners."@en ;
+    rdfs:domain [ owl:unionOf ( cacontology-partnerships:MultiStakeholderInitiative cacontology-partnerships:PublicPrivatePartnership ) ] ;
+    rdfs:range xsd:nonNegativeInteger .
+
+cacontology-partnerships:partnershipScope a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-partnerships-shapes.ttl#L223> ;
+    rdfs:label "partnership scope"@en ;
+    rdfs:comment "Scope of the documented collaboration."@en ;
+    rdfs:domain cacontology-partnerships:PublicPrivatePartnership ;
+    rdfs:range xsd:string .
+
+cacontology-partnerships:formalAgreement a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-partnerships-shapes.ttl#L240> ;
+    rdfs:label "formal agreement"@en ;
+    rdfs:comment "Whether the cooperation is governed by a formal agreement."@en ;
+    rdfs:domain [ owl:unionOf ( cacontology-partnerships:PublicPrivatePartnership cacontology-partnerships:TechIndustryCooperation ) ] ;
+    rdfs:range xsd:boolean .
+
+cacontology-partnerships:dataSharingLevel a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-partnerships-shapes.ttl#L520> ;
+    rdfs:label "data sharing level"@en ;
+    rdfs:comment "Extent of data exchange permitted by the agreement."@en ;
+    rdfs:domain cacontology-partnerships:DataSharingAgreement ;
+    rdfs:range xsd:string .
+
+cacontology-partnerships:sharingFrequency a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-partnerships-shapes.ttl#L484> ;
+    rdfs:label "sharing frequency"@en ;
+    rdfs:comment "Agreed frequency of information exchange."@en ;
+    rdfs:domain cacontology-partnerships:InformationSharingFramework ;
+    rdfs:range xsd:string .
+
+cacontology-partnerships:meetingFrequency a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-partnerships-shapes.ttl#L660> ;
+    rdfs:label "meeting frequency"@en ;
+    rdfs:comment "Interval between regular meetings."@en ;
+    rdfs:domain cacontology-partnerships:RegularMeeting ;
+    rdfs:range xsd:string .
+
+cacontology-partnerships:platformsCovered a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-partnerships-shapes.ttl#L614> ;
+    rdfs:label "platforms covered"@en ;
+    rdfs:comment "Number of platforms included in monitoring."@en ;
+    rdfs:domain cacontology-partnerships:PlatformMonitoring ;
+    rdfs:range xsd:nonNegativeInteger .
+
+cacontology-partnerships:objectsToIdentify a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-partnerships-shapes.ttl#L429> ;
+    rdfs:label "objects to identify"@en ;
+    rdfs:comment "Number of objects submitted for identification."@en ;
+    rdfs:domain [ owl:unionOf ( cacontology-partnerships:GeolocationRequest cacontology-partnerships:ObjectIdentificationRequest ) ] ;
+    rdfs:range xsd:nonNegativeInteger .
+
+cacontology-partnerships:crowdsourcingPlatform a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-partnerships-shapes.ttl#L393> ;
+    rdfs:label "crowdsourcing platform"@en ;
+    rdfs:comment "Name of the service used to collect public input."@en ;
+    rdfs:domain cacontology-partnerships:CrowdsourcingInvestigation ;
+    rdfs:range xsd:string .
+
+cacontology-partnerships:publicTipsReceived a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-partnerships-shapes.ttl#L384> ;
+    rdfs:label "public tips received"@en ;
+    rdfs:comment "Count of tips submitted by the public."@en ;
+    rdfs:domain cacontology-partnerships:CrowdsourcingInvestigation ;
+    rdfs:range xsd:nonNegativeInteger .
+
+cacontology-partnerships:volunteerHours a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-partnerships-shapes.ttl#L466> ;
+    rdfs:label "volunteer hours"@en ;
+    rdfs:comment "Total hours of volunteer participation in the analysis."@en ;
+    rdfs:domain cacontology-partnerships:CommunityAnalysis ;
+    rdfs:range xsd:decimal .

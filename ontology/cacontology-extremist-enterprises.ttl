@@ -15,20 +15,20 @@
 <https://cacontology.projectvic.org/extremist-enterprises> rdf:type owl:Ontology ;
     rdfs:label "CAC Extremist Child Exploitation Enterprise Ontology"@en ;
     rdfs:comment "An ontology for representing extremist criminal enterprises engaged in child exploitation, including nihilistic violent extremism (NVE) networks, content compilation systems, and enterprise structures based on analysis of the 764 network case. This ontology is grounded in the Unified Foundational Ontology (UFO) through gUFO."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/extremist-enterprises/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/extremist-enterprises/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
     dcterms:issued "2025-04-15"^^xsd:date ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
     owl:imports <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/observable/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/action/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/role/1.5.0> ,
                 <https://ontology.caseontology.org/case/case/1.5.0> ,
-                <https://cacontology.projectvic.org/3.1.0> ,
-                <https://cacontology.projectvic.org/international/3.1.0> ,
+                <https://cacontology.projectvic.org/3.2.0> ,
+                <https://cacontology.projectvic.org/international/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> ,
-                <https://cacontology.projectvic.org/core/3.1.0> .
+                <https://cacontology.projectvic.org/core/3.2.0> .
 
 # =============================================================================
 # GUFO TYPE DECLARATIONS FOR CAC ENTERPRISE CLASSES
@@ -104,7 +104,8 @@ cacontology-enterprises:NihilisticViolentExtremismNetwork rdf:type owl:Class ;
 
 cacontology-enterprises:ChildExploitationEnterprise rdf:type owl:Class ;
     rdfs:label "Child Exploitation Enterprise"@en ;
-    rdfs:comment "Criminal enterprise as defined in 18 U.S.C. § 2252A(g) engaging in coordinated child exploitation activities with multiple participants and systematic operations."@en ;
+    rdfs:comment "An enterprise described under 18 U.S.C. § 2252A(g). Record members and exploitation relations. Describe hierarchy and leadership only when supported by the source. Shape conformance does not establish statutory sufficiency."@en ;
+    dcterms:source <https://uscode.house.gov/us/usc/119-120/t18/s2252A/> ;
     rdfs:subClassOf uco-identity:Organization ,
                     gufo:FunctionalComplex .
 
@@ -761,10 +762,10 @@ cacontology-enterprises:hasNetworkComponent rdf:type owl:ObjectProperty ;
 
 cacontology-enterprises:hasMember rdf:type owl:ObjectProperty ;
     rdfs:label "has member"@en ;
-    rdfs:comment "Links enterprise to its members using gUFO collection membership pattern."@en ;
+    rdfs:comment "Links an enterprise to a person identified as a member in the source record."@en ;
     rdfs:domain cacontology-enterprises:ChildExploitationEnterprise ;
     rdfs:range uco-identity:Person ;
-    rdfs:subPropertyOf gufo:isCollectionMemberOf .
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/51> .
 
 # Temporal Properties using gUFO temporal framework
 cacontology-enterprises:hasOperationalPeriod rdf:type owl:ObjectProperty ;
@@ -837,14 +838,14 @@ cacontology-enterprises:participatesInCoercion rdf:type owl:ObjectProperty ;
     rdfs:comment "Links persons to coercion events they participate in."@en ;
     rdfs:domain uco-identity:Person ;
     rdfs:range cacontology-enterprises:SelfHarmCoercion ;
-    rdfs:subPropertyOf gufo:participatesIn .
+    rdfs:subPropertyOf gufo:participatedIn .
 
 cacontology-enterprises:participatesInRecruitment rdf:type owl:ObjectProperty ;
     rdfs:label "participates in recruitment"@en ;
     rdfs:comment "Links persons to recruitment events they participate in."@en ;
     rdfs:domain uco-identity:Person ;
     rdfs:range cacontology-enterprises:ContentBasedRecruitment ;
-    rdfs:subPropertyOf gufo:participatesIn .
+    rdfs:subPropertyOf gufo:participatedIn .
 
 # =============================================================================
 # GUFO TEMPORAL DATA PROPERTIES

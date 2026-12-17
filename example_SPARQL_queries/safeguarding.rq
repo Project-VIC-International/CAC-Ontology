@@ -1,0 +1,15 @@
+# Run against examples_knowledge_graphs/safeguarding-example.ttl.
+# Which coerced participants have a protective order, and what does it say?
+PREFIX cac: <https://cacontology.projectvic.org#>
+PREFIX legal: <https://cacontology.projectvic.org/legal-outcomes#>
+PREFIX core: <https://ontology.unifiedcyberontology.org/uco/core/>
+SELECT ?person ?event ?order ?term ?report WHERE {
+    ?person cac:playsRole ?role .
+    ?role a cac:CoercedParticipantRole ;
+          cac:participatesInEvent ?event .
+    ?event a cac:ChildCriminalExploitationEvent .
+    ?order a legal:ProtectiveOrder ;
+           legal:protectedPerson ?person ;
+           legal:instrumentTerm/core:statement ?term .
+    OPTIONAL { ?order legal:reportedBreach/core:statement ?report }
+}

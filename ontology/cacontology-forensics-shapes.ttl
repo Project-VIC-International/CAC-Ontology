@@ -15,17 +15,13 @@
 <https://cacontology.projectvic.org/forensics/shapes> rdf:type owl:Ontology ;
     rdfs:label "CAC Forensics SHACL Shapes with gUFO Validation"@en ;
     rdfs:comment "SHACL validation shapes for gUFO-enhanced CAC forensics ontology, including anti-rigidity constraints, temporal validation, and foundational type compliance."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/forensics/shapes/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/forensics/shapes/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
-    owl:imports <https://cacontology.projectvic.org/forensics/3.1.0> ,
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    owl:imports <https://cacontology.projectvic.org/forensics/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> .
-
-# =============================================================================
-# gUFO TYPE CONSISTENCY VALIDATION
-# =============================================================================
 
 # Event Types validation for forensic actions
 cacontology-forensics:ForensicEventTypeValidationShape rdf:type sh:NodeShape ;
@@ -34,12 +30,13 @@ cacontology-forensics:ForensicEventTypeValidationShape rdf:type sh:NodeShape ;
 
 # Forensic Roles validation (anti-rigid relationally dependent)
 cacontology-forensics:ForensicRoleValidationShape rdf:type sh:NodeShape ;
-    sh:targetClass cac-core:Role ;
-    sh:not [
-        sh:property [
-            sh:path rdfs:subClassOf ;
-            sh:class gufo:Kind         ]     ] ;
-    sh:message "Forensic roles are anti-rigid and cannot be subclasses of rigid Kinds"@en .
+    # Check a metaclass assertion on the class, never on its instances.
+    sh:targetClass gufo:Kind ;
+    sh:property [
+        sh:path [ sh:oneOrMorePath rdfs:subClassOf ] ;
+        sh:not [ sh:in ( cac-core:Role ) ] ;
+        sh:message "An anti-rigid subclass of cac-core:Role cannot itself be a rigid Kind."@en
+    ] .
 
 # Kinds validation for forensic objects
 cacontology-forensics:ForensicKindValidationShape rdf:type sh:NodeShape ;
@@ -58,10 +55,6 @@ cacontology-forensics:ForensicFunctionalComplexValidationShape rdf:type sh:NodeS
         sh:hasValue gufo:FunctionalComplex ;
         sh:minCount 1     ] ;
     sh:message "Forensic tools must be properly classified as gUFO FunctionalComplex"@en .
-
-# =============================================================================
-# gUFO TEMPORAL CONSTRAINTS FOR FORENSIC ACTIONS
-# =============================================================================
 
 # Forensic Action Temporal Validation
 cacontology-forensics:ForensicActionTemporalShape rdf:type sh:NodeShape ;
@@ -101,22 +94,22 @@ cacontology-forensics:ChainOfCustodyTemporalOrderingShape rdf:type sh:NodeShape 
                 sh:prefix "cacontology-forensics" ;
                 sh:namespace "https://cacontology.projectvic.org/forensics#"^^xsd:anyURI             ] ;
             sh:declare [
-                sh:prefix "uco-core" ;
-                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI             ]         ] ;
+                sh:prefix "uco-action" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/action/"^^xsd:anyURI             ]         ] ;
         sh:select """
             SELECT $this
             WHERE {
-                $this uco-core:startTime ?thisTime .
-                ?previousAction uco-core:endTime ?previousTime .
+                $this uco-action:startTime ?thisTime .
+                $this uco-action:object ?item .
+                ?previousAction a cacontology-forensics:ChainOfCustodyAction ;
+                    uco-action:object ?item .
+                FILTER (?previousAction != $this)
+                ?previousAction uco-action:endTime ?previousTime .
                 ?previousAction cacontology-forensics:custodyTransferredTo ?transferee .
                 $this cacontology-forensics:custodyTransferredFrom ?transferee .
                 FILTER (?thisTime < ?previousTime)
             }
         """     ] .
-
-# =============================================================================
-# ENHANCED FORENSIC ACTION SHAPES WITH gUFO INTEGRATION
-# =============================================================================
 
 # Forensic Acquisition Action Shape
 cacontology-forensics:ForensicAcquisitionActionShape rdf:type sh:NodeShape ;
@@ -134,7 +127,7 @@ cacontology-forensics:ForensicAcquisitionActionShape rdf:type sh:NodeShape ;
         sh:maxCount 1 ;
         sh:message "Forensic acquisition must have at most one end timestamp (gUFO temporal)"@en     ] ;
     sh:property [
-        sh:path uco-action:usesTool ;
+        sh:path uco-action:instrument ;
         sh:class uco-tool:Tool ;
         sh:minCount 1 ;
         sh:message "A forensic acquisition action must specify at least one tool used"@en
@@ -196,11 +189,18 @@ cacontology-forensics:ChainOfCustodyActionShape rdf:type sh:NodeShape ;
         sh:maxCount 1 ;
         sh:message "Chain of custody transfer must have at most one end timestamp (gUFO temporal)"@en     ] ;
     sh:property [
-        sh:path uco-core:startTime ;
+        sh:path uco-action:startTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
-        sh:message "A chain of custody action must have exactly one start time"@en
+        sh:lessThanOrEquals uco-action:endTime ;
+        sh:message "A custody action needs one start time no later than its end time"@en
+    ] ;
+    sh:property [
+        sh:path uco-action:endTime ;
+        sh:datatype xsd:dateTime ;
+        sh:maxCount 1 ;
+        sh:message "A custody action may have one end time"@en
     ] ;
     sh:property [
         sh:path cacontology-forensics:custodyTransferredFrom ;
@@ -219,10 +219,10 @@ cacontology-forensics:ChainOfCustodyActionShape rdf:type sh:NodeShape ;
     sh:property [
         sh:path cacontology-forensics:custodyReason ;
         sh:datatype xsd:string ;
-        sh:in ("analysis" "storage" "transport" "examination" "disposal" "court-presentation") ;
+        sh:in ("collection" "transfer" "analysis" "storage" "transport" "examination" "disposal" "court-presentation") ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
-        sh:message "Custody reason must be from allowed list: analysis, storage, transport, examination, disposal, court-presentation"@en
+        sh:message "Custody reason must be from allowed list: collection, transfer, analysis, storage, transport, examination, disposal, court-presentation"@en
     ] ;
     sh:property [
         sh:path cacontology-forensics:custodyIntegrity ;
@@ -242,7 +242,7 @@ cacontology-forensics:EvidenceVerificationActionShape rdf:type sh:NodeShape ;
         sh:maxCount 1 ;
         sh:message "Evidence verification must have exactly one begin timestamp (gUFO temporal)"@en     ] ;
     sh:property [
-        sh:path uco-core:object ;
+        sh:path uco-action:object ;
         sh:class uco-core:UcoObject ;
         sh:minCount 1 ;
         sh:message "An evidence verification action must specify at least one object being verified"@en
@@ -283,7 +283,7 @@ cacontology-forensics:TimelineAnalysisActionShape rdf:type sh:NodeShape ;
         sh:message "A timeline analysis action must include at least one timeline event"@en
     ] ;
     sh:property [
-        sh:path uco-action:usesTool ;
+        sh:path uco-action:instrument ;
         sh:class uco-tool:Tool ;
         sh:minCount 1 ;
         sh:message "A timeline analysis action must specify at least one analysis tool used"@en
@@ -313,13 +313,13 @@ cacontology-forensics:MetadataExtractionActionShape rdf:type sh:NodeShape ;
         sh:maxCount 1 ;
         sh:message "Metadata extraction must have exactly one begin timestamp (gUFO temporal)"@en     ] ;
     sh:property [
-        sh:path uco-core:object ;
+        sh:path uco-action:object ;
         sh:class uco-core:UcoObject ;
         sh:minCount 1 ;
         sh:message "A metadata extraction action must specify at least one source object"@en
     ] ;
     sh:property [
-        sh:path uco-action:usesTool ;
+        sh:path uco-action:instrument ;
         sh:class uco-tool:Tool ;
         sh:minCount 1 ;
         sh:message "A metadata extraction action must specify at least one extraction tool used"@en
@@ -336,10 +336,6 @@ cacontology-forensics:MetadataExtractionActionShape rdf:type sh:NodeShape ;
         sh:datatype xsd:string ;
         sh:maxCount 1 ;
         sh:message "Metadata types extracted should be specified (gUFO quality aspect)"@en     ] .
-
-# =============================================================================
-# ENHANCED FORENSIC ARTIFACT SHAPES WITH gUFO INTEGRATION
-# =============================================================================
 
 # Forensic Image Shape Enhanced
 cacontology-forensics:ForensicImageShape rdf:type sh:NodeShape ;
@@ -417,7 +413,7 @@ cacontology-forensics:CustodyDocumentShape rdf:type sh:NodeShape ;
     rdfs:label "Custody Document Shape"@en ;
     sh:targetClass cacontology-forensics:CustodyDocument ;
     sh:property [
-        sh:path uco-core:createdTime ;
+        sh:path uco-core:objectCreatedTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
@@ -441,10 +437,6 @@ cacontology-forensics:CustodyDocumentShape rdf:type sh:NodeShape ;
         sh:in ("draft" "final" "archived" "destroyed") ;
         sh:maxCount 1 ;
         sh:message "Document status must be draft, final, archived, or destroyed (gUFO mode aspect)"@en     ] .
-
-# =============================================================================
-# ENHANCED FORENSIC TOOL SHAPES WITH gUFO INTEGRATION
-# =============================================================================
 
 # Forensic Tool General Shape Enhanced
 cacontology-forensics:ForensicToolShape rdf:type sh:NodeShape ;
@@ -479,10 +471,6 @@ cacontology-forensics:ForensicToolShape rdf:type sh:NodeShape ;
         sh:maxInclusive 1.0 ;
         sh:maxCount 1 ;
         sh:message "Tool reliability must be between 0.0 and 1.0 (gUFO quality aspect)"@en     ] .
-
-# =============================================================================
-# ENHANCED ROLE SHAPES WITH gUFO INTEGRATION
-# =============================================================================
 
 # Forensic Examiner Role Shape Enhanced
 cacontology-forensics:ForensicExaminerRoleShape rdf:type sh:NodeShape ;
@@ -548,13 +536,16 @@ cacontology-forensics:EvidenceCustodianRoleShape rdf:type sh:NodeShape ;
         sh:maxCount 1 ;
         sh:message "Access level must be full, limited, read-only, or none (gUFO mode aspect)"@en     ] .
 
-# =============================================================================
-# gUFO PARTICIPATION CONSTRAINTS
-# =============================================================================
-
 # Forensic Event Participation Validation
 cacontology-forensics:ForensicEventParticipationShape rdf:type sh:NodeShape ;
-    sh:targetClass cac-core:Event ;
+    rdfs:comment "Require forensic participation only for this module's forensic action branches, including their subclasses; unrelated CAC events are outside this rule."@en ;
+    sh:targetClass cacontology-forensics:ForensicAcquisitionAction ,
+                   cacontology-forensics:ChainOfCustodyAction ,
+                   cacontology-forensics:EvidenceVerificationAction ,
+                   cacontology-forensics:TimelineAnalysisAction ,
+                   cacontology-forensics:MetadataExtractionAction ,
+                   cacontology-forensics:VictimIdentificationProcess ,
+                   cacontology-forensics:VictimRemovalAction ;
     sh:property [
         sh:path [ sh:alternativePath ( 
             cacontology-forensics:examinedBy 
@@ -565,23 +556,6 @@ cacontology-forensics:ForensicEventParticipationShape rdf:type sh:NodeShape ;
         sh:minCount 1 ;
         sh:message "Every forensic event must have at least one participant (gUFO participation)"@en     ] .
 
-# =============================================================================
-# gUFO PART-WHOLE RELATIONSHIP VALIDATION
-# =============================================================================
-
-# Forensic Investigation Composition Validation
-cacontology-forensics:ForensicInvestigationCompositionShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-forensics:ForensicInvestigation ;
-    sh:property [
-        sh:path cacontology-forensics:hasForensicAction ;
-        sh:class cac-core:Event ;
-        sh:minCount 1 ;
-        sh:message "Forensic investigation must have at least one forensic action (gUFO part-whole)"@en     ] .
-
-# =============================================================================
-# BUSINESS RULES AND ADVANCED CONSTRAINTS
-# =============================================================================
-
 # Chain of Custody Integrity Business Rule
 cacontology-forensics:ChainOfCustodyIntegrityBusinessRule rdf:type sh:NodeShape ;
     sh:targetClass cacontology-forensics:ChainOfCustodyAction ;
@@ -589,16 +563,24 @@ cacontology-forensics:ChainOfCustodyIntegrityBusinessRule rdf:type sh:NodeShape 
         sh:message "Chain of custody gaps compromise evidence integrity"@en ;
         sh:prefixes [
             sh:declare [
+                sh:prefix "xsd" ;
+                sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
                 sh:prefix "cacontology-forensics" ;
                 sh:namespace "https://cacontology.projectvic.org/forensics#"^^xsd:anyURI             ] ;
             sh:declare [
-                sh:prefix "uco-core" ;
-                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI             ]         ] ;
+                sh:prefix "uco-action" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/action/"^^xsd:anyURI             ]         ] ;
         sh:select """
             SELECT $this
             WHERE {
-                $this uco-core:startTime ?thisStart .
-                ?previousAction uco-core:endTime ?previousEnd .
+                $this uco-action:startTime ?thisStart .
+                $this uco-action:object ?item .
+                ?previousAction a cacontology-forensics:ChainOfCustodyAction ;
+                    uco-action:object ?item .
+                FILTER (?previousAction != $this)
+                ?previousAction uco-action:endTime ?previousEnd .
                 ?previousAction cacontology-forensics:custodyTransferredTo ?transferee .
                 $this cacontology-forensics:custodyTransferredFrom ?transferee .
                 FILTER (?thisStart > (?previousEnd + "PT1H"^^xsd:duration))
@@ -621,7 +603,7 @@ cacontology-forensics:ForensicToolValidationBusinessRule rdf:type sh:NodeShape ;
             SELECT $this
             WHERE {
                 $this cacontology-forensics:acquisitionQuality "excellent" .
-                $this uco-action:usesTool ?tool .
+                $this uco-action:instrument ?tool .
                 ?tool cacontology-forensics:validationStatus ?status .
                 FILTER (?status != "validated")
             }
@@ -633,6 +615,10 @@ cacontology-forensics:EvidenceVerificationCompletenessBusinessRule rdf:type sh:N
     sh:sparql [
         sh:message "Failed evidence verification requires re-acquisition"@en ;
         sh:prefixes [
+            sh:declare [
+                sh:prefix "uco-core" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
+            ] ;
             sh:declare [
                 sh:prefix "cacontology-forensics" ;
                 sh:namespace "https://cacontology.projectvic.org/forensics#"^^xsd:anyURI             ]         ] ;

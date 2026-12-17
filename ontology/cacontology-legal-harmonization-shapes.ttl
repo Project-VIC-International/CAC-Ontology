@@ -21,12 +21,12 @@
 <https://cacontology.projectvic.org/legal-harmonization/shapes> rdf:type owl:Ontology ;
     rdfs:label "CAC Legal Harmonization SHACL Shapes"@en ;
     rdfs:comment "SHACL shapes for validating CAC legal harmonization ontology instances with comprehensive gUFO integration for enhanced semantic validation, covering international legal frameworks, policy harmonization, and CSAM legislation analysis across 196 countries."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/legal-harmonization/shapes/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/legal-harmonization/shapes/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
-    owl:imports <https://cacontology.projectvic.org/legal-harmonization/3.1.0> ,
-                <https://cacontology.projectvic.org/multi-jurisdiction/3.1.0> ,
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    owl:imports <https://cacontology.projectvic.org/legal-harmonization/3.2.0> ,
+                <https://cacontology.projectvic.org/multi-jurisdiction/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> ,
                 <http://www.w3.org/ns/shacl#> .
 
@@ -35,20 +35,19 @@
 # =============================================================================
 
 cacontology-legal-shapes:LegalObjectTypeValidationShape rdf:type sh:NodeShape ;
-    rdfs:label "Legal Object Type Validation Shape"@en ;
-    rdfs:comment "Validates that legal objects are properly classified as gUFO Objects and Kinds."@en ;
-    sh:targetClass cacontology-legal:CSAMModelLaw ;
-    sh:targetClass cacontology-legal:NationalLegislation ;
-    sh:targetClass cacontology-legal:RegionalFramework ;
-    sh:targetClass cacontology-legal:TreatyFramework ;
-    sh:property [
-        sh:path rdf:type ;
-        sh:hasValue gufo:Kind ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:severity sh:Violation ;
-        sh:message "Legal objects must be classified as gUFO Kind"@en
-    ] .
+    rdfs:label "Legal object class alignment"@en ;
+    rdfs:comment "Check gUFO Kind on the class when the legal ontology is loaded. Individuals need no metaclass annotation."@en ;
+    sh:targetNode cacontology-legal:CSAMModelLaw,
+                  cacontology-legal:ComplianceDocumentationArtifact,
+                  cacontology-legal:GlobalLegalReview,
+                  cacontology-legal:LegalFrameworkGap,
+                  cacontology-legal:LegislativeAssessment,
+                  cacontology-legal:NationalLegislation,
+                  cacontology-legal:RegionalFramework,
+                  cacontology-legal:SafeHarbor,
+                  cacontology-legal:TreatyFramework ;
+    sh:or ( [ sh:not [ sh:class owl:Class ] ] [ sh:class gufo:Kind ] ) ;
+    sh:message "A declared legal object class must carry its gUFO Kind alignment."@en .
 
 cacontology-legal-shapes:LegalProcessTypeValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Legal Process Type Validation Shape"@en ;
@@ -121,7 +120,7 @@ cacontology-legal-shapes:LegalFrameworkTemporalShape rdf:type sh:NodeShape ;
     sh:targetClass cacontology-legal:TreatyFramework ;
     sh:targetClass cacontology-legal:ExtraditionAgreement ;
     sh:property [
-        sh:path uco-core:createdTime ;
+        sh:path uco-core:objectCreatedTime ;
         sh:datatype xsd:dateTime ;
         sh:maxCount 1 ;
         sh:severity sh:Info ;
@@ -181,13 +180,6 @@ cacontology-legal-shapes:CSAMModelLawShape rdf:type sh:NodeShape ;
     sh:targetClass cacontology-legal:CSAMModelLaw ;
     rdfs:label "CSAM Model Law Shape"@en ;
     rdfs:comment "Enhanced validation shape for CSAM model legislation with gUFO quality aspects."@en ;
-    sh:property [
-        sh:path rdf:type ;
-        sh:hasValue gufo:Kind ;
-        sh:minCount 1 ;
-        sh:severity sh:Violation ;
-        sh:message "Must be classified as gUFO Kind"@en
-    ] ;
     # gUFO Quality Aspects
     sh:property [
         sh:path cacontology-legal:hasLegalEffectiveness ;
@@ -232,13 +224,6 @@ cacontology-legal-shapes:NationalLegislationShape rdf:type sh:NodeShape ;
     sh:targetClass cacontology-legal:NationalLegislation ;
     rdfs:label "National Legislation Shape"@en ;
     rdfs:comment "Enhanced shape for national legislation with implementation quality and effectiveness assessments."@en ;
-    sh:property [
-        sh:path rdf:type ;
-        sh:hasValue gufo:Kind ;
-        sh:minCount 1 ;
-        sh:severity sh:Violation ;
-        sh:message "Must be classified as gUFO Kind"@en
-    ] ;
     # gUFO Quality Aspects
     sh:property [
         sh:path cacontology-legal:hasImplementationQuality ;
@@ -332,13 +317,6 @@ cacontology-legal-shapes:TreatyFrameworkShape rdf:type sh:NodeShape ;
     sh:targetClass cacontology-legal:TreatyFramework ;
     rdfs:label "Treaty Framework Shape"@en ;
     rdfs:comment "Enhanced shape for international treaty frameworks with strength assessment."@en ;
-    sh:property [
-        sh:path rdf:type ;
-        sh:hasValue gufo:Kind ;
-        sh:minCount 1 ;
-        sh:severity sh:Violation ;
-        sh:message "Must be classified as gUFO Kind"@en
-    ] ;
     # gUFO Quality Aspects
     sh:property [
         sh:path cacontology-legal:hasTreatyStrength ;
@@ -414,13 +392,6 @@ cacontology-legal-shapes:LegalFrameworkGapShape rdf:type sh:NodeShape ;
     sh:targetClass cacontology-legal:LegalFrameworkGap ;
     rdfs:label "Legal Framework Gap Shape"@en ;
     rdfs:comment "Enhanced shape for legal framework gaps with gap severity assessment."@en ;
-    sh:property [
-        sh:path rdf:type ;
-        sh:hasValue gufo:Kind ;
-        sh:minCount 1 ;
-        sh:severity sh:Violation ;
-        sh:message "Must be classified as gUFO Kind"@en
-    ] ;
     # gUFO Quality Aspects
     sh:property [
         sh:path cacontology-legal:hasGapSeverity ;
@@ -455,13 +426,6 @@ cacontology-legal-shapes:LegislativeAssessmentShape rdf:type sh:NodeShape ;
     sh:targetClass cacontology-legal:LegislativeAssessment ;
     rdfs:label "Legislative Assessment Shape"@en ;
     rdfs:comment "Enhanced shape for legislative assessments with reliability assessment."@en ;
-    sh:property [
-        sh:path rdf:type ;
-        sh:hasValue gufo:Kind ;
-        sh:minCount 1 ;
-        sh:severity sh:Violation ;
-        sh:message "Must be classified as gUFO Kind"@en
-    ] ;
     # gUFO Quality Aspects
     sh:property [
         sh:path cacontology-legal:hasAssessmentReliability ;
@@ -490,7 +454,7 @@ cacontology-legal-shapes:LegislativeAssessmentShape rdf:type sh:NodeShape ;
         sh:maxInclusive 1.0 ;
         rdfs:comment "Compliance score must be between 0.0 and 1.0."@en     ] ;
     sh:property [
-        sh:path uco-core:createdTime ;
+        sh:path uco-core:objectCreatedTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
@@ -571,7 +535,7 @@ cacontology-legal-shapes:TreatyFrameworkCompositionShape rdf:type sh:NodeShape ;
 cacontology-legal-shapes:QualifiedComplianceParticipationShape rdf:type sh:NodeShape ;
     rdfs:label "Qualified Compliance Participation Shape"@en ;
     rdfs:comment "Validates qualified participation relationships in legal compliance according to gUFO patterns."@en ;
-    sh:targetClass gufo:ParticipationSituation ;
+    sh:targetClass cacontology-legal:ComplianceParticipationSituation ;
     sh:property [
         sh:path cacontology-legal:concernsLegalFramework ;
         sh:class cacontology-legal:NationalLegislation ;
@@ -630,8 +594,8 @@ cacontology-legal-shapes:ComprehensiveHarmonizationRule rdf:type sh:NodeShape ;
                 $this cacontology-legal:hasHarmonizationDegree ?degree .
                 FILTER (?degree IN ("comprehensive", "complete"))
                 OPTIONAL {
-                    ?treaty cacontology-legal:facilitatesCooperation ?cooperation ;
-                    ?cooperation rdf:type cacontology-legal:InternationalLawEnforcement ;
+                    ?treaty cacontology-legal:facilitatesCooperation ?cooperation .
+                    ?cooperation rdf:type cacontology-legal:InternationalLawEnforcement .
                     ?treaty cacontology-legal:hasTreatyStrength ?strength .
                     FILTER (?strength IN ("binding", "comprehensive"))
                 }
@@ -659,7 +623,7 @@ cacontology-legal-shapes:CriticalGapReformRule rdf:type sh:NodeShape ;
                 $this cacontology-legal:hasGapSeverity ?severity .
                 FILTER (?severity IN ("critical", "systemic"))
                 OPTIONAL {
-                    $this cacontology-legal:requiresReform ?reform ;
+                    $this cacontology-legal:requiresReform ?reform .
                     ?reform cacontology-legal:hasReformUrgency ?urgency .
                     FILTER (?urgency IN ("urgent", "critical"))
                 }
@@ -771,13 +735,6 @@ cacontology-legal-shapes:GlobalLegalReviewShape rdf:type sh:NodeShape ;
     rdfs:label "Global Legal Review Shape"@en ;
     rdfs:comment "Enhanced validation shape for global legal reviews with gUFO integration."@en ;
     sh:property [
-        sh:path rdf:type ;
-        sh:hasValue gufo:Kind ;
-        sh:minCount 1 ;
-        sh:severity sh:Violation ;
-        sh:message "Must be classified as gUFO Kind"@en
-    ] ;
-    sh:property [
         sh:path cacontology-legal:countriesAnalyzed ;
         sh:datatype xsd:nonNegativeInteger ;
         sh:minCount 1 ;
@@ -800,16 +757,8 @@ cacontology-legal-shapes:GlobalLegalReviewShape rdf:type sh:NodeShape ;
 cacontology-legal-shapes:LegislativeRoleShape rdf:type sh:NodeShape ;
     sh:targetClass cacontology-legal:LegislativeRole ;
     rdfs:label "Legislative Role Shape"@en ;
-    rdfs:comment "Validates legislative role classes and instances."@en ;
-    sh:property [
-        sh:path rdfs:subClassOf ;
-        sh:qualifiedValueShape [
-            sh:class cac-core:Role
-        ] ;
-        sh:qualifiedMinCount 1 ;
-        sh:severity sh:Violation ;
-        sh:message "Legislative roles must extend gUFO Role"@en
-    ] .
+    rdfs:comment "Validates legislative role instances."@en ;
+    sh:nodeKind sh:BlankNodeOrIRI .
 
 cacontology-legal-shapes:PersonWithRoleShape rdf:type sh:NodeShape ;
     sh:targetSubjectsOf cacontology-legal:hasRole ;
@@ -898,15 +847,6 @@ cacontology-legal-shapes:StatuteShape rdf:type sh:NodeShape ;
     rdfs:label "Statute Shape"@en ;
     rdfs:comment "Validates enacted statutes."@en ;
     sh:property [
-        sh:path rdfs:subClassOf ;
-        sh:qualifiedValueShape [
-            sh:class gufo:Norm
-        ] ;
-        sh:qualifiedMinCount 1 ;
-        sh:severity sh:Violation ;
-        sh:message "Statutes must extend gUFO Norm"@en
-    ] ;
-    sh:property [
         sh:path uco-core:name ;
         sh:datatype xsd:string ;
         sh:minCount 1 ;
@@ -950,70 +890,40 @@ cacontology-legal-shapes:CorrespondenceShape rdf:type sh:NodeShape ;
 # =============================================================================
 
 cacontology-legal-shapes:SextortionLawShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-legal:SextortionLaw ;
+    sh:targetNode cacontology-legal:SextortionLaw ;
     rdfs:label "Sextortion Law Shape"@en ;
-    sh:property [
-        sh:path rdf:type ;
-        sh:hasValue gufo:Kind ;
-        sh:minCount 1 ;
-        sh:severity sh:Violation ;
-        sh:message "Must be classified as gUFO Kind"@en
-    ] .
+    sh:or ( [ sh:not [ sh:class owl:Class ] ] [ sh:class gufo:Kind ] ) ;
+    sh:message "The class declaration must carry its gUFO Kind alignment."@en .
 
 cacontology-legal-shapes:AgeVerificationLawShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-legal:AgeVerificationLaw ;
+    sh:targetNode cacontology-legal:AgeVerificationLaw ;
     rdfs:label "Age Verification Law Shape"@en ;
-    sh:property [
-        sh:path rdf:type ;
-        sh:hasValue gufo:Kind ;
-        sh:minCount 1 ;
-        sh:severity sh:Violation ;
-        sh:message "Must be classified as gUFO Kind"@en
-    ] .
+    sh:or ( [ sh:not [ sh:class owl:Class ] ] [ sh:class gufo:Kind ] ) ;
+    sh:message "The class declaration must carry its gUFO Kind alignment."@en .
 
 cacontology-legal-shapes:PlatformAccountabilityLawShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-legal:PlatformAccountabilityLaw ;
+    sh:targetNode cacontology-legal:PlatformAccountabilityLaw ;
     rdfs:label "Platform Accountability Law Shape"@en ;
-    sh:property [
-        sh:path rdf:type ;
-        sh:hasValue gufo:Kind ;
-        sh:minCount 1 ;
-        sh:severity sh:Violation ;
-        sh:message "Must be classified as gUFO Kind"@en
-    ] .
+    sh:or ( [ sh:not [ sh:class owl:Class ] ] [ sh:class gufo:Kind ] ) ;
+    sh:message "The class declaration must carry its gUFO Kind alignment."@en .
 
 cacontology-legal-shapes:OnlineSafetyLawShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-legal:OnlineSafetyLaw ;
+    sh:targetNode cacontology-legal:OnlineSafetyLaw ;
     rdfs:label "Online Safety Law Shape"@en ;
-    sh:property [
-        sh:path rdf:type ;
-        sh:hasValue gufo:Kind ;
-        sh:minCount 1 ;
-        sh:severity sh:Violation ;
-        sh:message "Must be classified as gUFO Kind"@en
-    ] .
+    sh:or ( [ sh:not [ sh:class owl:Class ] ] [ sh:class gufo:Kind ] ) ;
+    sh:message "The class declaration must carry its gUFO Kind alignment."@en .
 
 cacontology-legal-shapes:ChildExploitationLawShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-legal:ChildExploitationLaw ;
+    sh:targetNode cacontology-legal:ChildExploitationLaw ;
     rdfs:label "Child Exploitation Law Shape"@en ;
-    sh:property [
-        sh:path rdf:type ;
-        sh:hasValue gufo:Kind ;
-        sh:minCount 1 ;
-        sh:severity sh:Violation ;
-        sh:message "Must be classified as gUFO Kind"@en
-    ] .
+    sh:or ( [ sh:not [ sh:class owl:Class ] ] [ sh:class gufo:Kind ] ) ;
+    sh:message "The class declaration must carry its gUFO Kind alignment."@en .
 
 cacontology-legal-shapes:DataProtectionForMinorsLawShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-legal:DataProtectionForMinorsLaw ;
+    sh:targetNode cacontology-legal:DataProtectionForMinorsLaw ;
     rdfs:label "Data Protection for Minors Law Shape"@en ;
-    sh:property [
-        sh:path rdf:type ;
-        sh:hasValue gufo:Kind ;
-        sh:minCount 1 ;
-        sh:severity sh:Violation ;
-        sh:message "Must be classified as gUFO Kind"@en
-    ] .
+    sh:or ( [ sh:not [ sh:class owl:Class ] ] [ sh:class gufo:Kind ] ) ;
+    sh:message "The class declaration must carry its gUFO Kind alignment."@en .
 
 # =============================================================================
 # RAVEN EXTENSIONS - JURISDICTION VALIDATION SHAPES
@@ -1067,28 +977,16 @@ cacontology-legal-shapes:JurisdictionWithGapsShape rdf:type sh:NodeShape ;
 # =============================================================================
 
 cacontology-legal-shapes:ComplianceIntelligenceFrameworkShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-legal:ComplianceIntelligenceFramework ;
+    sh:targetNode cacontology-legal:ComplianceIntelligenceFramework ;
     rdfs:label "Compliance Intelligence Framework Shape"@en ;
-    rdfs:comment "Validates compliance intelligence framework objects as gUFO Kind."@en ;
-    sh:property [
-        sh:path rdf:type ;
-        sh:hasValue gufo:Kind ;
-        sh:minCount 1 ;
-        sh:severity sh:Violation ;
-        sh:message "Compliance intelligence frameworks must be classified as gUFO Kind"@en
-    ] .
+    rdfs:comment "Validates compliance intelligence framework class alignment."@en ;
+    sh:or ( [ sh:not [ sh:class owl:Class ] ] [ sh:class gufo:Kind ] ) ;
+    sh:message "The class declaration must carry its gUFO Kind alignment."@en .
 
 cacontology-legal-shapes:SafeHarborShape rdf:type sh:NodeShape ;
     sh:targetClass cacontology-legal:SafeHarbor ;
     rdfs:label "Safe Harbor Shape"@en ;
     rdfs:comment "Validates safe harbor objects and their good-faith criteria."@en ;
-    sh:property [
-        sh:path rdf:type ;
-        sh:hasValue gufo:Kind ;
-        sh:minCount 1 ;
-        sh:severity sh:Violation ;
-        sh:message "Safe harbors must be classified as gUFO Kind"@en
-    ] ;
     sh:property [
         sh:path cacontology-legal:goodFaithCriteria ;
         sh:datatype xsd:string ;
@@ -1109,13 +1007,6 @@ cacontology-legal-shapes:ComplianceDocumentationArtifactShape rdf:type sh:NodeSh
     sh:targetClass cacontology-legal:ComplianceDocumentationArtifact ;
     rdfs:label "Compliance Documentation Artifact Shape"@en ;
     rdfs:comment "Validates compliance documentation artifacts and their verification status."@en ;
-    sh:property [
-        sh:path rdf:type ;
-        sh:hasValue gufo:Kind ;
-        sh:minCount 1 ;
-        sh:severity sh:Violation ;
-        sh:message "Compliance documentation artifacts must be classified as gUFO Kind"@en
-    ] ;
     sh:property [
         sh:path cacontology-legal:verificationStatus ;
         sh:datatype xsd:string ;

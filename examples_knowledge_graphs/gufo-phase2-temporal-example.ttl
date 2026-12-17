@@ -1,5 +1,6 @@
+@prefix cacontology: <https://cacontology.projectvic.org#> .
+@prefix cac-core: <https://cacontology.projectvic.org/core#> .
 @prefix example: <http://ontology.icac.org/examples/gufo-phase2#> .
-@prefix cacontology-gufo: <https://cacontology.projectvic.org/gufo#> .
 @prefix cacontology-temporal: <https://cacontology.projectvic.org/temporal#> .
 @prefix gufo: <http://purl.org/nemo/gufo#> .
 @prefix uco-core: <https://ontology.unifiedcyberontology.org/uco/core/> .
@@ -23,11 +24,11 @@ example:Lifecycle001 rdf:type cacontology-temporal:InvestigationLifecycle ;
     gufo:hasBeginPointInXSDDateTimeStamp "2025-01-01T08:00:00Z"^^xsd:dateTimeStamp .
 
 # Main Investigation
-example:Investigation001 rdf:type cacontology-gufo:Investigation ;
+example:Investigation001 rdf:type cacontology:CACInvestigation ;
     uco-core:name "ICAC Investigation 2025-001 - Multi-Jurisdiction CSAM Distribution" ;
     uco-core:description "Complex investigation involving CSAM distribution across multiple states with international coordination" ;
-    gufo:participatesIn example:Lifecycle001 ;
-    cacontology-temporal:StatuteOfLimitationsDeadline "2030-01-01T23:59:59Z"^^xsd:dateTimeStamp ;
+    gufo:participatedIn example:Lifecycle001 ;
+    cacontology-temporal:statuteOfLimitationsDeadline "2030-01-01T23:59:59Z"^^xsd:dateTimeStamp ;
     rdfs:label "Multi-Jurisdiction Investigation 001"@en .
 
 # =============================================================================
@@ -35,10 +36,10 @@ example:Investigation001 rdf:type cacontology-gufo:Investigation ;
 # =============================================================================
 
 # Initial Phase with Temporal Metrics
-example:InitialPhase001 rdf:type cacontology-gufo:InitialPhase ;
-    cacontology-gufo:hasPhaseBeginPoint "2025-01-01T08:00:00Z"^^xsd:dateTimeStamp ;
-    cacontology-gufo:hasPhaseEndPoint "2025-01-01T12:00:00Z"^^xsd:dateTimeStamp ;
-    cacontology-gufo:phaseDuration "PT4H"^^xsd:duration ;
+example:InitialPhase001 rdf:type cacontology:InitialPhase, cac-core:Phase ;
+    cacontology:hasPhaseBeginPoint "2025-01-01T08:00:00Z"^^xsd:dateTimeStamp ;
+    cacontology:hasPhaseEndPoint "2025-01-01T12:00:00Z"^^xsd:dateTimeStamp ;
+    cacontology:phaseDuration "PT4H"^^xsd:duration ;
     cacontology-temporal:hasMinimumDuration "PT2H"^^xsd:duration ;
     cacontology-temporal:hasMaximumDuration "PT8H"^^xsd:duration ;
     cacontology-temporal:hasTypicalDuration "PT3H"^^xsd:duration ;
@@ -48,10 +49,10 @@ example:InitialPhase001 rdf:type cacontology-gufo:InitialPhase ;
     rdfs:label "Initial Phase 001"@en .
 
 # Analysis Phase (extended due to complexity)
-example:AnalysisPhase001 rdf:type cacontology-gufo:AnalysisPhase ;
-    cacontology-gufo:hasPhaseBeginPoint "2025-01-01T12:00:00Z"^^xsd:dateTimeStamp ;
-    cacontology-gufo:hasPhaseEndPoint "2025-01-05T16:00:00Z"^^xsd:dateTimeStamp ;
-    cacontology-gufo:phaseDuration "P4DT4H"^^xsd:duration ;
+example:AnalysisPhase001 rdf:type cacontology:AnalysisPhase, cac-core:Phase ;
+    cacontology:hasPhaseBeginPoint "2025-01-01T12:00:00Z"^^xsd:dateTimeStamp ;
+    cacontology:hasPhaseEndPoint "2025-01-05T16:00:00Z"^^xsd:dateTimeStamp ;
+    cacontology:phaseDuration "P4DT4H"^^xsd:duration ;
     cacontology-temporal:hasMinimumDuration "P1D"^^xsd:duration ;
     cacontology-temporal:hasMaximumDuration "P7D"^^xsd:duration ;
     cacontology-temporal:hasTypicalDuration "P3D"^^xsd:duration ;
@@ -61,31 +62,31 @@ example:AnalysisPhase001 rdf:type cacontology-gufo:AnalysisPhase ;
     rdfs:label "Analysis Phase 001"@en .
 
 # Legal Process Phase with Legal Deadlines
-example:LegalProcessPhase001 rdf:type cacontology-gufo:LegalProcessPhase ;
-    cacontology-gufo:hasPhaseBeginPoint "2025-01-05T16:00:00Z"^^xsd:dateTimeStamp ;
-    cacontology-gufo:hasPhaseEndPoint "2025-01-15T14:00:00Z"^^xsd:dateTimeStamp ;
-    cacontology-gufo:phaseDuration "P9DT22H"^^xsd:duration ;
+example:LegalProcessPhase001 rdf:type cacontology:LegalProcessPhase, cac-core:Phase ;
+    cacontology:hasPhaseBeginPoint "2025-01-05T16:00:00Z"^^xsd:dateTimeStamp ;
+    cacontology:hasPhaseEndPoint "2025-01-15T14:00:00Z"^^xsd:dateTimeStamp ;
+    cacontology:phaseDuration "P9DT22H"^^xsd:duration ;
     cacontology-temporal:hasLegalDeadline "2025-01-20T23:59:59Z"^^xsd:dateTimeStamp ;
-    cacontology-temporal:WarrantExpirationDate "2025-02-05T16:00:00Z"^^xsd:dateTimeStamp ;
+    cacontology-temporal:warrantExpirationDate "2025-02-05T16:00:00Z"^^xsd:dateTimeStamp ;
     cacontology-temporal:urgencyLevel "5"^^xsd:integer ;
     cacontology-temporal:phaseEfficiency "0.71"^^xsd:decimal ;  # Efficient execution
     cacontology-temporal:phaseCompletionRate "1.0"^^xsd:decimal ;
     rdfs:label "Legal Process Phase 001"@en .
 
 # Evidence Phase (with suspension/resumption)
-example:EvidencePhase001 rdf:type cacontology-gufo:EvidencePhase ;
-    cacontology-gufo:hasPhaseBeginPoint "2025-01-15T14:00:00Z"^^xsd:dateTimeStamp ;
-    cacontology-gufo:hasPhaseEndPoint "2025-02-20T17:00:00Z"^^xsd:dateTimeStamp ;
-    cacontology-gufo:phaseDuration "P36DT3H"^^xsd:duration ;
-    cacontology-temporal:EvidencePreservationDeadline "2025-03-15T23:59:59Z"^^xsd:dateTimeStamp ;
+example:EvidencePhase001 rdf:type cacontology:EvidencePhase, cac-core:Phase ;
+    cacontology:hasPhaseBeginPoint "2025-01-15T14:00:00Z"^^xsd:dateTimeStamp ;
+    cacontology:hasPhaseEndPoint "2025-02-20T17:00:00Z"^^xsd:dateTimeStamp ;
+    cacontology:phaseDuration "P36DT3H"^^xsd:duration ;
+    cacontology-temporal:evidencePreservationDeadline "2025-03-15T23:59:59Z"^^xsd:dateTimeStamp ;
     cacontology-temporal:urgencyLevel "2"^^xsd:integer ;
     cacontology-temporal:phaseEfficiency "1.8"^^xsd:decimal ;  # Extended due to complexity
     cacontology-temporal:phaseCompletionRate "0.9"^^xsd:decimal ;
     rdfs:label "Evidence Phase 001"@en .
 
 # Resolution Phase (current)
-example:ResolutionPhase001 rdf:type cacontology-gufo:ResolutionPhase ;
-    cacontology-gufo:hasPhaseBeginPoint "2025-02-20T17:00:00Z"^^xsd:dateTimeStamp ;
+example:ResolutionPhase001 rdf:type cacontology-temporal:ResolutionPhase, cac-core:Phase ;
+    cacontology:hasPhaseBeginPoint "2025-02-20T17:00:00Z"^^xsd:dateTimeStamp ;
     cacontology-temporal:urgencyLevel "3"^^xsd:integer ;
     rdfs:label "Resolution Phase 001"@en .
 
@@ -198,14 +199,14 @@ example:SearchWarrantSequence001 rdf:type cacontology-temporal:EventSequence ;
     rdfs:label "Search Warrant Event Sequence 001"@en .
 
 # Individual Search Events with Dependencies
-example:SearchEvent_Location1 rdf:type cacontology-gufo:LegalProcessEvent ;
+example:SearchEvent_Location1 rdf:type cacontology:LegalProcessAction ;
     gufo:hasBeginPointInXSDDateTimeStamp "2025-01-10T06:00:00Z"^^xsd:dateTimeStamp ;
     gufo:hasEndPointInXSDDateTimeStamp "2025-01-10T10:00:00Z"^^xsd:dateTimeStamp ;
     cacontology-temporal:hasConsequentEvent example:SearchEvent_Location2 ;
     uco-core:name "Search warrant execution at primary suspect residence" ;
     rdfs:label "Search Event Location 1"@en .
 
-example:SearchEvent_Location2 rdf:type cacontology-gufo:LegalProcessEvent ;
+example:SearchEvent_Location2 rdf:type cacontology:LegalProcessAction ;
     gufo:hasBeginPointInXSDDateTimeStamp "2025-01-10T10:30:00Z"^^xsd:dateTimeStamp ;
     gufo:hasEndPointInXSDDateTimeStamp "2025-01-10T14:00:00Z"^^xsd:dateTimeStamp ;
     cacontology-temporal:hasPrerequisiteEvent example:SearchEvent_Location1 ;
@@ -213,7 +214,7 @@ example:SearchEvent_Location2 rdf:type cacontology-gufo:LegalProcessEvent ;
     uco-core:name "Search warrant execution at suspect workplace" ;
     rdfs:label "Search Event Location 2"@en .
 
-example:SearchEvent_Location3 rdf:type cacontology-gufo:LegalProcessEvent ;
+example:SearchEvent_Location3 rdf:type cacontology:LegalProcessAction ;
     gufo:hasBeginPointInXSDDateTimeStamp "2025-01-10T11:00:00Z"^^xsd:dateTimeStamp ;
     gufo:hasEndPointInXSDDateTimeStamp "2025-01-10T15:00:00Z"^^xsd:dateTimeStamp ;
     cacontology-temporal:hasParallelEvent example:SearchEvent_Location2 ;
@@ -280,16 +281,16 @@ example:LegalTransition001 cacontology-temporal:triggersTransition example:Evide
 example:EvidenceTransition001 cacontology-temporal:triggersTransition example:ResolutionTransition001 .
 
 # Investigation Relationships
-example:Investigation001 cacontology-gufo:inPhase example:ResolutionPhase001 .
-example:Investigation001 cacontology-gufo:hasPhase example:InitialPhase001 .
-example:Investigation001 cacontology-gufo:hasPhase example:AnalysisPhase001 .
-example:Investigation001 cacontology-gufo:hasPhase example:LegalProcessPhase001 .
-example:Investigation001 cacontology-gufo:hasPhase example:EvidencePhase001 .
-example:Investigation001 cacontology-gufo:hasPhase example:ResolutionPhase001 .
+example:Investigation001 cacontology:currentPhase example:ResolutionPhase001 .
+example:Investigation001 cacontology:hasPhase example:InitialPhase001 .
+example:Investigation001 cacontology:hasPhase example:AnalysisPhase001 .
+example:Investigation001 cacontology:hasPhase example:LegalProcessPhase001 .
+example:Investigation001 cacontology:hasPhase example:EvidencePhase001 .
+example:Investigation001 cacontology:hasPhase example:ResolutionPhase001 .
 
 # Concurrent Investigation Relationship
 example:ConcurrentInvestigations001 rdf:type cacontology-temporal:ConcurrentInvestigationSituation ;
     gufo:hasBeginPointInXSDDateTimeStamp "2025-01-15T20:00:00Z"^^xsd:dateTimeStamp ;
     gufo:hasEndPointInXSDDateTimeStamp "2025-02-20T17:00:00Z"^^xsd:dateTimeStamp ;
     uco-core:name "Investigation 001 running concurrently with urgent rescue case 001" ;
-    rdfs:label "Concurrent Investigation Situation 001"@en . 
+    rdfs:label "Concurrent Investigation Situation 001"@en .

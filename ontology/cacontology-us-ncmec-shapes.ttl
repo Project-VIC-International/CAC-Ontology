@@ -1,3 +1,4 @@
+@prefix cac-core: <https://cacontology.projectvic.org/core#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -14,11 +15,11 @@
 <https://cacontology.projectvic.org/us/ncmec/shapes> rdf:type owl:Ontology ;
     rdfs:label "CAC US NCMEC SHACL Shapes"@en ;
     rdfs:comment "SHACL shapes for validating CAC US NCMEC ontology instances, covering NCMEC CyberTip reports, incident types, analysis processes, and investigation triggers."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/us/ncmec/shapes/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/us/ncmec/shapes/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
-    owl:imports <https://cacontology.projectvic.org/us/ncmec/3.1.0> ,
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    owl:imports <https://cacontology.projectvic.org/us/ncmec/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> .
 
@@ -47,7 +48,7 @@ cacontology-us-ncmec:NCMECCybertipReportShape rdf:type sh:NodeShape ;
         sh:maxLength 5000 ;
         rdfs:comment "Report description should be 10-5000 characters when specified."@en     ] ;
     sh:property [
-        sh:path uco-core:createdTime ;
+        sh:path uco-core:objectCreatedTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
@@ -281,7 +282,7 @@ cacontology-us-ncmec:PhoneNumberTraceShape rdf:type sh:NodeShape ;
         rdfs:comment "Phone verification status must be from the allowed list."@en     ] ;
     sh:property [
         sh:path cacontology-us-ncmec:tracedToPhone ;
-        sh:class uco-observable:PhoneNumber ;
+        sh:class uco-observable:PhoneAccount ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         rdfs:comment "Phone trace must trace to exactly one phone number."@en     ] .
@@ -292,7 +293,7 @@ cacontology-us-ncmec:ContentIdentificationShape rdf:type sh:NodeShape ;
     rdfs:comment "Validation shape for content identification instances."@en ;
     sh:property [
         sh:path cacontology-us-ncmec:identifiedContent ;
-        sh:class uco-observable:DigitalArtifact ;
+        sh:class cac-core:Artifact ;
         sh:minCount 1 ;
         rdfs:comment "Content identification must identify at least one digital artifact."@en     ] .
 
@@ -328,7 +329,7 @@ cacontology-us-ncmec:PlatformCooperationShape rdf:type sh:NodeShape ;
         rdfs:comment "Data provided must be from the allowed list."@en     ] ;
     sh:property [
         sh:path cacontology-us-ncmec:involvesPlatform ;
-        sh:class uco-observable:DigitalService ;
+        sh:class uco-observable:OnlineService ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         rdfs:comment "Platform cooperation must involve exactly one digital service."@en     ] .
@@ -488,7 +489,7 @@ cacontology-us-ncmec:ReportIncidentTypeCrossReferenceShape rdf:type sh:NodeShape
         sh:message "NCMEC report should have valid incident type relationship."@en ;
         sh:prefixes [
             sh:declare [
-                sh:prefix "icacus" ;
+                sh:prefix "cacontology-us-ncmec" ;
                 sh:namespace "https://cacontology.projectvic.org/us/ncmec#"^^xsd:anyURI             ]
         ] ;
         sh:select """
@@ -509,7 +510,7 @@ cacontology-us-ncmec:AnalysisReportCrossReferenceShape rdf:type sh:NodeShape ;
         sh:message "Tip analysis should analyze valid NCMEC reports."@en ;
         sh:prefixes [
             sh:declare [
-                sh:prefix "icacus" ;
+                sh:prefix "cacontology-us-ncmec" ;
                 sh:namespace "https://cacontology.projectvic.org/us/ncmec#"^^xsd:anyURI             ]
         ] ;
         sh:select """
@@ -530,10 +531,10 @@ cacontology-us-ncmec:TriggerInvestigationCrossReferenceShape rdf:type sh:NodeSha
         sh:message "Investigation trigger should result in actual investigation."@en ;
         sh:prefixes [
             sh:declare [
-                sh:prefix "icacus" ;
+                sh:prefix "cacontology-us-ncmec" ;
                 sh:namespace "https://cacontology.projectvic.org/us/ncmec#"^^xsd:anyURI             ] ;
             sh:declare [
-                sh:prefix "icac" ;
+                sh:prefix "cacontology" ;
                 sh:namespace "https://cacontology.projectvic.org#"^^xsd:anyURI             ]
         ] ;
         sh:select """
@@ -554,7 +555,7 @@ cacontology-us-ncmec:PlatformCooperationCrossReferenceShape rdf:type sh:NodeShap
         sh:message "Platform cooperation should involve digital services."@en ;
         sh:prefixes [
             sh:declare [
-                sh:prefix "icacus" ;
+                sh:prefix "cacontology-us-ncmec" ;
                 sh:namespace "https://cacontology.projectvic.org/us/ncmec#"^^xsd:anyURI             ] ;
             sh:declare [
                 sh:prefix "uco-observable" ;
@@ -565,7 +566,7 @@ cacontology-us-ncmec:PlatformCooperationCrossReferenceShape rdf:type sh:NodeShap
                 $this a cacontology-us-ncmec:PlatformCooperation .
                 FILTER NOT EXISTS {
                     $this cacontology-us-ncmec:involvesPlatform ?platform .
-                    ?platform a uco-observable:DigitalService .
+                    ?platform a <https://ontology.unifiedcyberontology.org/uco/observable/OnlineService> .
                 }
             }
         """     ] .
@@ -603,7 +604,7 @@ cacontology-us-ncmec:ProcessingSequenceValidationShape rdf:type sh:NodeShape ;
         sh:message "Investigation trigger should occur after tip processing."@en ;
         sh:prefixes [
             sh:declare [
-                sh:prefix "icacus" ;
+                sh:prefix "cacontology-us-ncmec" ;
                 sh:namespace "https://cacontology.projectvic.org/us/ncmec#"^^xsd:anyURI             ] ;
             sh:declare [
                 sh:prefix "uco-core" ;
@@ -633,7 +634,7 @@ cacontology-us-ncmec:DataQualityShape rdf:type sh:NodeShape ;
     rdfs:label "Data Quality Shape"@en ;
     rdfs:comment "Validates data quality for NCMEC entities."@en ;
     sh:property [
-        sh:path uco-core:createdTime ;
+        sh:path uco-core:objectCreatedTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
@@ -654,7 +655,7 @@ cacontology-us-ncmec:ConfidenceValidationShape rdf:type sh:NodeShape ;
         sh:message "High confidence analysis should have supporting evidence."@en ;
         sh:prefixes [
             sh:declare [
-                sh:prefix "icacus" ;
+                sh:prefix "cacontology-us-ncmec" ;
                 sh:namespace "https://cacontology.projectvic.org/us/ncmec#"^^xsd:anyURI             ]
         ] ;
         sh:select """
@@ -675,7 +676,7 @@ cacontology-us-ncmec:UrgencyConsistencyValidationShape rdf:type sh:NodeShape ;
         sh:message "Immediate urgency should have appropriate trigger criteria."@en ;
         sh:prefixes [
             sh:declare [
-                sh:prefix "icacus" ;
+                sh:prefix "cacontology-us-ncmec" ;
                 sh:namespace "https://cacontology.projectvic.org/us/ncmec#"^^xsd:anyURI             ]
         ] ;
         sh:select """
@@ -696,7 +697,7 @@ cacontology-us-ncmec:ProcessingTimeValidationShape rdf:type sh:NodeShape ;
         sh:message "Processing time should be consistent with start and end times."@en ;
         sh:prefixes [
             sh:declare [
-                sh:prefix "icacus" ;
+                sh:prefix "cacontology-us-ncmec" ;
                 sh:namespace "https://cacontology.projectvic.org/us/ncmec#"^^xsd:anyURI             ] ;
             sh:declare [
                 sh:prefix "uco-core" ;
@@ -720,7 +721,7 @@ cacontology-us-ncmec:CooperationLevelValidationShape rdf:type sh:NodeShape ;
         sh:message "Full cooperation should provide comprehensive data."@en ;
         sh:prefixes [
             sh:declare [
-                sh:prefix "icacus" ;
+                sh:prefix "cacontology-us-ncmec" ;
                 sh:namespace "https://cacontology.projectvic.org/us/ncmec#"^^xsd:anyURI             ]
         ] ;
         sh:select """

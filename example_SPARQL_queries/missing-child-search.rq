@@ -1,0 +1,16 @@
+PREFIX mc: <https://cacontology.projectvic.org/missing-child#>
+PREFIX uco-action: <https://ontology.unifiedcyberontology.org/uco/action/>
+
+# Compare unsearched segments, missing outcomes and explicit negative searches.
+SELECT ?segment ?area ?search ?team ?tactic ?pod ?outcome WHERE {
+    ?segment a mc:SearchSegment .
+    OPTIONAL { ?segment mc:probabilityOfArea ?area }
+    OPTIONAL {
+        ?search a mc:SegmentSearchAction ; mc:searchesSegment ?segment .
+        OPTIONAL { ?search uco-action:performer ?team }
+        OPTIONAL { ?search mc:searchTactic ?tactic }
+        OPTIONAL { ?search mc:probabilityOfDetection ?pod }
+        OPTIONAL { ?search mc:searchOutcome ?outcome }
+    }
+}
+ORDER BY DESC(?area) ?segment ?search

@@ -14,11 +14,11 @@
 <https://cacontology.projectvic.org/forensics/extended-shapes> rdf:type owl:Ontology ;
     rdfs:label "CAC Forensics Extended SHACL Shapes"@en ;
     rdfs:comment "Extended SHACL validation shapes for the CAC Forensics Ontology, providing comprehensive validation for digital evidence processing, analysis, and management."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/forensics/extended-shapes/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/forensics/extended-shapes/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
-    owl:imports <https://cacontology.projectvic.org/forensics/3.1.0> ,
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    owl:imports <https://cacontology.projectvic.org/forensics/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> .
 
@@ -52,16 +52,15 @@ cacontology-forensics:ForensicImageExtendedShape rdf:type sh:NodeShape ;
         sh:message "Forensic image must specify if write blocking was used."@en
     ] ;
     sh:property [
-        sh:path uco-core:sizeInBytes ;
-        sh:datatype xsd:decimal ;
+        sh:path uco-observable:sizeInBytes ;
+        sh:datatype xsd:integer ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
-        sh:minInclusive 0.0 ;
-        sh:maxInclusive 1000000000000.0 ;
-        sh:message "Image size must be between 0 and 1TB (in bytes)."@en
+        sh:minInclusive 0 ;
+        sh:message "Image size in bytes must be a nonnegative integer."@en
     ] ;
     sh:property [
-        sh:path uco-core:createdTime ;
+        sh:path uco-core:objectCreatedTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
@@ -99,7 +98,7 @@ cacontology-forensics:RecoveredFileExtendedShape rdf:type sh:NodeShape ;
         sh:message "Recovered file must specify file path (1-1000 characters)."@en
     ] ;
     sh:property [
-        sh:path uco-core:createdTime ;
+        sh:path uco-core:objectCreatedTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
@@ -194,7 +193,7 @@ cacontology-forensics:EvidenceVerificationActionExtendedShape rdf:type sh:NodeSh
         sh:message "Evidence verification must specify verification time."@en
     ] ;
     sh:property [
-        sh:path uco-action:usesTool ;
+        sh:path uco-action:instrument ;
         sh:class uco-tool:Tool ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
@@ -368,7 +367,7 @@ cacontology-forensics:ImageAnalysisForVictimIDShape rdf:type sh:NodeShape ;
     rdfs:label "Image Analysis for Victim ID Shape"@en ;
     rdfs:comment "Validation shape for image analysis for victim identification instances."@en ;
     sh:property [
-        sh:path uco-action:usesTool ;
+        sh:path uco-action:instrument ;
         sh:class uco-tool:Tool ;
         sh:minCount 1 ;
         sh:message "Image analysis for victim ID must specify at least one analysis tool."@en
@@ -463,7 +462,7 @@ cacontology-forensics:CrossPlatformCorrelationShape rdf:type sh:NodeShape ;
         sh:message "Cross platform correlation must specify start time."@en
     ] ;
     sh:property [
-        sh:path uco-action:usesTool ;
+        sh:path uco-action:instrument ;
         sh:class uco-tool:Tool ;
         sh:minCount 1 ;
         sh:message "Cross platform correlation must specify at least one analysis tool."@en
@@ -505,7 +504,7 @@ cacontology-forensics:BehavioralFingerprintingShape rdf:type sh:NodeShape ;
 # =============================================================================
 
 cacontology-forensics:UsesForensicToolShape rdf:type sh:PropertyShape ;
-    sh:path uco-action:usesTool ;
+    sh:path uco-action:instrument ;
     sh:name "uses forensic tool" ;
     sh:description "Links forensic actions to tools used" ;
     sh:class uco-tool:Tool ;
@@ -534,13 +533,23 @@ cacontology-forensics:ForensicAcquisitionCrossReferenceShape rdf:type sh:NodeSha
     rdfs:label "Forensic Acquisition Cross Reference Shape"@en ;
     rdfs:comment "Validates cross-references between forensic acquisition and related entities."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-forensics" ;
+                sh:namespace "https://cacontology.projectvic.org/forensics#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "uco-action" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/action/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Forensic acquisition must have tool, evidence seized, and forensic copy."@en ;
         sh:select """
             SELECT $this
             WHERE {
                 $this a cacontology-forensics:ForensicAcquisitionAction .
                 FILTER NOT EXISTS {
-                    $this uco-action:usesTool ?tool ;
+                    $this uco-action:instrument ?tool ;
                           cacontology-forensics:evidenceSeized ?evidence ;
                           cacontology-forensics:forensicCopy ?copy .
                 }
@@ -553,6 +562,12 @@ cacontology-forensics:WriteBlockingValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Write Blocking Validation Shape"@en ;
     rdfs:comment "Validates write blocking usage in forensic acquisitions."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-forensics" ;
+                sh:namespace "https://cacontology.projectvic.org/forensics#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Physical acquisitions should use write blocking."@en ;
         sh:select """
             SELECT $this
@@ -568,6 +583,12 @@ cacontology-forensics:MassProcessingValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Mass Processing Validation Shape"@en ;
     rdfs:comment "Validates mass digital evidence processing consistency."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-forensics" ;
+                sh:namespace "https://cacontology.projectvic.org/forensics#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Large evidence volumes should have reasonable processing timeframes."@en ;
         sh:select """
             SELECT $this
@@ -588,6 +609,12 @@ cacontology-forensics:TemporalValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Temporal Validation Shape"@en ;
     rdfs:comment "Validates temporal consistency in forensic actions."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "uco-core" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Acquisition start time must be before end time when both are specified."@en ;
         sh:select """
             SELECT $this
@@ -604,6 +631,16 @@ cacontology-forensics:VerificationTimingShape rdf:type sh:NodeShape ;
     rdfs:label "Verification Timing Shape"@en ;
     rdfs:comment "Validates evidence verification timing."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-forensics" ;
+                sh:namespace "https://cacontology.projectvic.org/forensics#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "uco-core" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Evidence verification should occur after acquisition."@en ;
         sh:select """
             SELECT $this
@@ -630,7 +667,7 @@ cacontology-forensics:DataQualityShape rdf:type sh:NodeShape ;
     rdfs:comment "Validates data quality for forensic entities."@en ;
     sh:property [
         sh:path rdfs:label ;
-        sh:datatype xsd:string ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
         sh:minLength 5 ;
@@ -639,7 +676,7 @@ cacontology-forensics:DataQualityShape rdf:type sh:NodeShape ;
     ] ;
     sh:property [
         sh:path rdfs:comment ;
-        sh:datatype xsd:string ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
         sh:minLength 10 ;

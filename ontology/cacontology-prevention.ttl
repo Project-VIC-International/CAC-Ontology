@@ -15,12 +15,12 @@
 <https://cacontology.projectvic.org/prevention> rdf:type owl:Ontology ;
     rdfs:label "CAC Prevention and Education Ontology"@en ;
     rdfs:comment "An ontology for modeling prevention programs, education initiatives, safety protocols, and community outreach efforts for child protection with gUFO foundational ontology enhancements for improved semantic precision, temporal modeling, and validation capabilities."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/prevention/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/prevention/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
     owl:imports <http://purl.org/nemo/gufo#/1.0.0> ,
-                <https://cacontology.projectvic.org/core/3.1.0> .
+                <https://cacontology.projectvic.org/core/3.2.0> .
 
 # =============================================================================
 # PREVENTION PROGRAM FRAMEWORK (gUFO Event and Organization modeling)
@@ -315,7 +315,8 @@ cacontology-prevention:targetAudience rdf:type owl:DatatypeProperty ;
     rdfs:domain cacontology-prevention:EducationalResource ;
     rdfs:range xsd:string ;
     rdfs:label "target audience"@en ;
-    rdfs:comment "Target audience for educational resource."@en .
+    rdfs:comment "One audience addressed by an educational resource. Repeat for every applicable audience. The youth and victim_survivor values identify intended readers, without describing any individual."@en ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/59> .
 
 # =============================================================================
 # OBJECT PROPERTIES FOR PREVENTION RELATIONSHIPS
@@ -1064,4 +1065,24 @@ cacontology-prevention:identifiesTrustedAdult rdf:type owl:ObjectProperty ;
     rdfs:label "identifies trusted adult"@en ;
     rdfs:comment "Links program to trusted adult identification."@en ;
     rdfs:domain cacontology-prevention:TrustedAdultIdentification ;
-    rdfs:range uco-identity:Person . 
+    rdfs:range uco-identity:Person .
+
+# Vocabulary for constraints and relationships in this module (#67, #68).
+
+cacontology-prevention:EducationalOutreach a owl:Class ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-prevention.ttl#L887> ;
+    rdfs:label "Educational Outreach"@en ;
+    rdfs:comment "A prevention program that brings educational resources to a community."@en ;
+    rdfs:subClassOf cacontology-prevention:PreventionProgram .
+
+cacontology-prevention:SafetyEducationEvent a owl:Class ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-prevention.ttl#L892> ;
+    rdfs:label "Safety Education Event"@en ;
+    rdfs:comment "A session providing participants with safety information or skills."@en ;
+    rdfs:subClassOf cac-core:SupportEvent .
+
+cacontology-prevention:PreventionCampaign a owl:Class ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-prevention.ttl#L926> ;
+    rdfs:label "Prevention Campaign"@en ;
+    rdfs:comment "A coordinated series of activities intended to prevent harm."@en ;
+    rdfs:subClassOf cacontology-prevention:PreventionProgram .

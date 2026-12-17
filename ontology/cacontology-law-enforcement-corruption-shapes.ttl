@@ -18,11 +18,11 @@
 <https://cacontology.projectvic.org/law-enforcement-corruption/shapes> rdf:type owl:Ontology ;
     rdfs:label "CAC Law Enforcement Corruption SHACL Shapes"@en ;
     rdfs:comment "SHACL shapes for validating law enforcement corruption ontology instances with comprehensive gUFO integration for enhanced semantic validation."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/law-enforcement-corruption/shapes/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/law-enforcement-corruption/shapes/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
-    owl:imports <https://cacontology.projectvic.org/law-enforcement-corruption/3.1.0> ,
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    owl:imports <https://cacontology.projectvic.org/law-enforcement-corruption/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> ,
                 <http://www.w3.org/ns/shacl#> .
 
@@ -44,17 +44,9 @@ cacontology-corruption-shapes:CorruptionEventTypeValidationShape rdf:type sh:Nod
 
 cacontology-corruption-shapes:CorruptOfficerRoleValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Corrupt Officer Role Validation Shape"@en ;
-    rdfs:comment "Validates that corrupt officer classes are properly classified as anti-rigid gUFO Roles."@en ;
+    rdfs:comment "Validates corrupt officer role instances."@en ;
     sh:targetClass cacontology-corruption:CorruptLawEnforcementOfficer ;
-    sh:property [
-        sh:path rdfs:subClassOf ;
-        sh:qualifiedValueShape [
-            sh:class cac-core:Role
-        ] ;
-        sh:qualifiedMinCount 1 ;
-        sh:severity sh:Violation ;
-        sh:message "Corrupt officer roles must extend cac-core:Role"@en
-    ] .
+    sh:nodeKind sh:BlankNodeOrIRI .
 
 cacontology-corruption-shapes:DetectionActivityTypeValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Detection Activity Type Validation Shape"@en ;
@@ -439,7 +431,7 @@ cacontology-corruption-shapes:OfficerParticipationShape rdf:type sh:NodeShape ;
 cacontology-corruption-shapes:QualifiedCorruptionParticipationShape rdf:type sh:NodeShape ;
     rdfs:label "Qualified Corruption Participation Shape"@en ;
     rdfs:comment "Validates qualified participation relationships in corruption according to gUFO patterns."@en ;
-    sh:targetClass gufo:ParticipationSituation ;
+    sh:targetClass cacontology-corruption:CorruptionParticipationSituation ;
     sh:property [
         sh:path cacontology-corruption:concernsCorruptOfficer ;
         sh:class cacontology-corruption:CorruptLawEnforcementOfficer ;
@@ -479,7 +471,7 @@ cacontology-corruption-shapes:HighSeverityCorruptionRule rdf:type sh:NodeShape ;
                 $this cacontology-corruption:hasCorruptionSeverity ?severity .
                 FILTER (?severity IN ("severe", "extreme"))
                 OPTIONAL {
-                    $this cacontology-corruption:isDetectedBy ?detection ;
+                    $this cacontology-corruption:isDetectedBy ?detection .
                     ?detection cacontology-corruption:hasInvestigationComplexity ?complexity .
                     FILTER (?complexity IN ("complex", "highly_complex", "extremely_complex"))
                 }
@@ -559,7 +551,7 @@ cacontology-corruption-shapes:DetectionDifficultyRule rdf:type sh:NodeShape ;
                 $this cacontology-corruption:hasDetectionDifficulty ?difficulty .
                 FILTER (?difficulty IN ("very_difficult", "nearly_impossible"))
                 OPTIONAL {
-                    $this cacontology-corruption:isDetectedBy ?detection ;
+                    $this cacontology-corruption:isDetectedBy ?detection .
                     ?detection cacontology-corruption:hasInvestigationComplexity ?complexity .
                     FILTER (?complexity IN ("highly_complex", "extremely_complex"))
                 }

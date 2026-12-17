@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Comprehensive SHACL validation for CAC Ontology v3.1.0.
+Comprehensive SHACL validation for CAC Ontology v3.2.0.
 Validates every ontology module against its corresponding shapes file,
 and validates example knowledge graphs against relevant shapes.
 """
@@ -13,11 +13,11 @@ try:
     import rdflib
     from pyshacl import validate
 except ImportError:
-    print("ERROR: rdflib and pyshacl required. Run: pip install rdflib pyshacl")
+    print("ERROR: rdflib and pyshacl required. Run: python -m pip install --require-hashes -r testing/requirements.txt")
     sys.exit(1)
 
 print("=" * 70)
-print("  CAC Ontology v3.1.0 — Comprehensive SHACL Validation")
+print("  CAC Ontology v3.2.0 — Comprehensive SHACL Validation")
 print("=" * 70)
 
 start_time = time.time()
@@ -121,9 +121,7 @@ for f in sorted(glob.glob(os.path.join('ontology', '*-shapes.ttl'))):
 # ============================================================
 print(f"\n[Stage 3] Validating example knowledge graphs against core shapes...\n")
 
-known_parse_exceptions = {
-    'utah-dominic-christensen-Autopsy-report.ttl',
-}
+known_parse_exceptions = set()
 
 core_shapes = rdflib.Graph()
 core_shapes.parse(os.path.join('ontology', 'cacontology-core-shapes.ttl'), format='turtle')
@@ -199,7 +197,7 @@ domain_failed = 0
 
 for data_path, shapes_path in domain_validations:
     if not os.path.exists(data_path) or not os.path.exists(shapes_path):
-        continue
+        raise FileNotFoundError(f"Missing validation input {data_path} or {shapes_path}")
     
     data_bn = os.path.basename(data_path)
     shapes_bn = os.path.basename(shapes_path)

@@ -1,44 +1,19 @@
-# Query: Q3 find_duplicate_evidence
-# Purpose: Operations dashboard - identify duplicate evidence across reports
-# Parameters: ?from (dateTime), ?to (dateTime), ?limit (integer)
-# Security: TLP-RED content excluded by default
+# Match evidence by algorithm and digest across distinct reports.
+# Use an authorized input graph. Direct marking checks cannot enforce access policy.
+PREFIX hot: <https://cacontology.projectvic.org/hotlines#>
+PREFIX observable: <https://ontology.unifiedcyberontology.org/uco/observable/>
+PREFIX core: <https://ontology.unifiedcyberontology.org/uco/core/>
+PREFIX types: <https://ontology.unifiedcyberontology.org/uco/types/>
 
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
-PREFIX cacontology-hotlines: <https://cacontology.projectvic.org/hotlines#>
-PREFIX uco-core: <https://ontology.unifiedcyberontology.org/uco/core/>
-PREFIX uco-observable: <https://ontology.unifiedcyberontology.org/uco/observable/>
-PREFIX uco-confidentiality: <https://ontology.unifiedcyberontology.org/uco/confidentiality/>
-
-SELECT ?hash ?hashMethod ?sampleArtifact ?firstSeen ?reportCount
+SELECT ?hashMethod ?hash (COUNT(DISTINCT ?report) AS ?reportCount)
 WHERE {
-    # Parameter defaults
-    VALUES (?from ?to ?limit) {
-        ("2025-01-01T00:00:00Z"^^xsd:dateTime "2025-12-31T23:59:59Z"^^xsd:dateTime 100)
-    }
-    
-    # Core evidence data
-    ?report cacontology-hotlines:hasEvidence ?evidence .
-    ?evidence uco-observable:hash ?hashObj ;
-              cacontology-hotlines:firstSeen ?firstSeen .
-    
-    ?hashObj uco-observable:hashValue ?hash ;
-             uco-observable:hashMethod ?hashMethod .
-    
-    # Sample artifact for preview
-    OPTIONAL {
-        ?evidence uco-observable:fileName ?sampleArtifact .
-    }
-    
-    # Date range filter
-    FILTER(?firstSeen >= ?from && ?firstSeen <= ?to)
-    
-    # Security filter
-    FILTER NOT EXISTS {
-        ?evidence uco-confidentiality:TLP-RED ?whatever .
-    }
+    ?report hot:hasEvidence ?evidence .
+    ?evidence core:hasFacet/observable:hash ?hashNode .
+    ?hashNode a types:Hash ; types:hashMethod ?hashMethod ; types:hashValue ?hash .
+    FILTER NOT EXISTS { ?report core:objectMarking ?mark }
+    FILTER NOT EXISTS { ?evidence core:objectMarking ?mark }
+    FILTER NOT EXISTS { ?hashNode core:objectMarking ?mark }
 }
-GROUP BY ?hash ?hashMethod ?sampleArtifact ?firstSeen
+GROUP BY ?hashMethod ?hash
 HAVING (COUNT(DISTINCT ?report) > 1)
-ORDER BY DESC(?firstSeen)
-LIMIT 100
+ORDER BY DESC(?reportCount)

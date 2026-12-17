@@ -14,11 +14,11 @@
 <https://cacontology.projectvic.org/training> rdf:type owl:Ontology ;
     rdfs:label "CAC Training and Capacity Building Ontology"@en ;
     rdfs:comment "An ontology for modeling professional development, training programs, and capacity building initiatives for child protection professionals with gUFO foundational ontology enhancements for improved semantic precision, temporal modeling, and validation capabilities, based on ICMEC's training of 155,000+ professionals globally."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/training/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/training/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
-    owl:imports <https://cacontology.projectvic.org/core/3.1.0> ,
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    owl:imports <https://cacontology.projectvic.org/core/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> .
 
 # =============================================================================
@@ -527,4 +527,42 @@ cacontology-training:improvesProficiency rdf:type owl:ObjectProperty ;
     rdfs:domain cacontology-training:InternationalTraining ;
     rdfs:range uco-core:UcoObject ;
     rdfs:label "improves proficiency"@en ;
-    rdfs:comment "Area of proficiency improved by training."@en . 
+    rdfs:comment "Area of proficiency improved by training."@en .
+
+# Vocabulary for constraints and relationships in this module (#67, #68).
+
+cacontology-training:TrainingEffectiveness a owl:Class ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-training-shapes.ttl#L517> ;
+    rdfs:label "Training Effectiveness"@en ;
+    rdfs:comment "A record of the assessed effect of training."@en ;
+    rdfs:subClassOf cacontology-training:TrainingMetrics .
+
+cacontology-training:GlobalTrainingReach a owl:Class ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-training-shapes.ttl#L503> ;
+    rdfs:label "Global Training Reach"@en ;
+    rdfs:comment "A record of the reach of training across countries."@en ;
+    rdfs:subClassOf cacontology-training:TrainingMetrics .
+
+cacontology-training:K9ProgramMetrics a owl:Class ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-training-shapes.ttl#L596> ;
+    rdfs:label "K9Program Metrics"@en ;
+    rdfs:comment "A record of canine program outputs, including presentations or support for searches."@en ;
+    rdfs:subClassOf cacontology-training:TrainingMetrics .
+
+cacontology-training:OutreachEventMetrics a owl:Class ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-training-shapes.ttl#L559> ;
+    rdfs:label "Outreach Event Metrics"@en ;
+    rdfs:comment "Counts of outreach events and their attendees."@en ;
+    rdfs:subClassOf cacontology-training:TrainingMetrics .
+
+cacontology-training:ProfessionalTrainingMetrics a owl:Class ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-training-shapes.ttl#L582> ;
+    rdfs:label "Professional Training Metrics"@en ;
+    rdfs:comment "A record of training delivered to professionals."@en ;
+    rdfs:subClassOf cacontology-training:TrainingMetrics .
+
+cacontology-training:OperationalTrainingMetrics a owl:Class ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-training-shapes.ttl#L619> ;
+    rdfs:label "Operational Training Metrics"@en ;
+    rdfs:comment "A record relating training to subsequent operational activity."@en ;
+    rdfs:subClassOf cacontology-training:TrainingMetrics .

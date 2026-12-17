@@ -1,6 +1,16 @@
 # CAC Ontology documentation
 
-This documentation describes **CAC Ontology v3.1.0**. The semantic spine was introduced in v3.0.0, and CASE/UCO imports are pinned to 1.5.0.
+This documentation describes **CAC Ontology v3.2.0**. The semantic spine was introduced in v3.0.0, and CASE/UCO imports are pinned to 1.5.0.
+
+## Release and migration
+
+- [Release checks and review policy](validation.md)
+- [Reference repairs and retired shapes](reference-review.md)
+- [SHACL rules and cross-module behavior](shacl-review.md)
+- [Example mappings](example-migration.md) and [conformance by file](example-profiles.md)
+- [Missing-child response](missing-child.md)
+- [Analytic claims and communications](analytic-claims.md)
+- [Safeguarding, legal instruments and prevention](safeguarding.md)
 
 ## Start here
 
@@ -13,7 +23,7 @@ This documentation describes **CAC Ontology v3.1.0**. The semantic spine was int
 - [Glossary](glossary.md) — project terminology
 - [Product requirements](PRD.md) — requirements and targets, not an implementation report
 
-The repository currently ships 50 ontology/alignment Turtle modules, 47 SHACL shape files, 61 Turtle example graphs, 32 SPARQL query files, and six JSON-LD contexts. These counts are descriptive of v3.1.0 in this checkout.
+The repository currently ships 53 ontology/alignment Turtle modules, 50 SHACL shape files, 67 Turtle example graphs, 44 SPARQL query files, and six JSON-LD contexts. These counts are descriptive of v3.2.0 in this checkout.
 
 ## Status conventions
 
@@ -22,6 +32,6 @@ The repository currently ships 50 ontology/alignment Turtle modules, 47 SHACL sh
 - **Planned** means no complete shipped implementation is claimed.
 - **Historical** preserves release context and must not be read as current guidance.
 
-The [v3.0 semantic-spine proposal](major_release-planning/CAC-Ontology-v3.0.0-Semantic-Spine-Refactoring-Proposal.md) is historical. Use the current architecture and ontology files for v3.1.0 behavior.
+The [v3.0 semantic-spine proposal](major_release-planning/CAC-Ontology-v3.0.0-Semantic-Spine-Refactoring-Proposal.md) is historical. Use the current architecture and ontology files for v3.2.0 behavior.
 
 For repository-specific AI-agent procedure, see [agent.md](../agent.md).

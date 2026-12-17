@@ -1,3 +1,7 @@
+# Partial example. Unmapped source fields below are comments, not RDF assertions.
+# See docs/example-migration.md for the review record and original graph.
+@prefix cacontology: <https://cacontology.projectvic.org#> .
+@prefix cac-core: <https://cacontology.projectvic.org/core#> .
 @prefix : <http://example.org/sa-jacet-decade-operation#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -18,18 +22,21 @@
 # SA JACET TASKFORCE ESTABLISHMENT AND STRUCTURE
 # =============================================================================
 
-:SA_JACET rdf:type cacontology-taskforce:JointAntiChildExploitationTeam ;
+:SA_JACET rdf:type cac-core:OrganizationLikeEntity ;
+    uco-core:informalType "Joint Anti Child Exploitation Team" ;
     rdfs:label "South Australian Joint Anti Child Exploitation Team"@en ;
     uco-core:name "SA JACET" ;
     uco-core:description "Joint taskforce between AFP and South Australia Police for coordinated investigative response to child exploitation crimes" ;
-    uco-core:createdTime "2015-01-01T00:00:00Z"^^xsd:dateTime .
+    uco-core:objectCreatedTime "2015-01-01T00:00:00Z"^^xsd:dateTime .
 
-:SA_JACET_CoLocation rdf:type cacontology-taskforce:CoLocatedTaskForce ;
+:SA_JACET_CoLocation rdf:type cac-core:OrganizationLikeEntity ;
+    uco-core:informalType "Co Located Task Force" ;
     rdfs:label "SA JACET Co-Location Arrangement"@en ;
-    uco-core:description "Co-location of AFP and South Australian investigators enabling rapid intelligence sharing" ;
-    cacontology-taskforce:hasTaskForce :SA_JACET .
+    uco-core:description "Co-location of AFP and South Australian investigators enabling rapid intelligence sharing" .
+    # Unmapped source fields
+    # Has task force = :SA_JACET
 
-:AFP_SA_Partnership rdf:type cacontology-taskforce:StateFederalPartnership ;
+:AFP_SA_Partnership uco-core:informalType "State Federal Partnership" ;
     rdfs:label "AFP-South Australia Police Partnership"@en ;
     uco-core:description "Partnership between Australian Federal Police and South Australia Police for child exploitation investigations" .
 
@@ -60,12 +67,12 @@
 :SA_JACET_VictimID_Process rdf:type cacontology-forensics:VictimIdentificationProcess ;
     rdfs:label "SA JACET Decade-Long Victim Identification"@en ;
     uco-core:description "Systematic identification and removal of child victims from exploitation over 10 years" ;
-    uco-core:startTime "2015-01-01T00:00:00Z"^^xsd:dateTime ;
-    uco-core:endTime "2025-01-01T00:00:00Z"^^xsd:dateTime ;
-    cacontology-forensics:victimsIdentifiedCount 370 ;
+    uco-action:startTime "2015-01-01T00:00:00Z"^^xsd:dateTime ;
+    uco-action:endTime "2025-01-01T00:00:00Z"^^xsd:dateTime ;
+    cacontology-forensics:victimsIdentifiedCount "370"^^xsd:nonNegativeInteger ;
     cacontology-forensics:victimAgeRange "toddlers to teenagers" ;
-    cacontology-forensics:referralsReceived 677 ;
-    cacontology-forensics:arrestsResulting 654 .
+    cacontology-forensics:referralsReceived "677"^^xsd:nonNegativeInteger ;
+    cacontology-forensics:arrestsResulting "654"^^xsd:nonNegativeInteger .
 
 :Global_Victim_Geographic_Distribution rdf:type cacontology-forensics:VictimIdentificationProcess ;
     rdfs:label "Global Victim Geographic Distribution"@en ;
@@ -83,10 +90,10 @@
 :FY2024_25_Operations rdf:type cacontology-forensics:VictimIdentificationProcess ;
     rdfs:label "FY 2024-25 SA JACET Operations"@en ;
     uco-core:description "Current financial year operations demonstrating ongoing effectiveness" ;
-    uco-core:startTime "2024-07-01T00:00:00Z"^^xsd:dateTime ;
-    uco-core:endTime "2025-05-01T00:00:00Z"^^xsd:dateTime ;
-    cacontology-forensics:victimsIdentifiedCount 14 ;
-    cacontology-forensics:arrestsResulting 49 .
+    uco-action:startTime "2024-07-01T00:00:00Z"^^xsd:dateTime ;
+    uco-action:endTime "2025-05-01T00:00:00Z"^^xsd:dateTime ;
+    cacontology-forensics:victimsIdentifiedCount "14"^^xsd:nonNegativeInteger ;
+    cacontology-forensics:arrestsResulting "49"^^xsd:nonNegativeInteger .
 
 # =============================================================================
 # SIGNIFICANT SENTENCING CASES
@@ -94,26 +101,30 @@
 
 :Case_June2024_PhilippinesOperation rdf:type cacontology-legal-outcomes:SolicitingExplicitMaterial ;
     rdfs:label "June 2024 Philippines Solicitation Case"@en ;
-    uco-core:description "Soliciting sexually explicit material from 10 foreign children via social media platforms" ;
-    cacontology-international:victimGeographicOrigin "Philippines" .
+    uco-core:description "Soliciting sexually explicit material from 10 foreign children via social media platforms" .
+    # Unmapped source fields
+    # Victim geographic origin = "Philippines"
 
 :June2024_MandatoryMinimum_Sentence rdf:type cacontology-legal-outcomes:MandatoryMinimumSentencing ;
     rdfs:label "First Mandatory Minimum Sentence in SA"@en ;
-    uco-core:description "First conviction in South Australia under mandatory minimum sentencing provisions for Commonwealth child sexual abuse offences" ;
-    cacontology-legal-outcomes:prisonTermYears 23 ;
-    cacontology-legal-outcomes:relatedCharge :Case_June2024_PhilippinesOperation ;
-    cacontology-legal-outcomes:precedentSetting true .
+    uco-core:description "First conviction in South Australia under mandatory minimum sentencing provisions for Commonwealth child sexual abuse offences" .
+    # Unmapped source fields
+    # Prison term years = 23
+    # Related charge = :Case_June2024_PhilippinesOperation
+    # Precedent setting = true
 
 :Case_November2024_LiveStreaming rdf:type cacontology-legal-outcomes:LiveStreamingOffense ;
     rdfs:label "November 2024 Live Streaming Case"@en ;
-    uco-core:description "Live streaming of young children overseas abuse" ;
-    cacontology-international:victimGeographicOrigin "Philippines" .
+    uco-core:description "Live streaming of young children overseas abuse" .
+    # Unmapped source fields
+    # Victim geographic origin = "Philippines"
 
 :November2024_Sentence rdf:type cacontology-legal-outcomes:PrisonSentence ;
     rdfs:label "November 2024 Live Streaming Sentence"@en ;
-    cacontology-legal-outcomes:prisonTermYears 15 ;
-    cacontology-legal-outcomes:nonParoleYears 9 ;
-    cacontology-legal-outcomes:relatedCharge :Case_November2024_LiveStreaming .
+    cacontology-legal-outcomes:sentenceDuration "P15Y"^^xsd:duration .
+    # Unmapped source fields
+    # Non parole years = 9
+    # Related charge = :Case_November2024_LiveStreaming
 
 # =============================================================================
 # CRIMINAL ASSETS CONFISCATION TASKFORCE (CACT) OPERATIONS
@@ -134,7 +145,7 @@
 :Adelaide_Home_2020 rdf:type cacontology-asset-forfeiture:ResidentialProperty ;
     rdfs:label "Adelaide Home (2020 Case)"@en ;
     uco-core:description "Adelaide home of offender accused of ordering live distance child abuse" ;
-    uco-location:hasLocation "Adelaide, South Australia" .
+    cacontology:located_at [ a uco-location:Location ; uco-core:name "Adelaide, South Australia" ] .
 
 :CACT_Nov2020_Forfeiture rdf:type cacontology-asset-forfeiture:PartialForfeiture ;
     rdfs:label "50% Property Value Forfeiture"@en ;
@@ -215,7 +226,7 @@
 :Geelong_HouseholdItems rdf:type cacontology-asset-forfeiture:HouseholdItems ;
     rdfs:label "Geelong Household Items"@en ;
     uco-core:description "High-end televisions, audio-visual equipment, furniture and appliances" ;
-    cacontology-asset-forfeiture:itemCount 48 ;
+    cacontology-asset-forfeiture:itemCount "48"^^xsd:nonNegativeInteger ;
     cacontology-asset-forfeiture:equipmentType "high-end televisions" ;
     cacontology-asset-forfeiture:equipmentType "audio-visual equipment" ;
     cacontology-asset-forfeiture:equipmentType "furniture" ;
@@ -230,20 +241,23 @@
 # INTERNATIONAL COORDINATION WITH PHILIPPINES
 # =============================================================================
 
-:Philippines_LiveStream_Investigation rdf:type cacontology-international:LiveStreamingInvestigation ;
+:Philippines_LiveStream_Investigation rdf:type cacontology:CACInvestigation ;
+    uco-core:informalType "Live Streaming Investigation" ;
     rdfs:label "Philippines Live Streaming Investigations"@en ;
     uco-core:description "Multiple investigations involving live streaming of child abuse from Philippines to Australian offenders" .
 
-:Distance_Child_Abuse_Operations rdf:type cacontology-international:DistanceChildAbuse ;
+:Distance_Child_Abuse_Operations uco-core:informalType "Distance Child Abuse" ;
     rdfs:label "Distance Child Abuse Operations"@en ;
-    uco-core:description "Operations targeting Australian offenders ordering and instructing child abuse in Philippines" ;
-    cacontology-international:targetCountry "Philippines" ;
-    cacontology-international:sourceCountry "Australia" .
+    uco-core:description "Operations targeting Australian offenders ordering and instructing child abuse in Philippines" .
+    # Unmapped source fields
+    # Target country = "Philippines"
+    # Source country = "Australia"
 
-:Philippines_Victim_Coordination rdf:type cacontology-international:OverseasVictimCoordination ;
+:Philippines_Victim_Coordination uco-core:informalType "Overseas Victim Coordination" ;
     rdfs:label "Philippines Victim Coordination"@en ;
-    uco-core:description "Coordination for identifying and assisting child victims in Philippines" ;
-    cacontology-international:partnerCountry "Philippines" .
+    uco-core:description "Coordination for identifying and assisting child victims in Philippines" .
+    # Unmapped source fields
+    # Partner country = "Philippines"
 
 # =============================================================================
 # INVESTIGATION PROCESS CHARACTERISTICS
@@ -266,15 +280,17 @@
 # CONNECTIONS TO BROADER NETWORKS
 # =============================================================================
 
-:ACCCE_Connection rdf:type cacontology-taskforce:InternationalTaskForceNetwork ;
+:ACCCE_Connection rdf:type cac-core:OrganizationLikeEntity ;
+    uco-core:informalType "International Task Force Network" ;
     rdfs:label "ACCCE Network Connection"@en ;
     uco-core:description "SA JACET connection to AFP-led Australian Centre to Counter Child Exploitation" ;
     uco-core:name "Australian Centre to Counter Child Exploitation" .
 
-:JACET_National_Network rdf:type cacontology-taskforce:InternationalTaskForceNetwork ;
+:JACET_National_Network rdf:type cac-core:OrganizationLikeEntity ;
+    uco-core:informalType "International Task Force Network" ;
     rdfs:label "National JACET Network"@en ;
     uco-core:description "JACET teams in most Australian states and territories providing coordinated national response" .
 
 :International_Network_Access rdf:type cacontology-international:InternationalPartnership ;
     rdfs:label "AFP International Network Access"@en ;
-    uco-core:description "Through AFP involvement, JACET can reach into broad international network for cross-border investigations" . 
+    uco-core:description "Through AFP involvement, JACET can reach into broad international network for cross-border investigations" .

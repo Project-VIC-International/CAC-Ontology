@@ -14,11 +14,11 @@
 <https://cacontology.projectvic.org/investigation-coordination/shapes> rdf:type owl:Ontology ;
     rdfs:label "CAC Investigation Coordination SHACL Shapes with gUFO Validation"@en ;
     rdfs:comment "SHACL validation shapes for gUFO-enhanced CAC investigation coordination ontology, including anti-rigidity constraints, temporal validation, and foundational type compliance."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/investigation-coordination/shapes/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/investigation-coordination/shapes/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
-    owl:imports <https://cacontology.projectvic.org/investigation-coordination/3.1.0> ,
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    owl:imports <https://cacontology.projectvic.org/investigation-coordination/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> .
 
@@ -38,12 +38,13 @@ cacontology-coord:CoordinationSituationTypeValidationShape rdf:type sh:NodeShape
 
 # Role validation for liaison officers (anti-rigid relational)
 cacontology-coord:LiaisonRoleValidationShape rdf:type sh:NodeShape ;
-    sh:targetClass cac-core:Role ;
-    sh:not [
-        sh:property [
-            sh:path rdfs:subClassOf ;
-            sh:class gufo:Kind         ]     ] ;
-    sh:message "Liaison roles are anti-rigid and cannot be subclasses of rigid Kinds"@en .
+    # Check a metaclass assertion on the class, never on its instances.
+    sh:targetClass gufo:Kind ;
+    sh:property [
+        sh:path [ sh:oneOrMorePath rdfs:subClassOf ] ;
+        sh:not [ sh:in ( cac-core:Role ) ] ;
+        sh:message "An anti-rigid subclass of cac-core:Role cannot itself be a rigid Kind."@en
+    ] .
 
 # Object validation for metrics and measurement entities
 cacontology-coord:MetricsObjectValidationShape rdf:type sh:NodeShape ;
@@ -59,12 +60,12 @@ cacontology-coord:InvestigationCoordinationTemporalShape rdf:type sh:NodeShape ;
     sh:targetClass cacontology-coord:InvestigationCoordination ;
     sh:property [
         sh:path gufo:hasBeginPointInXSDDateTimeStamp ;
-        sh:datatype xsd:dateTime ;
+        sh:datatype xsd:dateTimeStamp ;
         sh:maxCount 1 ;
         sh:message "Coordination may have at most one start time (gUFO temporal boundary)"@en     ] ;
     sh:property [
         sh:path gufo:hasEndPointInXSDDateTimeStamp ;
-        sh:datatype xsd:dateTime ;
+        sh:datatype xsd:dateTimeStamp ;
         sh:maxCount 1 ;
         sh:message "Coordination may have at most one end time (gUFO temporal boundary)"@en     ] ;
     sh:sparql [
@@ -87,12 +88,12 @@ cacontology-coord:ResourceSharingTemporalShape rdf:type sh:NodeShape ;
     sh:targetClass cacontology-coord:ResourceSharing ;
     sh:property [
         sh:path gufo:hasBeginPointInXSDDateTimeStamp ;
-        sh:datatype xsd:dateTime ;
+        sh:datatype xsd:dateTimeStamp ;
         sh:maxCount 1 ;
         sh:message "Resource sharing may have start time (gUFO temporal boundary)"@en     ] ;
     sh:property [
         sh:path gufo:hasEndPointInXSDDateTimeStamp ;
-        sh:datatype xsd:dateTime ;
+        sh:datatype xsd:dateTimeStamp ;
         sh:maxCount 1 ;
         sh:message "Resource sharing may have end time (gUFO temporal boundary)"@en     ] .
 
@@ -112,12 +113,12 @@ cacontology-coord:CoordinationAgreementTemporalShape rdf:type sh:NodeShape ;
         sh:message "Agreement may have expiration date (gUFO temporal boundary)"@en     ] ;
     sh:property [
         sh:path gufo:hasBeginPointInXSDDateTimeStamp ;
-        sh:datatype xsd:dateTime ;
+        sh:datatype xsd:dateTimeStamp ;
         sh:maxCount 1 ;
         sh:message "Agreement may have gUFO temporal start boundary"@en     ] ;
     sh:property [
         sh:path gufo:hasEndPointInXSDDateTimeStamp ;
-        sh:datatype xsd:dateTime ;
+        sh:datatype xsd:dateTimeStamp ;
         sh:maxCount 1 ;
         sh:message "Agreement may have gUFO temporal end boundary"@en     ] .
 
@@ -187,12 +188,12 @@ cacontology-coord:InvestigationCoordinationShape rdf:type sh:NodeShape ;
     ] ;
     sh:property [
         sh:path gufo:hasBeginPointInXSDDateTimeStamp ;
-        sh:datatype xsd:dateTime ;
+        sh:datatype xsd:dateTimeStamp ;
         sh:maxCount 1 ;
         sh:message "Coordination may have gUFO temporal start boundary"@en     ] ;
     sh:property [
         sh:path gufo:hasEndPointInXSDDateTimeStamp ;
-        sh:datatype xsd:dateTime ;
+        sh:datatype xsd:dateTimeStamp ;
         sh:maxCount 1 ;
         sh:message "Coordination may have gUFO temporal end boundary"@en     ] ;
     sh:property [
@@ -278,7 +279,7 @@ cacontology-coord:JointInvestigationShape rdf:type sh:NodeShape ;
     ] ;
     sh:property [
         sh:path gufo:hasBeginPointInXSDDateTimeStamp ;
-        sh:datatype xsd:dateTime ;
+        sh:datatype xsd:dateTimeStamp ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:message "Joint investigation must have start time (gUFO temporal boundary)"@en     ] ;
@@ -344,7 +345,7 @@ cacontology-coord:InformationSharingShape rdf:type sh:NodeShape ;
     ] ;
     sh:property [
         sh:path gufo:hasBeginPointInXSDDateTimeStamp ;
-        sh:datatype xsd:dateTime ;
+        sh:datatype xsd:dateTimeStamp ;
         sh:maxCount 1 ;
         sh:message "Information sharing may have start time (gUFO temporal boundary)"@en     ] ;
     sh:property [
@@ -624,12 +625,12 @@ cacontology-coord:LiaisonOfficerShape rdf:type sh:NodeShape ;
     ] ;
     sh:property [
         sh:path gufo:hasBeginPointInXSDDateTimeStamp ;
-        sh:datatype xsd:dateTime ;
+        sh:datatype xsd:dateTimeStamp ;
         sh:maxCount 1 ;
         sh:message "Liaison assignment may have start time (gUFO temporal boundary)"@en     ] ;
     sh:property [
         sh:path gufo:hasEndPointInXSDDateTimeStamp ;
-        sh:datatype xsd:dateTime ;
+        sh:datatype xsd:dateTimeStamp ;
         sh:maxCount 1 ;
         sh:message "Liaison assignment may have end time (gUFO temporal boundary)"@en     ] ;
     sh:property [
@@ -695,7 +696,7 @@ cacontology-coord:CoordinationMetricsShape rdf:type sh:NodeShape ;
     ] ;
     sh:property [
         sh:path gufo:hasBeginPointInXSDDateTimeStamp ;
-        sh:datatype xsd:dateTime ;
+        sh:datatype xsd:dateTimeStamp ;
         sh:maxCount 1 ;
         sh:message "Metrics measurement may have start time (gUFO temporal boundary)"@en     ] ;
     sh:property [
@@ -775,6 +776,12 @@ cacontology-coord:CoordinationCrossReferenceShape rdf:type sh:NodeShape ;
     rdfs:label "Coordination Cross Reference Shape"@en ;
     rdfs:comment "Validates cross-references between coordination and related entities."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-coord" ;
+                sh:namespace "https://cacontology.projectvic.org/investigation-coordination#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Investigation coordination must involve at least two agencies and use communication protocols."@en ;
         sh:select """
             SELECT $this
@@ -794,6 +801,12 @@ cacontology-coord:AgreementValidityShape rdf:type sh:NodeShape ;
     rdfs:label "Agreement Validity Shape"@en ;
     rdfs:comment "Validates coordination agreement validity."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-coord" ;
+                sh:namespace "https://cacontology.projectvic.org/investigation-coordination#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Coordination agreement effective date must be before expiration date when both are specified."@en ;
         sh:select """
             SELECT $this
@@ -810,6 +823,12 @@ cacontology-coord:LiaisonAssignmentShape rdf:type sh:NodeShape ;
     rdfs:label "Liaison Assignment Shape"@en ;
     rdfs:comment "Validates liaison officer assignment consistency."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-coord" ;
+                sh:namespace "https://cacontology.projectvic.org/investigation-coordination#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Primary liaison officers should have full or limited communication authority."@en ;
         sh:select """
             SELECT $this
@@ -830,6 +849,12 @@ cacontology-coord:TemporalValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Temporal Validation Shape"@en ;
     rdfs:comment "Validates temporal consistency in investigation coordination."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "uco-core" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Start time must be before end time when both are specified."@en ;
         sh:select """
             SELECT $this
@@ -846,6 +871,12 @@ cacontology-coord:ResourceSharingDurationShape rdf:type sh:NodeShape ;
     rdfs:label "Resource Sharing Duration Shape"@en ;
     rdfs:comment "Validates resource sharing duration reasonableness."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-coord" ;
+                sh:namespace "https://cacontology.projectvic.org/investigation-coordination#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Long-term resource sharing should have formal agreements."@en ;
         sh:select """
             SELECT $this
@@ -874,7 +905,7 @@ cacontology-coord:DataQualityShape rdf:type sh:NodeShape ;
     rdfs:comment "Validates data quality for investigation coordination entities with gUFO quality aspects."@en ;
     sh:property [
         sh:path rdfs:label ;
-        sh:datatype xsd:string ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
         sh:minLength 5 ;
@@ -883,7 +914,7 @@ cacontology-coord:DataQualityShape rdf:type sh:NodeShape ;
     ] ;
     sh:property [
         sh:path rdfs:comment ;
-        sh:datatype xsd:string ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
         sh:minLength 10 ;
@@ -891,7 +922,7 @@ cacontology-coord:DataQualityShape rdf:type sh:NodeShape ;
         sh:message "Comment should be between 10 and 1000 characters when provided."@en
     ] ;
     sh:property [
-        sh:path uco-core:createdTime ;
+        sh:path uco-core:objectCreatedTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
@@ -906,12 +937,12 @@ cacontology-coord:DataQualityShape rdf:type sh:NodeShape ;
     ] ;
     sh:property [
         sh:path gufo:hasBeginPointInXSDDateTimeStamp ;
-        sh:datatype xsd:dateTime ;
+        sh:datatype xsd:dateTimeStamp ;
         sh:maxCount 1 ;
         sh:message "Entity may have temporal beginning (gUFO temporal boundary)"@en     ] ;
     sh:property [
         sh:path gufo:hasEndPointInXSDDateTimeStamp ;
-        sh:datatype xsd:dateTime ;
+        sh:datatype xsd:dateTimeStamp ;
         sh:maxCount 1 ;
         sh:message "Entity may have temporal ending (gUFO temporal boundary)"@en     ] ;
     sh:property [

@@ -12,11 +12,11 @@
 <https://cacontology.projectvic.org/victim-impact/shapes> rdf:type owl:Ontology ;
     rdfs:label "CAC Victim Impact SHACL Shapes"@en ;
     rdfs:comment "SHACL validation shapes for the CAC Victim Impact Assessment Ontology, providing validation for victim impact assessments, psychological harm, trauma indicators, and recovery processes."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/victim-impact/shapes/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/victim-impact/shapes/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
-    owl:imports <https://cacontology.projectvic.org/victim-impact/3.1.0> ,
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    owl:imports <https://cacontology.projectvic.org/victim-impact/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> .
 
@@ -115,21 +115,12 @@ cacontology-impact:PsychologicalHarmShape rdf:type sh:NodeShape ;
         sh:message "Psychological harm must specify severity from the allowed list."@en
     ] ;
     sh:property [
-        sh:path cacontology-impact:onsetTiming ;
-        sh:datatype xsd:string ;
-        sh:minCount 0 ;
-        sh:maxCount 1 ;
-        sh:in ( "immediate" "delayed" "gradual" "episodic" "chronic" "progressive" ) ;
-        sh:message "Onset timing must be from the allowed list."@en
-    ] ;
-    sh:property [
         sh:path cacontology-impact:duration ;
-        sh:datatype xsd:decimal ;
+        sh:datatype xsd:integer ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
-        sh:minInclusive 0.0 ;
-        sh:maxInclusive 20.0 ;
-        sh:message "Harm duration must be between 0 and 20 years."@en
+        sh:minInclusive 0 ;
+        sh:message "Use a nonnegative whole number of months."@en
     ] .
 
 cacontology-impact:TraumaIndicatorShape rdf:type sh:NodeShape ;
@@ -143,14 +134,6 @@ cacontology-impact:TraumaIndicatorShape rdf:type sh:NodeShape ;
         sh:maxCount 1 ;
         sh:in ( "behavioral" "emotional" "cognitive" "physical" "social" "developmental" "academic" "relational" ) ;
         sh:message "Trauma indicator must specify indicator type from the allowed list."@en
-    ] ;
-    sh:property [
-        sh:path cacontology-impact:indicatorSeverity ;
-        sh:datatype xsd:string ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:in ( "mild" "moderate" "severe" "extreme" "critical" ) ;
-        sh:message "Trauma indicator must specify severity from the allowed list."@en
     ] ;
     sh:property [
         sh:path cacontology-impact:frequency ;
@@ -172,20 +155,6 @@ cacontology-impact:ComplexTraumaShape rdf:type sh:NodeShape ;
         sh:maxCount 1 ;
         sh:in ( "complex" "developmental" "relational" "attachment" "chronic" "repeated" ) ;
         sh:message "Complex trauma must specify trauma type from the allowed list."@en
-    ] ;
-    sh:property [
-        sh:path cacontology-impact:developmentalImpact ;
-        sh:datatype xsd:boolean ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:message "Complex trauma must specify if there is developmental impact."@en
-    ] ;
-    sh:property [
-        sh:path cacontology-impact:attachmentDisruption ;
-        sh:datatype xsd:boolean ;
-        sh:minCount 0 ;
-        sh:maxCount 1 ;
-        sh:message "Complex trauma may specify attachment disruption."@en
     ] .
 
 # =============================================================================
@@ -214,7 +183,7 @@ cacontology-impact:TherapeuticInterventionShape rdf:type sh:NodeShape ;
     ] ;
     sh:property [
         sh:path cacontology-impact:sessionCount ;
-        sh:datatype xsd:nonNegativeInteger ;
+        sh:datatype xsd:integer ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
         sh:minInclusive 1 ;
@@ -223,12 +192,11 @@ cacontology-impact:TherapeuticInterventionShape rdf:type sh:NodeShape ;
     ] ;
     sh:property [
         sh:path cacontology-impact:treatmentDuration ;
-        sh:datatype xsd:decimal ;
+        sh:datatype xsd:integer ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
-        sh:minInclusive 1.0 ;
-        sh:maxInclusive 104.0 ;
-        sh:message "Treatment duration must be between 1 and 104 weeks."@en
+        sh:minInclusive 0 ;
+        sh:message "Use a nonnegative whole number of months."@en
     ] ;
     sh:property [
         sh:path uco-core:startTime ;
@@ -263,35 +231,6 @@ cacontology-impact:TraumaTherapyShape rdf:type sh:NodeShape ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:message "Trauma therapy must specify if it is evidence-based."@en
-    ] .
-
-cacontology-impact:SupportServiceShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-impact:SupportService ;
-    rdfs:label "Support Service Shape"@en ;
-    rdfs:comment "Validation shape for support service instances."@en ;
-    sh:property [
-        sh:path cacontology-impact:serviceType ;
-        sh:datatype xsd:string ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:in ( "victim_advocacy" "case_management" "crisis_intervention" "legal_support" "educational_support" "peer_support" "family_support" "financial_assistance" ) ;
-        sh:message "Support service must specify service type from the allowed list."@en
-    ] ;
-    sh:property [
-        sh:path cacontology-impact:serviceProvider ;
-        sh:datatype xsd:string ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:in ( "victim_services" "nonprofit_organization" "government_agency" "healthcare_system" "educational_institution" "faith_based" "community_organization" ) ;
-        sh:message "Support service must specify service provider from the allowed list."@en
-    ] ;
-    sh:property [
-        sh:path cacontology-impact:serviceIntensity ;
-        sh:datatype xsd:string ;
-        sh:minCount 0 ;
-        sh:maxCount 1 ;
-        sh:in ( "minimal" "low" "moderate" "intensive" "crisis_level" "ongoing" ) ;
-        sh:message "Service intensity must be from the allowed list."@en
     ] .
 
 cacontology-impact:VictimSupportShape rdf:type sh:NodeShape ;
@@ -331,14 +270,6 @@ cacontology-impact:RecoveryProcessShape rdf:type sh:NodeShape ;
         sh:message "Recovery process must specify recovery stage from the allowed list."@en
     ] ;
     sh:property [
-        sh:path cacontology-impact:recoveryProgress ;
-        sh:datatype xsd:string ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:in ( "declining" "stable" "slow_progress" "steady_progress" "rapid_progress" "complete_recovery" ) ;
-        sh:message "Recovery process must specify recovery progress from the allowed list."@en
-    ] ;
-    sh:property [
         sh:path cacontology-impact:timeInRecovery ;
         sh:datatype xsd:decimal ;
         sh:minCount 0 ;
@@ -355,36 +286,6 @@ cacontology-impact:RecoveryProcessShape rdf:type sh:NodeShape ;
         sh:minInclusive 0 ;
         sh:maxInclusive 20 ;
         sh:message "Recovery milestones must be between 0 and 20."@en
-    ] .
-
-cacontology-impact:ResilienceFactorShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-impact:ResilienceFactor ;
-    rdfs:label "Resilience Factor Shape"@en ;
-    rdfs:comment "Validation shape for resilience factor instances."@en ;
-    sh:property [
-        sh:path cacontology-impact:factorType ;
-        sh:datatype xsd:string ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:in ( "individual" "family" "social" "community" "cultural" "spiritual" "environmental" "protective" ) ;
-        sh:message "Resilience factor must specify factor type from the allowed list."@en
-    ] ;
-    sh:property [
-        sh:path cacontology-impact:factorStrength ;
-        sh:datatype xsd:string ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:in ( "weak" "moderate" "strong" "very_strong" "exceptional" ) ;
-        sh:message "Resilience factor must specify factor strength from the allowed list."@en
-    ] ;
-    sh:property [
-        sh:path cacontology-impact:protectiveValue ;
-        sh:datatype xsd:decimal ;
-        sh:minCount 0 ;
-        sh:maxCount 1 ;
-        sh:minInclusive 0.0 ;
-        sh:maxInclusive 1.0 ;
-        sh:message "Protective value must be between 0.0 and 1.0."@en
     ] .
 
 # =============================================================================
@@ -419,13 +320,6 @@ cacontology-impact:LongTermEffectShape rdf:type sh:NodeShape ;
         sh:minInclusive 1.0 ;
         sh:maxInclusive 50.0 ;
         sh:message "Effect duration must be between 1 and 50 years."@en
-    ] ;
-    sh:property [
-        sh:path cacontology-impact:functionalImpairment ;
-        sh:datatype xsd:boolean ;
-        sh:minCount 0 ;
-        sh:maxCount 1 ;
-        sh:message "Long-term effect may specify functional impairment."@en
     ] .
 
 cacontology-impact:DevelopmentalImpactShape rdf:type sh:NodeShape ;
@@ -448,46 +342,6 @@ cacontology-impact:DevelopmentalImpactShape rdf:type sh:NodeShape ;
         sh:minInclusive 0 ;
         sh:maxInclusive 18 ;
         sh:message "Age at impact must be between 0 and 18 years."@en
-    ] ;
-    sh:property [
-        sh:path cacontology-impact:developmentalDelay ;
-        sh:datatype xsd:boolean ;
-        sh:minCount 0 ;
-        sh:maxCount 1 ;
-        sh:message "Developmental impact may specify developmental delay."@en
-    ] .
-
-# =============================================================================
-# TREATMENT OUTCOME SHAPES
-# =============================================================================
-
-cacontology-impact:TreatmentOutcomeShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-impact:TreatmentOutcome ;
-    rdfs:label "Treatment Outcome Shape"@en ;
-    rdfs:comment "Validation shape for treatment outcome instances."@en ;
-    sh:property [
-        sh:path cacontology-impact:outcomeType ;
-        sh:datatype xsd:string ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:in ( "symptom_reduction" "functional_improvement" "behavioral_change" "emotional_regulation" "social_functioning" "academic_improvement" "relational_healing" ) ;
-        sh:message "Treatment outcome must specify outcome type from the allowed list."@en
-    ] ;
-    sh:property [
-        sh:path cacontology-impact:outcomeLevel ;
-        sh:datatype xsd:string ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:in ( "no_improvement" "minimal_improvement" "moderate_improvement" "significant_improvement" "substantial_improvement" "complete_resolution" ) ;
-        sh:message "Treatment outcome must specify outcome level from the allowed list."@en
-    ] ;
-    sh:property [
-        sh:path cacontology-impact:measurementMethod ;
-        sh:datatype xsd:string ;
-        sh:minCount 0 ;
-        sh:maxCount 1 ;
-        sh:in ( "clinical_assessment" "standardized_instrument" "behavioral_observation" "self_report" "caregiver_report" "functional_assessment" ) ;
-        sh:message "Measurement method must be from the allowed list."@en
     ] .
 
 # =============================================================================
@@ -516,32 +370,11 @@ cacontology-impact:AddressesHarmShape rdf:type sh:PropertyShape ;
     sh:class cacontology-impact:PsychologicalHarm ;
     sh:minCount 0 .
 
-cacontology-impact:SupportsRecoveryShape rdf:type sh:PropertyShape ;
-    sh:path cacontology-impact:supportsRecovery ;
-    sh:name "supports recovery" ;
-    sh:description "Links intervention to recovery process supported" ;
-    sh:class cacontology-impact:RecoveryProcess ;
-    sh:minCount 0 .
-
 cacontology-impact:ManifestsAsShape rdf:type sh:PropertyShape ;
     sh:path cacontology-impact:manifestsAs ;
     sh:name "manifests as" ;
     sh:description "Links harm to trauma indicators" ;
     sh:class cacontology-impact:TraumaIndicator ;
-    sh:minCount 0 .
-
-cacontology-impact:UtilizesResilienceShape rdf:type sh:PropertyShape ;
-    sh:path cacontology-impact:utilizesResilience ;
-    sh:name "utilizes resilience" ;
-    sh:description "Links recovery to resilience factors utilized" ;
-    sh:class cacontology-impact:ResilienceFactor ;
-    sh:minCount 0 .
-
-cacontology-impact:ResultsInOutcomeShape rdf:type sh:PropertyShape ;
-    sh:path cacontology-impact:resultsInOutcome ;
-    sh:name "results in outcome" ;
-    sh:description "Links intervention to treatment outcome" ;
-    sh:class cacontology-impact:TreatmentOutcome ;
     sh:minCount 0 .
 
 # =============================================================================
@@ -553,6 +386,12 @@ cacontology-impact:ImpactCrossReferenceShape rdf:type sh:NodeShape ;
     rdfs:label "Impact Cross Reference Shape"@en ;
     rdfs:comment "Validates cross-references between impact assessment and related entities."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-impact" ;
+                sh:namespace "https://cacontology.projectvic.org/victim-impact#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Victim impact assessment must assess at least one victim."@en ;
         sh:select """
             SELECT $this
@@ -570,6 +409,12 @@ cacontology-impact:InterventionHarmAlignmentShape rdf:type sh:NodeShape ;
     rdfs:label "Intervention Harm Alignment Shape"@en ;
     rdfs:comment "Validates alignment between intervention and harm addressed."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-impact" ;
+                sh:namespace "https://cacontology.projectvic.org/victim-impact#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Trauma therapy should address trauma-related harm."@en ;
         sh:select """
             SELECT $this
@@ -578,22 +423,6 @@ cacontology-impact:InterventionHarmAlignmentShape rdf:type sh:NodeShape ;
                       cacontology-impact:addressesHarm ?harm .
                 ?harm cacontology-impact:harmType ?type .
                 FILTER (?type NOT IN ("trauma", "ptsd", "complex_trauma"))
-            }
-        """
-    ] .
-
-cacontology-impact:RecoveryProgressValidationShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-impact:RecoveryProcess ;
-    rdfs:label "Recovery Progress Validation Shape"@en ;
-    rdfs:comment "Validates recovery progress consistency."@en ;
-    sh:sparql [
-        sh:message "Complete recovery should have significant time in recovery."@en ;
-        sh:select """
-            SELECT $this
-            WHERE {
-                $this cacontology-impact:recoveryProgress "complete_recovery" ;
-                      cacontology-impact:timeInRecovery ?time .
-                FILTER (?time < 1.0)
             }
         """
     ] .
@@ -607,6 +436,12 @@ cacontology-impact:TemporalValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Temporal Validation Shape"@en ;
     rdfs:comment "Validates temporal consistency in therapeutic interventions."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "uco-core" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Start time must be before end time when both are specified."@en ;
         sh:select """
             SELECT $this
@@ -623,6 +458,12 @@ cacontology-impact:AssessmentDateValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Assessment Date Validation Shape"@en ;
     rdfs:comment "Validates assessment date consistency."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-impact" ;
+                sh:namespace "https://cacontology.projectvic.org/victim-impact#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Assessment date should not be in the future."@en ;
         sh:select """
             SELECT $this
@@ -643,7 +484,7 @@ cacontology-impact:DataQualityShape rdf:type sh:NodeShape ;
     rdfs:comment "Validates data quality for victim impact assessments."@en ;
     sh:property [
         sh:path rdfs:label ;
-        sh:datatype xsd:string ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
         sh:minLength 5 ;
@@ -652,7 +493,7 @@ cacontology-impact:DataQualityShape rdf:type sh:NodeShape ;
     ] ;
     sh:property [
         sh:path rdfs:comment ;
-        sh:datatype xsd:string ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
         sh:minLength 10 ;

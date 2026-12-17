@@ -13,8 +13,8 @@
 # =============================================================================
 
 example:NationalICACtaskForceDirectory_2025 rdf:type cacontology-taskforce:NationalICACtaskForceDirectory ;
-    cacontology-taskforce:totalTaskForces 61 ;
-    cacontology-taskforce:statesWithMultipleTaskForces 6 ;
+    cacontology-taskforce:totalTaskForces "61"^^xsd:nonNegativeInteger ;
+    cacontology-taskforce:statesWithMultipleTaskForces "6"^^xsd:nonNegativeInteger ;
     cacontology-taskforce:nationalCoveragePercentage 100.0 ;
     rdfs:label "National ICAC Task Force Directory 2025"@en ;
     rdfs:comment "Complete directory of all 61 ICAC task forces in the United States as of 2025."@en .
@@ -31,7 +31,7 @@ example:MarylandStatePolice rdf:type cacontology-taskforce:StatePoliceHost ;
 
 example:MarylandTaskForce rdf:type cacontology-taskforce:StatewideTaskForce ;
     cacontology-taskforce:coverageType "statewide" ;
-    cacontology-taskforce:jurisdictionPopulation 6177224 ; # Maryland population
+    cacontology-taskforce:jurisdictionPopulation "6177224"^^xsd:nonNegativeInteger ; # Maryland population
     cacontology-taskforce:hostedBy example:MarylandStatePolice ;
     cacontology-taskforce:hasContactInformation example:MarylandContactInfo .
 
@@ -44,7 +44,7 @@ example:MarylandContactInfo rdf:type cacontology-taskforce:TaskForceContactInfor
 # =============================================================================
 
 example:CaliforniaState rdf:type cacontology-taskforce:CaliforniaRegionalSystem ;
-    cacontology-taskforce:regionalTaskForceCount 5 ;
+    cacontology-taskforce:regionalTaskForceCount "5"^^xsd:nonNegativeInteger ;
     rdfs:label "California Multi-Regional ICAC System"@en .
 
 # Los Angeles Area Task Force
@@ -100,7 +100,7 @@ example:CaliforniaRegionalCoordination rdf:type cacontology-taskforce:RegionalTa
 # =============================================================================
 
 example:TexasState rdf:type cacontology-taskforce:TexasRegionalSystem ;
-    cacontology-taskforce:regionalTaskForceCount 3 .
+    cacontology-taskforce:regionalTaskForceCount "3"^^xsd:nonNegativeInteger .
 
 # Texas Statewide (Attorney General)
 example:TexasAttorneyGeneral rdf:type cacontology-taskforce:AttorneyGeneralHost ;
@@ -147,7 +147,7 @@ example:HoustonContactInfo rdf:type cacontology-taskforce:TaskForceContactInform
 # =============================================================================
 
 example:FloridaState rdf:type cacontology-taskforce:FloridaRegionalSystem ;
-    cacontology-taskforce:regionalTaskForceCount 3 .
+    cacontology-taskforce:regionalTaskForceCount "3"^^xsd:nonNegativeInteger .
 
 # Florida Central (Osceola County)
 example:OsceolaSO rdf:type cacontology-taskforce:SheriffOfficeHost ;
@@ -311,4 +311,4 @@ example:MilitaryTaskForce cacontology-taskforce:coordinatesWithCivilian example:
 # National hotline accessibility
 example:MarylandTaskForce cacontology-taskforce:accessibleVia example:NationalICACtHotline .
 example:LATaskForce cacontology-taskforce:accessibleVia example:NationalICACtHotline .
-example:MilitaryTaskForce cacontology-taskforce:accessibleVia example:NationalICACtHotline . 
+example:MilitaryTaskForce cacontology-taskforce:accessibleVia example:NationalICACtHotline .

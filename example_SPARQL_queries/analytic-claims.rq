@@ -1,0 +1,30 @@
+PREFIX cl: <https://cacontology.projectvic.org/claims#>
+PREFIX spine: <https://cacontology.projectvic.org/core#>
+PREFIX s: <https://cacontology.projectvic.org/synthesis#>
+PREFIX act: <https://ontology.unifiedcyberontology.org/uco/action/>
+PREFIX an: <https://ontology.unifiedcyberontology.org/uco/analysis/>
+PREFIX core: <https://ontology.unifiedcyberontology.org/uco/core/>
+PREFIX obs: <https://ontology.unifiedcyberontology.org/uco/observable/>
+
+# Which claims concern acquisition, capability, use, attribution or intent?
+# Which source, derivative, reconstruction and competing evidence support each?
+SELECT ?kind ?statement ?state ?item ?run ?detectorID ?artifact ?candidate
+       ?actor ?basis ?source ?input ?environment ?output ?support ?contradiction
+WHERE {
+  ?claim a cl:AnalyticClaim ; cl:claimKind ?kind ; cl:claimState ?state ;
+         core:statement ?statement ; spine:assesses ?item ; an:originatingAnalysis ?run .
+  FILTER (?kind NOT IN ("communication", "coded_language"))
+  OPTIONAL { ?run act:instrument/cl:detectorModelID ?detectorID }
+  OPTIONAL { ?claim cl:recoveredGenerator ?artifact }
+  OPTIONAL { ?claim cl:generatorCandidate ?candidate }
+  OPTIONAL { ?claim cl:attributionBasis ?basis . OPTIONAL { ?claim cl:candidateActor ?actor } }
+  OPTIONAL { ?claim cl:sourceIngredient ?source }
+  OPTIONAL {
+    ?item a cl:ExaminerReconstructionAction ; act:object ?input ;
+          act:environment ?environment ; act:result ?output .
+    ?output a obs:ObservableObject .
+  }
+  OPTIONAL { ?claim cl:supportingEvidence ?support }
+  OPTIONAL { ?claim cl:contradictingEvidence ?contradiction }
+}
+ORDER BY ?kind ?state ?basis

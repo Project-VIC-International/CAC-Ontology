@@ -13,11 +13,11 @@
 <https://cacontology.projectvic.org/sextortion/shapes> rdf:type owl:Ontology ;
     rdfs:label "CAC Sextortion SHACL Shapes"@en ;
     rdfs:comment "SHACL validation shapes for the CAC Sextortion Ontology, providing validation for sextortion incidents, progression patterns, and investigation approaches."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/sextortion/shapes/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/sextortion/shapes/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
-    owl:imports <https://cacontology.projectvic.org/sextortion/3.1.0> ,
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    owl:imports <https://cacontology.projectvic.org/sextortion/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> .
 
@@ -47,12 +47,11 @@ cacontology-sextortion:SextortionIncidentShape rdf:type sh:NodeShape ;
     ] ;
     sh:property [
         sh:path cacontology-sextortion:incidentDuration ;
-        sh:datatype xsd:decimal ;
+        sh:datatype xsd:duration ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
-        sh:minInclusive 0.0 ;
-        sh:maxInclusive 365.0 ;
-        sh:message "Incident duration must be between 0 and 365 days."@en
+        sh:pattern "^P" ;
+        sh:message "Use a nonnegative xsd:duration, such as PT2H or P1D."@en
     ] ;
     sh:property [
         sh:path cacontology-sextortion:victimCount ;
@@ -179,78 +178,9 @@ cacontology-sextortion:PropertyDestructionThreatShape rdf:type sh:NodeShape ;
         sh:message "PropertyDestructionThreat must have threatType 'property_destruction'."@en
     ] .
 
-cacontology-sextortion:FinancialSextortionShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-sextortion:FinancialSextortion ;
-    rdfs:label "Financial Sextortion Shape"@en ;
-    rdfs:comment "Validation shape for financial sextortion instances."@en ;
-    sh:property [
-        sh:path cacontology-sextortion:demandAmount ;
-        sh:datatype xsd:decimal ;
-        sh:minCount 0 ;
-        sh:maxCount 1 ;
-        sh:minInclusive 1.0 ;
-        sh:maxInclusive 100000.0 ;
-        sh:message "Demand amount must be between $1 and $100,000."@en
-    ] ;
-    sh:property [
-        sh:path cacontology-sextortion:paymentMethod ;
-        sh:datatype xsd:string ;
-        sh:minCount 0 ;
-        sh:maxCount 1 ;
-        sh:in ( "gift_cards" "cryptocurrency" "wire_transfer" "cash_app" "venmo" "paypal" "bank_transfer" "prepaid_cards" ) ;
-        sh:message "Payment method must be from the allowed list."@en
-    ] ;
-    sh:property [
-        sh:path cacontology-sextortion:paymentFrequency ;
-        sh:datatype xsd:string ;
-        sh:minCount 0 ;
-        sh:maxCount 1 ;
-        sh:in ( "one_time" "weekly" "monthly" "irregular" "escalating" "continuous" ) ;
-        sh:message "Payment frequency must be from the allowed list."@en
-    ] .
-
 # =============================================================================
 # AGE DECEPTION SHAPES
 # =============================================================================
-
-cacontology-sextortion:AgeDeceptionShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-sextortion:AgeDeception ;
-    rdfs:label "Age Deception Shape"@en ;
-    rdfs:comment "Validation shape for age deception instances."@en ;
-    sh:property [
-        sh:path cacontology-sextortion:deceptionType ;
-        sh:datatype xsd:string ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:in ( "peer_impersonation" "adult_impersonation" "age_ambiguity" "false_profile" "stolen_identity" "fictional_persona" ) ;
-        sh:message "Age deception must specify deception type from the allowed list."@en
-    ] ;
-    sh:property [
-        sh:path cacontology-sextortion:claimedAge ;
-        sh:datatype xsd:nonNegativeInteger ;
-        sh:minCount 0 ;
-        sh:maxCount 1 ;
-        sh:minInclusive 10 ;
-        sh:maxInclusive 25 ;
-        sh:message "Claimed age must be between 10 and 25 years."@en
-    ] ;
-    sh:property [
-        sh:path cacontology-sextortion:actualAge ;
-        sh:datatype xsd:nonNegativeInteger ;
-        sh:minCount 0 ;
-        sh:maxCount 1 ;
-        sh:minInclusive 18 ;
-        sh:maxInclusive 80 ;
-        sh:message "Actual age must be between 18 and 80 years."@en
-    ] ;
-    sh:property [
-        sh:path cacontology-sextortion:deceptionEffectiveness ;
-        sh:datatype xsd:string ;
-        sh:minCount 0 ;
-        sh:maxCount 1 ;
-        sh:in ( "ineffective" "partially_effective" "effective" "highly_effective" "completely_convincing" ) ;
-        sh:message "Deception effectiveness must be from the allowed list."@en
-    ] .
 
 cacontology-sextortion:PeerImpersonationShape rdf:type sh:NodeShape ;
     sh:targetClass cacontology-sextortion:PeerImpersonation ;
@@ -276,35 +206,6 @@ cacontology-sextortion:PeerImpersonationShape rdf:type sh:NodeShape ;
 # =============================================================================
 # EXTORTION TACTICS SHAPES
 # =============================================================================
-
-cacontology-sextortion:ExtortionTacticsShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-sextortion:ExtortionTactics ;
-    rdfs:label "Extortion Tactics Shape"@en ;
-    rdfs:comment "Validation shape for extortion tactics instances."@en ;
-    sh:property [
-        sh:path cacontology-sextortion:tacticType ;
-        sh:datatype xsd:string ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:in ( "screenshot_threat" "social_media_sharing_threat" "family_contact_threat" "school_contact_threat" "public_exposure_threat" "escalating_demands" "time_pressure" ) ;
-        sh:message "Extortion tactics must specify tactic type from the allowed list."@en
-    ] ;
-    sh:property [
-        sh:path cacontology-sextortion:threatSpecificity ;
-        sh:datatype xsd:string ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:in ( "vague" "specific" "detailed" "explicit" "graphic" "personalized" ) ;
-        sh:message "Extortion tactics must specify threat specificity from the allowed list."@en
-    ] ;
-    sh:property [
-        sh:path cacontology-sextortion:threatCredibility ;
-        sh:datatype xsd:string ;
-        sh:minCount 0 ;
-        sh:maxCount 1 ;
-        sh:in ( "low" "moderate" "high" "very_high" "demonstrated" "proven" ) ;
-        sh:message "Threat credibility must be from the allowed list."@en
-    ] .
 
 cacontology-sextortion:ScreenshotThreatShape rdf:type sh:NodeShape ;
     sh:targetClass cacontology-sextortion:ScreenshotThreat ;
@@ -363,22 +264,6 @@ cacontology-sextortion:VictimResponseShape rdf:type sh:NodeShape ;
         sh:maxCount 1 ;
         sh:in ( "compliance" "resistance" "negotiation" "reporting" "blocking" "withdrawal" "escalation" "seeking_help" ) ;
         sh:message "Victim response must specify response type from the allowed list."@en
-    ] ;
-    sh:property [
-        sh:path cacontology-sextortion:responseSpeed ;
-        sh:datatype xsd:string ;
-        sh:minCount 0 ;
-        sh:maxCount 1 ;
-        sh:in ( "immediate" "within_hours" "within_days" "delayed" "no_response" ) ;
-        sh:message "Response speed must be from the allowed list."@en
-    ] ;
-    sh:property [
-        sh:path cacontology-sextortion:emotionalImpact ;
-        sh:datatype xsd:string ;
-        sh:minCount 0 ;
-        sh:maxCount 1 ;
-        sh:in ( "minimal" "moderate" "significant" "severe" "traumatic" "devastating" ) ;
-        sh:message "Emotional impact must be from the allowed list."@en
     ] .
 
 cacontology-sextortion:ComplianceResponseShape rdf:type sh:NodeShape ;
@@ -403,59 +288,9 @@ cacontology-sextortion:ComplianceResponseShape rdf:type sh:NodeShape ;
         sh:message "Compliance duration must be between 0 and 365 days."@en
     ] .
 
-cacontology-sextortion:ResistanceResponseShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-sextortion:ResistanceResponse ;
-    rdfs:label "Resistance Response Shape"@en ;
-    rdfs:comment "Validation shape for resistance response instances."@en ;
-    sh:property [
-        sh:path cacontology-sextortion:resistanceMethod ;
-        sh:datatype xsd:string ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:in ( "blocking" "reporting" "threatening_legal_action" "seeking_help" "counter_threats" "ignoring" "confrontation" ) ;
-        sh:message "Resistance response must specify resistance method from the allowed list."@en
-    ] ;
-    sh:property [
-        sh:path cacontology-sextortion:resistanceEffectiveness ;
-        sh:datatype xsd:string ;
-        sh:minCount 0 ;
-        sh:maxCount 1 ;
-        sh:in ( "ineffective" "partially_effective" "effective" "highly_effective" "completely_successful" ) ;
-        sh:message "Resistance effectiveness must be from the allowed list."@en
-    ] .
-
 # =============================================================================
 # ESCALATION PATTERN SHAPES
 # =============================================================================
-
-cacontology-sextortion:EscalationPatternShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-sextortion:EscalationPattern ;
-    rdfs:label "Escalation Pattern Shape"@en ;
-    rdfs:comment "Validation shape for escalation pattern instances."@en ;
-    sh:property [
-        sh:path cacontology-sextortion:escalationType ;
-        sh:datatype xsd:string ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:in ( "demand_escalation" "threat_escalation" "frequency_escalation" "scope_escalation" "violence_escalation" "exposure_escalation" ) ;
-        sh:message "Escalation pattern must specify escalation type from the allowed list."@en
-    ] ;
-    sh:property [
-        sh:path cacontology-sextortion:escalationTrigger ;
-        sh:datatype xsd:string ;
-        sh:minCount 0 ;
-        sh:maxCount 1 ;
-        sh:in ( "non_compliance" "resistance" "delay" "partial_compliance" "reporting_threat" "blocking" "time_passage" ) ;
-        sh:message "Escalation trigger must be from the allowed list."@en
-    ] ;
-    sh:property [
-        sh:path cacontology-sextortion:escalationSpeed ;
-        sh:datatype xsd:string ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:in ( "gradual" "moderate" "rapid" "immediate" "explosive" ) ;
-        sh:message "Escalation pattern must specify escalation speed from the allowed list."@en
-    ] .
 
 cacontology-sextortion:ProgressiveEscalationShape rdf:type sh:NodeShape ;
     sh:targetClass cacontology-sextortion:ProgressiveEscalation ;
@@ -480,142 +315,6 @@ cacontology-sextortion:ProgressiveEscalationShape rdf:type sh:NodeShape ;
     ] .
 
 # =============================================================================
-# INTERNATIONAL COORDINATION SHAPES
-# =============================================================================
-
-cacontology-sextortion:InternationalCoordinationShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-sextortion:InternationalCoordination ;
-    rdfs:label "International Coordination Shape"@en ;
-    rdfs:comment "Validation shape for international coordination instances."@en ;
-    sh:property [
-        sh:path cacontology-sextortion:coordinationType ;
-        sh:datatype xsd:string ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:in ( "bilateral" "multilateral" "regional" "global" "ad_hoc" "formal_treaty" ) ;
-        sh:message "International coordination must specify coordination type from the allowed list."@en
-    ] ;
-    sh:property [
-        sh:path cacontology-sextortion:countriesInvolved ;
-        sh:datatype xsd:nonNegativeInteger ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:minInclusive 2 ;
-        sh:maxInclusive 50 ;
-        sh:message "International coordination must involve between 2 and 50 countries."@en
-    ] ;
-    sh:property [
-        sh:path cacontology-sextortion:coordinationEffectiveness ;
-        sh:datatype xsd:string ;
-        sh:minCount 0 ;
-        sh:maxCount 1 ;
-        sh:in ( "poor" "limited" "moderate" "good" "excellent" "exemplary" ) ;
-        sh:message "Coordination effectiveness must be from the allowed list."@en
-    ] .
-
-# =============================================================================
-# OBJECT PROPERTY SHAPES
-# =============================================================================
-
-cacontology-sextortion:InvolvesAgeDeceptionShape rdf:type sh:PropertyShape ;
-    sh:path cacontology-sextortion:involvesAgeDeception ;
-    sh:name "involves age deception" ;
-    sh:description "Links sextortion to age deception tactics used" ;
-    sh:class cacontology-sextortion:AgeDeception ;
-    sh:minCount 0 .
-
-cacontology-sextortion:UsesExtortionTacticsShape rdf:type sh:PropertyShape ;
-    sh:path cacontology-sextortion:usesExtortionTactics ;
-    sh:name "uses extortion tactics" ;
-    sh:description "Links sextortion to extortion tactics employed" ;
-    sh:class cacontology-sextortion:ExtortionTactics ;
-    sh:minCount 0 .
-
-cacontology-sextortion:TriggersVictimResponseShape rdf:type sh:PropertyShape ;
-    sh:path cacontology-sextortion:triggersVictimResponse ;
-    sh:name "triggers victim response" ;
-    sh:description "Links sextortion to victim response patterns" ;
-    sh:class cacontology-sextortion:VictimResponse ;
-    sh:minCount 0 .
-
-cacontology-sextortion:FollowsEscalationPatternShape rdf:type sh:PropertyShape ;
-    sh:path cacontology-sextortion:followsEscalationPattern ;
-    sh:name "follows escalation pattern" ;
-    sh:description "Links sextortion to escalation patterns observed" ;
-    sh:class cacontology-sextortion:EscalationPattern ;
-    sh:minCount 0 .
-
-cacontology-sextortion:RequiresInternationalCoordinationShape rdf:type sh:PropertyShape ;
-    sh:path cacontology-sextortion:requiresInternationalCoordination ;
-    sh:name "requires international coordination" ;
-    sh:description "Links sextortion to international coordination needs" ;
-    sh:class cacontology-sextortion:InternationalCoordination ;
-    sh:minCount 0 .
-
-cacontology-sextortion:TargetsVictimShape rdf:type sh:PropertyShape ;
-    sh:path cacontology-sextortion:targetsVictim ;
-    sh:name "targets victim" ;
-    sh:description "Links sextortion to victim being targeted" ;
-    sh:class uco-identity:Person ;
-    sh:minCount 0 .
-
-# =============================================================================
-# CROSS-REFERENCE VALIDATION SHAPES
-# =============================================================================
-
-cacontology-sextortion:SextortionCrossReferenceShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-sextortion:SextortionIncident ;
-    rdfs:label "Sextortion Cross Reference Shape"@en ;
-    rdfs:comment "Validates cross-references between sextortion and related entities."@en ;
-    sh:sparql [
-        sh:message "Sextortion incident should have at least one victim or extortion tactic."@en ;
-        sh:select """
-            SELECT $this
-            WHERE {
-                $this a cacontology-sextortion:SextortionIncident .
-                FILTER NOT EXISTS {
-                    { $this cacontology-sextortion:targetsVictim ?victim } UNION
-                    { $this cacontology-sextortion:usesExtortionTactics ?tactic }
-                }
-            }
-        """
-    ] .
-
-cacontology-sextortion:AgeDeceptionValidationShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-sextortion:AgeDeception ;
-    rdfs:label "Age Deception Validation Shape"@en ;
-    rdfs:comment "Validates age deception consistency."@en ;
-    sh:sparql [
-        sh:message "Claimed age should be lower than actual age in age deception."@en ;
-        sh:select """
-            SELECT $this
-            WHERE {
-                $this cacontology-sextortion:claimedAge ?claimed ;
-                      cacontology-sextortion:actualAge ?actual .
-                FILTER (?claimed >= ?actual)
-            }
-        """
-    ] .
-
-cacontology-sextortion:FinancialDemandValidationShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-sextortion:FinancialSextortion ;
-    rdfs:label "Financial Demand Validation Shape"@en ;
-    rdfs:comment "Validates financial sextortion demands."@en ;
-    sh:sparql [
-        sh:message "Financial sextortion should specify payment method when demand amount is specified."@en ;
-        sh:select """
-            SELECT $this
-            WHERE {
-                $this cacontology-sextortion:demandAmount ?amount .
-                FILTER (?amount > 0)
-                FILTER NOT EXISTS {
-                    $this cacontology-sextortion:paymentMethod ?method .
-                }
-            }
-        """
-    ] .
-
-# =============================================================================
 # TEMPORAL VALIDATION SHAPES
 # =============================================================================
 
@@ -624,6 +323,12 @@ cacontology-sextortion:TemporalValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Temporal Validation Shape"@en ;
     rdfs:comment "Validates temporal consistency in sextortion incidents."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "uco-core" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Start time must be before end time when both are specified."@en ;
         sh:select """
             SELECT $this
@@ -640,6 +345,12 @@ cacontology-sextortion:ComplianceDurationValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Compliance Duration Validation Shape"@en ;
     rdfs:comment "Validates compliance duration consistency."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-sextortion" ;
+                sh:namespace "https://cacontology.projectvic.org/sextortion#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Immediate compliance should have short duration."@en ;
         sh:select """
             SELECT $this
@@ -661,7 +372,7 @@ cacontology-sextortion:DataQualityShape rdf:type sh:NodeShape ;
     rdfs:comment "Validates data quality for sextortion incidents."@en ;
     sh:property [
         sh:path rdfs:label ;
-        sh:datatype xsd:string ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
         sh:minLength 5 ;
@@ -670,7 +381,7 @@ cacontology-sextortion:DataQualityShape rdf:type sh:NodeShape ;
     ] ;
     sh:property [
         sh:path rdfs:comment ;
-        sh:datatype xsd:string ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
         sh:minLength 10 ;
@@ -713,4 +424,4 @@ cacontology-sextortion:CoercionCycleShape rdf:type sh:NodeShape ;
         sh:maxCount 1 ;
         sh:in ( "apprehension" "material_removal" "victim_ceased_response" "unknown" ) ;
         sh:message "Termination condition must be apprehension, material_removal, victim_ceased_response, or unknown."@en
-    ] . 
+    ] .

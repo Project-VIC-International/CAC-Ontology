@@ -1,3 +1,6 @@
+# Partial example. Unmapped source fields below are comments, not RDF assertions.
+# See docs/example-migration.md for the review record and original graph.
+@prefix cac-core: <https://cacontology.projectvic.org/core#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -31,9 +34,10 @@ ex:BrooklynLeeCase rdf:type case-investigation:Investigation ;
     rdfs:label "Brooklyn DA v. Deandre Lee - Attempted Sex Trafficking Case"@en ;
     rdfs:comment "Street-based trafficking recruitment case involving phone charging pretext, rapid escalation, and direct trafficking proposition."@en ;
     case-investigation:investigationStatus "closed" ;
-    case-investigation:startDate "2024-04-28"^^xsd:date ;
-    case-investigation:endDate "2024-12-18"^^xsd:date ;
     uco-core:description "Investigation and prosecution of Deandre Lee for attempted sex trafficking of a 15-year-old girl through street-based recruitment on Mother Gaston Boulevard in Brooklyn." .
+    # Unmapped source fields
+    # Start date = "2024-04-28"^^xsd:date
+    # End date = "2024-12-18"^^xsd:date
 
 # =============================================================================
 # DEFENDANT
@@ -42,12 +46,11 @@ ex:BrooklynLeeCase rdf:type case-investigation:Investigation ;
 ex:DeandreeLee rdf:type uco-identity:Person ;
     rdfs:label "Deandre Lee"@en ;
     uco-core:name "Deandre Lee" ;
-    uco-identity:birthDate "1995-01-01"^^xsd:date ;  # Approximate based on age 29 in 2024
+    rdfs:comment "Age 29 in 2024 in the original example. Exact birth date unconfirmed." ;
     uco-core:description "29-year-old defendant from East New York, Brooklyn, convicted of attempted sex trafficking of a child." .
 
-ex:DeandreeLeeRole rdf:type cacontology-trafficking:Trafficker ;
+ex:DeandreeLeeRole rdf:type cacontology-trafficking:TraffickerRole ;
     rdfs:label "Deandre Lee - Trafficker Role"@en ;
-    uco-core:roleOf ex:DeandreeLee ;
     uco-core:description "Role as trafficker attempting to recruit 15-year-old victim for commercial sexual exploitation." .
 
 # =============================================================================
@@ -57,12 +60,11 @@ ex:DeandreeLeeRole rdf:type cacontology-trafficking:Trafficker ;
 ex:Victim15YearOld rdf:type uco-identity:Person ;
     rdfs:label "15-Year-Old Victim"@en ;
     uco-core:name "Victim (15 years old)" ;
-    uco-identity:birthDate "2009-01-01"^^xsd:date ;  # Approximate based on age 15 in 2024
+    rdfs:comment "Age 15 in 2024 in the original example. Exact birth date unconfirmed." ;
     uco-core:description "15-year-old female victim of attempted sex trafficking." .
 
-ex:VictimRole rdf:type cacontology-trafficking:TraffickingVictim ;
+ex:VictimRole rdf:type cacontology-trafficking:TraffickingVictimRole ;
     rdfs:label "15-Year-Old Victim Role"@en ;
-    uco-core:roleOf ex:Victim15YearOld ;
     uco-core:description "Role as victim of attempted sex trafficking and sexual assault." .
 
 # =============================================================================
@@ -71,7 +73,7 @@ ex:VictimRole rdf:type cacontology-trafficking:TraffickingVictim ;
 
 ex:MotherGastonBoulevard rdf:type cacontology-street:StreetRecruitmentLocation ;
     rdfs:label "Mother Gaston Boulevard"@en ;
-    uco-location:address "Mother Gaston Boulevard, Brooklyn, NY" ;
+    cacontology:located_at [ a uco-location:Location ; uco-core:name "Mother Gaston Boulevard, Brooklyn, NY" ] ;
     uco-core:description "Street location in Brooklyn where initial contact occurred between defendant and victim." .
 
 ex:MotherGastonBoulevardArea rdf:type cacontology-street:ResidentialArea ;
@@ -92,7 +94,7 @@ ex:HighwayLocation rdf:type cacontology-street:HighwayLocation ;
 
 ex:VictimAgeVulnerability rdf:type cacontology-street:AgeVulnerabilityIndicator ;
     rdfs:label "Victim Age Vulnerability"@en ;
-    cacontology-street:apparentAge 15 ;
+    cacontology-street:apparentAge "15"^^xsd:nonNegativeInteger ;
     uco-core:description "15-year-old victim's youth making her vulnerable to exploitation." .
 
 ex:VictimIsolationVulnerability rdf:type cacontology-street:IsolationVulnerabilityIndicator ;
@@ -233,7 +235,7 @@ ex:TextMessageFollowUp rdf:type cacontology-street:TextMessageFollowUp ;
 
 ex:TraffickingPropositionReinforcement rdf:type cacontology-street:TraffickingPropositionReinforcement ;
     rdfs:label "Trafficking Proposition Reinforcement"@en ;
-    cacontology-street:reinforcementAttempts 1 ;
+    cacontology-street:reinforcementAttempts "1"^^xsd:nonNegativeInteger ;
     cacontology-street:persistenceLevel "moderate" ;
     uco-core:description "Reinforcement of trafficking proposition through text message follow-up." .
 
@@ -241,31 +243,31 @@ ex:TraffickingPropositionReinforcement rdf:type cacontology-street:TraffickingPr
 # CRIMINAL CHARGES
 # =============================================================================
 
-ex:AttemptedSexTraffickingCharge rdf:type cacontology-trafficking:AttemptedSexTrafficking ;
+ex:AttemptedSexTraffickingCharge uco-core:informalType "Attempted Sex Trafficking" ;
     rdfs:label "Attempted Sex Trafficking of a Child"@en ;
     uco-core:description "Primary charge for attempted sex trafficking of 15-year-old victim." .
 
-ex:AttemptedPromotingProstitution2ndDegree rdf:type cacontology-trafficking:AttemptedPromotingProstitution ;
+ex:AttemptedPromotingProstitution2ndDegree uco-core:informalType "Attempted Promoting Prostitution" ;
     rdfs:label "Attempted Promoting Prostitution 2nd Degree"@en ;
     uco-core:description "Charge for attempted promoting prostitution in the second degree." .
 
-ex:AttemptedPromotingProstitution3rdDegree rdf:type cacontology-trafficking:AttemptedPromotingProstitution ;
+ex:AttemptedPromotingProstitution3rdDegree uco-core:informalType "Attempted Promoting Prostitution" ;
     rdfs:label "Attempted Promoting Prostitution 3rd Degree"@en ;
     uco-core:description "Charge for attempted promoting prostitution in the third degree." .
 
-ex:AttemptedPromotingProstitution4thDegree rdf:type cacontology-trafficking:AttemptedPromotingProstitution ;
+ex:AttemptedPromotingProstitution4thDegree uco-core:informalType "Attempted Promoting Prostitution" ;
     rdfs:label "Attempted Promoting Prostitution 4th Degree"@en ;
     uco-core:description "Charge for attempted promoting prostitution in the fourth degree." .
 
-ex:ThirdDegreeRape rdf:type cacontology:SexualAssault ;
+ex:ThirdDegreeRape uco-core:informalType "Sexual Assault" ;
     rdfs:label "Rape in the Third Degree"@en ;
     uco-core:description "Charge for third degree rape of 15-year-old victim." .
 
-ex:ThirdDegreeSexualAbuse rdf:type cacontology:SexualAssault ;
+ex:ThirdDegreeSexualAbuse uco-core:informalType "Sexual Assault" ;
     rdfs:label "Sexual Abuse in the Third Degree"@en ;
     uco-core:description "Charge for third degree sexual abuse of victim." .
 
-ex:EndangeringWelfareOfChild rdf:type cacontology:EndangeringWelfareOfChild ;
+ex:EndangeringWelfareOfChild uco-core:informalType "Endangering Welfare Of Child" ;
     rdfs:label "Endangering the Welfare of a Child"@en ;
     uco-core:description "Charge for endangering the welfare of a child." .
 
@@ -273,21 +275,25 @@ ex:EndangeringWelfareOfChild rdf:type cacontology:EndangeringWelfareOfChild ;
 # SENTENCING AND POST-CONVICTION REQUIREMENTS
 # =============================================================================
 
-ex:AttemptedTraffickingSentencing rdf:type cacontology-legal-outcomes:AttemptedTraffickingSentencing ;
+ex:AttemptedTraffickingSentencing rdf:type cac-core:LegalEvent ;
+    uco-core:informalType "Attempted Trafficking Sentencing" ;
     rdfs:label "Deandre Lee Sentencing"@en ;
-    cacontology-legal-outcomes:prisonSentence 10 ;  # 10 years
-    cacontology-legal-outcomes:postReleaseSupervision 10 ;  # 10 years
-    cacontology-legal-outcomes:sentencingDate "2024-12-18"^^xsd:date ;
     uco-core:description "10 years prison plus 10 years post-release supervision for attempted sex trafficking." .
+    # Unmapped source fields
+    # Prison sentence = 10
+    # Post release supervision = 10
+    # Sentencing date = "2024-12-18"^^xsd:date
 
-ex:SexOffenderRegistration rdf:type cacontology-legal-outcomes:MandatorySexOffenderRegistration ;
+ex:SexOffenderRegistration uco-core:informalType "Mandatory Sex Offender Registration" ;
     rdfs:label "Sex Offender Registration Requirement"@en ;
     uco-core:description "Mandatory sex offender registration requirement." .
 
-ex:ExtendedPostReleaseSupervision rdf:type cacontology-legal-outcomes:ExtendedPostReleaseSupervision ;
+ex:ExtendedPostReleaseSupervision rdf:type cacontology-legal-outcomes:SupervisedRelease ;
+    uco-core:informalType "Extended Post Release Supervision" ;
     rdfs:label "10-Year Post-Release Supervision"@en ;
-    cacontology-legal-outcomes:supervisionDuration 10 ;
     uco-core:description "10 years of post-release supervision following prison sentence." .
+    # Unmapped source fields
+    # Supervision duration = 10
 
 # =============================================================================
 # LAW ENFORCEMENT INVESTIGATION
@@ -362,12 +368,19 @@ ex:TextMessageEvidence cacontology-street:documentsRecruitment ex:SubstanceFacil
 ex:SameDayEscalation cacontology-street:supportsCharge ex:AttemptedSexTraffickingCharge .
 
 # Case Investigation Relationships
-ex:BrooklynLeeCase case-investigation:hasSubject ex:DeandreeLee .
-ex:BrooklynLeeCase case-investigation:hasSubject ex:Victim15YearOld .
-ex:Investigation case-investigation:investigatedBy ex:NYPD .
-ex:BrooklynLeeCase case-investigation:prosecutedBy ex:BrooklynDAOffice .
+# Unmapped source fields for ex:BrooklynLeeCase
+# Has subject = ex:DeandreeLee
+# Unmapped source fields for ex:BrooklynLeeCase
+# Has subject = ex:Victim15YearOld
+# Unmapped source fields for ex:Investigation
+# Investigated by = ex:NYPD
+# Unmapped source fields for ex:BrooklynLeeCase
+# Prosecuted by = ex:BrooklynDAOffice
 
 # Sentencing Relationships
 ex:AttemptedTraffickingSentencing cacontology-legal-outcomes:appliesTo ex:DeandreeLee .
 ex:SexOffenderRegistration cacontology-legal-outcomes:appliesTo ex:DeandreeLee .
-ex:ExtendedPostReleaseSupervision cacontology-legal-outcomes:appliesTo ex:DeandreeLee . 
+ex:ExtendedPostReleaseSupervision cacontology-legal-outcomes:appliesTo ex:DeandreeLee .
+ex:DeandreeLee <https://cacontology.projectvic.org#playsRole> ex:DeandreeLeeRole .
+
+ex:Victim15YearOld <https://cacontology.projectvic.org#playsRole> ex:VictimRole .

@@ -1,3 +1,5 @@
+# Partial example. Unmapped source fields below are comments, not RDF assertions.
+# See docs/example-migration.md for the review record and original graph.
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -20,7 +22,7 @@
 # =============================================================================
 
 ex:ICMECPartnership rdf:type cacontology-international:InternationalPartnership ;
-    cacontology-international:partnerCountryCount 120 ;
+    cacontology-international:partnerCountryCount "120"^^xsd:nonNegativeInteger ;
     cacontology-international:globalCoverage "worldwide" ;
     uco-core:name "ICMEC Global Partnership Network" ;
     uco-core:description "International Centre for Missing & Exploited Children partnership network spanning 120+ countries" .
@@ -46,7 +48,7 @@ ex:AsianTaskForce rdf:type uco-identity:Organization ;
 # =============================================================================
 
 ex:CrossBorderInvestigation001 rdf:type cacontology-international:CrossBorderInvestigation ;
-    cacontology-international:jurisdictionCount 4 ;
+    cacontology-international:jurisdictionCount "4"^^xsd:nonNegativeInteger ;
     cacontology-international:coordinationComplexity "high" ;
     cacontology-international:operatesInCountry ex:USLocation, ex:UKLocation, ex:AustraliaLocation, ex:CanadaLocation ;
     cacontology-international:supportedBy ex:InternationalTaskForce001 .
@@ -89,13 +91,13 @@ ex:InternationalAlert001 rdf:type cacontology-international:InternationalAlert ;
 # =============================================================================
 
 ex:GlobalTrainingReach001 rdf:type cacontology-training:GlobalTrainingReach ;
-    cacontology-training:professionalsTrained 155000 ;
+    cacontology-training:professionalsTrained "155000"^^xsd:nonNegativeInteger ;
     cacontology-international:globalCoverage "worldwide" ;
     uco-core:description "ICMEC global training reach across 120+ countries" .
 
 ex:InternationalTraining001 rdf:type cacontology-training:InternationalTraining ;
-    cacontology-training:trainingReachCount 2500 ;
-    cacontology-training:trainingDuration 40.0 ;
+    cacontology-training:trainingReachCount "2500"^^xsd:nonNegativeInteger ;
+    # trainingDuration omitted. The unit for 40.0 was unspecified.
     cacontology-training:completionRate 0.92 ;
     cacontology-training:trainingLanguage "English, Spanish, French, German, Japanese" ;
     cacontology-training:deliveredBy ex:InternationalTrainer001 ;
@@ -138,7 +140,7 @@ ex:TrainingParticipant001 rdf:type cacontology-training:TrainingParticipant ;
 # =============================================================================
 
 ex:GlobalEducationPortal001 rdf:type cacontology-prevention:EducationPortal ;
-    cacontology-prevention:educationPortalReach 50000 ;
+    cacontology-prevention:educationPortalReach "50000"^^xsd:nonNegativeInteger ;
     cacontology-prevention:languageAvailability "English, Spanish, French, German, Chinese, Arabic, Russian" ;
     cacontology-prevention:providesResource ex:PreventionMaterial001, ex:SafetyGuideline001 .
 
@@ -154,7 +156,7 @@ ex:SafetyGuideline001 rdf:type cacontology-prevention:SafetyGuideline ;
 ex:OnlineSafetyEducation001 rdf:type cacontology-prevention:OnlineSafetyEducation ;
     cacontology-prevention:ageGroup "6-18" ;
     cacontology-prevention:programDuration 12.0 ;
-    cacontology-prevention:participantCount 25000 .
+    cacontology-prevention:participantCount "25000"^^xsd:nonNegativeInteger .
 
 ex:CommunityOutreach001 rdf:type cacontology-prevention:CommunityOutreach ;
     cacontology-prevention:communityParticipation 0.78 ;
@@ -175,7 +177,7 @@ ex:LocalCommunityOrg002 rdf:type uco-identity:Organization ;
 # =============================================================================
 
 ex:GlobalLegalReview001 rdf:type cacontology-legal:GlobalLegalReview ;
-    cacontology-legal:countriesAnalyzed 196 ;
+    cacontology-legal:countriesAnalyzed "196"^^xsd:nonNegativeInteger ;
     uco-core:name "CSAM Model Law Global Review 10th Edition" ;
     uco-core:description "Comprehensive analysis of child sexual abuse material legislation in 196 countries" .
 
@@ -225,8 +227,9 @@ ex:PolicyDevelopment001 rdf:type cacontology-legal:PolicyDevelopment ;
 # =============================================================================
 
 ex:MutualLegalAssistance001 rdf:type cacontology-legal:MutualLegalAssistance ;
-    cacontology-legal:treatyBasis "Mutual Legal Assistance Treaty" ;
     cacontology-legal:facilitatesCooperation ex:InternationalLawEnforcement001 .
+    # Unmapped source fields
+    # Treaty basis = "Mutual Legal Assistance Treaty"
 
 ex:InternationalLawEnforcement001 rdf:type cacontology-legal:InternationalLawEnforcement ;
     uco-core:description "Coordinated law enforcement action across multiple jurisdictions" .
@@ -300,4 +303,4 @@ ex:ICMECPartnership cacontology-international:coordinatesWith ex:ICMEC .
 ex:CrossBorderInvestigation001 cacontology-international:requiresAssistance ex:MutualLegalAssistance001 .
 ex:InternationalTraining001 cacontology-training:improvesProficiency ex:CrossBorderInvestigation001 .
 ex:GlobalEducationPortal001 cacontology-prevention:preventsMechanism ex:OnlineSafetyEducation001 .
-ex:PolicyHarmonization001 cacontology-legal:facilitatesCooperation ex:InternationalLawEnforcement001 . 
+ex:PolicyHarmonization001 cacontology-legal:facilitatesCooperation ex:InternationalLawEnforcement001 .

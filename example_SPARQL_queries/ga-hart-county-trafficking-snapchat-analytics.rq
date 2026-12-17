@@ -34,7 +34,7 @@ WHERE {
     uco-core:hasFacet ?contentFacet .
 
   ?urlFacet a uco-observable:URLFacet ;
-    uco-observable:url ?url .
+    uco-observable:fullValue ?url .
 
   ?fileFacet a uco-observable:FileFacet ;
     uco-observable:filePath ?sourcePath .
@@ -178,16 +178,14 @@ ORDER BY ?chargeLabel ?sentenceLabel
 ;
 
 ################################################################################
-## 10) Probation detail (strict probation approximation)                       ##
+## 10) Recorded probation duration                       ##
 ################################################################################
 
-SELECT DISTINCT ?label ?duration ?conditions ?supervision ?reporting
+SELECT DISTINCT ?label ?duration ?months
 WHERE {
   ex:probation_term a cacontology-legal-outcomes:ProbationSentence ;
-    rdfs:label ?label ;
-    cacontology-legal-outcomes:probationConditions ?conditions ;
-    cacontology-legal-outcomes:supervisionLevel ?supervision ;
-    cacontology-legal-outcomes:reportingFrequency ?reporting .
+    rdfs:label ?label .
+  OPTIONAL { ex:probation_term cacontology-legal-outcomes:sentenceDurationMonths ?months }
   OPTIONAL { ex:probation_term cacontology-legal-outcomes:sentenceDuration ?duration }
 }
 ;
@@ -219,4 +217,3 @@ WHERE {
 }
 ORDER BY ?t ?label
 ;
-

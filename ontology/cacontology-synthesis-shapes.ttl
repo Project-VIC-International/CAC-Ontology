@@ -21,11 +21,11 @@
 <https://cacontology.projectvic.org/synthesis/shapes> rdf:type owl:Ontology ;
     rdfs:label "CAC Knowledge Synthesis SHACL Shapes"@en ;
     rdfs:comment "Minimal SHACL shapes for validating report/claim/evidence-pointer patterns used in knowledge-synthesis example graphs."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/synthesis/shapes/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/synthesis/shapes/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
-    owl:imports <https://cacontology.projectvic.org/synthesis/3.1.0> ,
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    owl:imports <https://cacontology.projectvic.org/synthesis/3.2.0> ,
                 <http://www.w3.org/ns/shacl#> .
 
 # Evidence pointers must be resolvable to a text artifact and EITHER a line range OR a page range.
@@ -59,6 +59,12 @@ cacontology-synthesis-shapes:TextEvidencePointerShape rdf:type sh:NodeShape ;
               sh:message "If using lines, lineEnd must be a positive integer."@en
           ] ;
           sh:sparql [
+              sh:prefixes [
+                  sh:declare [
+                      sh:prefix "cacontology-synthesis" ;
+                      sh:namespace "https://cacontology.projectvic.org/synthesis#"^^xsd:anyURI ;
+                  ] ;
+              ] ;
               sh:message "If using lines, lineEnd must be >= lineStart."@en ;
               sh:severity sh:Violation ;
               sh:select """
@@ -90,6 +96,12 @@ cacontology-synthesis-shapes:TextEvidencePointerShape rdf:type sh:NodeShape ;
               sh:message "If using pages, pageEnd must be a positive integer."@en
           ] ;
           sh:sparql [
+              sh:prefixes [
+                  sh:declare [
+                      sh:prefix "cacontology-synthesis" ;
+                      sh:namespace "https://cacontology.projectvic.org/synthesis#"^^xsd:anyURI ;
+                  ] ;
+              ] ;
               sh:message "If using pages, pageEnd must be >= pageStart."@en ;
               sh:severity sh:Violation ;
               sh:select """
@@ -133,6 +145,24 @@ cacontology-synthesis-shapes:TextEvidencePointerHashShape rdf:type sh:NodeShape 
     sh:targetClass cacontology-synthesis:TextEvidencePointer ;
     rdfs:label "Text Evidence Pointer Hash Shape"@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-synthesis" ;
+                sh:namespace "https://cacontology.projectvic.org/synthesis#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "uco-core" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "uco-observable" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/observable/"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "uco-types" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/types/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "If exactQuote is present, include either (1) a UCO ContentDataFacet with uco-observable:hash, or (2) legacy quoteHashSha256 + hashScope."@en ;
         sh:severity sh:Violation ;
         sh:select """
@@ -157,6 +187,24 @@ cacontology-synthesis-shapes:TextEvidencePointerHashShape rdf:type sh:NodeShape 
         """
     ] ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-synthesis" ;
+                sh:namespace "https://cacontology.projectvic.org/synthesis#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "uco-core" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "uco-observable" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/observable/"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "uco-types" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/types/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "When using a ContentDataFacet hash, hashMethod should indicate SHA-256 (common literal variants accepted)."@en ;
         sh:severity sh:Warning ;
         sh:select """
@@ -177,9 +225,10 @@ cacontology-synthesis-shapes:TextEvidencePointerHashShape rdf:type sh:NodeShape 
         """
     ] .
 
-# Preserve action semantics for workflow/provenance actions.
+# Investigative actions only. UCO leaves performer, object, and startTime optional
+# on uco-action:Action, and forbids startTime on uco-action:ActionLifecycle.
+# Targeting every Action rejected valid lifecycles and actions with no object.
 cacontology-synthesis-shapes:ActionSemanticsShape rdf:type sh:NodeShape ;
-    sh:targetClass uco-action:Action ;
     sh:targetClass investigation:InvestigativeAction ;
     rdfs:label "Action Semantics Shape"@en ;
     sh:property [
@@ -315,6 +364,12 @@ cacontology-synthesis-shapes:DistributionObservationShape rdf:type sh:NodeShape 
       ] ]
     ) ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-synthesis" ;
+                sh:namespace "https://cacontology.projectvic.org/synthesis#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "denominator should only be present when count is present."@en ;
         sh:severity sh:Warning ;
         sh:select """
@@ -326,6 +381,12 @@ cacontology-synthesis-shapes:DistributionObservationShape rdf:type sh:NodeShape 
         """
     ] ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-synthesis" ;
+                sh:namespace "https://cacontology.projectvic.org/synthesis#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "When denominator is present, it must be >= count."@en ;
         sh:severity sh:Warning ;
         sh:select """

@@ -1,0 +1,233 @@
+# Fictional, non-sensitive evidence. None of these identifiers refers to a case.
+@prefix id: <urn:uuid:> .
+@prefix cl: <https://cacontology.projectvic.org/claims#> .
+@prefix c: <https://cacontology.projectvic.org/communications#> .
+@prefix d: <https://cacontology.projectvic.org/detection#> .
+@prefix spine: <https://cacontology.projectvic.org/core#> .
+@prefix s: <https://cacontology.projectvic.org/synthesis#> .
+@prefix sex: <https://cacontology.projectvic.org/sextortion#> .
+@prefix groom: <https://cacontology.projectvic.org/grooming#> .
+@prefix act: <https://ontology.unifiedcyberontology.org/uco/action/> .
+@prefix an: <https://ontology.unifiedcyberontology.org/uco/analysis/> .
+@prefix core: <https://ontology.unifiedcyberontology.org/uco/core/> .
+@prefix inv: <https://ontology.caseontology.org/case/investigation/> .
+@prefix obs: <https://ontology.unifiedcyberontology.org/uco/observable/> .
+@prefix types: <https://ontology.unifiedcyberontology.org/uco/types/> .
+@prefix who: <https://ontology.unifiedcyberontology.org/uco/identity/> .
+@prefix tool: <https://ontology.unifiedcyberontology.org/uco/tool/> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Two independent runs concern the same derivative.
+id:76bb51ce-4e15-55e5-869c-6647196596b7 a obs:File , obs:ObservableObject ; core:name "landscape.png" .
+id:7c93ddc3-4978-556d-99fc-a5f7b96d6a23 a obs:File , obs:ObservableObject ; core:name "landscape-render.png" .
+id:b2e0d830-0980-540d-a9e8-4f77fe6c91d0 a core:UcoObject ; core:name "Compare manifests and run records" .
+id:fb1316a5-51ae-520d-8941-f77c1d9077ad a who:Person , who:Identity ; core:name "Synthetic examiner" .
+id:96ff2c98-b5bf-589e-9786-db0ab805827b a cl:RecoveredGeneratorArtifact , obs:File , obs:ObservableObject ;
+    rdfs:label "Recovered model file" ; cl:artifactKind "model" .
+id:203d6a84-5ada-5c2c-b73a-2f6bdc44c8c5 a obs:ObservableObject ; core:name "Analysis profile A" .
+id:2b39b845-3139-55d6-a7d0-00702a8b7dd6 a d:MachineLearningDetectionTool , tool:AnalyticTool ;
+    core:name "Fixture analyzer" ; d:modelVersion "1.0" ;
+    cl:detectorModelID "test-detector" ;
+    cl:detectorModelSHA256 "8cacf495764b42a61619117bf59d7b2fa9970f0b53ea52520ea19036dc1148c5" .
+id:0ef0514b-33ce-522e-ac4c-f65d5bbd1120 a an:Analysis , inv:InvestigativeAction ;
+    act:startTime "2026-03-01T12:00:00Z"^^xsd:dateTime ;
+    act:performer id:fb1316a5-51ae-520d-8941-f77c1d9077ad ; act:instrument id:2b39b845-3139-55d6-a7d0-00702a8b7dd6 ;
+    cl:detectorConfiguration id:203d6a84-5ada-5c2c-b73a-2f6bdc44c8c5 ; act:object id:7c93ddc3-4978-556d-99fc-a5f7b96d6a23 ;
+    act:result id:420c558a-a67e-5fbd-b041-efdd9c8e1fcd , id:469537e3-5190-5a6c-b7c6-97fe04eca28b , id:7ce6f5ea-3403-5b6b-87a9-d18ace9da291 .
+id:469537e3-5190-5a6c-b7c6-97fe04eca28b a obs:File ; core:name "First analyzer report" .
+id:420c558a-a67e-5fbd-b041-efdd9c8e1fcd a inv:ProvenanceRecord ; core:object id:469537e3-5190-5a6c-b7c6-97fe04eca28b , id:7ce6f5ea-3403-5b6b-87a9-d18ace9da291 .
+id:7ce6f5ea-3403-5b6b-87a9-d18ace9da291 a cl:AnalyticClaim ; rdfs:label "Media assessment" ;
+    cl:claimKind "media_assessment" ; cl:claimState "supported" ;
+    core:statement "The landscape contains synthetic pixels." ;
+    an:originatingAnalysis id:0ef0514b-33ce-522e-ac4c-f65d5bbd1120 ; spine:assesses id:7c93ddc3-4978-556d-99fc-a5f7b96d6a23 ;
+    spine:usesMethod id:2b39b845-3139-55d6-a7d0-00702a8b7dd6 ; spine:hasConfidence 0.81 ;
+    cl:supportingEvidence id:469537e3-5190-5a6c-b7c6-97fe04eca28b ; cl:uncertainty "Source device unknown." .
+
+# Presence, capability and execution are separate propositions.
+id:819519dc-26b1-5cd7-939e-ef2f64ffd7e2 a obs:ObservableObject ; core:name "Examined workstation" .
+id:837edd1a-dcbe-5665-951f-caa306f109bd a obs:File ; core:name "Installed component inventory" .
+id:d53b8fe9-48bc-5069-b9d0-f6c9691610f6 a obs:File ; core:name "Ingredient manifest" .
+id:d344f277-c518-53be-aa08-411f1c5c6503 a obs:File ; core:name "Remote service job log" .
+id:0a3a22c2-5c66-5f3c-af2c-eb0a569337fc a obs:ObservableObject ; core:name "Session 9" .
+id:095b356a-91bc-5012-9318-930b0d42723c a obs:Account ; core:name "Demo account" .
+id:10175449-80e9-5055-ac47-45fbc8b4c1d9 a an:Analysis , inv:InvestigativeAction ;
+    act:startTime "2026-03-01T14:00:00Z"^^xsd:dateTime ; act:performer id:fb1316a5-51ae-520d-8941-f77c1d9077ad ;
+    act:object id:7c93ddc3-4978-556d-99fc-a5f7b96d6a23 , id:819519dc-26b1-5cd7-939e-ef2f64ffd7e2 , id:837edd1a-dcbe-5665-951f-caa306f109bd , id:d53b8fe9-48bc-5069-b9d0-f6c9691610f6 , id:d344f277-c518-53be-aa08-411f1c5c6503 ;
+    act:result id:44e7dafc-d5fe-5d07-8a6c-66eae9ad7119 .
+id:44e7dafc-d5fe-5d07-8a6c-66eae9ad7119 a inv:ProvenanceRecord ;
+    core:object id:5f57a35f-b2b7-5c0c-89c7-dc92c68fe1f0 , id:8e6b9a5a-4bca-509e-8e00-fbd15a0e8011 , id:90e5c616-0b70-5986-a81c-649846ac9302 , id:78470048-f24c-56d7-bb63-32c00a44c396 , id:5e0718ed-be17-59cd-ab6a-f3f2ae94a962 ,
+        id:1ba76077-ba70-5b2d-acea-0d9b2967326b , id:d6aad54e-521c-5696-b0af-a0a3402311df , id:53a8a933-013f-542d-82e4-8f4d27723892 , id:50a158dd-b364-53e5-bb50-b5681be26101 .
+
+id:5f57a35f-b2b7-5c0c-89c7-dc92c68fe1f0 a cl:AnalyticClaim ; rdfs:label "Model present" ;
+    cl:claimKind "artifact_recovery" ; cl:claimState "supported" ;
+    core:statement "The workstation holds a model file." ;
+    an:originatingAnalysis id:10175449-80e9-5055-ac47-45fbc8b4c1d9 ; spine:assesses id:819519dc-26b1-5cd7-939e-ef2f64ffd7e2 ;
+    spine:usesMethod id:b2e0d830-0980-540d-a9e8-4f77fe6c91d0 ; cl:uncertainty "Inventory does not establish installation." ;
+    cl:recoveredGenerator id:96ff2c98-b5bf-589e-9786-db0ab805827b ; cl:supportingEvidence id:837edd1a-dcbe-5665-951f-caa306f109bd .
+
+id:8e6b9a5a-4bca-509e-8e00-fbd15a0e8011 a cl:AnalyticClaim ; rdfs:label "Environment capability" ;
+    cl:claimKind "capability" ; cl:claimState "inconclusive" ;
+    core:statement "The workstation could run the recovered model." ;
+    an:originatingAnalysis id:10175449-80e9-5055-ac47-45fbc8b4c1d9 ; spine:assesses id:819519dc-26b1-5cd7-939e-ef2f64ffd7e2 ;
+    spine:usesMethod id:b2e0d830-0980-540d-a9e8-4f77fe6c91d0 ; cl:uncertainty "The runtime version is unknown." ;
+    cl:supportingEvidence id:837edd1a-dcbe-5665-951f-caa306f109bd .
+
+id:90e5c616-0b70-5986-a81c-649846ac9302 a cl:AnalyticClaim ; rdfs:label "Local execution" ;
+    cl:claimKind "historical_execution" ; cl:claimState "not_supported" ;
+    core:statement "The workstation produced the derivative." ;
+    an:originatingAnalysis id:10175449-80e9-5055-ac47-45fbc8b4c1d9 ; spine:assesses id:819519dc-26b1-5cd7-939e-ef2f64ffd7e2 ;
+    spine:usesMethod id:b2e0d830-0980-540d-a9e8-4f77fe6c91d0 ; cl:uncertainty "The available logs cover only part of the day." ;
+    cl:contradictingEvidence id:d344f277-c518-53be-aa08-411f1c5c6503 .
+
+id:78470048-f24c-56d7-bb63-32c00a44c396 a cl:AnalyticClaim ; rdfs:label "Remote generation" ;
+    cl:claimKind "historical_execution" ; cl:claimState "supported" ;
+    core:statement "A remote job generated the derivative." ;
+    an:originatingAnalysis id:10175449-80e9-5055-ac47-45fbc8b4c1d9 ; spine:assesses id:7c93ddc3-4978-556d-99fc-a5f7b96d6a23 ;
+    spine:usesMethod id:b2e0d830-0980-540d-a9e8-4f77fe6c91d0 ; cl:uncertainty "No operator or local model identified for the job." ;
+    cl:supportingEvidence id:d344f277-c518-53be-aa08-411f1c5c6503 .
+
+id:5e0718ed-be17-59cd-ab6a-f3f2ae94a962 a cl:AnalyticClaim ; rdfs:label "Service hypothesis" ;
+    cl:claimKind "generator_hypothesis" ; cl:claimState "inconclusive" ;
+    core:statement "Service B supplied the generation engine." ;
+    an:originatingAnalysis id:10175449-80e9-5055-ac47-45fbc8b4c1d9 ; spine:assesses id:7c93ddc3-4978-556d-99fc-a5f7b96d6a23 ;
+    spine:usesMethod id:b2e0d830-0980-540d-a9e8-4f77fe6c91d0 ; cl:uncertainty "The job may have used a subcontractor." ;
+    cl:generatorCandidate "Service B" ; cl:supportingEvidence id:d344f277-c518-53be-aa08-411f1c5c6503 .
+
+id:1ba76077-ba70-5b2d-acea-0d9b2967326b a cl:AnalyticClaim ; rdfs:label "Account attribution" ;
+    cl:claimKind "actor_attribution" ; cl:claimState "supported" ;
+    core:statement "The session used the demo account." ;
+    an:originatingAnalysis id:10175449-80e9-5055-ac47-45fbc8b4c1d9 ; spine:assesses id:0a3a22c2-5c66-5f3c-af2c-eb0a569337fc ;
+    spine:usesMethod id:b2e0d830-0980-540d-a9e8-4f77fe6c91d0 ; cl:uncertainty "The human operator remains unknown." ;
+    cl:attributionBasis "session" , "account" ; cl:candidateActor id:095b356a-91bc-5012-9318-930b0d42723c ;
+    cl:supportingEvidence id:d344f277-c518-53be-aa08-411f1c5c6503 .
+
+id:d6aad54e-521c-5696-b0af-a0a3402311df a cl:AnalyticClaim ; rdfs:label "Intent" ;
+    cl:claimKind "intent_context" ; cl:claimState "not_examined" ;
+    core:statement "The operator intended to mislead a viewer." ;
+    an:originatingAnalysis id:10175449-80e9-5055-ac47-45fbc8b4c1d9 ; spine:assesses id:0a3a22c2-5c66-5f3c-af2c-eb0a569337fc ;
+    spine:usesMethod id:b2e0d830-0980-540d-a9e8-4f77fe6c91d0 ; cl:uncertainty "No contextual review was requested." .
+
+id:53a8a933-013f-542d-82e4-8f4d27723892 a cl:AnalyticClaim ; rdfs:label "Ingredient relationship" ;
+    cl:claimKind "derivation" ; cl:claimState "supported" ;
+    core:statement "The original photograph was used in the render." ;
+    an:originatingAnalysis id:10175449-80e9-5055-ac47-45fbc8b4c1d9 ; spine:assesses id:7c93ddc3-4978-556d-99fc-a5f7b96d6a23 ;
+    spine:usesMethod id:b2e0d830-0980-540d-a9e8-4f77fe6c91d0 ; cl:uncertainty "Other inputs are unknown." ;
+    cl:sourceIngredient id:76bb51ce-4e15-55e5-869c-6647196596b7 ; cl:supportingEvidence id:d53b8fe9-48bc-5069-b9d0-f6c9691610f6 .
+
+id:50a158dd-b364-53e5-bb50-b5681be26101 a cl:AnalyticClaim ; rdfs:label "Conflicting sources" ;
+    cl:claimKind "media_assessment" ; cl:claimState "inconclusive" ;
+    core:statement "The entire image was synthesized." ;
+    an:originatingAnalysis id:10175449-80e9-5055-ac47-45fbc8b4c1d9 ; spine:assesses id:7c93ddc3-4978-556d-99fc-a5f7b96d6a23 ;
+    spine:usesMethod id:b2e0d830-0980-540d-a9e8-4f77fe6c91d0 ; cl:uncertainty "The report and the ingredient manifest disagree about the extent of synthesis." ;
+    cl:supportingEvidence id:469537e3-5190-5a6c-b7c6-97fe04eca28b ; cl:contradictingEvidence id:d53b8fe9-48bc-5069-b9d0-f6c9691610f6 .
+
+# Examiner experiment, distinct from the proposed historical job.
+id:d7e4e246-21b7-5e7b-929b-4d7b8c6ab3fd a obs:ObservableObject ; core:name "Offline lab" .
+id:a9214da1-1b4d-5233-82c3-debc37fefe83 a tool:Tool ; core:name "Fixture renderer" .
+id:1a6f72da-a656-5a54-aed1-9eb7566fdd63 a obs:File , obs:ObservableObject ; core:name "Experiment output" .
+id:1b2d9453-be99-58de-8058-54e4347064dc a cl:ExaminerReconstructionAction , inv:InvestigativeAction , an:Analysis ;
+    rdfs:label "Reconstruction experiment" ; act:performer id:fb1316a5-51ae-520d-8941-f77c1d9077ad ;
+    act:startTime "2026-03-01T16:00:00Z"^^xsd:dateTime ;
+    act:instrument id:a9214da1-1b4d-5233-82c3-debc37fefe83 ; act:environment id:d7e4e246-21b7-5e7b-929b-4d7b8c6ab3fd ; act:object id:76bb51ce-4e15-55e5-869c-6647196596b7 ;
+    cl:reconstructionConditions "Synthetic test profile, default settings" ;
+    act:result id:1a6f72da-a656-5a54-aed1-9eb7566fdd63 , id:8e84678d-7bde-57d4-a740-73313368f5af .
+id:8e84678d-7bde-57d4-a740-73313368f5af a inv:ProvenanceRecord ; core:object id:1a6f72da-a656-5a54-aed1-9eb7566fdd63 , id:58e7086b-2405-586a-abcf-122a3b9424a4 .
+id:58e7086b-2405-586a-abcf-122a3b9424a4 a cl:AnalyticClaim ; rdfs:label "Reconstruction finding" ;
+    cl:claimKind "reconstruction" ; cl:claimState "supported" ;
+    core:statement "The lab profile reproduced the color shift." ;
+    an:originatingAnalysis id:1b2d9453-be99-58de-8058-54e4347064dc ; spine:assesses id:1b2d9453-be99-58de-8058-54e4347064dc ;
+    spine:usesMethod id:b2e0d830-0980-540d-a9e8-4f77fe6c91d0 ; cl:supportingEvidence id:1a6f72da-a656-5a54-aed1-9eb7566fdd63 ;
+    cl:uncertainty "This establishes no historical use." .
+
+# Communication screening. A high confidence score can still be rejected.
+id:4fecfc19-f581-599b-9aeb-4f3f18846c43 a obs:Message , obs:ObservableObject ; core:hasFacet id:966d9707-9315-5598-80b3-ba4fac377c5a .
+id:966d9707-9315-5598-80b3-ba4fac377c5a a obs:MessageFacet , core:Facet ; obs:messageText "Send the draft 🚦 at five" .
+id:a861becc-c46f-5943-9351-67c55cf85b97 a s:TextEvidencePointer ; s:referencesArtifact id:4fecfc19-f581-599b-9aeb-4f3f18846c43 ;
+    s:lineStart 1 ; s:lineEnd 1 ; s:exactQuote "Send the draft" ;
+    s:hashScope "exactQuote:unicode:verbatim" ; core:hasFacet id:0a930fd3-6939-5609-8ca2-e27a3eca9221 ;
+    c:language "en"^^xsd:language ; c:characterStart 0 ; c:characterEnd 14 .
+id:7a877ddc-a646-5c17-b7b2-b4b62b622c94 a s:TextEvidencePointer ; s:referencesArtifact id:4fecfc19-f581-599b-9aeb-4f3f18846c43 ;
+    s:lineStart 1 ; s:lineEnd 1 ; s:exactQuote "🚦" ;
+    s:hashScope "exactQuote:unicode:verbatim" ; core:hasFacet id:cf8d294e-1553-5302-8e8f-606df1fccf40 ;
+    c:language "und"^^xsd:language ; c:characterStart 15 ; c:characterEnd 16 .
+id:88a19431-4564-565b-b4ee-401a9549c5fe a s:TextEvidencePointer ; s:referencesArtifact id:4fecfc19-f581-599b-9aeb-4f3f18846c43 ;
+    s:lineStart 1 ; s:lineEnd 1 ; s:exactQuote "draft" ;
+    s:hashScope "exactQuote:unicode:verbatim" ; core:hasFacet id:83ce99e1-b534-5ead-a6c5-48df1d5166ac ;
+    c:language "en"^^xsd:language ; c:characterStart 9 ; c:characterEnd 14 .
+id:cd707b3b-b365-5a7f-ba0a-8b7ffb70d5a4 a d:MachineLearningDetectionTool , tool:AnalyticTool ;
+    core:name "Fixture reader" ; d:modelVersion "2.0" ; cl:detectorModelID "fixture-text" .
+id:9d057cc0-edfb-5d14-aeaa-b28777472fec a an:Analysis , d:AutomatedDetectionAction , gufo:Event ;
+    rdfs:label "Automated screening" ;
+    act:startTime "2026-03-01T10:00:00Z"^^xsd:dateTime ;
+    act:instrument id:cd707b3b-b365-5a7f-ba0a-8b7ffb70d5a4 ; d:detectionThreshold 0.70 ;
+    act:object id:4fecfc19-f581-599b-9aeb-4f3f18846c43 ; d:detectedContent id:4fecfc19-f581-599b-9aeb-4f3f18846c43 ;
+    act:result id:cd567e7f-3c72-5ddb-b249-0e8877edc40a , id:bce2eb5d-1b0b-5e1b-adfb-d8dc5451af34 , id:388cc253-662f-5a1b-af07-9e011e48130a , id:b93c16bb-4bdb-5723-a567-7845c0a3f4fc .
+id:b93c16bb-4bdb-5723-a567-7845c0a3f4fc a inv:ProvenanceRecord ; core:object id:cd567e7f-3c72-5ddb-b249-0e8877edc40a , id:bce2eb5d-1b0b-5e1b-adfb-d8dc5451af34 , id:388cc253-662f-5a1b-af07-9e011e48130a .
+id:cd567e7f-3c72-5ddb-b249-0e8877edc40a a c:CommunicationDetectionResult , d:DetectionResult , cl:AnalyticClaim , gufo:Object ;
+    rdfs:label "Provisional threat finding" ;
+    core:objectCreatedTime "2026-03-01T10:00:02Z"^^xsd:dateTime ;
+    cl:claimKind "communication" ; cl:claimState "inconclusive" ;
+    core:statement "The message threatens publication." ;
+    an:originatingAnalysis id:9d057cc0-edfb-5d14-aeaa-b28777472fec ; spine:assesses id:4fecfc19-f581-599b-9aeb-4f3f18846c43 ;
+    spine:usesMethod id:cd707b3b-b365-5a7f-ba0a-8b7ffb70d5a4 ; spine:hasConfidence 0.91 ; d:confidenceScore 0.91 ;
+    cl:uncertainty "No explicit threat in the quoted text." ;
+    c:signalsConcept sex:ImageLeakThreat ; c:evidenceQuote id:a861becc-c46f-5943-9351-67c55cf85b97 .
+id:d4a5eb1e-83c0-5515-9ac6-bde9b99cf000 a d:RiskStratificationAction ; rdfs:label "Triage" ;
+    d:stratifiesDetectionResult id:cd567e7f-3c72-5ddb-b249-0e8877edc40a ; d:producesRiskStratificationResult id:5e11df4c-3f9b-549d-a45f-c36a1d16d42e .
+id:5e11df4c-3f9b-549d-a45f-c36a1d16d42e a d:RiskStratificationResult ; rdfs:label "Review priority" ;
+    spine:assesses id:cd567e7f-3c72-5ddb-b249-0e8877edc40a ; d:riskResultFor id:4fecfc19-f581-599b-9aeb-4f3f18846c43 ;
+    d:riskTier "medium" ; d:riskRationale "Check ambiguous terms against the wider thread." .
+id:b8fbd14f-b272-506c-9bc5-b160359caf52 a d:ManualClassificationAction ; rdfs:label "Review" ;
+    act:startTime "2026-03-01T10:20:00Z"^^xsd:dateTime ;
+    act:object id:cd567e7f-3c72-5ddb-b249-0e8877edc40a ; act:result id:38cc22b0-c44a-5da5-aef3-22ee0919dc7a ;
+    act:performer id:fb1316a5-51ae-520d-8941-f77c1d9077ad ; d:reviewedBy id:fb1316a5-51ae-520d-8941-f77c1d9077ad ;
+    d:reviewDecision "rejected" ; d:falsePositiveReason "A scheduled document review, with no threat." .
+id:38cc22b0-c44a-5da5-aef3-22ee0919dc7a a d:ClassificationResult ; rdfs:label "Rejected finding" ;
+    spine:assesses id:cd567e7f-3c72-5ddb-b249-0e8877edc40a ; core:objectCreatedTime "2026-03-01T10:21:00Z"^^xsd:dateTime .
+
+# Two fictional readings. No agency vocabulary or actual code list is asserted.
+id:1f01e694-d4b5-51b8-95be-a13e2a05f570 a c:CodedLanguageLexiconEntry ; rdfs:label "Fictional entry" ;
+    owl:versionInfo "1" ; c:lexiconReviewer id:fb1316a5-51ae-520d-8941-f77c1d9077ad ; c:language "en"^^xsd:language ;
+    c:term "🚦" ; c:possibleMeaning "Wait for permission" ; c:benignReading "Traffic signal" ;
+    c:signalsConcept groom:SecrecyRequest .
+id:bce2eb5d-1b0b-5e1b-adfb-d8dc5451af34 a c:CodedLanguageUse , cl:AnalyticClaim ; rdfs:label "Reviewed vocabulary consulted" ;
+    cl:claimKind "coded_language" ; cl:claimState "inconclusive" ;
+    core:statement "A traffic signal suggests a request to wait." ;
+    an:originatingAnalysis id:9d057cc0-edfb-5d14-aeaa-b28777472fec ; spine:assesses id:4fecfc19-f581-599b-9aeb-4f3f18846c43 ;
+    spine:usesMethod id:cd707b3b-b365-5a7f-ba0a-8b7ffb70d5a4 ; spine:hasConfidence 0.41 ;
+    cl:uncertainty "A literal reading also fits." ; c:evidenceQuote id:7a877ddc-a646-5c17-b7b2-b4b62b622c94 ;
+    c:decodedMeaning "Wait for permission" ; c:lexiconEntry id:1f01e694-d4b5-51b8-95be-a13e2a05f570 .
+id:388cc253-662f-5a1b-af07-9e011e48130a a c:CodedLanguageUse , cl:AnalyticClaim ; rdfs:label "Model-only reading" ;
+    cl:claimKind "coded_language" ; cl:claimState "inconclusive" ;
+    core:statement "Draft might indicate a selection process." ;
+    an:originatingAnalysis id:9d057cc0-edfb-5d14-aeaa-b28777472fec ; spine:assesses id:4fecfc19-f581-599b-9aeb-4f3f18846c43 ;
+    spine:usesMethod id:cd707b3b-b365-5a7f-ba0a-8b7ffb70d5a4 ; spine:hasConfidence 0.23 ;
+    cl:uncertainty "Context limited." ; c:evidenceQuote id:88a19431-4564-565b-b4ee-401a9549c5fe ; c:decodedMeaning "Selection" .
+
+# Separate synthetic message metadata only. No content or actual files.
+id:4c1be7e4-1f16-5e5b-a69d-eb378b744552 a c:CSAMTradeSolicitationMessage , obs:Message ;
+    rdfs:label "Synthetic solicitation" ; c:tradeDirection "request" ;
+    c:senderIdentity id:fbf62775-4707-56cb-9ca4-65d8550e6ac5 ; c:recipientIdentity id:9aac22a0-99f0-5af9-9fb7-a6b6647c2663 ;
+    c:referencedFile id:29b4b646-9066-520c-b26a-0656eed39f9f ; c:attachedFile id:f8b27de8-8417-5a61-88f7-0d4e75664f60 .
+id:fbf62775-4707-56cb-9ca4-65d8550e6ac5 a who:Identity ; core:name "Synthetic sender" .
+id:9aac22a0-99f0-5af9-9fb7-a6b6647c2663 a who:Identity ; core:name "Synthetic recipient" .
+id:29b4b646-9066-520c-b26a-0656eed39f9f a obs:File ; core:name "Reference placeholder" .
+id:f8b27de8-8417-5a61-88f7-0d4e75664f60 a obs:File ; core:name "Attachment placeholder" .
+
+id:0a930fd3-6939-5609-8ca2-e27a3eca9221 a obs:ContentDataFacet , core:Facet ;
+    obs:hash id:73bd49b1-0cc5-5159-a87f-5f7208b7ea60 .
+id:73bd49b1-0cc5-5159-a87f-5f7208b7ea60 a types:Hash ; types:hashMethod "SHA256" ;
+    types:hashValue "62e60de5f9b743f71d27a5fb611ea4d88676f9dcc4a591de8d245db377e2c17f"^^xsd:hexBinary .
+
+id:cf8d294e-1553-5302-8e8f-606df1fccf40 a obs:ContentDataFacet , core:Facet ;
+    obs:hash id:61519ef4-d5cd-5ed9-88e9-d50886ad73c7 .
+id:61519ef4-d5cd-5ed9-88e9-d50886ad73c7 a types:Hash ; types:hashMethod "SHA256" ;
+    types:hashValue "34b8a886f470f0401eb95e2db7bad1361cf1030ed00d559e4f546425d616134b"^^xsd:hexBinary .
+
+id:83ce99e1-b534-5ead-a6c5-48df1d5166ac a obs:ContentDataFacet , core:Facet ;
+    obs:hash id:b119afad-af35-5a1d-ab69-faf6d9a5218b .
+id:b119afad-af35-5a1d-ab69-faf6d9a5218b a types:Hash ; types:hashMethod "SHA256" ;
+    types:hashValue "7743ce348d9284d677a185f33295b92266cc435a5b5f775029b300066d26693a"^^xsd:hexBinary .

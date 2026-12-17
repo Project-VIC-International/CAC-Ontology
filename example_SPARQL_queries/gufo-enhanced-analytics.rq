@@ -1,391 +1,149 @@
-# =============================================================================
-# gUFO-Enhanced Analytics Queries
-# =============================================================================
-# Advanced SPARQL queries leveraging gUFO foundational ontology concepts
-# for enhanced investigation analytics and pattern recognition
-
-PREFIX cac-core: <https://cacontology.projectvic.org/core#>
-PREFIX cacontology: <https://cacontology.projectvic.org#>
-PREFIX cacontology-temporal: <https://cacontology.projectvic.org/temporal#>
-PREFIX gufo: <http://purl.org/nemo/gufo#>
-PREFIX uco-core: <https://ontology.unifiedcyberontology.org/uco/core/>
+# gUFO and CAC 3.2.0 analytics. Run each SELECT with these shared prefixes.
+# Case membership uses an explicit role or investigation step. The query
+# for spine coverage can also use locally loaded rdfs:subClassOf axioms.
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX spine: <https://cacontology.projectvic.org/core#>
+PREFIX cac: <https://cacontology.projectvic.org#>
+PREFIX time: <https://cacontology.projectvic.org/temporal#>
+PREFIX multi: <https://cacontology.projectvic.org/multi-jurisdiction#>
 
-# =============================================================================
-# QUERY 1: Investigation Phase Performance Analytics
-# =============================================================================
-
-SELECT ?phase_type ?avg_duration ?efficiency_score ?case_count WHERE {
-  {
-    SELECT ?phase_type 
-           (AVG(?duration_hours) as ?avg_duration)
-           (AVG(?efficiency) as ?efficiency_score)
-           (COUNT(?phase) as ?case_count) WHERE {
-      ?phase rdf:type ?phase_type ;
-             cacontology:phaseDuration ?duration ;
-             cacontology-temporal:phaseEfficiency ?efficiency .
-      
-      # Convert duration to hours for analysis
-      BIND(
-        IF(CONTAINS(STR(?duration), "PT"), 
-           xsd:decimal(REPLACE(REPLACE(STR(?duration), "PT", ""), "H.*", "")),
-           xsd:decimal(REPLACE(REPLACE(STR(?duration), "P", ""), "D.*", "")) * 24
-        ) as ?duration_hours
-      )
-      
-      FILTER(?phase_type IN (
-        cacontology:InitialPhase, cacontology:AnalysisPhase, 
-        cacontology:LegalProcessPhase, cacontology:EvidencePhase,
-        cacontology-temporal:ResolutionPhase
-      ))
-    }
-    GROUP BY ?phase_type
-  }
+# 1. Phase efficiency and counts. Group by the stated duration so that
+# calendar months and years are never converted to a fixed number of hours.
+SELECT ?phaseType ?duration (AVG(?efficiency) AS ?meanEfficiency)
+       (COUNT(DISTINCT ?investigation) AS ?caseCount)
+WHERE {
+  ?investigation a cac:CACInvestigation ; cac:hasPhase ?phase .
+  ?phase a ?phaseType ; cac:phaseDuration ?duration ; time:phaseEfficiency ?efficiency .
+  VALUES ?phaseType { cac:InitialPhase cac:AnalysisPhase cac:LegalProcessPhase
+                      cac:EvidencePhase cac:ConclusionPhase time:ResolutionPhase }
 }
-ORDER BY ?avg_duration
+GROUP BY ?phaseType ?duration
+ORDER BY ?phaseType ?duration
 
-# =============================================================================
-# QUERY 2: Role Conflict Detection and Prevention
-# =============================================================================
-
-SELECT ?person ?conflicting_roles ?investigation ?conflict_severity WHERE {
-  ?person cacontology:playsRole ?role1 ;
-          cacontology:playsRole ?role2 .
-  
-  ?role1 cacontology:participatesInInvestigation ?investigation .
-  ?role2 cacontology:participatesInInvestigation ?investigation .
-  
-  # Detect conflicting role combinations
-  FILTER(
-    (?role1 = cacontology:VictimRole && ?role2 = cacontology:OffenderRole) ||
-    (?role1 = cacontology:OffenderRole && ?role2 = cacontology:VictimRole) ||
-    (?role1 = cacontology:InvestigatorRole && ?role2 = cacontology:OffenderRole) ||
-    (?role1 = cacontology:OffenderRole && ?role2 = cacontology:InvestigatorRole)
-  )
-  
-  BIND(CONCAT(STR(?role1), " + ", STR(?role2)) as ?conflicting_roles)
-  BIND(
-    IF(?role1 = cacontology:VictimRole && ?role2 = cacontology:OffenderRole, "CRITICAL",
-    IF(?role1 = cacontology:InvestigatorRole && ?role2 = cacontology:OffenderRole, "CRITICAL",
-    "HIGH")) as ?conflict_severity
-  )
+# 2. Review possible conflicts within the same investigation.
+# Compare the role types, keeping the actual role nodes for review.
+SELECT DISTINCT ?person ?investigation ?otherType ?otherRole ?offenderRole
+WHERE {
+  ?person cac:playsRole ?otherRole , ?offenderRole .
+  ?otherRole a ?otherType ; cac:participatesInInvestigation ?investigation .
+  ?offenderRole a cac:OffenderRole ; cac:participatesInInvestigation ?investigation .
+  VALUES ?otherType { cac:VictimRole cac:InvestigatorRole }
 }
+ORDER BY ?investigation ?person
 
-# =============================================================================
-# QUERY 3: Temporal Investigation Pattern Analysis
-# =============================================================================
-
-SELECT ?pattern_type ?frequency ?avg_success_rate ?avg_total_duration WHERE {
+# 3. Resolution bands for durations expressed in whole days (PnD).
+# Aggregate once per case to avoid weighting cases by their number of phases.
+SELECT ?band (COUNT(DISTINCT ?investigation) AS ?caseCount)
+       (AVG(?caseCompletion) AS ?meanPhaseCompletion) (AVG(?days) AS ?meanDays)
+WHERE {
   {
-    SELECT ?pattern_type 
-           (COUNT(?inv) as ?frequency)
-           (AVG(?completion_rate) as ?avg_success_rate)
-           (AVG(?total_duration) as ?avg_total_duration) WHERE {
-      
-      ?inv rdf:type cacontology:Investigation ;
-           cacontology-temporal:hasTimeToResolution ?resolution_time ;
-           cacontology-temporal:hasActiveDuration ?active_time ;
-           cacontology:hasPhase ?phase .
-      
-      ?phase cacontology-temporal:phaseCompletionRate ?completion_rate .
-      
-      # Convert duration to days
-      BIND(xsd:decimal(REPLACE(REPLACE(STR(?resolution_time), "P", ""), "D.*", "")) as ?total_duration)
-      
-      # Classify investigation patterns
-      BIND(
-        IF(?total_duration <= 30, "Fast Track (≤30 days)",
-        IF(?total_duration <= 90, "Standard (31-90 days)",
-        IF(?total_duration <= 180, "Extended (91-180 days)",
-        "Complex (>180 days)"))) as ?pattern_type
-      )
-    }
-    GROUP BY ?pattern_type
-  }
-}
-ORDER BY ?avg_total_duration
-
-# =============================================================================
-# QUERY 4: Suspension/Resumption Impact Analysis
-# =============================================================================
-
-SELECT ?investigation ?suspension_count ?total_suspended_days ?impact_score WHERE {
-  ?investigation rdf:type cacontology:Investigation ;
-                 cacontology-temporal:hasSuspendedDuration ?suspended_duration ;
-                 cacontology-temporal:hasActiveDuration ?active_duration ;
-                 cacontology-temporal:hasTimeToResolution ?total_duration .
-  
-  # Count suspension events
-  {
-    SELECT ?investigation (COUNT(?suspension) as ?suspension_count) WHERE {
-      ?suspension rdf:type cacontology-temporal:SuspensionEvent ;
-                  cacontology-temporal:suspends ?investigation .
+    SELECT ?investigation (AVG(?completion) AS ?caseCompletion)
+    WHERE {
+      ?investigation a cac:CACInvestigation ; cac:hasPhase/time:phaseCompletionRate ?completion .
     }
     GROUP BY ?investigation
   }
-  
-  # Convert suspended duration to days
-  BIND(xsd:decimal(REPLACE(REPLACE(STR(?suspended_duration), "P", ""), "D.*", "")) as ?total_suspended_days)
-  
-  # Calculate impact score (suspended time / total time)
-  BIND(
-    xsd:decimal(REPLACE(REPLACE(STR(?suspended_duration), "P", ""), "D.*", "")) /
-    xsd:decimal(REPLACE(REPLACE(STR(?total_duration), "P", ""), "D.*", ""))
-    as ?impact_score
-  )
-  
-  FILTER(?suspension_count > 0)
+  ?investigation time:hasTimeToResolution ?duration .
+  FILTER(REGEX(STR(?duration), "^P[0-9]+D$"))
+  BIND(xsd:integer(REPLACE(STR(?duration), "^P([0-9]+)D$", "$1")) AS ?days)
+  BIND(IF(?days <= 30, "0-30 days", IF(?days <= 90, "31-90 days",
+       IF(?days <= 180, "91-180 days", "Over 180 days"))) AS ?band)
 }
-ORDER BY DESC(?impact_score)
+GROUP BY ?band
+ORDER BY ?meanDays
 
-# =============================================================================
-# QUERY 5: Multi-Jurisdiction Coordination Effectiveness
-# =============================================================================
-
-SELECT ?coordination_type ?jurisdiction_count ?avg_coordination_duration ?success_rate WHERE {
+# 4. Fraction of the recorded resolution period spent suspended.
+# Only compare whole-day durations with a positive denominator.
+SELECT ?investigation ?suspensionCount ?suspendedDays ?totalDays
+       (?suspendedDays / ?totalDays AS ?suspendedFraction)
+WHERE {
   {
-    SELECT ?coordination_type 
-           (AVG(?jurisdiction_count) as ?jurisdiction_count)
-           (AVG(?duration_days) as ?avg_coordination_duration)
-           (AVG(?completion_rate) as ?success_rate) WHERE {
-      
-      ?situation rdf:type cacontology-temporal:MultiJurisdictionCoordinationSituation ;
-                 gufo:hasBeginPointInXSDDateTimeStamp ?begin ;
-                 gufo:hasEndPointInXSDDateTimeStamp ?end .
-      
-      ?investigation cacontology-temporal:hasTimeToResolution ?total_time ;
-                     cacontology:hasPhase ?phase .
-      
-      ?phase cacontology-temporal:phaseCompletionRate ?completion_rate .
-      
-      # Calculate coordination duration
-      BIND((xsd:dateTime(?end) - xsd:dateTime(?begin)) / xsd:dayTimeDuration("P1D") as ?duration_days)
-      
-      # Estimate jurisdiction count (simplified - would need additional data)
-      BIND(
-        IF(?duration_days <= 7, 2,
-        IF(?duration_days <= 21, 3,
-        IF(?duration_days <= 45, 4, 5))) as ?jurisdiction_count
-      )
-      
-      # Classify coordination type
-      BIND(
-        IF(?jurisdiction_count = 2, "Bi-Jurisdictional",
-        IF(?jurisdiction_count = 3, "Multi-State",
-        IF(?jurisdiction_count = 4, "Regional",
-        "National/International"))) as ?coordination_type
-      )
-    }
-    GROUP BY ?coordination_type
-  }
-}
-ORDER BY ?jurisdiction_count
-
-# =============================================================================
-# QUERY 6: Role Temporal Dynamics Analysis
-# =============================================================================
-
-SELECT ?role_type ?avg_role_duration ?escalation_frequency ?overlap_patterns WHERE {
-  {
-    SELECT ?role_type 
-           (AVG(?role_duration_days) as ?avg_role_duration)
-           (COUNT(?escalation) as ?escalation_frequency)
-           (COUNT(?overlap) as ?overlap_patterns) WHERE {
-      
-      ?role rdf:type ?role_type ;
-            cacontology:hasRoleBeginPoint ?begin ;
-            cacontology:hasRoleEndPoint ?end .
-      
-      # Calculate role duration
-      BIND((xsd:dateTime(?end) - xsd:dateTime(?begin)) / xsd:dayTimeDuration("P1D") as ?role_duration_days)
-      
-      # Check for role escalations
-      OPTIONAL {
-        ?escalation rdf:type cacontology-temporal:RoleEscalation ;
-                    cacontology-temporal:involvesRole ?role .
-      }
-      
-      # Check for role overlaps
-      OPTIONAL {
-        ?overlap rdf:type cacontology-temporal:SimultaneousRoleSituation ;
-                 cacontology-temporal:involvesRole ?role .
-      }
-      
-      FILTER(?role_type IN (
-        cacontology:InvestigatorRole, cacontology:VictimRole, 
-        cacontology:OffenderRole, cacontology:WitnessRole,
-        cacontology:InformantRole, cacontology:RescuerRole
-      ))
-    }
-    GROUP BY ?role_type
-  }
-}
-ORDER BY DESC(?avg_role_duration)
-
-# =============================================================================
-# QUERY 7: Investigation Outcome Prediction Features
-# =============================================================================
-
-SELECT ?investigation ?feature_vector ?predicted_risk_level WHERE {
-  ?investigation rdf:type cacontology:Investigation ;
-                 cacontology-temporal:hasTimeToResolution ?total_duration ;
-                 cacontology-temporal:urgencyLevel ?urgency .
-  
-  # Count phases
-  {
-    SELECT ?investigation (COUNT(?phase) as ?phase_count) WHERE {
-      ?investigation cacontology:hasPhase ?phase .
-    }
+    SELECT ?investigation (COUNT(DISTINCT ?event) AS ?suspensionCount)
+    WHERE { ?event a time:SuspensionEvent ; time:suspends ?investigation }
     GROUP BY ?investigation
   }
-  
-  # Count roles
-  {
-    SELECT ?investigation (COUNT(?role) as ?role_count) WHERE {
-      ?investigation cacontology:hasRole ?role .
-    }
-    GROUP BY ?investigation
-  }
-  
-  # Count events
-  {
-    SELECT ?investigation (COUNT(?event) as ?event_count) WHERE {
-      ?event cacontology:participatesInInvestigation ?investigation .
-    }
-    GROUP BY ?investigation
-  }
-  
-  # Count suspensions
-  {
-    SELECT ?investigation (COUNT(?suspension) as ?suspension_count) WHERE {
-      ?suspension rdf:type cacontology-temporal:SuspensionEvent ;
-                  cacontology-temporal:suspends ?investigation .
-    }
-    GROUP BY ?investigation
-  }
-  
-  # Build feature vector for ML
-  BIND(CONCAT(
-    "phases:", STR(?phase_count), 
-    "|roles:", STR(?role_count),
-    "|events:", STR(?event_count),
-    "|urgency:", STR(?urgency),
-    "|suspensions:", STR(?suspension_count)
-  ) as ?feature_vector)
-  
-  # Predict risk level (simplified rule-based)
-  BIND(
-    IF(?urgency >= 4 && ?suspension_count > 0, "HIGH",
-    IF(?urgency >= 3 && ?phase_count > 4, "MEDIUM",
-    "LOW")) as ?predicted_risk_level
-  )
+  ?investigation a cac:CACInvestigation ;
+      time:hasSuspendedDuration ?suspended ; time:hasTimeToResolution ?total .
+  FILTER(REGEX(STR(?suspended), "^P[0-9]+D$") && REGEX(STR(?total), "^P[0-9]+D$"))
+  BIND(xsd:integer(REPLACE(STR(?suspended), "^P([0-9]+)D$", "$1")) AS ?suspendedDays)
+  BIND(xsd:integer(REPLACE(STR(?total), "^P([0-9]+)D$", "$1")) AS ?totalDays)
+  FILTER(?totalDays > 0 && ?suspendedDays <= ?totalDays)
 }
+ORDER BY DESC(?suspendedFraction)
 
-# =============================================================================
-# QUERY 8: Advanced Event Dependency Analysis
-# =============================================================================
-
-SELECT ?investigation ?event_chain_length ?parallel_events ?critical_path WHERE {
-  ?investigation rdf:type cacontology:Investigation .
-  
-  # Count event dependencies
-  {
-    SELECT ?investigation (COUNT(?dependency) as ?event_chain_length) WHERE {
-      ?event cacontology:participatesInInvestigation ?investigation ;
-             cacontology-temporal:hasPrerequisiteEvent ?dependency .
-    }
-    GROUP BY ?investigation
-  }
-  
-  # Count parallel events
-  {
-    SELECT ?investigation (COUNT(?parallel) as ?parallel_events) WHERE {
-      ?event cacontology:participatesInInvestigation ?investigation ;
-             cacontology-temporal:hasParallelEvent ?parallel .
-    }
-    GROUP BY ?investigation
-  }
-  
-  # Identify critical path (longest dependency chain)
-  BIND(
-    IF(?event_chain_length > ?parallel_events, "Sequential Critical Path",
-    IF(?parallel_events > ?event_chain_length, "Parallel Optimized",
-    "Balanced Workflow")) as ?critical_path
-  )
-  
-  FILTER(?event_chain_length > 0 || ?parallel_events > 0)
+# 5. Coordination mechanisms by reported number of jurisdictions.
+# Duration cannot establish how many jurisdictions took part.
+SELECT ?mechanism ?jurisdictions (COUNT(DISTINCT ?coordination) AS ?operations)
+WHERE {
+  ?coordination a multi:MultiJurisdictionalInvestigation ;
+      multi:coordinationMechanism ?mechanism ; multi:jurisdictionCount ?jurisdictions .
 }
-ORDER BY DESC(?event_chain_length)
+GROUP BY ?mechanism ?jurisdictions
+ORDER BY ?jurisdictions ?mechanism
 
-# =============================================================================
-# QUERY 9: gUFO Validation and Consistency Check
-# =============================================================================
+# 6. Overlapping, fully bounded role intervals within one investigation.
+# Return each pair once for IRI-identified roles. Adjacent intervals do not overlap.
+SELECT DISTINCT ?person ?investigation ?role ?roleType ?other ?otherType
+                ?begin ?end ?otherBegin ?otherEnd
+WHERE {
+  ?person cac:playsRole ?role , ?other .
+  ?role a ?roleType ; cac:participatesInInvestigation ?investigation ;
+      cac:hasRoleBeginPoint ?begin ; cac:hasRoleEndPoint ?end .
+  ?other a ?otherType ; cac:participatesInInvestigation ?investigation ;
+      cac:hasRoleBeginPoint ?otherBegin ; cac:hasRoleEndPoint ?otherEnd .
+  FILTER(isIRI(?role) && isIRI(?other) && STR(?role) < STR(?other))
+  FILTER(xsd:dateTime(STR(?begin)) < xsd:dateTime(STR(?end)) &&
+         xsd:dateTime(STR(?otherBegin)) < xsd:dateTime(STR(?otherEnd)) &&
+         xsd:dateTime(STR(?begin)) < xsd:dateTime(STR(?otherEnd)) &&
+         xsd:dateTime(STR(?otherBegin)) < xsd:dateTime(STR(?end)))
+}
+ORDER BY ?person ?investigation ?begin
 
-SELECT ?validation_type ?entity_count ?compliance_rate WHERE {
-  {
-    SELECT ("Phase Modeling" AS ?validation_type) (COUNT(?phase) AS ?entity_count) (1.0 AS ?compliance_rate) WHERE {
-      ?phase rdf:type/rdfs:subClassOf* cac-core:Phase .
-    }
-  } UNION {
-    SELECT ("Role Modeling" AS ?validation_type) (COUNT(?role) AS ?entity_count) (1.0 AS ?compliance_rate) WHERE {
-      ?role rdf:type/rdfs:subClassOf* cac-core:Role .
-    }
-  } UNION {
-    SELECT ("Event Modeling" AS ?validation_type) (COUNT(?event) AS ?entity_count) (1.0 AS ?compliance_rate) WHERE {
-      ?event rdf:type/rdfs:subClassOf* cac-core:Event .
-    }
-  } UNION {
-    SELECT ("Situation Modeling" AS ?validation_type) (COUNT(?situation) AS ?entity_count) (1.0 AS ?compliance_rate) WHERE {
-      ?situation rdf:type/rdfs:subClassOf* cac-core:Situation .
-    }
+# 7. Recorded workflow features. Counts are observations, not predictions.
+# Union independent dimensions so unrelated events and roles never multiply.
+SELECT ?investigation (COUNT(DISTINCT ?phase) AS ?phases)
+       (COUNT(DISTINCT ?role) AS ?roles) (COUNT(DISTINCT ?event) AS ?events)
+       (COUNT(DISTINCT ?suspension) AS ?suspensions) (MAX(?urgency) AS ?peakPhaseUrgency)
+WHERE {
+  ?investigation a cac:CACInvestigation .
+  OPTIONAL {
+    { ?investigation cac:hasPhase ?phase . OPTIONAL { ?phase time:urgencyLevel ?urgency } }
+    UNION { ?investigation (cac:hasRole|^cac:participatesInInvestigation) ?role }
+    UNION { ?investigation (cac:hasStep|((cac:hasRole|^cac:participatesInInvestigation)/cac:participatesInEvent)) ?event }
+    UNION { ?suspension a time:SuspensionEvent ; time:suspends ?investigation }
   }
 }
+GROUP BY ?investigation
+ORDER BY ?investigation
 
-# =============================================================================
-# QUERY 10: Investigation Success Pattern Recognition
-# =============================================================================
-
-SELECT ?success_pattern ?pattern_frequency ?avg_completion_rate ?key_factors WHERE {
-  {
-    SELECT ?success_pattern 
-           (COUNT(?inv) as ?pattern_frequency)
-           (AVG(?completion_rate) as ?avg_completion_rate)
-           (GROUP_CONCAT(DISTINCT ?factor; separator=", ") as ?key_factors) WHERE {
-      
-      ?inv rdf:type cacontology:Investigation ;
-           cacontology:hasPhase ?phase .
-      
-      ?phase cacontology-temporal:phaseCompletionRate ?completion_rate .
-      
-      # Identify success factors
-      OPTIONAL {
-        ?inv cacontology-temporal:urgencyLevel ?urgency .
-        FILTER(?urgency >= 4)
-        BIND("High Urgency" as ?factor)
-      }
-      
-      OPTIONAL {
-        ?inv cacontology-temporal:hasActiveDuration ?active_duration .
-        BIND(xsd:decimal(REPLACE(REPLACE(STR(?active_duration), "P", ""), "D.*", "")) as ?active_days)
-        FILTER(?active_days <= 30)
-        BIND("Fast Resolution" as ?factor)
-      }
-      
-      OPTIONAL {
-        ?role cacontology:participatesInInvestigation ?inv .
-        ?role rdf:type cacontology:InformantRole .
-        BIND("Informant Support" as ?factor)
-      }
-      
-      # Classify success patterns
-      BIND(
-        IF(?completion_rate >= 0.9, "High Success (90%+)",
-        IF(?completion_rate >= 0.75, "Good Success (75-89%)",
-        IF(?completion_rate >= 0.5, "Moderate Success (50-74%)",
-        "Low Success (<50%)"))) as ?success_pattern
-      )
-    }
-    GROUP BY ?success_pattern
-  }
+# 8. Prerequisite and parallel links between explicit steps of the same case.
+# Counts alone cannot establish a critical path.
+SELECT DISTINCT ?investigation ?step ?relation ?otherStep
+WHERE {
+  ?investigation a cac:CACInvestigation ; cac:hasStep ?step , ?otherStep .
+  ?step ?relation ?otherStep .
+  VALUES ?relation { time:hasPrerequisiteEvent time:hasParallelEvent }
+  FILTER(?step != ?otherStep)
 }
-ORDER BY DESC(?avg_completion_rate) 
+ORDER BY ?investigation ?step ?relation
+
+# 9. Coverage by semantic spine branch. Use SHACL for conformance.
+SELECT ?branch (COUNT(DISTINCT ?entity) AS ?entityCount)
+WHERE {
+  VALUES ?branch { spine:Phase spine:Role spine:Event spine:Situation }
+  ?entity rdf:type/rdfs:subClassOf* ?branch .
+}
+GROUP BY ?branch
+ORDER BY ?branch
+
+# 10. Phase completion by recorded urgency. Completion refers to phase objectives.
+SELECT ?urgency (COUNT(DISTINCT ?investigation) AS ?cases)
+       (COUNT(DISTINCT ?phase) AS ?phases) (AVG(?completion) AS ?meanPhaseCompletion)
+WHERE {
+  ?investigation a cac:CACInvestigation ; cac:hasPhase ?phase .
+  ?phase time:phaseCompletionRate ?completion ; time:urgencyLevel ?urgency .
+}
+GROUP BY ?urgency
+ORDER BY DESC(?urgency)

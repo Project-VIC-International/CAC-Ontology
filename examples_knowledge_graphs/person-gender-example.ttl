@@ -1,0 +1,27 @@
+# Synthetic source record. Gender is stated explicitly for both people.
+@prefix ex: <https://example.org/safeguarding/> .
+@prefix cac: <https://cacontology.projectvic.org#> .
+@prefix identity: <https://ontology.unifiedcyberontology.org/uco/identity/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:person-1 a identity:Person ;
+    cac:gender "Female" ;
+    cac:playsRole ex:victim .
+
+ex:person-2 a identity:Person ;
+    cac:gender "Male" ;
+    cac:playsRole ex:offender .
+
+ex:victim a cac:VictimRole ;
+    rdfs:label "Victim role in synthetic case" ;
+    cac:hasRoleBeginPoint "2026-01-02T12:00:00Z"^^xsd:dateTimeStamp ;
+    cac:participatesInInvestigation ex:case .
+
+ex:offender a cac:OffenderRole ;
+    rdfs:label "Offender role in synthetic case" ;
+    cac:hasRoleBeginPoint "2026-01-02T12:00:00Z"^^xsd:dateTimeStamp ;
+    cac:participatesInInvestigation ex:case .
+
+ex:case a cac:CACInvestigation ;
+    rdfs:label "Synthetic investigation" .

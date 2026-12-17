@@ -12,11 +12,11 @@
 <https://cacontology.projectvic.org/prevention/shapes> rdf:type owl:Ontology ;
     rdfs:label "CAC Prevention SHACL Shapes"@en ;
     rdfs:comment "SHACL validation shapes for the CAC Prevention Ontology, providing validation for prevention programs, education initiatives, safety protocols, and community outreach efforts."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/prevention/shapes/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/prevention/shapes/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
-    owl:imports <https://cacontology.projectvic.org/prevention/3.1.0> ,
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    owl:imports <https://cacontology.projectvic.org/prevention/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> .
 
@@ -202,8 +202,7 @@ cacontology-prevention:EducationalResourceShape rdf:type sh:NodeShape ;
         sh:path cacontology-prevention:targetAudience ;
         sh:datatype xsd:string ;
         sh:minCount 0 ;
-        sh:maxCount 1 ;
-        sh:in ( "children" "parents" "educators" "healthcare_providers" "community_members" "professionals" "general_public" ) ;
+        sh:in ( "children" "youth" "victim_survivor" "parents" "educators" "healthcare_providers" "community_members" "professionals" "general_public" ) ;
         sh:message "Target audience must be from the allowed list."@en
     ] .
 
@@ -215,8 +214,7 @@ cacontology-prevention:PreventionMaterialShape rdf:type sh:NodeShape ;
         sh:path cacontology-prevention:targetAudience ;
         sh:datatype xsd:string ;
         sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:in ( "children" "parents" "educators" "healthcare_providers" "community_members" "professionals" "general_public" ) ;
+        sh:in ( "children" "youth" "victim_survivor" "parents" "educators" "healthcare_providers" "community_members" "professionals" "general_public" ) ;
         sh:message "Prevention material must specify target audience."@en
     ] .
 
@@ -264,8 +262,7 @@ cacontology-prevention:SafetyGuidelineShape rdf:type sh:NodeShape ;
         sh:path cacontology-prevention:targetAudience ;
         sh:datatype xsd:string ;
         sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:in ( "children" "parents" "educators" "healthcare_providers" "community_members" "professionals" "general_public" ) ;
+        sh:in ( "children" "youth" "victim_survivor" "parents" "educators" "healthcare_providers" "community_members" "professionals" "general_public" ) ;
         sh:message "Safety guideline must specify target audience."@en
     ] .
 
@@ -729,6 +726,12 @@ cacontology-prevention:PreventionProgramDeliveryValidationShape rdf:type sh:Node
     rdfs:label "Prevention Program Delivery Validation Shape"@en ;
     rdfs:comment "Validates that prevention programs have delivery specialists."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-prevention" ;
+                sh:namespace "https://cacontology.projectvic.org/prevention#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Prevention program should have assigned specialists."@en ;
         sh:select """
             SELECT $this
@@ -747,6 +750,12 @@ cacontology-prevention:EducationPortalResourceValidationShape rdf:type sh:NodeSh
     rdfs:label "Education Portal Resource Validation Shape"@en ;
     rdfs:comment "Validates that education portals provide educational resources."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-prevention" ;
+                sh:namespace "https://cacontology.projectvic.org/prevention#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Education portal should provide educational resources."@en ;
         sh:select """
             SELECT $this
@@ -765,6 +774,16 @@ cacontology-prevention:SafetyProtocolImplementationValidationShape rdf:type sh:N
     rdfs:label "Safety Protocol Implementation Validation Shape"@en ;
     rdfs:comment "Validates that safety protocols are implemented by organizations."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-prevention" ;
+                sh:namespace "https://cacontology.projectvic.org/prevention#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "uco-identity" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/identity/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Safety protocol should be implemented by organizations."@en ;
         sh:select """
             SELECT $this
@@ -783,6 +802,12 @@ cacontology-prevention:CommunityOutreachCoordinationValidationShape rdf:type sh:
     rdfs:label "Community Outreach Coordination Validation Shape"@en ;
     rdfs:comment "Validates that community outreach has coordinators."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-prevention" ;
+                sh:namespace "https://cacontology.projectvic.org/prevention#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Community outreach should have assigned coordinators."@en ;
         sh:select """
             SELECT $this
@@ -812,6 +837,12 @@ cacontology-prevention:TemporalValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Temporal Validation Shape"@en ;
     rdfs:comment "Validates temporal consistency for prevention activities."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "uco-core" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Start time must be before end time when both are specified."@en ;
         sh:select """
             SELECT $this
@@ -836,7 +867,7 @@ cacontology-prevention:DataQualityShape rdf:type sh:NodeShape ;
     rdfs:label "Data Quality Shape"@en ;
     rdfs:comment "Validates data quality for prevention entities."@en ;
     sh:property [
-        sh:path uco-core:createdTime ;
+        sh:path uco-core:objectCreatedTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
@@ -855,6 +886,12 @@ cacontology-prevention:PreventionEffectivenessValidationShape rdf:type sh:NodeSh
     rdfs:label "Prevention Effectiveness Validation Shape"@en ;
     rdfs:comment "Validates prevention program effectiveness metrics."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-prevention" ;
+                sh:namespace "https://cacontology.projectvic.org/prevention#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Large prevention programs should have effectiveness metrics."@en ;
         sh:select """
             SELECT $this
@@ -874,6 +911,12 @@ cacontology-prevention:TargetAudienceValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Target Audience Validation Shape"@en ;
     rdfs:comment "Validates target audience appropriateness for child safety education."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-prevention" ;
+                sh:namespace "https://cacontology.projectvic.org/prevention#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Child safety education should have appropriate age groups."@en ;
         sh:select """
             SELECT $this
@@ -889,6 +932,12 @@ cacontology-prevention:LanguageAvailabilityValidationShape rdf:type sh:NodeShape
     rdfs:label "Language Availability Validation Shape"@en ;
     rdfs:comment "Validates language availability for educational resources."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-prevention" ;
+                sh:namespace "https://cacontology.projectvic.org/prevention#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Educational resources for diverse communities should have multiple languages."@en ;
         sh:select """
             SELECT $this
@@ -908,6 +957,12 @@ cacontology-prevention:ProgramDurationValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Program Duration Validation Shape"@en ;
     rdfs:comment "Validates program duration consistency."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-prevention" ;
+                sh:namespace "https://cacontology.projectvic.org/prevention#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Long-term prevention programs should have appropriate participant counts."@en ;
         sh:select """
             SELECT $this

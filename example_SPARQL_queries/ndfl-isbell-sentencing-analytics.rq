@@ -32,7 +32,7 @@ WHERE {
        uco-core:hasFacet ?contentFacet .
   
   ?urlFacet a uco-observable:URLFacet ;
-            uco-observable:url ?url .
+            uco-observable:fullValue ?url .
   
   ?contentFacet a uco-observable:ContentDataFacet ;
                 uco-observable:hash ?hashNode .
@@ -81,7 +81,7 @@ SELECT ?action ?actionType ?label ?timestamp ?performerLabel
 WHERE {
   ?action a ?actionType ;
           rdfs:label ?label .
-  FILTER(?actionType IN (investigation:InvestigativeAction, investigation:ForensicAction, 
+  FILTER(?actionType IN (investigation:InvestigativeAction,
                          cacontology-legal-outcomes:SentencingHearing, uco-action:Action))
   
   OPTIONAL { ?action uco-action:startTime ?timestamp }
@@ -244,7 +244,8 @@ WHERE {
 
 SELECT ?forensicAction ?label ?deviceExamined ?deviceLabel ?performer ?performerLabel ?description
 WHERE {
-  ?forensicAction a investigation:ForensicAction ;
+  ?forensicAction a investigation:InvestigativeAction ;
+                  uco-core:informalType "Forensic examination" ;
                   rdfs:label ?label ;
                   uco-action:object ?deviceExamined ;
                   uco-action:performer ?performer ;

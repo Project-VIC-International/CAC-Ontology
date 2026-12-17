@@ -35,20 +35,20 @@ ex:source_document a uco-observable:ObservableObject ;
   uco-core:hasFacet ex:source_pdf_url_facet .
 
 ex:source_url_facet a uco-observable:URLFacet ;
-  uco-observable:url "https://www.courtlistener.com/opinion/8700418/united-states-v-mccormack/"^^xsd:anyURI .
+  uco-observable:fullValue "https://www.courtlistener.com/opinion/8700418/united-states-v-mccormack/" .
 
 ex:source_pdf_url_facet a uco-observable:URLFacet ;
-  uco-observable:url "https://storage.courtlistener.com/harvard_pdf/8700418.pdf"^^xsd:anyURI .
+  uco-observable:fullValue "https://storage.courtlistener.com/harvard_pdf/8700418.pdf" .
 
 ex:source_file_facet a uco-observable:FileFacet ;
-  uco-observable:filePath "analytics_demonstration/collected_sources/us-v-mccormack-ninth-circuit-2017/source.txt"@en .
+  uco-observable:filePath "analytics_demonstration/collected_sources/us-v-mccormack-ninth-circuit-2017/source.txt" .
 
 ex:source_hash_facet a uco-observable:ContentDataFacet ;
   uco-observable:hash ex:source_hash .
 
 ex:source_hash a uco-types:Hash ;
   uco-types:hashMethod "SHA-256"@en ;
-  uco-types:hashValue "20ae784182d644567e3e536be29c5a7549e9ab90ea32e83c5bf366e34e1fb753"@en .
+  uco-types:hashValue "20ae784182d644567e3e536be29c5a7549e9ab90ea32e83c5bf366e34e1fb753"^^xsd:hexBinary .
 
 ex:normalized_excerpt a uco-observable:ObservableObject ;
   rdfs:label "Normalized excerpt (CourtListener opinion)"@en ;
@@ -57,14 +57,14 @@ ex:normalized_excerpt a uco-observable:ObservableObject ;
   uco-core:hasFacet ex:normalized_hash_facet .
 
 ex:normalized_file_facet a uco-observable:FileFacet ;
-  uco-observable:filePath "analytics_demonstration/collected_sources/us-v-mccormack-ninth-circuit-2017/normalized.txt"@en .
+  uco-observable:filePath "analytics_demonstration/collected_sources/us-v-mccormack-ninth-circuit-2017/normalized.txt" .
 
 ex:normalized_hash_facet a uco-observable:ContentDataFacet ;
   uco-observable:hash ex:normalized_hash .
 
 ex:normalized_hash a uco-types:Hash ;
   uco-types:hashMethod "SHA-256"@en ;
-  uco-types:hashValue "7b847f157adc383b6d4c8fe989ee39eada91e697e110e3fc60bda1929b9e150e"@en .
+  uco-types:hashValue "7b847f157adc383b6d4c8fe989ee39eada91e697e110e3fc60bda1929b9e150e"^^xsd:hexBinary .
 
 # =============================================================================
 # CORE IDENTITIES (minimized; victims anonymized)
@@ -178,4 +178,3 @@ ex:issue_sentencing_reasonableness a cacontology-legal-outcomes:SentencingReason
   uco-core:description "Challenges whether life imprisonment is harsher than necessary; opinion indicates district court analyzed circumstances and applied sentencing factors." ;
   cacontology-legal-outcomes:issueDisposition ex:disp_affirmed ;
   cacontology-legal-outcomes:appliesStandardOfReview ex:sor_reasonableness .
-

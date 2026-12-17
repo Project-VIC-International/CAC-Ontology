@@ -24,9 +24,9 @@ Apply sources in this order:
 3. MCP discovery results and SDK recipes.
 4. General documentation or memory.
 
-This checkout is authoritative for **CAC Ontology 3.1.0** and imports **CASE/UCO 1.5.0**. The SDK's bundled CAC copy or generated language bindings may be older. If MCP metadata, a recipe, a builder, or an SDK bundle reports older terms or constraints:
+This checkout is authoritative for **CAC Ontology 3.2.0** and imports **CASE/UCO 1.5.0**. The SDK's bundled CAC copy or generated language bindings may be older. If MCP metadata, a recipe, a builder, or an SDK bundle reports older terms or constraints:
 
-- do not downgrade, rename, or omit valid local 3.1.0 terms;
+- do not downgrade, rename, or omit valid local 3.2.0 terms;
 - verify the local declaration, domain, range, imports, and shapes;
 - use the SDK's generic graph/composition API or RDF library when a generated builder lacks the current term;
 - validate against the local ontology and shapes;
@@ -90,7 +90,7 @@ Follow links returned by recipes to:
 
 The SDK supports typed builders in all four languages and generic composition APIs for current extension terms. Select the language already used by the target integration. Do not translate a working repository workflow into another language without a requirement.
 
-Recipes are patterns, not authority. Reconcile every recipe with current MCP class details and this repository's 3.1.0 declarations.
+Recipes are patterns, not authority. Reconcile every recipe with current MCP class details and this repository's 3.2.0 declarations.
 
 ### 4. Build, validate, and revise
 
@@ -233,7 +233,7 @@ Load, enrich, and reserialize with the SDK's round-trip API or a compatible RDF 
 1. Read the task and identify requested outputs.
 2. Call `get_security_profile` for file-backed MCP work.
 3. Record input type, trust status, sensitivity, output format, and human-review needs.
-4. Confirm local CAC 3.1.0 and CASE/UCO 1.5.0 authority. Note SDK skew.
+4. Confirm local CAC 3.2.0 and CASE/UCO 1.5.0 authority. Note SDK skew.
 
 Deliverable: intake and security summary.
 
@@ -335,6 +335,9 @@ For an upstreamable gap:
 Deliverable: duplicate-search result, validated proposal package, critic status, and human-approved tracker handoff status.
 
 ## Validation Rules
+
+Before proposing a vocabulary change, read [the release review policy](docs/validation.md). Cite each new class or property with a resolvable `dcterms:source` and record the section or design decision behind it. Identify unsupported assertions explicitly. Do not create a class from a guessed label to pass a test. Run `python testing/validate_release.py` using the locked environment and include a failing mutation for the defect. A release needs results from Python 3.13 and 3.14.
+
 
 MCP `validate_graph` is the primary graph gate because it combines SHACL with strict concept coverage. Local repository development additionally requires:
 

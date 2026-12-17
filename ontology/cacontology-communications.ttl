@@ -1,0 +1,167 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix cac-core: <https://cacontology.projectvic.org/core#> .
+@prefix uco-observable: <https://ontology.unifiedcyberontology.org/uco/observable/> .
+@prefix uco-identity: <https://ontology.unifiedcyberontology.org/uco/identity/> .
+@prefix cacontology-claims: <https://cacontology.projectvic.org/claims#> .
+@prefix cacontology-synthesis: <https://cacontology.projectvic.org/synthesis#> .
+@prefix cacontology-communications: <https://cacontology.projectvic.org/communications#> .
+@prefix cacontology-detection: <https://cacontology.projectvic.org/detection#> .
+
+<https://cacontology.projectvic.org/communications> a owl:Ontology ;
+    rdfs:label "CAC communication analysis"@en ;
+    rdfs:comment "Communication detection, coded language interpretations and message-level trade solicitations with traceable evidence."@en ;
+    owl:versionIRI <https://cacontology.projectvic.org/communications/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
+    dcterms:creator "CAC Ontology Team" ;
+    dcterms:issued "2026-12-17"^^xsd:date ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/53> ,
+                   <https://github.com/Project-VIC-International/CAC-Ontology/issues/54> ,
+                   <https://github.com/Project-VIC-International/CAC-Ontology/issues/55> ;
+    owl:imports <https://cacontology.projectvic.org/core/3.2.0> ,
+                <https://cacontology.projectvic.org/claims/3.2.0> ,
+                <https://cacontology.projectvic.org/detection/3.2.0> ,
+                <https://cacontology.projectvic.org/synthesis/3.2.0> ,
+                <https://ontology.unifiedcyberontology.org/uco/observable/1.5.0> ,
+                <https://ontology.unifiedcyberontology.org/uco/identity/1.5.0> .
+
+cacontology-communications:CommunicationDetectionResult a owl:Class ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/53> ;
+    rdfs:label "Communication detection result"@en ;
+    rdfs:comment "A provisional automated finding about written messages. Each result is an analytic claim supported by one or more original-language excerpts."@en ;
+    rdfs:subClassOf cacontology-detection:DetectionResult , cacontology-claims:AnalyticClaim .
+
+cacontology-communications:CodedLanguageUse a owl:Class ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/54> ;
+    rdfs:label "Coded language use"@en ;
+    rdfs:comment "One attributed interpretation of an expression at a specific position in a message. Competing readings of the same occurrence are separate assessments."@en ;
+    rdfs:subClassOf cacontology-claims:AnalyticClaim .
+
+cacontology-communications:CodedLanguageLexiconEntry a owl:Class ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/54> ;
+    rdfs:label "Coded language lexicon entry"@en ;
+    rdfs:comment "A reviewed version of an agency vocabulary record for a term, its possible meanings and ordinary alternative readings."@en ;
+    rdfs:subClassOf cac-core:Artifact .
+
+cacontology-communications:CSAMTradeSolicitationMessage a owl:Class ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/55> ;
+    rdfs:label "CSAM trade solicitation message"@en ;
+    rdfs:comment "A message requesting, offering, advertising or arranging exchange of child sexual abuse material with another party other than the depicted child. Distinct from a solicitation directed at a child."@en ;
+    rdfs:subClassOf cac-core:Artifact , uco-observable:Message .
+
+cacontology-communications:evidenceQuote a owl:ObjectProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/53> ;
+    rdfs:label "evidence quote"@en ;
+    rdfs:comment "A pointer to a verbatim span in the original message. This can support a communication result or a contextual interpretation."@en ;
+    rdfs:domain cacontology-claims:AnalyticClaim ;
+    rdfs:range cacontology-synthesis:TextEvidencePointer .
+
+cacontology-communications:characterStart a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/53> ;
+    rdfs:label "character start"@en ;
+    rdfs:comment "Zero-based start of the excerpt in Unicode code points in the unmodified message."@en ;
+    rdfs:domain cacontology-synthesis:TextEvidencePointer ;
+    rdfs:range xsd:integer .
+
+cacontology-communications:characterEnd a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/53> ;
+    rdfs:label "character end"@en ;
+    rdfs:comment "Exclusive end of the excerpt in Unicode code points in the unmodified message."@en ;
+    rdfs:domain cacontology-synthesis:TextEvidencePointer ;
+    rdfs:range xsd:integer .
+
+cacontology-communications:decodedMeaning a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/54> ;
+    rdfs:label "decoded meaning"@en ;
+    rdfs:comment "Contextual meaning assigned by the originating analyst or tool, separate from the actual quoted text."@en ;
+    rdfs:domain cacontology-communications:CodedLanguageUse ;
+    rdfs:range xsd:string .
+
+cacontology-communications:lexiconEntry a owl:ObjectProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/54> ;
+    rdfs:label "lexicon entry"@en ;
+    rdfs:comment "Specific reviewed entry consulted in interpreting the occurrence. Omit where none was used."@en ;
+    rdfs:domain cacontology-communications:CodedLanguageUse ;
+    rdfs:range cacontology-communications:CodedLanguageLexiconEntry .
+
+cacontology-communications:term a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/54> ;
+    rdfs:label "term"@en ;
+    rdfs:comment "Expression recorded in this vocabulary version. The verbatim occurrence belongs on its evidence pointer."@en ;
+    rdfs:domain cacontology-communications:CodedLanguageLexiconEntry ;
+    rdfs:range xsd:string .
+
+cacontology-communications:possibleMeaning a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/54> ;
+    rdfs:label "possible meaning"@en ;
+    rdfs:comment "One candidate reading recorded in the reviewed vocabulary."@en ;
+    rdfs:domain cacontology-communications:CodedLanguageLexiconEntry ;
+    rdfs:range xsd:string .
+
+cacontology-communications:benignReading a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/54> ;
+    rdfs:label "benign reading"@en ;
+    rdfs:comment "Ordinary reading that a reviewer should consider before drawing a conclusion."@en ;
+    rdfs:domain cacontology-communications:CodedLanguageLexiconEntry ;
+    rdfs:range xsd:string .
+
+cacontology-communications:language a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/54> ;
+    rdfs:label "language"@en ;
+    rdfs:comment "Language tag for the original text or a language to which a lexicon entry applies. Use und when unknown."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf (
+        cacontology-synthesis:TextEvidencePointer
+        cacontology-communications:CodedLanguageLexiconEntry
+    ) ] ;
+    rdfs:range xsd:language .
+
+cacontology-communications:lexiconReviewer a owl:ObjectProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/54> ;
+    rdfs:label "lexicon reviewer"@en ;
+    rdfs:comment "Identity responsible for reviewing this version of the entry."@en ;
+    rdfs:domain cacontology-communications:CodedLanguageLexiconEntry ;
+    rdfs:range uco-identity:Identity .
+
+cacontology-communications:tradeDirection a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/55> ;
+    rdfs:label "trade direction"@en ;
+    rdfs:comment "The act communicated by the sender, independently of whether an exchange took place."@en ;
+    rdfs:domain cacontology-communications:CSAMTradeSolicitationMessage ;
+    rdfs:range xsd:string .
+
+cacontology-communications:senderIdentity a owl:ObjectProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/55> ;
+    rdfs:label "sender identity"@en ;
+    rdfs:comment "Attributed sending identity where established, distinct from the source account on a message facet."@en ;
+    rdfs:domain cacontology-communications:CSAMTradeSolicitationMessage ;
+    rdfs:range uco-identity:Identity .
+
+cacontology-communications:recipientIdentity a owl:ObjectProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/55> ;
+    rdfs:label "recipient identity"@en ;
+    rdfs:comment "Attributed intended recipient where established, distinct from a destination account."@en ;
+    rdfs:domain cacontology-communications:CSAMTradeSolicitationMessage ;
+    rdfs:range uco-identity:Identity .
+
+cacontology-communications:referencedFile a owl:ObjectProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/55> ;
+    rdfs:label "referenced file"@en ;
+    rdfs:comment "A file mentioned by the message. A mention alone does not establish delivery or possession."@en ;
+    rdfs:domain cacontology-communications:CSAMTradeSolicitationMessage ;
+    rdfs:range uco-observable:File .
+
+cacontology-communications:attachedFile a owl:ObjectProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/55> ;
+    rdfs:label "attached file"@en ;
+    rdfs:comment "A file attached to the message and available for separate analysis."@en ;
+    rdfs:domain cacontology-communications:CSAMTradeSolicitationMessage ;
+    rdfs:range uco-observable:File .
+
+cacontology-communications:signalsConcept a owl:AnnotationProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/55> ;
+    rdfs:label "signals concept"@en ;
+    rdfs:comment "A CAC class IRI under consideration for a finding or vocabulary entry. Citing a class does not type a message or establish an offense."@en ;
+    rdfs:range owl:Class .

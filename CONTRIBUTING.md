@@ -1,5 +1,7 @@
 # Contributing to CAC Ontology Family
 
+Review the [validation and source requirements](docs/validation.md) before changing ontology terms, shapes, queries or examples. Use Python 3.13 and 3.14, install the hash-locked wheels and run `python testing/validate_release.py`. The [PR checklist](.github/pull_request_template.md) requests a source, expected results, a negative test and migration guidance.
+
 This document provides guidelines for contributing to the CAC ontology family. Please read it carefully before submitting any changes.
 
 ## Project Structure
@@ -223,4 +225,4 @@ For questions or support:
 
 ## License
 
-This project is licensed under the [Apache License 2.0](LICENSE). 
+This project is licensed under the [Apache License 2.0](license.md).

@@ -1,3 +1,5 @@
+# Partial example. Unmapped source fields below are comments, not RDF assertions.
+# See docs/example-migration.md for the review record and original graph.
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -37,7 +39,7 @@ geilenfeld-case:michael-karl-geilenfeld rdf:type uco-identity:Person ;
     rdfs:label "Michael Karl Geilenfeld"@en ;
     rdfs:comment "73-year-old founder and director of St. Joseph's Home for Boys in Haiti, convicted of systematic child exploitation."@en ;
     uco-core:name "Michael Karl Geilenfeld" ;
-    uco-identity:age 73 ;
+    rdfs:comment "Reported age 73 (reference date unspecified)" ;
     cacontology-institutional:holdsRole geilenfeld-case:founder-director-role .
 
 geilenfeld-case:founder-director-role rdf:type cacontology-institutional:OrphanageDirector ,
@@ -58,8 +60,8 @@ geilenfeld-case:st-josephs-home-for-boys rdf:type cacontology-institutional:Orph
     rdfs:comment "Orphanage founded in Haiti in 1985 as a home for orphaned, impoverished, and vulnerable children."@en ;
     uco-core:name "St. Joseph's Home for Boys" ;
     cacontology-institutional:foundingYear "1985"^^xsd:gYear ;
-    cacontology-institutional:operationDurationYears 25 ; # 1985-2010+
-    cacontology-institutional:childrenServed 100 ; # Estimated number over 25 years
+    cacontology-institutional:operationDurationYears "25"^^xsd:nonNegativeInteger ; # 1985-2010+
+    cacontology-institutional:childrenServed "100"^^xsd:nonNegativeInteger ; # Estimated number over 25 years
     cacontology-institutional:foundedBy geilenfeld-case:michael-karl-geilenfeld ;
     cacontology-institutional:maintainedBy geilenfeld-case:michael-karl-geilenfeld ;
     cacontology-institutional:operatesInCountry geilenfeld-case:haiti-location ;
@@ -136,9 +138,9 @@ geilenfeld-case:orphanage-exploitation-operation rdf:type cacontology-institutio
     rdfs:comment "Systematic exploitation operation using orphanage as cover for repeated sexual, physical, and emotional abuse of vulnerable children over more than two decades."@en ;
     uco-core:startTime "1985-01-01T00:00:00Z"^^xsd:dateTime ; # Founded 1985
     uco-core:endTime "2010-12-31T23:59:59Z"^^xsd:dateTime ; # Charges cover 2005-2010
-    cacontology-institutional:operationDurationYears 25 ;
-    cacontology-institutional:victimCount 6 ; # 6 testified, likely more
-    cacontology-institutional:exploitationTypeCount 3 ; # sexual, physical, emotional
+    cacontology-institutional:operationDurationYears "25"^^xsd:nonNegativeInteger ;
+    cacontology-institutional:victimCount "6"^^xsd:nonNegativeInteger ; # 6 testified, likely more
+    cacontology-institutional:exploitationTypeCount "3"^^xsd:nonNegativeInteger ; # sexual, physical, emotional
     cacontology-institutional:vulnerabilityType "orphaned, impoverished, vulnerable" ;
     cacontology-institutional:trustLevelExploited "complete" ;
     cacontology-institutional:isolationDegree "complete" ;
@@ -186,10 +188,10 @@ geilenfeld-case:repeated-travel-pattern rdf:type cacontology-institutional:Repea
     rdfs:comment "Pattern of repeated travel from United States to Haiti over more than two decades specifically for exploitation of children at orphanage."@en ;
     uco-core:startTime "1985-01-01T00:00:00Z"^^xsd:dateTime ;
     uco-core:endTime "2010-12-31T23:59:59Z"^^xsd:dateTime ;
-    cacontology-institutional:travelPatternYears 25 ;
+    cacontology-institutional:travelPatternYears "25"^^xsd:nonNegativeInteger ;
     cacontology-institutional:travelFrequency "quarterly" ; # Estimated frequent travel
     cacontology-institutional:travelPurposeClaimed "humanitarian" ;
-    cacontology-institutional:foreignResidenceDuration 300 ; # 25 years * 12 months
+    cacontology-institutional:foreignResidenceDuration "300"^^xsd:nonNegativeInteger ; # 25 years * 12 months
     cacontology-institutional:travelsFrom geilenfeld-case:united-states-location ;
     cacontology-institutional:travelsTo geilenfeld-case:haiti-location ;
     cacontology-institutional:enablesExploitation geilenfeld-case:orphanage-exploitation-operation ;
@@ -211,7 +213,7 @@ geilenfeld-case:donor-manipulation-operation rdf:type cacontology-institutional:
                                                       cacontology-institutional:FinancialControlMechanism ;
     rdfs:label "Donor Manipulation Operation"@en ;
     rdfs:comment "Systematic manipulation of donors and supporters to maintain funding for abusive orphanage operations while concealing true nature of activities."@en ;
-    cacontology-institutional:donorCount 50 ; # Estimated donor base
+    cacontology-institutional:donorCount "50"^^xsd:nonNegativeInteger ; # Estimated donor base
     cacontology-institutional:manipulationTactics "emotional appeals, false representation, concealment of abuse" ;
     cacontology-institutional:fundingAmount 500000.0 ; # Estimated funding over 25 years in USD
     cacontology-institutional:manipulates geilenfeld-case:us-supporters ;
@@ -228,14 +230,14 @@ geilenfeld-case:us-supporters rdf:type uco-identity:Person ;
 geilenfeld-case:foreign-commerce-offense rdf:type cacontology-institutional:ForeignCommerceOffense ;
     rdfs:label "Foreign Commerce Offense"@en ;
     rdfs:comment "One count of traveling in foreign commerce for the purpose of engaging in illicit sexual conduct."@en ;
-    cacontology-institutional:chargeCount 1 ;
+    cacontology-institutional:chargeCount "1"^^xsd:nonNegativeInteger ;
     cacontology-institutional:prosecutionJurisdiction "US District Court, Southern District of Florida" .
 
 geilenfeld-case:foreign-place-offense rdf:type cacontology-institutional:ForeignPlaceOffense ,
                                                cacontology-institutional:MultiVictimForeignOffense ;
     rdfs:label "Foreign Place Offense"@en ;
     rdfs:comment "Six counts of engaging in illicit sexual conduct in a foreign place, each relating to separate child victim."@en ;
-    cacontology-institutional:chargeCount 6 ;
+    cacontology-institutional:chargeCount "6"^^xsd:nonNegativeInteger ;
     cacontology-institutional:prosecutionJurisdiction "US District Court, Southern District of Florida" .
 
 geilenfeld-case:us-prosecution-case rdf:type cacontology-institutional:USProsecutionForeignCrimes ;
@@ -244,7 +246,7 @@ geilenfeld-case:us-prosecution-case rdf:type cacontology-institutional:USProsecu
     uco-core:startTime "2024-01-01T00:00:00Z"^^xsd:dateTime ; # Estimated prosecution start
     uco-core:endTime "2025-05-23T00:00:00Z"^^xsd:dateTime ; # Sentencing date
     cacontology-institutional:prosecutionJurisdiction "US District Court, Southern District of Florida" ;
-    cacontology-institutional:sentenceLength 210 ; # 210 years
+    cacontology-institutional:sentenceLength "210"^^xsd:nonNegativeInteger ; # 210 years
     cacontology-institutional:resultsInSentence geilenfeld-case:prison-sentence .
 
 geilenfeld-case:prison-sentence rdf:type uco-observable:ObservableObject ;
@@ -260,8 +262,8 @@ geilenfeld-case:victim-testimony-coordination rdf:type cacontology-institutional
                                                        cacontology-institutional:AdultVictimTestimony ;
     rdfs:label "Six-Victim Testimony Coordination"@en ;
     rdfs:comment "Coordination of testimony from six victims who testified about sexual abuse and its devastating impact."@en ;
-    cacontology-institutional:victimTestimoniesCount 6 ;
-    cacontology-institutional:yearsFromVictimizationToTestimony 15 ; # Estimated average time
+    cacontology-institutional:victimTestimoniesCount "6"^^xsd:nonNegativeInteger ;
+    cacontology-institutional:yearsFromVictimizationToTestimony "15"^^xsd:nonNegativeInteger ; # Estimated average time
     cacontology-institutional:revealsPattern geilenfeld-case:long-term-abuse-pattern .
 
 geilenfeld-case:long-term-abuse-pattern rdf:type cacontology-institutional:LongTermAbusePattern ,
@@ -317,14 +319,16 @@ geilenfeld-case:ceos-prosecution rdf:type uco-identity:Organization ;
 # PROJECT SAFE CHILDHOOD INTEGRATION
 # =============================================================================
 
-geilenfeld-case:project-safe-childhood rdf:type cacontology-prevention:ProjectSafeChildhood ;
+geilenfeld-case:project-safe-childhood uco-core:informalType "Project Safe Childhood" ;
     rdfs:label "Project Safe Childhood"@en ;
-    rdfs:comment "Nationwide initiative launched in May 2006 to combat child sexual exploitation and abuse under which this case was brought."@en ;
-    cacontology-prevention:initiativeName "Project Safe Childhood" ;
-    cacontology-prevention:launchDate "2006-05-01T00:00:00Z"^^xsd:dateTime .
+    rdfs:comment "Nationwide initiative launched in May 2006 to combat child sexual exploitation and abuse under which this case was brought."@en .
+    # Unmapped source fields
+    # Initiative name = "Project Safe Childhood"
+    # Launch date = "2006-05-01T00:00:00Z"^^xsd:dateTime
 
 # Case Integration with Project Safe Childhood
-geilenfeld-case:orphanage-exploitation-operation cacontology-prevention:prosecutedUnder geilenfeld-case:project-safe-childhood .
+# Unmapped source fields for geilenfeld-case:orphanage-exploitation-operation
+# Prosecuted under = geilenfeld-case:project-safe-childhood
 
 # =============================================================================
 # CASE IMPACT AND SIGNIFICANCE
@@ -368,4 +372,4 @@ geilenfeld-case:st-josephs-home-for-boys cacontology-institutional:receivesSuppo
 # Legal prosecution relationships
 geilenfeld-case:orphanage-exploitation-operation cacontology-institutional:prosecutedUnder geilenfeld-case:foreign-commerce-offense .
 geilenfeld-case:orphanage-exploitation-operation cacontology-institutional:prosecutedUnder geilenfeld-case:foreign-place-offense .
-geilenfeld-case:us-prosecution-case cacontology-institutional:resultsInSentence geilenfeld-case:prison-sentence . 
+geilenfeld-case:us-prosecution-case cacontology-institutional:resultsInSentence geilenfeld-case:prison-sentence .

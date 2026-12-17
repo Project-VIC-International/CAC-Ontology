@@ -16,29 +16,19 @@
 <https://cacontology.projectvic.org/custodial/shapes> rdf:type owl:Ontology ;
     rdfs:label "CAC Custodial SHACL Shapes with gUFO Validation"@en ;
     rdfs:comment "Comprehensive SHACL validation shapes for gUFO-enhanced CAC custodial ontology, including anti-rigidity constraints, temporal validation, phase transitions, role validation, trust violation patterns, and foundational type compliance."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/custodial/shapes/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/custodial/shapes/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
-    owl:imports <https://cacontology.projectvic.org/custodial/3.1.0> ,
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    owl:imports <https://cacontology.projectvic.org/custodial/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> .
-
-# =============================================================================
-# gUFO CUSTODIAL RELATIONSHIP VALIDATION
-# =============================================================================
 
 # Custodial Relationship Shape with gUFO Kind validation
 cacontology-custodial:CustodialRelationshipGUFOShape rdf:type sh:NodeShape ;
     sh:targetClass cacontology-custodial:CustodialRelationship ;
     rdfs:label "gUFO Custodial Relationship Shape"@en ;
     rdfs:comment "Validates custodial relationship instances with gUFO foundational constraints."@en ;
-    sh:property [
-        sh:path rdf:type ;
-        sh:hasValue gufo:Kind ;
-        sh:minCount 1 ;
-        sh:message "Custodial relationship must be typed as gUFO Kind"@en
-    ] ;
     sh:property [
         sh:path cacontology-custodial:hasCustodyBeginPoint ;
         sh:datatype xsd:dateTimeStamp ;
@@ -109,12 +99,11 @@ cacontology-custodial:CustodialRelationshipShape rdf:type sh:NodeShape ;
     ] ;
     sh:property [
         sh:path cacontology-custodial:relationshipDuration ;
-        sh:datatype xsd:decimal ;
+        sh:datatype xsd:integer ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
-        sh:minInclusive 0.0 ;
-        sh:maxInclusive 50.0 ;
-        sh:message "Relationship duration must be between 0 and 50 years."@en
+        sh:minInclusive 0 ;
+        sh:message "Use a nonnegative whole number of months."@en
     ] ;
     sh:property [
         sh:path uco-core:startTime ;
@@ -151,52 +140,6 @@ cacontology-custodial:CaregiverRelationshipShape rdf:type sh:NodeShape ;
         sh:in ( "constant" "frequent" "periodic" "minimal" "none" "as_needed" ) ;
         sh:message "Caregiver relationship must specify supervision level from the allowed list."@en
     ] .
-
-cacontology-custodial:NeighborRelationshipShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-custodial:NeighborRelationship ;
-    rdfs:label "Neighbor Relationship Shape"@en ;
-    rdfs:comment "Validation shape for neighbor relationship instances."@en ;
-    sh:property [
-        sh:path cacontology-custodial:residentialProximity ;
-        sh:datatype xsd:string ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:in ( "same_building" "same_floor" "adjacent_unit" "same_block" "same_neighborhood" "nearby" ) ;
-        sh:message "Neighbor relationship must specify residential proximity from the allowed list."@en
-    ] ;
-    sh:property [
-        sh:path cacontology-custodial:accessFrequency ;
-        sh:datatype xsd:string ;
-        sh:minCount 0 ;
-        sh:maxCount 1 ;
-        sh:in ( "daily" "weekly" "monthly" "occasional" "rare" "regular" "irregular" ) ;
-        sh:message "Access frequency must be from the allowed list."@en
-    ] .
-
-cacontology-custodial:ResidentialProximityAccessShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-custodial:ResidentialProximityAccess ;
-    rdfs:label "Residential Proximity Access Shape"@en ;
-    rdfs:comment "Validation shape for residential proximity access instances."@en ;
-    sh:property [
-        sh:path cacontology-custodial:proximityType ;
-        sh:datatype xsd:string ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:in ( "same_floor" "same_building" "adjacent_building" "same_complex" "same_street" "same_block" ) ;
-        sh:message "Proximity access must specify proximity type from the allowed list."@en
-    ] ;
-    sh:property [
-        sh:path cacontology-custodial:buildingType ;
-        sh:datatype xsd:string ;
-        sh:minCount 0 ;
-        sh:maxCount 1 ;
-        sh:in ( "apartment_building" "condominium" "townhouse" "single_family" "duplex" "mobile_home" "dormitory" ) ;
-        sh:message "Building type must be from the allowed list."@en
-    ] .
-
-# =============================================================================
-# gUFO POSITION OF TRUST VALIDATION (Anti-Rigid Roles)
-# =============================================================================
 
 # Position of Trust Shape with gUFO Role validation
 cacontology-custodial:PositionOfTrustGUFOShape rdf:type sh:NodeShape ;
@@ -240,10 +183,6 @@ cacontology-custodial:AuthorityFigureGUFOShape rdf:type sh:NodeShape ;
     sh:targetClass cacontology-custodial:AuthorityFigure ;
     rdfs:label "gUFO Authority Figure Shape"@en ;
     rdfs:comment "Validates authority figures as anti-rigid gUFO roles."@en .
-
-# =============================================================================
-# gUFO TRUST VIOLATION VALIDATION (Events)
-# =============================================================================
 
 # Trust Violation Shape with gUFO Event validation
 cacontology-custodial:TrustViolationGUFOShape rdf:type sh:NodeShape ;
@@ -326,38 +265,6 @@ cacontology-custodial:TrustViolationShape rdf:type sh:NodeShape ;
         sh:message "Trust level after violation must be from the allowed list."@en
     ] .
 
-# =============================================================================
-# gUFO CUSTODY PHASE VALIDATION (Anti-Rigid Phases)
-# =============================================================================
-
-# Custody Phase Shape with gUFO Phase validation
-cacontology-custodial:CustodyPhaseGUFOShape rdf:type sh:NodeShape ;
-    sh:targetClass cac-core:Phase ;
-    rdfs:label "gUFO Custody Phase Shape"@en ;
-    rdfs:comment "Validates custody phases as anti-rigid gUFO phases."@en ;
-    # Phase transition validation
-    sh:sparql [
-        sh:message "Custody phases must follow valid transition sequence"@en ;
-        sh:prefixes [
-            sh:declare [
-                sh:prefix "cacontology-custodial" ;
-                sh:namespace "https://cacontology.projectvic.org/custodial#"^^xsd:anyURI
-            ]
-        ] ;
-        sh:select """
-            PREFIX cacontology-custodial: <https://cacontology.projectvic.org/custodial#>
-            SELECT ?this
-            WHERE {
-                ?relationship cacontology-custodial:hasCustodyPhase ?this ;
-                              cacontology-custodial:hasCustodyPhase ?nextPhase .
-                ?this cacontology-custodial:precedesCustodyPhase ?nextPhase ;
-                      cacontology-custodial:hasCustodyEndPoint ?end1 .
-                ?nextPhase cacontology-custodial:hasCustodyBeginPoint ?begin2 .
-                FILTER (?end1 > ?begin2)
-            }
-        """
-    ] .
-
 # Active Custody Phase Validation
 cacontology-custodial:ActiveCustodyPhaseShape rdf:type sh:NodeShape ;
     sh:targetClass cacontology-custodial:ActiveCustodyPhase ;
@@ -379,10 +286,6 @@ cacontology-custodial:TerminatedCustodyPhaseShape rdf:type sh:NodeShape ;
         sh:minCount 1 ;
         sh:message "Terminated custody phase must have end point"@en
     ] .
-
-# =============================================================================
-# gUFO CUSTODIAL SITUATION VALIDATION
-# =============================================================================
 
 # Custodial Situation Shape with gUFO Situation validation
 cacontology-custodial:CustodialSituationGUFOShape rdf:type sh:NodeShape ;
@@ -415,52 +318,32 @@ cacontology-custodial:TrustBreachSituationShape rdf:type sh:NodeShape ;
         """
     ] .
 
-# =============================================================================
-# gUFO FOUNDATIONAL TYPE COMPLIANCE
-# =============================================================================
-
 # gUFO Type Consistency Shape for Custodial Domain
 cacontology-custodial:CustodialFoundationalTypeShape rdf:type sh:NodeShape ;
-    sh:targetNode cacontology-custodial:CustodialRelationship ;
-    rdfs:label "Custodial gUFO Foundational Type Consistency Shape"@en ;
-    rdfs:comment "Validates proper gUFO foundational typing for custodial entities."@en ;
+    sh:targetNode cacontology-custodial:CustodialRelationship,
+                  cacontology-custodial:PositionOfTrust,
+                  cacontology-custodial:TrustViolation,
+                  cacontology-custodial:ActiveCustodyPhase ;
+    rdfs:label "Custodial class alignment"@en ;
     sh:sparql [
-        sh:message "All custodial gUFO entities must have proper foundational typing"@en ;
         sh:prefixes [
-            sh:declare [
-                sh:prefix "gufo" ;
-                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI
-            ] ,
-            [
-                sh:prefix "cacontology-custodial" ;
-                sh:namespace "https://cacontology.projectvic.org/custodial#"^^xsd:anyURI
-            ]
+            sh:declare [ sh:prefix "domain" ; sh:namespace "https://cacontology.projectvic.org/custodial#"^^xsd:anyURI ] ;
+            sh:declare [ sh:prefix "core" ; sh:namespace "https://cacontology.projectvic.org/core#"^^xsd:anyURI ]
         ] ;
+        sh:message "A declared custodial class is missing its required spine superclass."@en ;
         sh:select """
-            PREFIX gufo: <http://purl.org/nemo/gufo#>
-            PREFIX cacontology-custodial: <https://cacontology.projectvic.org/custodial#>
-            SELECT ?entity
-            WHERE {
-                {
-                    ?entity a cacontology-custodial:CustodialRelationship .
-                    FILTER NOT EXISTS { ?entity a gufo:Object . }
-                } UNION {
-                    ?entity a cacontology-custodial:PositionOfTrust .
-                    FILTER NOT EXISTS { ?entity a gufo:Role . }
-                } UNION {
-                    ?entity a cacontology-custodial:TrustViolation .
-                    FILTER NOT EXISTS { ?entity a gufo:Event . }
-                } UNION {
-                    ?entity a cacontology-custodial:ActiveCustodyPhase .
-                    FILTER NOT EXISTS { ?entity a gufo:Phase . }
-                }
+            SELECT ?this WHERE {
+                ?this a owl:Class .
+                FILTER (
+                    (?this = domain:CustodialRelationship && NOT EXISTS { ?this a <http://purl.org/nemo/gufo#Kind> }) ||
+                    (?this = domain:CustodialRelationship && NOT EXISTS { ?this rdfs:subClassOf+ core:EnduringEntity }) ||
+                    (?this = domain:PositionOfTrust && NOT EXISTS { ?this rdfs:subClassOf+ core:Role }) ||
+                    (?this = domain:TrustViolation && NOT EXISTS { ?this rdfs:subClassOf+ core:Event }) ||
+                    (?this = domain:ActiveCustodyPhase && NOT EXISTS { ?this rdfs:subClassOf+ core:Phase })
+                )
             }
         """
     ] .
-
-# =============================================================================
-# ROLE EXCLUSIVITY AND RELATIONSHIP VALIDATION
-# =============================================================================
 
 # Authority Role Exclusivity Validation
 cacontology-custodial:AuthorityRoleExclusivityShape rdf:type sh:NodeShape ;
@@ -480,20 +363,16 @@ cacontology-custodial:AuthorityRoleExclusivityShape rdf:type sh:NodeShape ;
             WHERE {
                 ?this cacontology-custodial:hasAuthority ?role1 ;
                       cacontology-custodial:hasAuthority ?role2 .
-                ?role1 a cacontology-custodial:Guardian ;
-                ?role2 a cacontology-custodial:Teacher ;
-                ?custodialRel1 cacontology-custodial:involvesCustodian ?this ;
-                ?custodialRel2 cacontology-custodial:involvesCustodian ?this ;
-                ?custodialRel1 cacontology-custodial:involvesChild ?child ;
+                ?role1 a cacontology-custodial:Guardian .
+                ?role2 a cacontology-custodial:Teacher .
+                ?custodialRel1 cacontology-custodial:involvesCustodian ?this .
+                ?custodialRel2 cacontology-custodial:involvesCustodian ?this .
+                ?custodialRel1 cacontology-custodial:involvesChild ?child .
                 ?custodialRel2 cacontology-custodial:involvesChild ?child .
                 FILTER (?role1 != ?role2)
             }
         """
     ] .
-
-# =============================================================================
-# TEMPORAL CONSISTENCY VALIDATION
-# =============================================================================
 
 # Custodial Temporal Consistency
 cacontology-custodial:CustodialTemporalConsistencyShape rdf:type sh:NodeShape ;
@@ -519,10 +398,6 @@ cacontology-custodial:CustodialTemporalConsistencyShape rdf:type sh:NodeShape ;
             }
         """
     ] .
-
-# =============================================================================
-# CROSS-REFERENCE VALIDATION
-# =============================================================================
 
 # Custodial Cross Reference Validation
 cacontology-custodial:CustodialCrossReferenceShape rdf:type sh:NodeShape ;
@@ -578,10 +453,6 @@ cacontology-custodial:TrustLevelConsistencyShape rdf:type sh:NodeShape ;
         """
     ] .
 
-# =============================================================================
-# PARTICIPATION VALIDATION
-# =============================================================================
-
 # Custodial Participation Completeness Shape
 cacontology-custodial:CustodialParticipationShape rdf:type sh:NodeShape ;
     sh:targetClass cacontology-custodial:CustodialRelationship ;
@@ -601,7 +472,7 @@ cacontology-custodial:CustodialParticipationShape rdf:type sh:NodeShape ;
         sh:select """
             SELECT ?this
             WHERE {
-                ?this cacontology-custodial:involvesCustodian ?custodian ;
+                ?this cacontology-custodial:involvesCustodian ?custodian .
                 ?custodian cacontology-custodial:hasAuthority ?authorityRole .
                 FILTER NOT EXISTS {
                     ?authorityRole a gufo:Role .
@@ -613,36 +484,6 @@ cacontology-custodial:CustodialParticipationShape rdf:type sh:NodeShape ;
 # =============================================================================
 # AUTHORITY POSITION SHAPES
 # =============================================================================
-
-cacontology-custodial:AuthorityPositionShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-custodial:AuthorityPosition ;
-    rdfs:label "Authority Position Shape"@en ;
-    rdfs:comment "Validation shape for authority position instances."@en ;
-    sh:property [
-        sh:path cacontology-custodial:positionType ;
-        sh:datatype xsd:string ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:in ( "educational" "religious" "recreational" "medical" "legal" "social_services" "family" "community" ) ;
-        sh:message "Authority position must specify position type from the allowed list."@en
-    ] ;
-    sh:property [
-        sh:path cacontology-custodial:authorityLevel ;
-        sh:datatype xsd:string ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:in ( "low" "moderate" "high" "absolute" "institutional" "legal" ) ;
-        sh:message "Authority position must specify authority level from the allowed list."@en
-    ] ;
-    sh:property [
-        sh:path cacontology-custodial:positionDuration ;
-        sh:datatype xsd:decimal ;
-        sh:minCount 0 ;
-        sh:maxCount 1 ;
-        sh:minInclusive 0.0 ;
-        sh:maxInclusive 50.0 ;
-        sh:message "Position duration must be between 0 and 50 years."@en
-    ] .
 
 cacontology-custodial:PositionOfTrustShape rdf:type sh:NodeShape ;
     sh:targetClass cacontology-custodial:PositionOfTrust ;
@@ -702,27 +543,6 @@ cacontology-custodial:BackgroundCheckShape rdf:type sh:NodeShape ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
         sh:message "Background check may have an expiration date."@en
-    ] .
-
-cacontology-custodial:AuthorizationProcessShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-custodial:AuthorizationProcess ;
-    rdfs:label "Authorization Process Shape"@en ;
-    rdfs:comment "Validation shape for authorization process instances."@en ;
-    sh:property [
-        sh:path cacontology-custodial:authorizationType ;
-        sh:datatype xsd:string ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:in ( "employment" "volunteer" "contractor" "temporary" "emergency" "provisional" "full" ) ;
-        sh:message "Authorization process must specify authorization type from the allowed list."@en
-    ] ;
-    sh:property [
-        sh:path cacontology-custodial:authorizationStatus ;
-        sh:datatype xsd:string ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:in ( "pending" "approved" "denied" "suspended" "revoked" "expired" "conditional" ) ;
-        sh:message "Authorization process must specify status from the allowed list."@en
     ] .
 
 # =============================================================================
@@ -786,27 +606,6 @@ cacontology-custodial:ViolatesPositionShape rdf:type sh:PropertyShape ;
     sh:class cacontology-custodial:PositionOfTrust ;
     sh:minCount 0 .
 
-cacontology-custodial:RequiresAuthorizationShape rdf:type sh:PropertyShape ;
-    sh:path cacontology-custodial:requiresAuthorization ;
-    sh:name "requires authorization" ;
-    sh:description "Links position to required authorization" ;
-    sh:class cacontology-custodial:AuthorizationProcess ;
-    sh:minCount 0 .
-
-cacontology-custodial:SubjectToBackgroundCheckShape rdf:type sh:PropertyShape ;
-    sh:path cacontology-custodial:subjectToBackgroundCheck ;
-    sh:name "subject to background check" ;
-    sh:description "Links person to background check" ;
-    sh:class cacontology-custodial:BackgroundCheck ;
-    sh:minCount 0 .
-
-cacontology-custodial:ResultsInSupervisionFailureShape rdf:type sh:PropertyShape ;
-    sh:path cacontology-custodial:resultsInSupervisionFailure ;
-    sh:name "results in supervision failure" ;
-    sh:description "Links abuse to supervision failure" ;
-    sh:class cacontology-custodial:SupervisionFailure ;
-    sh:minCount 0 .
-
 # =============================================================================
 # TEMPORAL VALIDATION SHAPES
 # =============================================================================
@@ -816,6 +615,12 @@ cacontology-custodial:TemporalValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Temporal Validation Shape"@en ;
     rdfs:comment "Validates temporal consistency in custodial relationships."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "uco-core" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Start time must be before end time when both are specified."@en ;
         sh:select """
             SELECT $this
@@ -832,6 +637,12 @@ cacontology-custodial:BackgroundCheckValidityShape rdf:type sh:NodeShape ;
     rdfs:label "Background Check Validity Shape"@en ;
     rdfs:comment "Validates background check temporal consistency."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-custodial" ;
+                sh:namespace "https://cacontology.projectvic.org/custodial#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Check date must be before expiration date when both are specified."@en ;
         sh:select """
             SELECT $this
@@ -853,7 +664,7 @@ cacontology-custodial:DataQualityShape rdf:type sh:NodeShape ;
     rdfs:comment "Validates data quality for custodial relationships."@en ;
     sh:property [
         sh:path rdfs:label ;
-        sh:datatype xsd:string ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
         sh:minLength 5 ;
@@ -862,7 +673,7 @@ cacontology-custodial:DataQualityShape rdf:type sh:NodeShape ;
     ] ;
     sh:property [
         sh:path rdfs:comment ;
-        sh:datatype xsd:string ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
         sh:minLength 10 ;

@@ -1,3 +1,6 @@
+# Partial example. Unmapped source fields below are comments, not RDF assertions.
+# See docs/example-migration.md for the review record and original graph.
+@prefix cac-core: <https://cacontology.projectvic.org/core#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -31,32 +34,35 @@ ex:OperationUnhinged rdf:type cacontology-specialized:OperationUnhinged ;
     cacontology-multi:operationName "Operation Unhinged" ;
     cacontology-multi:operationPhase "completed" ;
     cacontology-multi:operationDuration 30.0 ;
-    cacontology-multi:specializedUnitsDeployed 3 ;
+    cacontology-multi:specializedUnitsDeployed "3"^^xsd:nonNegativeInteger ;
     uco-action:performer ex:IdahoICAC .
 
 # Operation Safe Online Summer (National Context)
 ex:OperationSafeOnlineSummer rdf:type cacontology-multi:OperationSafeOnlineSummerType ;
     rdfs:label "Operation Safe Online Summer"@en ;
     cacontology-multi:operationName "Operation Safe Online Summer" ;
-    cacontology-multi:taskForcesInvolved 61 ;
+    cacontology-multi:taskForcesInvolved "61"^^xsd:nonNegativeInteger ;
     cacontology-multi:operationPhase "ongoing" ;
     cacontology-multi:coordinationCenterLocation "National ICAC Coordination Center" .
 
 # Badger the ESD K9
 ex:BadgerTheESDK9 rdf:type cacontology-specialized:ElectronicStorageDeviceK9 ;
     rdfs:label "Badger the ESD K9"@en ;
-    uco-core:name "Badger" ;
-    cacontology-specialized:hasCapability ex:TripleThreatCapability .
+    uco-core:name "Badger" .
+    # Unmapped source fields
+    # Has capability = ex:TripleThreatCapability
 
 # Triple Threat Capability
-ex:TripleThreatCapability rdf:type cacontology-specialized:TripleThreatCapability ;
+ex:TripleThreatCapability uco-core:informalType "Triple Threat Capability" ;
     rdfs:label "Triple Threat Capability"@en ;
     rdfs:comment "Electronic storage device detection, community engagement, and officer wellness support" .
 
 # K9 Handler
-ex:K9Handler001 rdf:type cacontology-specialized:K9Handler ;
-    rdfs:label "K9 Handler"@en ;
-    cacontology-specialized:operatesK9 ex:BadgerTheESDK9 .
+ex:K9Handler001 rdf:type cac-core:Role ;
+    uco-core:informalType "K9 Handler" ;
+    rdfs:label "K9 Handler"@en .
+    # Unmapped source fields
+    # Operates k9 = ex:BadgerTheESDK9
 
 # K9 Search Operations
 ex:K9SearchOp001 rdf:type cacontology-specialized:K9SearchOperation ;
@@ -65,54 +71,62 @@ ex:K9SearchOp001 rdf:type cacontology-specialized:K9SearchOperation ;
     uco-action:performer ex:BadgerTheESDK9 .
 
 # Community Outreach Program
-ex:CommunityOutreachProgram rdf:type cacontology-specialized:CommunityOutreachProgram ;
-    rdfs:label "Idaho ICAC Community Outreach"@en ;
-    cacontology-specialized:eventCount 53 ;
-    cacontology-specialized:hasOutreachMetrics ex:OutreachMetrics .
+ex:CommunityOutreachProgram uco-core:informalType "Community Outreach Program" ;
+    rdfs:label "Idaho ICAC Community Outreach"@en .
+    # Unmapped source fields
+    # Event count = 53
+    # Has outreach metrics = ex:OutreachMetrics
 
 # Outreach Metrics
 ex:OutreachMetrics rdf:type cacontology-training:OutreachEventMetrics ;
     rdfs:label "Community Outreach Metrics"@en ;
-    cacontology-training:outreachEventsCount 53 ;
-    cacontology-training:totalAttendeesReached 1390 .
+    cacontology-training:outreachEventsCount "53"^^xsd:nonNegativeInteger ;
+    cacontology-training:totalAttendeesReached "1390"^^xsd:nonNegativeInteger .
 
 # Professional Training Metrics
 ex:ProfessionalTrainingMetrics rdf:type cacontology-training:ProfessionalTrainingMetrics ;
     rdfs:label "Professional Training Metrics"@en ;
-    cacontology-training:professionalsTrainedCount 106 .
+    cacontology-training:professionalsTrainedCount "106"^^xsd:nonNegativeInteger .
 
 # K9 Program Metrics
 ex:K9ProgramMetrics rdf:type cacontology-training:K9ProgramMetrics ;
     rdfs:label "K9 Program Metrics"@en ;
-    cacontology-training:k9SearchWarrantsAssisted 8 ;
-    cacontology-training:k9PublicPresentations 7 .
+    cacontology-training:k9SearchWarrantsAssisted "8"^^xsd:nonNegativeInteger ;
+    cacontology-training:k9PublicPresentations "7"^^xsd:nonNegativeInteger .
 
 # Public Presentations
-ex:PublicPresentation001 rdf:type cacontology-specialized:PublicPresentation ;
+ex:PublicPresentation001 rdf:type cac-core:SupportEvent ;
+    uco-core:informalType "Public Presentation" ;
     rdfs:label "K9 Public Presentation 1"@en ;
     uco-action:performer ex:BadgerTheESDK9 .
 
-ex:PublicPresentation002 rdf:type cacontology-specialized:PublicPresentation ;
+ex:PublicPresentation002 rdf:type cac-core:SupportEvent ;
+    uco-core:informalType "Public Presentation" ;
     rdfs:label "K9 Public Presentation 2"@en ;
     uco-action:performer ex:BadgerTheESDK9 .
 
-ex:PublicPresentation003 rdf:type cacontology-specialized:PublicPresentation ;
+ex:PublicPresentation003 rdf:type cac-core:SupportEvent ;
+    uco-core:informalType "Public Presentation" ;
     rdfs:label "K9 Public Presentation 3"@en ;
     uco-action:performer ex:BadgerTheESDK9 .
 
-ex:PublicPresentation004 rdf:type cacontology-specialized:PublicPresentation ;
+ex:PublicPresentation004 rdf:type cac-core:SupportEvent ;
+    uco-core:informalType "Public Presentation" ;
     rdfs:label "K9 Public Presentation 4"@en ;
     uco-action:performer ex:BadgerTheESDK9 .
 
-ex:PublicPresentation005 rdf:type cacontology-specialized:PublicPresentation ;
+ex:PublicPresentation005 rdf:type cac-core:SupportEvent ;
+    uco-core:informalType "Public Presentation" ;
     rdfs:label "K9 Public Presentation 5"@en ;
     uco-action:performer ex:BadgerTheESDK9 .
 
-ex:PublicPresentation006 rdf:type cacontology-specialized:PublicPresentation ;
+ex:PublicPresentation006 rdf:type cac-core:SupportEvent ;
+    uco-core:informalType "Public Presentation" ;
     rdfs:label "K9 Public Presentation 6"@en ;
     uco-action:performer ex:BadgerTheESDK9 .
 
-ex:PublicPresentation007 rdf:type cacontology-specialized:PublicPresentation ;
+ex:PublicPresentation007 rdf:type cac-core:SupportEvent ;
+    uco-core:informalType "Public Presentation" ;
     rdfs:label "K9 Public Presentation 7"@en ;
     uco-action:performer ex:BadgerTheESDK9 .
 
@@ -133,16 +147,19 @@ ex:ICACofficer001 rdf:type uco-identity:Person ;
 
 # Specialized Investigative Units
 ex:DigitalForensicsUnit rdf:type cacontology-specialized:DigitalForensicsUnit ;
-    rdfs:label "Idaho ICAC Digital Forensics Unit"@en ;
-    cacontology-specialized:participatesInOperation ex:OperationUnhinged .
+    rdfs:label "Idaho ICAC Digital Forensics Unit"@en .
+    # Unmapped source fields
+    # Participates in operation = ex:OperationUnhinged
 
 ex:CyberCrimeUnit rdf:type cacontology-specialized:CyberCrimeUnit ;
-    rdfs:label "Idaho ICAC Cyber Crime Unit"@en ;
-    cacontology-specialized:participatesInOperation ex:OperationUnhinged .
+    rdfs:label "Idaho ICAC Cyber Crime Unit"@en .
+    # Unmapped source fields
+    # Participates in operation = ex:OperationUnhinged
 
 ex:VictimServicesUnit rdf:type cacontology-specialized:VictimServicesUnit ;
-    rdfs:label "Idaho ICAC Victim Services Unit"@en ;
-    cacontology-specialized:participatesInOperation ex:OperationUnhinged .
+    rdfs:label "Idaho ICAC Victim Services Unit"@en .
+    # Unmapped source fields
+    # Participates in operation = ex:OperationUnhinged
 
 # K9-Assisted Forensics
 ex:K9AssistedForensics001 rdf:type cacontology-forensics:K9AssistedForensics ;
@@ -161,13 +178,13 @@ ex:DeviceDetection001 rdf:type cacontology-forensics:ElectronicStorageDeviceDete
 # Hidden Device Recovery
 ex:HiddenDeviceRecovery001 rdf:type cacontology-forensics:HiddenDeviceRecovery ;
     rdfs:label "Hidden Device Recovery Operation"@en ;
-    cacontology-forensics:devicesRecovered 5 ;
+    cacontology-forensics:devicesRecovered "5"^^xsd:nonNegativeInteger ;
     uco-action:performer ex:BadgerTheESDK9 .
 
 # Operation Metrics Tracking
 ex:OperationMetricsTracking rdf:type cacontology-multi:OperationMetricsTracking ;
     rdfs:label "Operation Unhinged Metrics"@en ;
-    cacontology-multi:totalArrests 12 .
+    cacontology-multi:totalArrests "12"^^xsd:nonNegativeInteger .
 
 # Coordinated Arrests
 ex:CoordinatedArrest001 rdf:type cacontology-specialized:CoordinatedArrest ;
@@ -219,53 +236,68 @@ ex:CoordinatedArrest012 rdf:type cacontology-specialized:CoordinatedArrest ;
     uco-action:performer ex:IdahoICAC .
 
 # Community Partnerships
-ex:CommunityPartnership001 rdf:type cacontology-specialized:CommunityPartnership ;
+ex:CommunityPartnership001 uco-core:informalType "Community Partnership" ;
     rdfs:label "School District Partnership"@en ;
     rdfs:comment "Partnership with local school districts for safety education" .
 
-ex:CommunityPartnership002 rdf:type cacontology-specialized:CommunityPartnership ;
+ex:CommunityPartnership002 uco-core:informalType "Community Partnership" ;
     rdfs:label "Parent Organization Partnership"@en ;
     rdfs:comment "Partnership with parent organizations for awareness campaigns" .
 
 # Safety Education Events
-ex:SafetyEducationEvent001 rdf:type cacontology-specialized:SafetyEducationEvent ;
+ex:SafetyEducationEvent001 rdf:type cac-core:SupportEvent ;
+    uco-core:informalType "Safety Education Event" ;
     rdfs:label "School Safety Presentation"@en ;
-    cacontology-specialized:attendeeCount 45 ;
     uco-action:performer ex:BadgerTheESDK9 .
+    # Unmapped source fields
+    # Attendee count = 45
 
-ex:SafetyEducationEvent002 rdf:type cacontology-specialized:SafetyEducationEvent ;
+ex:SafetyEducationEvent002 rdf:type cac-core:SupportEvent ;
+    uco-core:informalType "Safety Education Event" ;
     rdfs:label "Community Center Presentation"@en ;
-    cacontology-specialized:attendeeCount 32 ;
     uco-action:performer ex:BadgerTheESDK9 .
+    # Unmapped source fields
+    # Attendee count = 32
 
 # Professional Training Events
-ex:ProfessionalTrainingEvent001 rdf:type cacontology-specialized:ProfessionalTrainingEvent ;
-    rdfs:label "Law Enforcement K9 Training"@en ;
-    cacontology-specialized:professionalsTrained 25 .
+ex:ProfessionalTrainingEvent001 rdf:type cac-core:SupportEvent ;
+    uco-core:informalType "Professional Training Event" ;
+    rdfs:label "Law Enforcement K9 Training"@en .
+    # Unmapped source fields
+    # Professionals trained = 25
 
-ex:ProfessionalTrainingEvent002 rdf:type cacontology-specialized:ProfessionalTrainingEvent ;
-    rdfs:label "Digital Forensics Workshop"@en ;
-    cacontology-specialized:professionalsTrained 18 .
+ex:ProfessionalTrainingEvent002 rdf:type cac-core:SupportEvent ;
+    uco-core:informalType "Professional Training Event" ;
+    rdfs:label "Digital Forensics Workshop"@en .
+    # Unmapped source fields
+    # Professionals trained = 18
 
-ex:ProfessionalTrainingEvent003 rdf:type cacontology-specialized:ProfessionalTrainingEvent ;
-    rdfs:label "Victim Services Training"@en ;
-    cacontology-specialized:professionalsTrained 22 .
+ex:ProfessionalTrainingEvent003 rdf:type cac-core:SupportEvent ;
+    uco-core:informalType "Professional Training Event" ;
+    rdfs:label "Victim Services Training"@en .
+    # Unmapped source fields
+    # Professionals trained = 22
 
-ex:ProfessionalTrainingEvent004 rdf:type cacontology-specialized:ProfessionalTrainingEvent ;
-    rdfs:label "Multi-Agency Coordination Training"@en ;
-    cacontology-specialized:professionalsTrained 41 .
+ex:ProfessionalTrainingEvent004 rdf:type cac-core:SupportEvent ;
+    uco-core:informalType "Professional Training Event" ;
+    rdfs:label "Multi-Agency Coordination Training"@en .
+    # Unmapped source fields
+    # Professionals trained = 41
 
 # Operation Commander
-ex:OperationCommander rdf:type cacontology-specialized:OperationCommander ;
+ex:OperationCommander rdf:type cac-core:Role ;
+    uco-core:informalType "Operation Commander" ;
     rdfs:label "Operation Unhinged Commander"@en ;
     uco-action:performer ex:OperationUnhinged .
 
 # Wellness Coordinator
-ex:WellnessCoordinator rdf:type cacontology-specialized:WellnessCoordinator ;
+ex:WellnessCoordinator rdf:type cac-core:Role ;
+    uco-core:informalType "Wellness Coordinator" ;
     rdfs:label "ICAC Wellness Coordinator"@en ;
     uco-action:performer ex:OfficerWellnessProgram .
 
 # Community Liaison
-ex:CommunityLiaison rdf:type cacontology-specialized:CommunityLiaison ;
+ex:CommunityLiaison rdf:type cac-core:Role ;
+    uco-core:informalType "Community Liaison" ;
     rdfs:label "Community Outreach Liaison"@en ;
-    uco-action:performer ex:CommunityOutreachProgram . 
+    uco-action:performer ex:CommunityOutreachProgram .
