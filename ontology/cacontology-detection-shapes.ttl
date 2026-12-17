@@ -26,7 +26,7 @@
                 <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> ;
     owl:versionInfo "3.1.0" ;
     dcterms:creator "CAC Ontology Team" ;
-    dcterms:modified "2026-08-09"^^xsd:date .
+    dcterms:modified "2026-08-14"^^xsd:date .
 
 # =============================================================================
 # gUFO DETECTION TOOL VALIDATION (Objects)
@@ -362,7 +362,7 @@ cacontology-detection:MassContentAnalysisSituationShape rdf:type sh:NodeShape ;
                 {
                     SELECT ?this (COUNT(?action) as ?actionCount)
                     WHERE {
-                        ?action gufo:occursInSituation ?this ;
+                        ?action gufo:occursInSituation ?this .
                         ?action a cacontology-detection:AutomatedDetectionAction .
                     }
                     GROUP BY ?this
@@ -636,7 +636,7 @@ cacontology-detection:DetectionTemporalConsistencyShape rdf:type sh:NodeShape ;
             PREFIX gufo: <http://purl.org/nemo/gufo#>
             SELECT ?this
             WHERE {
-                ?this cacontology-detection:hasDetectionBeginPoint ?detectionBegin ;
+                ?this cacontology-detection:hasDetectionBeginPoint ?detectionBegin .
                 ?phase a cacontology-detection:InitialDetectionPhase ;
                        cacontology-detection:hasPhaseBeginPoint ?phaseBegin ;
                        cacontology-detection:hasPhaseEndPoint ?phaseEnd .
@@ -655,14 +655,22 @@ cacontology-detection:DetectionWorkflowTemporalShape rdf:type sh:NodeShape ;
         sh:message "Manual classification should follow automated detection"@en ;
         sh:prefixes [
             sh:declare [
+                sh:prefix "uco-action" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/action/"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "uco-core" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
                 sh:prefix "cacontology-detection" ;
                 sh:namespace "https://cacontology.projectvic.org/detection#"^^xsd:anyURI
             ]
         ] ;
         sh:select """
             PREFIX cacontology-detection: <https://cacontology.projectvic.org/detection#>
-            PREFIX uco-core: <https://ontology.unifiedcyberontology.org/uco/core/1.5.0>
-            PREFIX uco-action: <https://ontology.unifiedcyberontology.org/uco/action/1.5.0>
+            PREFIX uco-core: <https://ontology.unifiedcyberontology.org/uco/core/>
+            PREFIX uco-action: <https://ontology.unifiedcyberontology.org/uco/action/>
             SELECT ?this
             WHERE {
                 ?this a cacontology-detection:ManualClassificationAction ;
@@ -689,18 +697,22 @@ cacontology-detection:DetectionActionResultCrossReferenceShape rdf:type sh:NodeS
         sh:message "Automated detection action should produce detection results"@en ;
         sh:prefixes [
             sh:declare [
+                sh:prefix "uco-action" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/action/"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
                 sh:prefix "cacontology-detection" ;
                 sh:namespace "https://cacontology.projectvic.org/detection#"^^xsd:anyURI
             ]
         ] ;
         sh:select """
             PREFIX cacontology-detection: <https://cacontology.projectvic.org/detection#>
-            PREFIX uco-action: <https://ontology.unifiedcyberontology.org/uco/action/1.5.0>
+            PREFIX uco-action: <https://ontology.unifiedcyberontology.org/uco/action/>
             SELECT ?this
             WHERE {
                 ?this a cacontology-detection:AutomatedDetectionAction .
                 FILTER NOT EXISTS {
-                    ?this uco-action:result ?result ;
+                    ?this uco-action:result ?result .
                     ?result a cacontology-detection:DetectionResult .
                 }
             }
@@ -716,19 +728,27 @@ cacontology-detection:HashingActionResultCrossReferenceShape rdf:type sh:NodeSha
         sh:message "Content hashing action should produce hash results"@en ;
         sh:prefixes [
             sh:declare [
+                sh:prefix "uco-action" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/action/"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "uco-types" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/types/"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
                 sh:prefix "cacontology-detection" ;
                 sh:namespace "https://cacontology.projectvic.org/detection#"^^xsd:anyURI
             ]
         ] ;
         sh:select """
             PREFIX cacontology-detection: <https://cacontology.projectvic.org/detection#>
-            PREFIX uco-action: <https://ontology.unifiedcyberontology.org/uco/action/1.5.0>
-            PREFIX uco-types: <https://ontology.unifiedcyberontology.org/uco/types/1.5.0>
+            PREFIX uco-action: <https://ontology.unifiedcyberontology.org/uco/action/>
+            PREFIX uco-types: <https://ontology.unifiedcyberontology.org/uco/types/>
             SELECT ?this
             WHERE {
                 ?this a cacontology-detection:ContentHashingAction .
                 FILTER NOT EXISTS {
-                    ?this uco-action:result ?hash ;
+                    ?this uco-action:result ?hash .
                     ?hash a ?hashType .
                     FILTER (?hashType IN (
                         cacontology-detection:PhotoDNAHash,
@@ -749,6 +769,10 @@ cacontology-detection:ClassificationActionResultCrossReferenceShape rdf:type sh:
         sh:message "Manual classification action should produce classification results"@en ;
         sh:prefixes [
             sh:declare [
+                sh:prefix "uco-action" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/action/"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
                 sh:prefix "cacontology-detection" ;
                 sh:namespace "https://cacontology.projectvic.org/detection#"^^xsd:anyURI
             ]
@@ -758,7 +782,7 @@ cacontology-detection:ClassificationActionResultCrossReferenceShape rdf:type sh:
             WHERE {
                 ?this a cacontology-detection:ManualClassificationAction .
                 FILTER NOT EXISTS {
-                    ?this uco-action:result ?result ;
+                    ?this uco-action:result ?result .
                     ?result a cacontology-detection:ClassificationResult .
                 }
             }
@@ -774,19 +798,27 @@ cacontology-detection:DatabaseMatchInputCrossReferenceShape rdf:type sh:NodeShap
         sh:message "Database match action should have hash inputs for comparison"@en ;
         sh:prefixes [
             sh:declare [
+                sh:prefix "uco-action" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/action/"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "uco-types" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/types/"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
                 sh:prefix "cacontology-detection" ;
                 sh:namespace "https://cacontology.projectvic.org/detection#"^^xsd:anyURI
             ]
         ] ;
         sh:select """
             PREFIX cacontology-detection: <https://cacontology.projectvic.org/detection#>
-            PREFIX uco-action: <https://ontology.unifiedcyberontology.org/uco/action/1.5.0>
-            PREFIX uco-types: <https://ontology.unifiedcyberontology.org/uco/types/1.5.0>
+            PREFIX uco-action: <https://ontology.unifiedcyberontology.org/uco/action/>
+            PREFIX uco-types: <https://ontology.unifiedcyberontology.org/uco/types/>
             SELECT ?this
             WHERE {
                 ?this a cacontology-detection:DatabaseMatchAction .
                 FILTER NOT EXISTS {
-                    ?this uco-action:object ?hash ;
+                    ?this uco-action:object ?hash .
                     ?hash a ?hashType .
                     FILTER (?hashType IN (
                         cacontology-detection:PhotoDNAHash,
@@ -811,6 +843,10 @@ cacontology-detection:DetectionRoleParticipationShape rdf:type sh:NodeShape ;
         sh:message "Person in detection role must participate in appropriate detection actions"@en ;
         sh:prefixes [
             sh:declare [
+                sh:prefix "uco-action" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/action/"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
                 sh:prefix "cacontology-detection" ;
                 sh:namespace "https://cacontology.projectvic.org/detection#"^^xsd:anyURI
             ] , [
@@ -821,10 +857,10 @@ cacontology-detection:DetectionRoleParticipationShape rdf:type sh:NodeShape ;
         sh:select """
             PREFIX cacontology-detection: <https://cacontology.projectvic.org/detection#>
             PREFIX gufo: <http://purl.org/nemo/gufo#>
-            PREFIX uco-action: <https://ontology.unifiedcyberontology.org/uco/action/1.5.0>
+            PREFIX uco-action: <https://ontology.unifiedcyberontology.org/uco/action/>
             SELECT ?this
             WHERE {
-                ?this gufo:playsRole ?role ;
+                ?this gufo:playsRole ?role .
                 ?role a cacontology-detection:ContentAnalystRole .
                 FILTER NOT EXISTS {
                     ?action a cacontology-detection:ManualClassificationAction ;

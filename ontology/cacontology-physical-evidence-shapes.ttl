@@ -39,13 +39,23 @@ cacontology-physical-shapes:SearchEventTypeValidationShape rdf:type sh:NodeShape
     rdfs:label "Search Event Type Validation Shape"@en ;
     rdfs:comment "Validates gUFO Event type consistency for search events."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "uco-action" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/action/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Search events must be properly typed as gUFO Event and extend UCO Action."@en ;
         sh:select """
             SELECT $this
             WHERE {
                 $this rdf:type gufo:Event .
                 FILTER NOT EXISTS {
-                    $this rdf:type ?actionClass ;
+                    $this rdf:type ?actionClass .
                     ?actionClass rdfs:subClassOf* uco-action:Action .
                 }
             }
@@ -57,13 +67,23 @@ cacontology-physical-shapes:ProcurementEventTypeValidationShape rdf:type sh:Node
     rdfs:label "Procurement Event Type Validation Shape"@en ;
     rdfs:comment "Validates gUFO Event type consistency for procurement events."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "uco-action" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/action/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Procurement events must be properly typed as gUFO Event and extend UCO Action."@en ;
         sh:select """
             SELECT $this
             WHERE {
                 $this rdf:type gufo:Event .
                 FILTER NOT EXISTS {
-                    $this rdf:type ?actionClass ;
+                    $this rdf:type ?actionClass .
                     ?actionClass rdfs:subClassOf* uco-action:Action .
                 }
             }
@@ -75,13 +95,23 @@ cacontology-physical-shapes:EvidencePhaseTypeValidationShape rdf:type sh:NodeSha
     rdfs:label "Evidence Phase Type Validation Shape"@en ;
     rdfs:comment "Validates gUFO Phase type consistency for evidence phases."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-physical" ;
+                sh:namespace "https://cacontology.projectvic.org/physical#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Evidence phases must be properly typed as gUFO Phase and extend evidence classes."@en ;
         sh:select """
             SELECT $this
             WHERE {
                 $this rdf:type gufo:Phase .
                 FILTER NOT EXISTS {
-                    $this rdf:type ?phaseClass ;
+                    $this rdf:type ?phaseClass .
                     ?phaseClass rdfs:subClassOf* cacontology-physical:PhysicalEvidence .
                 }
             }
@@ -93,6 +123,16 @@ cacontology-physical-shapes:ForensicRoleTypeValidationShape rdf:type sh:NodeShap
     rdfs:label "Forensic Role Type Validation Shape"@en ;
     rdfs:comment "Validates gUFO Role type consistency for forensic roles."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cac-core" ;
+                sh:namespace "https://cacontology.projectvic.org/core#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Forensic roles must be properly typed as gUFO Role and extend cac-core:Role."@en ;
         sh:select """
             SELECT $this
@@ -131,6 +171,12 @@ cacontology-physical-shapes:EvidenceTemporalShape rdf:type sh:NodeShape ;
         sh:message "Evidence may have end point timestamp."@en
     ] ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-physical" ;
+                sh:namespace "https://cacontology.projectvic.org/physical#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Evidence end must be after begin when both are specified (gUFO temporal constraint)."@en ;
         sh:select """
             SELECT $this
@@ -147,6 +193,12 @@ cacontology-physical-shapes:SearchEventTemporalShape rdf:type sh:NodeShape ;
     rdfs:label "Search Event Temporal Shape"@en ;
     rdfs:comment "Validates gUFO temporal constraints for search events."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-physical" ;
+                sh:namespace "https://cacontology.projectvic.org/physical#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "gUFO Events must have consistent temporal boundaries with end after start."@en ;
         sh:select """
             SELECT $this
@@ -163,6 +215,12 @@ cacontology-physical-shapes:ProcurementEventTemporalShape rdf:type sh:NodeShape 
     rdfs:label "Procurement Event Temporal Shape"@en ;
     rdfs:comment "Validates gUFO temporal constraints for procurement events."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-physical" ;
+                sh:namespace "https://cacontology.projectvic.org/physical#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Procurement events must have consistent temporal boundaries with end after start."@en ;
         sh:select """
             SELECT $this
@@ -191,6 +249,12 @@ cacontology-physical-shapes:EvidencePhaseTemporalShape rdf:type sh:NodeShape ;
         sh:message "Evidence phase may have end point timestamp."@en
     ] ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-physical" ;
+                sh:namespace "https://cacontology.projectvic.org/physical#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Phase end must be after begin when both are specified."@en ;
         sh:select """
             SELECT $this
@@ -219,6 +283,12 @@ cacontology-physical-shapes:ForensicRoleTemporalShape rdf:type sh:NodeShape ;
         sh:message "Forensic role may have end point timestamp."@en
     ] ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-physical" ;
+                sh:namespace "https://cacontology.projectvic.org/physical#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Role end must be after begin when both are specified."@en ;
         sh:select """
             SELECT $this
@@ -561,6 +631,12 @@ cacontology-physical-shapes:EvidenceParticipationShape rdf:type sh:NodeShape ;
     rdfs:label "Evidence Participation Shape"@en ;
     rdfs:comment "Validates gUFO participation constraints for physical evidence."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-physical" ;
+                sh:namespace "https://cacontology.projectvic.org/physical#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Physical evidence must be associated with at least one search or procurement event (gUFO participation constraint)."@en ;
         sh:select """
             SELECT $this
@@ -579,6 +655,12 @@ cacontology-physical-shapes:SearchParticipationShape rdf:type sh:NodeShape ;
     rdfs:label "Search Participation Shape"@en ;
     rdfs:comment "Validates gUFO participation constraints for search events."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-physical" ;
+                sh:namespace "https://cacontology.projectvic.org/physical#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Search events must involve at least one searching officer (gUFO participation constraint)."@en ;
         sh:select """
             SELECT $this
@@ -596,13 +678,19 @@ cacontology-physical-shapes:ForensicRoleParticipationShape rdf:type sh:NodeShape
     rdfs:label "Forensic Role Participation Shape"@en ;
     rdfs:comment "Validates gUFO participation constraints for forensic roles."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-physical" ;
+                sh:namespace "https://cacontology.projectvic.org/physical#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Forensic analyst roles must be associated with evidence analysis activities (gUFO participation constraint)."@en ;
         sh:select """
             SELECT $this
             WHERE {
                 $this rdf:type cacontology-physical:ForensicAnalystRole .
                 FILTER NOT EXISTS {
-                    ?evidence cacontology-physical:forensicAnalysisRequired true ;
+                    ?evidence cacontology-physical:forensicAnalysisRequired true .
                     ?evidence cacontology-physical:analyzedBy $this .
                 }
             }
@@ -618,11 +706,17 @@ cacontology-physical-shapes:EvidenceCompositionShape rdf:type sh:NodeShape ;
     rdfs:label "Evidence Composition Shape"@en ;
     rdfs:comment "Validates gUFO part-whole relationships for evidence composition."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-physical" ;
+                sh:namespace "https://cacontology.projectvic.org/physical#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Evidence containment relationships must be consistent with gUFO part-whole constraints."@en ;
         sh:select """
             SELECT $this
             WHERE {
-                $this cacontology-physical:containsItem ?part ;
+                $this cacontology-physical:containsItem ?part .
                 ?part cacontology-physical:containsItem $this .
             }
         """
@@ -633,12 +727,18 @@ cacontology-physical-shapes:ComputerEquipmentCompositionShape rdf:type sh:NodeSh
     rdfs:label "Computer Equipment Composition Shape"@en ;
     rdfs:comment "Validates gUFO part-whole relationships for computer equipment composition."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-physical" ;
+                sh:namespace "https://cacontology.projectvic.org/physical#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Computer equipment must have consistent component relationships (gUFO part-whole constraint)."@en ;
         sh:select """
             SELECT $this
             WHERE {
                 $this rdf:type cacontology-physical:ComputerEquipment .
-                $this cacontology-physical:containsItem ?storage ;
+                $this cacontology-physical:containsItem ?storage .
                 ?storage rdf:type cacontology-physical:StorageMedia .
                 FILTER NOT EXISTS {
                     ?storage cacontology-physical:storageCapacity ?capacity .
@@ -657,6 +757,12 @@ cacontology-physical-shapes:HighValueEvidenceRule rdf:type sh:NodeShape ;
     rdfs:label "High Value Evidence Rule"@en ;
     rdfs:comment "Advanced gUFO business rule: High forensic value evidence should have excellent integrity and preservation."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-physical" ;
+                sh:namespace "https://cacontology.projectvic.org/physical#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Critical or high forensic value evidence must have excellent integrity and preservation quality (gUFO business rule)."@en ;
         sh:select """
             SELECT $this
@@ -683,6 +789,12 @@ cacontology-physical-shapes:ThoroughSearchRule rdf:type sh:NodeShape ;
     rdfs:label "Thorough Search Rule"@en ;
     rdfs:comment "Advanced gUFO business rule: Comprehensive searches should have high efficiency and completeness."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-physical" ;
+                sh:namespace "https://cacontology.projectvic.org/physical#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Comprehensive or exhaustive searches must have high efficiency and completeness ratings (gUFO business rule)."@en ;
         sh:select """
             SELECT $this
@@ -709,6 +821,12 @@ cacontology-physical-shapes:SuspiciousProcurementRule rdf:type sh:NodeShape ;
     rdfs:label "Suspicious Procurement Rule"@en ;
     rdfs:comment "Advanced gUFO business rule: High suspicion procurement should have enhanced traceability requirements."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-physical" ;
+                sh:namespace "https://cacontology.projectvic.org/physical#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "High or critical suspicion procurement must have good traceability and high acquisition risk (gUFO business rule)."@en ;
         sh:select """
             SELECT $this
@@ -735,6 +853,12 @@ cacontology-physical-shapes:ReliableAnalysisRule rdf:type sh:NodeShape ;
     rdfs:label "Reliable Analysis Rule"@en ;
     rdfs:comment "Advanced gUFO business rule: Highly reliable analysis requires validated methods and high accuracy."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-physical" ;
+                sh:namespace "https://cacontology.projectvic.org/physical#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Highly reliable analysis must use validated methods and have high accuracy ratings (gUFO business rule)."@en ;
         sh:select """
             SELECT $this
@@ -760,6 +884,12 @@ cacontology-physical-shapes:SecureCustodyRule rdf:type sh:NodeShape ;
     rdfs:label "Secure Custody Rule"@en ;
     rdfs:comment "Advanced gUFO business rule: Pristine custody integrity requires complete documentation."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-physical" ;
+                sh:namespace "https://cacontology.projectvic.org/physical#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Pristine custody integrity must have complete documentation (gUFO business rule)."@en ;
         sh:select """
             SELECT $this
@@ -778,6 +908,12 @@ cacontology-physical-shapes:ContaminationPreventionRule rdf:type sh:NodeShape ;
     rdfs:label "Contamination Prevention Rule"@en ;
     rdfs:comment "Advanced gUFO business rule: Low contamination requires excellent preservation and handling."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-physical" ;
+                sh:namespace "https://cacontology.projectvic.org/physical#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Evidence with low contamination levels must have excellent preservation quality (gUFO business rule)."@en ;
         sh:select """
             SELECT $this
@@ -820,6 +956,12 @@ cacontology-physical-shapes:EvidenceDataQualityShape rdf:type sh:NodeShape ;
     ] ;
     # gUFO Quality Consistency Rules
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-physical" ;
+                sh:namespace "https://cacontology.projectvic.org/physical#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Evidence integrity and reliability should be consistent (gUFO quality consistency)."@en ;
         sh:select """
             SELECT $this
@@ -837,6 +979,12 @@ cacontology-physical-shapes:EvidenceDataQualityShape rdf:type sh:NodeShape ;
         """
     ] ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-physical" ;
+                sh:namespace "https://cacontology.projectvic.org/physical#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Contamination level and preservation quality should be correlated (gUFO quality consistency)."@en ;
         sh:select """
             SELECT $this
@@ -861,6 +1009,12 @@ cacontology-physical-shapes:EvidenceLifecycleTimingShape rdf:type sh:NodeShape ;
     rdfs:label "Evidence Lifecycle Timing Shape"@en ;
     rdfs:comment "Validates temporal sequence consistency in evidence lifecycle."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-physical" ;
+                sh:namespace "https://cacontology.projectvic.org/physical#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Evidence seizure date should be before analysis date when both are specified."@en ;
         sh:select """
             SELECT $this
@@ -879,6 +1033,12 @@ cacontology-physical-shapes:SearchEventTimingShape rdf:type sh:NodeShape ;
     rdfs:label "Search Event Timing Shape"@en ;
     rdfs:comment "Validates search event timing consistency."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-physical" ;
+                sh:namespace "https://cacontology.projectvic.org/physical#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Search events should occur after procurement events for the same evidence."@en ;
         sh:select """
             SELECT $this
@@ -901,6 +1061,12 @@ cacontology-physical-shapes:EvidenceCrossReferenceShape rdf:type sh:NodeShape ;
     rdfs:label "Evidence Cross Reference Shape"@en ;
     rdfs:comment "Validates cross-references between evidence and related entities."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-physical" ;
+                sh:namespace "https://cacontology.projectvic.org/physical#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Physical evidence must have either seizure or procurement information."@en ;
         sh:select """
             SELECT $this
@@ -919,6 +1085,12 @@ cacontology-physical-shapes:CustodyIntegrityShape rdf:type sh:NodeShape ;
     rdfs:label "Custody Integrity Shape"@en ;
     rdfs:comment "Validates evidence custody integrity."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-physical" ;
+                sh:namespace "https://cacontology.projectvic.org/physical#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Compromised custody integrity should have documentation issues flagged."@en ;
         sh:select """
             SELECT $this

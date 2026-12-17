@@ -166,6 +166,14 @@ cacontology-production:ProducerRoleConflictShape rdf:type sh:NodeShape ;
         sh:message "Individual cannot simultaneously be Producer and VictimRole."@en ;
         sh:prefixes [
             sh:declare [
+                sh:prefix "cacontology" ;
+                sh:namespace "https://cacontology.projectvic.org#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "gufo" ;
+                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
                 sh:prefix "cacontology-production" ;
                 sh:namespace "https://cacontology.projectvic.org/production#"^^xsd:anyURI
             ] ,
@@ -609,6 +617,12 @@ cacontology-production:ProductionCrossReferenceShape rdf:type sh:NodeShape ;
     rdfs:label "Production Cross Reference Shape"@en ;
     rdfs:comment "Validates cross-references between production and related entities."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-production" ;
+                sh:namespace "https://cacontology.projectvic.org/production#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Production offense should have at least one producer or facilitator."@en ;
         sh:select """
             SELECT $this
@@ -627,6 +641,12 @@ cacontology-production:EquipmentUsageValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Equipment Usage Validation Shape"@en ;
     rdfs:comment "Validates that production offenses have appropriate equipment."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-production" ;
+                sh:namespace "https://cacontology.projectvic.org/production#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Production offense should specify equipment used for recording or streaming."@en ;
         sh:select """
             SELECT $this
@@ -651,6 +671,12 @@ cacontology-production:TemporalValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Temporal Validation Shape"@en ;
     rdfs:comment "Validates temporal consistency in production offenses."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "uco-core" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Start time must be before end time when both are specified."@en ;
         sh:select """
             SELECT $this
@@ -667,6 +693,12 @@ cacontology-production:ExtendedOperationValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Extended Operation Validation Shape"@en ;
     rdfs:comment "Validates extended production operation consistency."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-production" ;
+                sh:namespace "https://cacontology.projectvic.org/production#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Extended operation duration should be consistent with total sessions."@en ;
         sh:select """
             SELECT $this

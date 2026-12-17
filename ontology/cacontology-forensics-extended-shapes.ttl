@@ -534,6 +534,16 @@ cacontology-forensics:ForensicAcquisitionCrossReferenceShape rdf:type sh:NodeSha
     rdfs:label "Forensic Acquisition Cross Reference Shape"@en ;
     rdfs:comment "Validates cross-references between forensic acquisition and related entities."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-forensics" ;
+                sh:namespace "https://cacontology.projectvic.org/forensics#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "uco-action" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/action/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Forensic acquisition must have tool, evidence seized, and forensic copy."@en ;
         sh:select """
             SELECT $this
@@ -553,6 +563,12 @@ cacontology-forensics:WriteBlockingValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Write Blocking Validation Shape"@en ;
     rdfs:comment "Validates write blocking usage in forensic acquisitions."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-forensics" ;
+                sh:namespace "https://cacontology.projectvic.org/forensics#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Physical acquisitions should use write blocking."@en ;
         sh:select """
             SELECT $this
@@ -568,6 +584,12 @@ cacontology-forensics:MassProcessingValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Mass Processing Validation Shape"@en ;
     rdfs:comment "Validates mass digital evidence processing consistency."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-forensics" ;
+                sh:namespace "https://cacontology.projectvic.org/forensics#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Large evidence volumes should have reasonable processing timeframes."@en ;
         sh:select """
             SELECT $this
@@ -588,6 +610,12 @@ cacontology-forensics:TemporalValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Temporal Validation Shape"@en ;
     rdfs:comment "Validates temporal consistency in forensic actions."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "uco-core" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Acquisition start time must be before end time when both are specified."@en ;
         sh:select """
             SELECT $this
@@ -604,6 +632,16 @@ cacontology-forensics:VerificationTimingShape rdf:type sh:NodeShape ;
     rdfs:label "Verification Timing Shape"@en ;
     rdfs:comment "Validates evidence verification timing."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-forensics" ;
+                sh:namespace "https://cacontology.projectvic.org/forensics#"^^xsd:anyURI ;
+            ] ;
+            sh:declare [
+                sh:prefix "uco-core" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Evidence verification should occur after acquisition."@en ;
         sh:select """
             SELECT $this

@@ -568,6 +568,12 @@ cacontology-sextortion:SextortionCrossReferenceShape rdf:type sh:NodeShape ;
     rdfs:label "Sextortion Cross Reference Shape"@en ;
     rdfs:comment "Validates cross-references between sextortion and related entities."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-sextortion" ;
+                sh:namespace "https://cacontology.projectvic.org/sextortion#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Sextortion incident should have at least one victim or extortion tactic."@en ;
         sh:select """
             SELECT $this
@@ -586,6 +592,12 @@ cacontology-sextortion:AgeDeceptionValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Age Deception Validation Shape"@en ;
     rdfs:comment "Validates age deception consistency."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-sextortion" ;
+                sh:namespace "https://cacontology.projectvic.org/sextortion#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Claimed age should be lower than actual age in age deception."@en ;
         sh:select """
             SELECT $this
@@ -602,6 +614,12 @@ cacontology-sextortion:FinancialDemandValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Financial Demand Validation Shape"@en ;
     rdfs:comment "Validates financial sextortion demands."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-sextortion" ;
+                sh:namespace "https://cacontology.projectvic.org/sextortion#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Financial sextortion should specify payment method when demand amount is specified."@en ;
         sh:select """
             SELECT $this
@@ -624,6 +642,12 @@ cacontology-sextortion:TemporalValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Temporal Validation Shape"@en ;
     rdfs:comment "Validates temporal consistency in sextortion incidents."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "uco-core" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Start time must be before end time when both are specified."@en ;
         sh:select """
             SELECT $this
@@ -640,6 +664,12 @@ cacontology-sextortion:ComplianceDurationValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Compliance Duration Validation Shape"@en ;
     rdfs:comment "Validates compliance duration consistency."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-sextortion" ;
+                sh:namespace "https://cacontology.projectvic.org/sextortion#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Immediate compliance should have short duration."@en ;
         sh:select """
             SELECT $this

@@ -769,6 +769,12 @@ cacontology-street:RecruitmentCrossReferenceShape rdf:type sh:NodeShape ;
     rdfs:label "Recruitment Cross Reference Shape"@en ;
     rdfs:comment "Validates cross-references between recruitment and related entities."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-street" ;
+                sh:namespace "https://cacontology.projectvic.org/street#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Street-based recruitment should target at least one victim and occur at a location."@en ;
         sh:select """
             SELECT $this
@@ -787,6 +793,12 @@ cacontology-street:EscalationTimelineValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Escalation Timeline Validation Shape"@en ;
     rdfs:comment "Validates temporal consistency in rapid escalation recruitment."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-street" ;
+                sh:namespace "https://cacontology.projectvic.org/street#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Rapid escalation recruitment should have escalation timeframe less than 24 hours."@en ;
         sh:select """
             SELECT $this
@@ -803,6 +815,12 @@ cacontology-street:VulnerabilityAssessmentValidationShape rdf:type sh:NodeShape 
     rdfs:label "Vulnerability Assessment Validation Shape"@en ;
     rdfs:comment "Validates vulnerability assessment completeness."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-street" ;
+                sh:namespace "https://cacontology.projectvic.org/street#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Vulnerability assessment should identify at least one vulnerability indicator."@en ;
         sh:select """
             SELECT $this
@@ -821,6 +839,12 @@ cacontology-street:LocationTransitionValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Location Transition Validation Shape"@en ;
     rdfs:comment "Validates location transition consistency."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-street" ;
+                sh:namespace "https://cacontology.projectvic.org/street#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Location transition should have both source and destination locations."@en ;
         sh:select """
             SELECT $this
@@ -845,6 +869,12 @@ cacontology-street:TemporalValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Temporal Validation Shape"@en ;
     rdfs:comment "Validates temporal consistency in street contacts."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-street" ;
+                sh:namespace "https://cacontology.projectvic.org/street#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Contact duration should be reasonable (less than 24 hours)."@en ;
         sh:select """
             SELECT $this
@@ -861,6 +891,12 @@ cacontology-street:SameDayProgressionValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Same Day Progression Validation Shape"@en ;
     rdfs:comment "Validates same-day progression logic."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-street" ;
+                sh:namespace "https://cacontology.projectvic.org/street#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Same day progression should have escalation timeframe less than 24 hours."@en ;
         sh:select """
             SELECT $this
@@ -878,6 +914,12 @@ cacontology-street:FollowUpTimingValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Follow Up Timing Validation Shape"@en ;
     rdfs:comment "Validates follow-up timing consistency."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-street" ;
+                sh:namespace "https://cacontology.projectvic.org/street#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Follow-up delay should be reasonable (less than 30 days)."@en ;
         sh:select """
             SELECT $this
@@ -921,6 +963,12 @@ cacontology-street:PropertyValueValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Property Value Validation Shape"@en ;
     rdfs:comment "Validates property value ranges and formats."@en ;
     sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "cacontology-street" ;
+                sh:namespace "https://cacontology.projectvic.org/street#"^^xsd:anyURI ;
+            ] ;
+        ] ;
         sh:message "Explicit commercial offers should mention a money amount when proposition type is specified."@en ;
         sh:select """
             SELECT $this

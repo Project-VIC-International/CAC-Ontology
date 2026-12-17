@@ -121,9 +121,7 @@ for f in sorted(glob.glob(os.path.join('ontology', '*-shapes.ttl'))):
 # ============================================================
 print(f"\n[Stage 3] Validating example knowledge graphs against core shapes...\n")
 
-known_parse_exceptions = {
-    'utah-dominic-christensen-Autopsy-report.ttl',
-}
+known_parse_exceptions = set()
 
 core_shapes = rdflib.Graph()
 core_shapes.parse(os.path.join('ontology', 'cacontology-core-shapes.ttl'), format='turtle')
