@@ -76,7 +76,7 @@ WHERE {
     OPTIONAL {
         ?investigation cacontology-core:hasStep ?detectionStep .
         ?detectionStep rdf:type cacontology-detection:AutomatedDetectionAction ;
-                      uco-core:result ?detectionResult .
+                      uco-action:result ?detectionResult .
         
         ?detectionResult cacontology-detection:confidenceScore ?detectionConfidence ;
                         cacontology-detection:sarClassification ?sarClass .
@@ -95,7 +95,7 @@ WHERE {
     OPTIONAL {
         ?investigation cacontology-core:hasStep ?legalStep .
         ?legalStep rdf:type cacontology-core:LegalProcessAction ;
-                  uco-core:result ?preservationAction .
+                  uco-action:result ?preservationAction .
         
         ?preservationAction rdf:type cacontology-platforms:DataPreservationAction ;
                            cacontology-platforms:preservationPeriod ?preservationPeriod .
@@ -105,7 +105,7 @@ WHERE {
     OPTIONAL {
         ?investigation cacontology-core:hasStep ?analysisStep .
         ?analysisStep rdf:type cacontology-forensics:MetadataExtractionAction ;
-                     uco-core:result ?recoveredEvidence .
+                     uco-action:result ?recoveredEvidence .
         
         ?recoveredEvidence rdf:type cacontology-forensics:RecoveredFile ;
                           rdfs:label ?recoveredFiles .
@@ -254,4 +254,4 @@ ORDER BY DESC(?avgDetectionConfidence) DESC(?investigationCount)
 # 4. Platform cooperation metrics including emergency capabilities and response times
 # 5. Task force coordination and multi-agency investigation support
 # 6. Cross-platform evidence analysis and search warrant requirements
-# 7. Effectiveness metrics by platform type showing cooperation patterns 
+# 7. Effectiveness metrics by platform type showing cooperation patterns

@@ -12,11 +12,11 @@
 <https://cacontology.projectvic.org/training/shapes> rdf:type owl:Ontology ;
     rdfs:label "CAC Training SHACL Shapes"@en ;
     rdfs:comment "SHACL validation shapes for the CAC Training Ontology, providing validation for professional development, training programs, and capacity building initiatives."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/training/shapes/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/training/shapes/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
-    owl:imports <https://cacontology.projectvic.org/training/3.1.0> ,
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    owl:imports <https://cacontology.projectvic.org/training/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> .
 
@@ -62,12 +62,11 @@ cacontology-training:InternationalTrainingShape rdf:type sh:NodeShape ;
     ] ;
     sh:property [
         sh:path cacontology-training:trainingDuration ;
-        sh:datatype xsd:decimal ;
+        sh:datatype xsd:duration ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
-        sh:minInclusive 0.5 ;
-        sh:maxInclusive 2000.0 ;
-        sh:message "Training duration must be between 0.5 and 2000 hours."@en
+        sh:pattern "^P" ;
+        sh:message "Use a nonnegative xsd:duration, such as PT2H or P1D."@en
     ] ;
     sh:property [
         sh:path cacontology-training:participationRate ;
@@ -283,12 +282,11 @@ cacontology-training:ChildProtectionTrainingShape rdf:type sh:NodeShape ;
     rdfs:comment "Validation shape for child protection training instances."@en ;
     sh:property [
         sh:path cacontology-training:trainingDuration ;
-        sh:datatype xsd:decimal ;
+        sh:datatype xsd:duration ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
-        sh:minInclusive 2.0 ;
-        sh:maxInclusive 200.0 ;
-        sh:message "Child protection training duration should be between 2 and 200 hours."@en
+        sh:pattern "^P" ;
+        sh:message "Use a nonnegative xsd:duration, such as PT2H or P1D."@en
     ] .
 
 cacontology-training:CommunityEducationTrainingShape rdf:type sh:NodeShape ;
@@ -297,12 +295,11 @@ cacontology-training:CommunityEducationTrainingShape rdf:type sh:NodeShape ;
     rdfs:comment "Validation shape for community education training instances."@en ;
     sh:property [
         sh:path cacontology-training:trainingDuration ;
-        sh:datatype xsd:decimal ;
+        sh:datatype xsd:duration ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
-        sh:minInclusive 0.5 ;
-        sh:maxInclusive 40.0 ;
-        sh:message "Community education training duration should be between 0.5 and 40 hours."@en
+        sh:pattern "^P" ;
+        sh:message "Use a nonnegative xsd:duration, such as PT2H or P1D."@en
     ] .
 
 cacontology-training:DigitalForensicsTrainingShape rdf:type sh:NodeShape ;
@@ -324,12 +321,11 @@ cacontology-training:InvestigationTrainingShape rdf:type sh:NodeShape ;
     rdfs:comment "Validation shape for investigation training instances."@en ;
     sh:property [
         sh:path cacontology-training:trainingDuration ;
-        sh:datatype xsd:decimal ;
+        sh:datatype xsd:duration ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
-        sh:minInclusive 8.0 ;
-        sh:maxInclusive 400.0 ;
-        sh:message "Investigation training duration should be between 8 and 400 hours."@en
+        sh:pattern "^P" ;
+        sh:message "Use a nonnegative xsd:duration, such as PT2H or P1D."@en
     ] .
 
 cacontology-training:LegalTrainingShape rdf:type sh:NodeShape ;
@@ -364,12 +360,11 @@ cacontology-training:VictimServiceTrainingShape rdf:type sh:NodeShape ;
     rdfs:comment "Validation shape for victim service training instances."@en ;
     sh:property [
         sh:path cacontology-training:trainingDuration ;
-        sh:datatype xsd:decimal ;
+        sh:datatype xsd:duration ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
-        sh:minInclusive 4.0 ;
-        sh:maxInclusive 200.0 ;
-        sh:message "Victim service training duration should be between 4 and 200 hours."@en
+        sh:pattern "^P" ;
+        sh:message "Use a nonnegative xsd:duration, such as PT2H or P1D."@en
     ] .
 
 cacontology-training:RecantationResponseTrainingShape rdf:type sh:NodeShape ;
@@ -378,12 +373,11 @@ cacontology-training:RecantationResponseTrainingShape rdf:type sh:NodeShape ;
     rdfs:comment "Validation shape for recantation response training instances."@en ;
     sh:property [
         sh:path cacontology-training:trainingDuration ;
-        sh:datatype xsd:decimal ;
+        sh:datatype xsd:duration ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
-        sh:minInclusive 1.0 ;
-        sh:maxInclusive 80.0 ;
-        sh:message "Recantation response training duration should be between 1 and 80 hours."@en
+        sh:pattern "^P" ;
+        sh:message "Use a nonnegative xsd:duration, such as PT2H or P1D."@en
     ] ;
     sh:property [
         sh:path cacontology-training:capacityLevel ;
@@ -400,12 +394,11 @@ cacontology-training:HotlineTrainingShape rdf:type sh:NodeShape ;
     rdfs:comment "Validation shape for hotline training instances."@en ;
     sh:property [
         sh:path cacontology-training:trainingDuration ;
-        sh:datatype xsd:decimal ;
+        sh:datatype xsd:duration ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
-        sh:minInclusive 8.0 ;
-        sh:maxInclusive 100.0 ;
-        sh:message "Hotline training duration should be between 8 and 100 hours."@en
+        sh:pattern "^P" ;
+        sh:message "Use a nonnegative xsd:duration, such as PT2H or P1D."@en
     ] .
 
 # =============================================================================
@@ -525,34 +518,6 @@ cacontology-training:TrainingEffectivenessShape rdf:type sh:NodeShape ;
         sh:minInclusive 0.0 ;
         sh:maxInclusive 1.0 ;
         sh:message "Training effectiveness must be between 0.0 and 1.0."@en
-    ] .
-
-cacontology-training:CapacityImpactShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-training:CapacityImpact ;
-    rdfs:label "Capacity Impact Shape"@en ;
-    rdfs:comment "Validation shape for capacity impact instances."@en ;
-    sh:property [
-        sh:path uco-core:name ;
-        sh:datatype xsd:string ;
-        sh:minCount 0 ;
-        sh:maxCount 1 ;
-        sh:minLength 5 ;
-        sh:maxLength 200 ;
-        sh:message "Capacity impact name should be 5-200 characters when specified."@en
-    ] .
-
-cacontology-training:CommunityEngagementMetricsShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-training:CommunityEngagementMetrics ;
-    rdfs:label "Community Engagement Metrics Shape"@en ;
-    rdfs:comment "Validation shape for community engagement metrics instances."@en ;
-    sh:property [
-        sh:path uco-core:name ;
-        sh:datatype xsd:string ;
-        sh:minCount 0 ;
-        sh:maxCount 1 ;
-        sh:minLength 5 ;
-        sh:maxLength 200 ;
-        sh:message "Community engagement metrics name should be 5-200 characters when specified."@en
     ] .
 
 cacontology-training:OutreachEventMetricsShape rdf:type sh:NodeShape ;
@@ -802,7 +767,7 @@ cacontology-training:DataQualityShape rdf:type sh:NodeShape ;
     rdfs:label "Data Quality Shape"@en ;
     rdfs:comment "Validates data quality for training entities."@en ;
     sh:property [
-        sh:path uco-core:createdTime ;
+        sh:path uco-core:objectCreatedTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
@@ -934,4 +899,4 @@ cacontology-training:CertificationStatusValidationShape rdf:type sh:NodeShape ;
                 FILTER (?endTime < NOW())
             }
         """
-    ] . 
+    ] .

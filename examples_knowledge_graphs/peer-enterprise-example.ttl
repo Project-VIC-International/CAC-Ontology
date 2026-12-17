@@ -1,0 +1,26 @@
+# Synthetic allegation with four members. There is no leadership information.
+@prefix ex: <https://example.org/enterprise/> .
+@prefix ent: <https://cacontology.projectvic.org/extremist-enterprises#> .
+@prefix identity: <https://ontology.unifiedcyberontology.org/uco/identity/> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:group a ent:ChildExploitationEnterprise ;
+    rdfs:label "Alleged peer enterprise (synthetic)" ;
+    dcterms:references <https://uscode.house.gov/us/usc/119-120/t18/s2252A/> ;
+    ent:hasMember ex:a , ex:b , ex:c , ex:d ;
+    ent:hasExploitationRelation ex:first , ex:second ;
+    ent:hasOperationalBeginDate "2025-01-01T00:00:00Z"^^xsd:dateTimeStamp ;
+    ent:hasOperationalEndDate "2025-02-01T00:00:00Z"^^xsd:dateTimeStamp .
+
+ex:a a identity:Person .
+ex:b a identity:Person .
+ex:c a identity:Person .
+ex:d a identity:Person .
+ex:one a identity:Person .
+ex:two a identity:Person .
+
+ex:first a gufo:Relator ; gufo:mediates ex:a , ex:one .
+ex:second a gufo:Relator ; gufo:mediates ex:b , ex:two .

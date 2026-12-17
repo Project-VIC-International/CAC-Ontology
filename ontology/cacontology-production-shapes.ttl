@@ -15,11 +15,11 @@
 <https://cacontology.projectvic.org/production/shapes> rdf:type owl:Ontology ;
     rdfs:label "CAC Production SHACL Shapes with gUFO Validation"@en ;
     rdfs:comment "SHACL validation shapes for gUFO-enhanced CAC production ontology, including anti-rigidity constraints, temporal validation, and foundational type compliance."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/production/shapes/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/production/shapes/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
-    owl:imports <https://cacontology.projectvic.org/production/3.1.0> ,
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    owl:imports <https://cacontology.projectvic.org/production/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> .
 
@@ -59,27 +59,6 @@ cacontology-production:ProductionPhaseShape rdf:type sh:NodeShape ;
                 ?this cacontology-production:hasProductionPhaseBeginPoint ?begin .
                 ?this cacontology-production:hasProductionPhaseEndPoint ?end .
                 FILTER(?begin >= ?end)
-            }
-        """
-    ] ;
-    sh:sparql [
-        sh:message "Phase instances must be anti-rigid (cannot exist without being instantiated by entities)."@en ;
-        sh:prefixes [
-            sh:declare [
-                sh:prefix "gufo" ;
-                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI
-            ]
-        ] ;
-        sh:select """
-            PREFIX gufo: <http://purl.org/nemo/gufo#>
-            PREFIX owl: <http://www.w3.org/2002/07/owl#>
-            SELECT ?this WHERE {
-                ?this a gufo:Phase .
-                FILTER NOT EXISTS { ?this a owl:Class . }
-                FILTER NOT EXISTS { 
-                    ?entity ?property ?this .
-                    ?property rdfs:subPropertyOf* gufo:hasPhase .
-                }
             }
         """
     ] .
@@ -135,76 +114,6 @@ cacontology-production:ProductionRoleShape rdf:type sh:NodeShape ;
                 FILTER(?begin >= ?end)
             }
         """
-    ] ;
-    sh:sparql [
-        sh:message "Role instances must be anti-rigid (cannot exist without being played by entities)."@en ;
-        sh:prefixes [
-            sh:declare [
-                sh:prefix "gufo" ;
-                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI
-            ]
-        ] ;
-        sh:select """
-            PREFIX gufo: <http://purl.org/nemo/gufo#>
-            PREFIX owl: <http://www.w3.org/2002/07/owl#>
-            SELECT ?this WHERE {
-                ?this a gufo:Role .
-                FILTER NOT EXISTS { ?this a owl:Class . }
-                FILTER NOT EXISTS { 
-                    ?entity ?property ?this .
-                    ?property rdfs:subPropertyOf* gufo:playsRole .
-                }
-            }
-        """
-    ] .
-
-cacontology-production:ProducerRoleConflictShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-production:Producer ;
-    rdfs:label "Producer Role Conflict Shape"@en ;
-    rdfs:comment "Prevents conflicting roles from being assigned simultaneously."@en ;
-    sh:sparql [
-        sh:message "Individual cannot simultaneously be Producer and VictimRole."@en ;
-        sh:prefixes [
-            sh:declare [
-                sh:prefix "cacontology" ;
-                sh:namespace "https://cacontology.projectvic.org#"^^xsd:anyURI ;
-            ] ;
-            sh:declare [
-                sh:prefix "gufo" ;
-                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
-            ] ;
-            sh:declare [
-                sh:prefix "cacontology-production" ;
-                sh:namespace "https://cacontology.projectvic.org/production#"^^xsd:anyURI
-            ] ,
-            [
-                sh:prefix "cacontology-gufo" ;
-                sh:namespace "https://cacontology.projectvic.org/gufo#"^^xsd:anyURI
-            ]
-        ] ;
-        sh:select """
-            PREFIX cacontology-production: <https://cacontology.projectvic.org/production#>
-            PREFIX cacontology-gufo: <https://cacontology.projectvic.org/gufo#>
-            PREFIX gufo: <http://purl.org/nemo/gufo#>
-            SELECT ?this WHERE {
-                ?entity gufo:playsRole ?this .
-                ?entity gufo:playsRole ?victimRole .
-                ?this a cacontology-production:Producer .
-                ?victimRole a cacontology:VictimRole .
-                ?this cacontology-production:hasRoleBeginPoint ?producerBegin .
-                ?victimRole cacontology-production:hasRoleBeginPoint ?victimBegin .
-                FILTER(?producerBegin <= ?victimBegin)
-                OPTIONAL { ?this cacontology-production:hasRoleEndPoint ?producerEnd }
-                OPTIONAL { ?victimRole cacontology-production:hasRoleEndPoint ?victimEnd }
-                FILTER(
-                    (!BOUND(?producerEnd) && !BOUND(?victimEnd)) ||
-                    (!BOUND(?producerEnd) && ?victimBegin <= ?victimEnd) ||
-                    (!BOUND(?victimEnd) && ?producerBegin <= ?producerEnd) ||
-                    (BOUND(?producerEnd) && BOUND(?victimEnd) && 
-                     !((?producerEnd < ?victimBegin) || (?victimEnd < ?producerBegin)))
-                )
-            }
-        """
     ] .
 
 # =============================================================================
@@ -212,7 +121,9 @@ cacontology-production:ProducerRoleConflictShape rdf:type sh:NodeShape ;
 # =============================================================================
 
 cacontology-production:ProductionEventShape rdf:type sh:NodeShape ;
-    sh:targetClass cac-core:Event ;
+    sh:targetClass cacontology-production:ProductionOffense, cacontology-production:RecordingAction,
+        cacontology-production:PhysicalDeviceModification, cacontology-production:ContentCreation,
+        cacontology-production:DeviceConcealment ;
     rdfs:label "Production Event Shape"@en ;
     rdfs:comment "gUFO validation for production events ensuring proper temporal modeling."@en ;
     sh:property [
@@ -246,38 +157,6 @@ cacontology-production:ProductionEventShape rdf:type sh:NodeShape ;
         """
     ] .
 
-cacontology-production:ProductionSituationShape rdf:type sh:NodeShape ;
-    sh:targetClass cac-core:Situation ;
-    rdfs:label "Production Situation Shape"@en ;
-    rdfs:comment "gUFO validation for production situations ensuring proper modeling of ongoing states."@en ;
-    sh:sparql [
-        sh:message "Situations should involve multiple entities or persist over time."@en ;
-        sh:prefixes [
-            sh:declare [
-                sh:prefix "gufo" ;
-                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI
-            ]
-        ] ;
-        sh:select """
-            SELECT ?this WHERE {
-                ?this a gufo:Situation .
-                FILTER NOT EXISTS { 
-                    { SELECT ?this WHERE { 
-                        ?this gufo:involves ?entity1 .
-                        ?this gufo:involves ?entity2 .
-                        FILTER(?entity1 != ?entity2)
-                    } }
-                    UNION
-                    { SELECT ?this WHERE {
-                        ?this gufo:hasBeginPointInXSDDateTimeStamp ?begin .
-                        ?this gufo:hasEndPointInXSDDateTimeStamp ?end .
-                        FILTER(?end > ?begin)
-                    } }
-                }
-            }
-        """
-    ] .
-
 # =============================================================================
 # PRODUCTION OFFENSE SHAPES
 # =============================================================================
@@ -296,7 +175,7 @@ cacontology-production:ProductionOffenseShape rdf:type sh:NodeShape ;
     ] ;
     sh:property [
         sh:path cacontology-production:sessionCount ;
-        sh:datatype xsd:nonNegativeInteger ;
+        sh:datatype xsd:integer ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
         sh:minInclusive 1 ;
@@ -305,7 +184,7 @@ cacontology-production:ProductionOffenseShape rdf:type sh:NodeShape ;
     ] ;
     sh:property [
         sh:path cacontology-production:victimCount ;
-        sh:datatype xsd:nonNegativeInteger ;
+        sh:datatype xsd:integer ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:minInclusive 1 ;
@@ -359,29 +238,6 @@ cacontology-production:LiveProductionEventShape rdf:type sh:NodeShape ;
         sh:message "Viewer count must be between 1 and 10000 when specified."@en
     ] .
 
-cacontology-production:ExtendedProductionOperationShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-production:ExtendedProductionOperation ;
-    rdfs:label "Extended Production Operation Shape"@en ;
-    rdfs:comment "Validation shape for extended production operation instances."@en ;
-    sh:property [
-        sh:path cacontology-production:operationDuration ;
-        sh:datatype xsd:decimal ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:minInclusive 7.0 ;
-        sh:maxInclusive 3650.0 ;
-        sh:message "Extended operation duration must be between 7 days and 10 years."@en
-    ] ;
-    sh:property [
-        sh:path cacontology-production:totalSessions ;
-        sh:datatype xsd:nonNegativeInteger ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:minInclusive 5 ;
-        sh:maxInclusive 5000 ;
-        sh:message "Extended operation must have between 5 and 5000 total sessions."@en
-    ] .
-
 # =============================================================================
 # PRODUCER ROLE SHAPES
 # =============================================================================
@@ -398,40 +254,6 @@ cacontology-production:ProducerShape rdf:type sh:NodeShape ;
         sh:minInclusive 0.0 ;
         sh:maxInclusive 50.0 ;
         sh:message "Production experience must be between 0 and 50 years."@en
-    ] ;
-    sh:property [
-        sh:path cacontology-production:technicalSkillLevel ;
-        sh:datatype xsd:string ;
-        sh:minCount 0 ;
-        sh:maxCount 1 ;
-        sh:in ( "novice" "intermediate" "advanced" "expert" "professional" ) ;
-        sh:message "Technical skill level must be from the allowed list."@en
-    ] .
-
-cacontology-production:PrimaryProducerShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-production:PrimaryProducer ;
-    rdfs:label "Primary Producer Shape"@en ;
-    rdfs:comment "Validation shape for primary producer instances."@en ;
-    sh:property [
-        sh:path cacontology-production:leadershipRole ;
-        sh:datatype xsd:boolean ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:hasValue true ;
-        sh:message "Primary producer must have leadership role set to true."@en
-    ] .
-
-cacontology-production:FacilitatorShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-production:Facilitator ;
-    rdfs:label "Facilitator Shape"@en ;
-    rdfs:comment "Validation shape for facilitator role instances."@en ;
-    sh:property [
-        sh:path cacontology-production:facilitationType ;
-        sh:datatype xsd:string ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:in ( "equipment_provider" "location_provider" "victim_recruiter" "technical_support" "distribution_coordinator" "financial_facilitator" ) ;
-        sh:message "Facilitator must specify facilitation type from the allowed list."@en
     ] .
 
 # =============================================================================
@@ -515,63 +337,8 @@ cacontology-production:ProductionLocationShape rdf:type sh:NodeShape ;
     ] .
 
 # =============================================================================
-# IMAGE POST-PROCESSING SHAPES
-# =============================================================================
-
-cacontology-production:ImagePostProcessingShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-production:ImagePostProcessing ;
-    rdfs:label "Image Post-Processing Shape"@en ;
-    rdfs:comment "Validation shape for image post-processing instances."@en ;
-    sh:property [
-        sh:path cacontology-production:modificationCount ;
-        sh:datatype xsd:nonNegativeInteger ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:minInclusive 1 ;
-        sh:maxInclusive 1000 ;
-        sh:message "Image post-processing must specify modification count between 1 and 1000."@en
-    ] ;
-    sh:property [
-        sh:path cacontology-production:modificationSoftware ;
-        sh:datatype xsd:string ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:minLength 2 ;
-        sh:maxLength 100 ;
-        sh:message "Modification software must be specified (2-100 characters)."@en
-    ] .
-
-cacontology-production:TextOverlayShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-production:TextOverlay ;
-    rdfs:label "Text Overlay Shape"@en ;
-    rdfs:comment "Validation shape for text overlay instances."@en ;
-    sh:property [
-        sh:path cacontology-production:textType ;
-        sh:datatype xsd:string ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:in ( "victim_name" "victim_name_and_slang" "explicit_text" "identifying_text" "threatening_text" "instructional_text" ) ;
-        sh:message "Text overlay must specify text type from the allowed list."@en
-    ] ;
-    sh:property [
-        sh:path cacontology-production:textPlacement ;
-        sh:datatype xsd:string ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:in ( "overlay_on_image" "caption_below" "watermark" "corner_placement" "center_placement" ) ;
-        sh:message "Text overlay must specify placement from the allowed list."@en
-    ] .
-
-# =============================================================================
 # OBJECT PROPERTY SHAPES
 # =============================================================================
-
-cacontology-production:ProducesContentShape rdf:type sh:PropertyShape ;
-    sh:path cacontology-production:producesContent ;
-    sh:name "produces content" ;
-    sh:description "Links producer to content they create" ;
-    sh:class uco-core:UcoObject ;
-    sh:minCount 0 .
 
 cacontology-production:UsesEquipmentShape rdf:type sh:PropertyShape ;
     sh:path cacontology-production:usesEquipment ;
@@ -587,54 +354,9 @@ cacontology-production:ProducedAtShape rdf:type sh:PropertyShape ;
     sh:class uco-location:Location ;
     sh:minCount 0 .
 
-cacontology-production:FacilitatesProductionShape rdf:type sh:PropertyShape ;
-    sh:path cacontology-production:facilitatesProduction ;
-    sh:name "facilitates production" ;
-    sh:description "Links facilitator to production they assist" ;
-    sh:class cacontology-production:ProductionOffense ;
-    sh:minCount 0 .
-
-cacontology-production:ModifiesImagesShape rdf:type sh:PropertyShape ;
-    sh:path cacontology-production:modifiesImages ;
-    sh:name "modifies images" ;
-    sh:description "Links post-processing to image modification" ;
-    sh:class uco-core:UcoObject ;
-    sh:minCount 0 .
-
-cacontology-production:OverlaysTextShape rdf:type sh:PropertyShape ;
-    sh:path cacontology-production:overlaysText ;
-    sh:name "overlays text" ;
-    sh:description "Links text overlay to image modification" ;
-    sh:class cacontology-production:ImagePostProcessing ;
-    sh:minCount 0 .
-
 # =============================================================================
 # CROSS-REFERENCE VALIDATION SHAPES
 # =============================================================================
-
-cacontology-production:ProductionCrossReferenceShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-production:ProductionOffense ;
-    rdfs:label "Production Cross Reference Shape"@en ;
-    rdfs:comment "Validates cross-references between production and related entities."@en ;
-    sh:sparql [
-        sh:prefixes [
-            sh:declare [
-                sh:prefix "cacontology-production" ;
-                sh:namespace "https://cacontology.projectvic.org/production#"^^xsd:anyURI ;
-            ] ;
-        ] ;
-        sh:message "Production offense should have at least one producer or facilitator."@en ;
-        sh:select """
-            SELECT $this
-            WHERE {
-                $this a cacontology-production:ProductionOffense .
-                FILTER NOT EXISTS {
-                    { ?producer cacontology-production:producesContent $this } UNION
-                    { ?facilitator cacontology-production:facilitatesProduction $this }
-                }
-            }
-        """
-    ] .
 
 cacontology-production:EquipmentUsageValidationShape rdf:type sh:NodeShape ;
     sh:targetClass cacontology-production:ProductionOffense ;
@@ -688,28 +410,6 @@ cacontology-production:TemporalValidationShape rdf:type sh:NodeShape ;
         """
     ] .
 
-cacontology-production:ExtendedOperationValidationShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-production:ExtendedProductionOperation ;
-    rdfs:label "Extended Operation Validation Shape"@en ;
-    rdfs:comment "Validates extended production operation consistency."@en ;
-    sh:sparql [
-        sh:prefixes [
-            sh:declare [
-                sh:prefix "cacontology-production" ;
-                sh:namespace "https://cacontology.projectvic.org/production#"^^xsd:anyURI ;
-            ] ;
-        ] ;
-        sh:message "Extended operation duration should be consistent with total sessions."@en ;
-        sh:select """
-            SELECT $this
-            WHERE {
-                $this cacontology-production:operationDuration ?duration ;
-                      cacontology-production:totalSessions ?sessions .
-                FILTER (?sessions > (?duration * 10))
-            }
-        """
-    ] .
-
 # =============================================================================
 # DATA QUALITY SHAPES
 # =============================================================================
@@ -720,7 +420,7 @@ cacontology-production:DataQualityShape rdf:type sh:NodeShape ;
     rdfs:comment "Validates data quality for production offenses."@en ;
     sh:property [
         sh:path rdfs:label ;
-        sh:datatype xsd:string ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
         sh:minLength 5 ;
@@ -729,10 +429,10 @@ cacontology-production:DataQualityShape rdf:type sh:NodeShape ;
     ] ;
     sh:property [
         sh:path rdfs:comment ;
-        sh:datatype xsd:string ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
         sh:minLength 10 ;
         sh:maxLength 1000 ;
         sh:message "Comment should be between 10 and 1000 characters when provided."@en
-    ] . 
+    ] .

@@ -14,11 +14,11 @@
 <https://cacontology.projectvic.org/extremist-enterprises/shapes> rdf:type owl:Ontology ;
     rdfs:label "CAC Extremist Enterprises SHACL Shapes with gUFO Validation"@en ;
     rdfs:comment "SHACL validation shapes for gUFO-enhanced CAC extremist enterprises ontology, including anti-rigidity constraints, temporal validation, and foundational type compliance."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/extremist-enterprises/shapes/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/extremist-enterprises/shapes/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
-    owl:imports <https://cacontology.projectvic.org/extremist-enterprises/3.1.0> ,
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    owl:imports <https://cacontology.projectvic.org/extremist-enterprises/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> .
 
@@ -34,13 +34,21 @@ cacontology-enterprises:GufoKindValidationShape rdf:type sh:NodeShape ;
         sh:minCount 1 ;
         sh:message "gUFO Kinds must be OWL classes."@en     ] .
 
+# Only gUFO metaclass assertions describe OWL classes. A cac-core:Role
+# instance represents a particular role, not its class declaration.
 cacontology-enterprises:GufoRoleValidationShape rdf:type sh:NodeShape ;
-    sh:targetClass cac-core:Role ;
-    sh:property [
-        sh:path rdf:type ;
-        sh:hasValue owl:Class ;
-        sh:minCount 1 ;
-        sh:message "gUFO Roles must be OWL classes."@en     ] .
+    sh:targetSubjectsOf rdfs:subClassOf ;
+    sh:sparql [
+        sh:message "A class explicitly classified as a gUFO Role must be declared as an OWL class."@en ;
+        sh:select """
+            PREFIX gufo: <http://purl.org/nemo/gufo#>
+            PREFIX owl: <http://www.w3.org/2002/07/owl#>
+            SELECT $this WHERE {
+                $this a gufo:Role .
+                FILTER NOT EXISTS { $this a owl:Class }
+            }
+        """
+    ] .
 
 cacontology-enterprises:GufoEventTypeValidationShape rdf:type sh:NodeShape ;
     sh:targetClass gufo:EventType ;
@@ -157,8 +165,7 @@ cacontology-enterprises:GufoRelatorValidationShape rdf:type sh:NodeShape ;
     sh:property [
         sh:path cacontology-enterprises:hasLeadershipRelation ;
         sh:class gufo:Relator ;
-        sh:minCount 1 ;
-        sh:message "Enterprise must have at least one leadership relator."@en     ] ;
+        sh:message "Each leadership relation must be a gUFO relator."@en     ] ;
     sh:property [
         sh:path cacontology-enterprises:hasExploitationRelation ;
         sh:class gufo:Relator ;
@@ -221,9 +228,9 @@ cacontology-enterprises:ChildExploitationEnterpriseShape rdf:type sh:NodeShape ;
         sh:path cacontology-enterprises:leadershipCount ;
         sh:datatype xsd:nonNegativeInteger ;
         sh:maxCount 1 ;
-        sh:minInclusive 1 ; # Must have at least 1 leader
+        sh:minInclusive 0 ;
         sh:maxInclusive 10 ; # Reasonable upper bound
-        sh:message "Enterprise must have 1-10 leaders."@en     ] ;
+        sh:message "A reported leadership count must be between 0 and 10."@en     ] ;
     sh:property [
         sh:path cacontology-enterprises:membershipRequirements ;
         sh:datatype xsd:string ;
@@ -234,9 +241,8 @@ cacontology-enterprises:ChildExploitationEnterpriseShape rdf:type sh:NodeShape ;
     sh:property [
         sh:path cacontology-enterprises:hasHierarchy ;
         sh:class cacontology-enterprises:EnterpriseHierarchy ;
-        sh:minCount 1 ;
         sh:maxCount 1 ;
-        sh:message "Enterprise must have exactly one hierarchy."@en     ] .
+        sh:message "An enterprise may have at most one enterprise hierarchy."@en     ] .
 
 # =============================================================================
 # ENTERPRISE HIERARCHY SHAPES
@@ -597,44 +603,29 @@ cacontology-enterprises:PlatformCoordinationConsistencyShape rdf:type sh:NodeSha
 
 cacontology-enterprises:EnterpriseHierarchyBusinessRule rdf:type sh:NodeShape ;
     sh:targetClass cacontology-enterprises:ChildExploitationEnterprise ;
-    sh:rule [
-        sh:condition [
-            sh:property [
-                sh:path cacontology-enterprises:leadershipCount ;
-                sh:minInclusive 3             ]         ] ;
-        sh:consequence [
-            sh:property [
-                sh:path cacontology-enterprises:hasHierarchy ;
-                sh:hasValue cacontology-enterprises:LeadershipStructure             ]         ]     ] ;
-    sh:message "Enterprises with 3+ leaders must have formal leadership structure."@en .
+    sh:or (
+        [ sh:property [
+            sh:path cacontology-enterprises:leadershipCount ;
+            sh:maxInclusive 2
+        ] ]
+        [ sh:property [
+            sh:path cacontology-enterprises:hasHierarchy ;
+            sh:minCount 1 ;
+            sh:class cacontology-enterprises:LeadershipStructure
+        ] ]
+    ) ;
+    sh:message "An enterprise reporting three or more leaders must link to a leadership structure."@en .
 
 cacontology-enterprises:ContentCurrencyBusinessRule rdf:type sh:NodeShape ;
     sh:targetClass cacontology-enterprises:ContentCurrencySystem ;
-    sh:rule [
-        sh:condition [
-            sh:property [
-                sh:path cacontology-enterprises:usesAsCurrency ;
-                sh:minCount 5 ; # 5+ pieces of content as currency
-            ]         ] ;
-        sh:consequence [
-            sh:property [
-                sh:path rdf:type ;
-                sh:hasValue cacontology-enterprises:MembershipAdvancementSystem             ]         ]     ] ;
+    sh:or (
+        [ sh:property [ sh:path cacontology-enterprises:usesAsCurrency ; sh:maxCount 4 ] ]
+        [ sh:class cacontology-enterprises:MembershipAdvancementSystem ]
+    ) ;
     sh:message "Content currency systems with 5+ items must support membership advancement."@en .
 
-cacontology-enterprises:InvestigationQualityBusinessRule rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-enterprises:IdentityCorrelationAnalysis ;
-    sh:rule [
-        sh:condition [
-            sh:property [
-                sh:path cacontology-enterprises:identityCorrelationAccuracy ;
-                sh:minInclusive 0.9 ; # 90%+ accuracy
-            ]         ] ;
-        sh:consequence [
-            sh:property [
-                sh:path cacontology-enterprises:evidenceQuality ;
-                sh:in ("good" "excellent")             ]         ]     ] ;
-    sh:message "High accuracy identity correlation (90%+) must produce good or excellent evidence quality."@en .
+# The accuracy of an IdentityCorrelationAnalysis cannot establish evidenceQuality.
+# The latter describes a CovertEmployeeOperation and is checked on that class.
 
 # =============================================================================
 # GUFO FOUNDATIONAL CONSTRAINTS AND BUSINESS RULES
@@ -678,11 +669,11 @@ cacontology-enterprises:GufoRoleAntiRigidityRule rdf:type sh:NodeShape ;
         """     ] .
 
 cacontology-enterprises:GufoEventTemporalExistenceRule rdf:type sh:NodeShape ;
-    sh:targetClass cac-core:Event ;
+    sh:targetClass cacontology-enterprises:SelfHarmCoercion, cacontology-enterprises:CovertEmployeeOperation ;
     sh:property [
         sh:path [ sh:alternativePath ( gufo:hasBeginPointInXSDDateTimeStamp cacontology-enterprises:hasCoercionEventBeginDate cacontology-enterprises:hasInvestigationBeginDate ) ] ;
         sh:minCount 1 ;
-        sh:message "gUFO Events must have at least one temporal beginning point."@en     ] .
+        sh:message "A coercion event or covert employee operation must have a beginning point."@en     ] .
 
 cacontology-enterprises:GufoFunctionalComplexPartRule rdf:type sh:NodeShape ;
     sh:targetClass gufo:FunctionalComplex ;
@@ -694,7 +685,7 @@ cacontology-enterprises:GufoFunctionalComplexPartRule rdf:type sh:NodeShape ;
 cacontology-enterprises:GufoQualityInherentRule rdf:type sh:NodeShape ;
     sh:targetClass gufo:Quality ;
     sh:property [
-        sh:path [ sh:inversePath [ sh:alternativePath ( gufo:hasQuality cacontology-enterprises:hasNetworkNotorietyQuality ) ] ] ;
+        sh:path [ sh:alternativePath ( gufo:inheresIn [ sh:inversePath cacontology-enterprises:hasNetworkNotorietyQuality ] ) ] ;
         sh:class cac-core:EnduringEntity ;
         sh:minCount 1 ;
         sh:message "gUFO Qualities must inhere in at least one Object."@en     ] .
@@ -702,35 +693,15 @@ cacontology-enterprises:GufoQualityInherentRule rdf:type sh:NodeShape ;
 cacontology-enterprises:GufoModeInherentRule rdf:type sh:NodeShape ;
     sh:targetClass gufo:IntrinsicMode ;
     sh:property [
-        sh:path [ sh:inversePath [ sh:alternativePath ( gufo:hasMode cacontology-enterprises:hasEncryptionCapability cacontology-enterprises:hasRecruitmentMode ) ] ] ;
+        sh:path [ sh:alternativePath ( gufo:inheresIn [ sh:inversePath cacontology-enterprises:hasEncryptionCapability ] [ sh:inversePath cacontology-enterprises:hasRecruitmentMode ] ) ] ;
         sh:class cac-core:EnduringEntity ;
         sh:minCount 1 ;
         sh:message "gUFO Intrinsic Modes must inhere in at least one Object."@en     ] .
 
 cacontology-enterprises:GufoSituationFactualRule rdf:type sh:NodeShape ;
-    sh:targetClass cac-core:Situation ;
-    sh:sparql [
-        sh:prefixes [
-            sh:declare [
-                sh:prefix "gufo" ;
-                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
-            ] ;
-        ] ;
-        sh:message "gUFO Situations must be factual and include at least one object or event."@en ;
-        sh:select """
-            SELECT $this WHERE {
-                $this rdf:type gufo:Situation .
-                FILTER NOT EXISTS {
-                    { ?object gufo:participatesIn $this . }
-                    UNION
-                    { ?event gufo:occursDuring $this . }
-                    UNION  
-                    { $this gufo:includesObject ?object . }
-                    UNION
-                    { $this gufo:includesEvent ?event . }
-                }
-            }
-        """     ] .
+    sh:targetObjectsOf cacontology-enterprises:operatesInSituation ;
+    sh:class cac-core:Situation ;
+    sh:message "An enterprise operation must refer to a situation."@en .
 
 cacontology-enterprises:GufoRelatorMediationRule rdf:type sh:NodeShape ;
     sh:targetClass gufo:Relator ;

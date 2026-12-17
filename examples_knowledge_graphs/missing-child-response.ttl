@@ -1,0 +1,170 @@
+@prefix mc: <https://cacontology.projectvic.org/missing-child#> .
+@prefix cac-core: <https://cacontology.projectvic.org/core#> .
+@prefix investigation: <https://ontology.caseontology.org/case/investigation/> .
+@prefix uco-core: <https://ontology.unifiedcyberontology.org/uco/core/> .
+@prefix uco-action: <https://ontology.unifiedcyberontology.org/uco/action/> .
+@prefix uco-identity: <https://ontology.unifiedcyberontology.org/uco/identity/> .
+@prefix uco-location: <https://ontology.unifiedcyberontology.org/uco/location/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <https://example.org/missing-child/> .
+@prefix physical: <https://cacontology.projectvic.org/physical#> .
+@prefix uco-observable: <https://ontology.unifiedcyberontology.org/uco/observable/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+# Fictional training data. All identifiers, decisions, estimates and times are synthetic.
+ex:case a investigation:Investigation ;
+    uco-core:object ex:sighting, ex:report, ex:initial, ex:later, ex:entry,
+        ex:evaluation, ex:advisory, ex:update, ex:cancel, ex:notification, ex:lead,
+        ex:change, ex:search, ex:door, ex:again, ex:stop, ex:video .
+
+ex:child a uco-identity:Person .
+ex:witness a uco-identity:Person .
+ex:officer a uco-identity:Person .
+ex:supervisor a uco-identity:Person .
+ex:team a uco-identity:Organization .
+ex:partner a uco-identity:Organization .
+ex:corner a uco-location:Location .
+ex:park a uco-location:Location .
+ex:house a uco-location:Location .
+ex:camera a uco-observable:ObservableObject .
+
+# Sighting, discovery, receipt and entry are different times.
+ex:sighting a mc:LastSeenEvent ;
+    rdfs:label "Witness sighting at the corner" ;
+    uco-core:startTime "2026-09-01T15:05:00-04:00"^^xsd:dateTime ;
+    mc:missingChild ex:child ; mc:lastSeenBy ex:witness ; mc:pointLastSeen ex:corner .
+
+ex:report a mc:MissingChildReport ;
+    rdfs:label "Receipt of report" ;
+    uco-action:startTime "2026-09-01T16:18:00-04:00"^^xsd:dateTime ;
+    uco-action:performer ex:officer ; uco-action:object ex:child ;
+    mc:discoveredMissingTime "2026-09-01T15:40:00-04:00"^^xsd:dateTimeStamp ;
+    mc:missingChild ex:child ; mc:reportsLastSeenEvent ex:sighting ; mc:lastKnownPoint ex:park .
+
+ex:initial a mc:CaseClassificationAction ;
+    rdfs:label "Initial classification" ;
+    uco-action:startTime "2026-09-01T16:22:00-04:00"^^xsd:dateTime ;
+    uco-action:performer ex:supervisor ; uco-action:object ex:case ;
+    mc:classifiesInvestigation ex:case ; mc:missingChildCaseType "unknown" .
+
+ex:entry a mc:NCICEntryAction ;
+    rdfs:label "Missing Person File entry" ;
+    uco-action:startTime "2026-09-01T16:31:00-04:00"^^xsd:dateTime ;
+    uco-action:performer ex:officer ; uco-action:object ex:child ;
+    mc:entryForReport ex:report ; mc:ncicFile "missing_person" ;
+    mc:ncicMissingPersonCategory "endangered" ; mc:childAbductionFlag false .
+
+# No abduction determination. The coordinator records an alternative.
+ex:evaluation a mc:AlertCriteriaEvaluation ;
+    rdfs:label "AMBER criteria review" ;
+    uco-action:startTime "2026-09-01T16:35:00-04:00"^^xsd:dateTime ;
+    uco-action:performer ex:supervisor ; uco-action:object ex:report ;
+    mc:hasCriterionAssessment ex:age, ex:belief ;
+    mc:alertDecision "decline" ; mc:alternativeAction ex:advisory .
+
+ex:age a mc:CriterionAssessment ;
+    rdfs:label "Age criterion" ; cac-core:assesses ex:child ;
+    mc:alertCriterion "child_17_or_younger" ; mc:criterionStatus "met" .
+
+ex:belief a mc:CriterionAssessment ;
+    rdfs:label "Circumstances of disappearance" ; cac-core:assesses ex:report ;
+    mc:alertCriterion "abduction_reasonably_believed" ; mc:criterionStatus "unknown" .
+
+ex:advisory a mc:PublicAlertAction ;
+    rdfs:label "Advisory issuance" ;
+    uco-action:startTime "2026-09-01T16:40:00-04:00"^^xsd:dateTime ;
+    uco-action:performer ex:supervisor ; uco-action:object ex:report ;
+    mc:basedOnEvaluation ex:evaluation ; mc:alertType "endangered_missing_advisory" ;
+    mc:alertActionType "issue" ; mc:alertDistributionChannel "social_media" ;
+    mc:alertText "Exercise only. A child was last seen near the park." .
+
+ex:notification a mc:ExternalNotificationAction ;
+    rdfs:label "Partner notification" ;
+    uco-action:startTime "2026-09-01T16:41:00-04:00"^^xsd:dateTime ;
+    uco-action:performer ex:officer ; uco-action:object ex:report ;
+    mc:notifiedOrganization ex:partner ; mc:notificationPurpose "state_clearinghouse" .
+
+ex:update a mc:PublicAlertAction ;
+    rdfs:label "Advisory update" ;
+    uco-action:startTime "2026-09-01T16:45:00-04:00"^^xsd:dateTime ;
+    uco-action:performer ex:supervisor ; uco-action:object ex:report ;
+    mc:updatesAlert ex:advisory ; mc:alertType "endangered_missing_advisory" ;
+    mc:alertActionType "update" ; mc:alertText "Exercise only. Updated area of interest." .
+
+# A vehicle at a roadblock need not be a suspect vehicle.
+ex:vehicle a physical:Vehicle ;
+    physical:vehicleColor "blue" ; physical:vehicleYear "2016"^^xsd:nonNegativeInteger .
+
+ex:stop a mc:CanvassContact ;
+    rdfs:label "Roadblock interview" ;
+    uco-action:startTime "2026-09-01T16:58:00-04:00"^^xsd:dateTime ;
+    uco-action:performer ex:officer ; uco-action:object ex:vehicle ;
+    mc:canvassType "roadblock_vehicle" ; mc:contactOutcome "interviewed" .
+
+ex:lead a mc:InvestigativeLead ;
+    rdfs:label "Check a reported vehicle sighting" ;
+    uco-action:startTime "2026-09-01T17:04:00-04:00"^^xsd:dateTime ;
+    uco-action:endTime "2026-09-01T17:51:00-04:00"^^xsd:dateTime ;
+    uco-action:performer ex:officer ; uco-action:object ex:vehicle ;
+    uco-action:actionStatus "Complete/Finish" ;
+    mc:leadNumber "0042" ; mc:leadPriority "immediate" ; mc:leadSource ex:stop ;
+    mc:leadIntakeTime "2026-09-01T17:00:00-04:00"^^xsd:dateTimeStamp ;
+    mc:leadAssignedTime "2026-09-01T17:02:00-04:00"^^xsd:dateTimeStamp ;
+    mc:leadDueTime "2026-09-01T18:00:00-04:00"^^xsd:dateTimeStamp ;
+    mc:intakeBy ex:officer ; mc:assignedBy ex:supervisor ; mc:closedBy ex:supervisor ;
+    mc:leadDisposition "unfounded" ;
+    mc:dispositionRationale "Video review places the vehicle elsewhere at the relevant time." .
+
+ex:change a mc:LeadReprioritization ;
+    rdfs:label "Raise lead priority" ;
+    uco-action:startTime "2026-09-01T17:06:00-04:00"^^xsd:dateTime ;
+    uco-action:performer ex:supervisor ; uco-action:object ex:lead ;
+    mc:reprioritizes ex:lead ; mc:leadPriority "immediate" .
+
+ex:segment a mc:SearchSegment ;
+    mc:segmentIdentifier "A-3" ; mc:probabilityOfArea 0.25 .
+
+ex:search a mc:SegmentSearchAction ;
+    rdfs:label "Ground search of segment A-3" ;
+    uco-action:startTime "2026-09-01T17:08:00-04:00"^^xsd:dateTime ;
+    uco-action:endTime "2026-09-01T17:48:00-04:00"^^xsd:dateTime ;
+    uco-action:performer ex:team ; uco-action:object ex:child ;
+    mc:searchesSegment ex:segment ; mc:searchTactic "segment_area" ;
+    mc:probabilityOfDetection 0.7 ; mc:searchOutcome "nothing_found" .
+
+ex:door a mc:CanvassContact ;
+    rdfs:label "First visit" ;
+    uco-action:startTime "2026-09-01T17:11:00-04:00"^^xsd:dateTime ;
+    uco-action:performer ex:officer ; uco-action:object ex:house ; uco-action:location ex:house ;
+    mc:canvassType "neighborhood" ; mc:contactOutcome "no_answer" .
+
+ex:again a mc:CanvassContact ;
+    rdfs:label "Second visit" ;
+    uco-action:startTime "2026-09-01T17:28:00-04:00"^^xsd:dateTime ;
+    uco-action:performer ex:officer ; uco-action:object ex:house ; uco-action:location ex:house ;
+    mc:canvassType "neighborhood" ; mc:contactOutcome "interviewed" ;
+    mc:recanvassOf ex:door ; mc:usedQuestionnaire ex:script2 .
+
+ex:script1 a mc:CanvassQuestionnaire ; mc:questionnaireVersion "1" .
+ex:script2 a mc:CanvassQuestionnaire ; mc:questionnaireVersion "2" ; prov:wasRevisionOf ex:script1 .
+
+ex:video a mc:VideoCanvassEntry ;
+    rdfs:label "Review of exterior camera" ;
+    uco-action:startTime "2026-09-01T17:31:00-04:00"^^xsd:dateTime ;
+    uco-action:performer ex:officer ; uco-action:object ex:camera ;
+    mc:videoRetentionDeadline "2026-09-03T00:00:00-04:00"^^xsd:dateTimeStamp ;
+    mc:videoReviewStatus "reviewed_of_interest" .
+
+ex:later a mc:CaseClassificationAction ;
+    rdfs:label "Reclassification after child located" ;
+    uco-action:startTime "2026-09-01T18:04:00-04:00"^^xsd:dateTime ;
+    uco-action:performer ex:supervisor ; uco-action:object ex:case ;
+    mc:classifiesInvestigation ex:case ; mc:missingChildCaseType "benign_explanation" .
+
+ex:cancel a mc:PublicAlertAction ;
+    rdfs:label "Cancellation" ;
+    uco-action:startTime "2026-09-01T18:08:00-04:00"^^xsd:dateTime ;
+    uco-action:performer ex:supervisor ; uco-action:object ex:report ;
+    mc:updatesAlert ex:update ; mc:alertType "endangered_missing_advisory" ;
+    mc:alertActionType "cancel" ; mc:alertText "Exercise only. Child located safe." .

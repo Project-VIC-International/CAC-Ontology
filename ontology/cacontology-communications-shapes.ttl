@@ -1,0 +1,165 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix cac-core: <https://cacontology.projectvic.org/core#> .
+@prefix uco-analysis: <https://ontology.unifiedcyberontology.org/uco/analysis/> .
+@prefix uco-action: <https://ontology.unifiedcyberontology.org/uco/action/> .
+@prefix uco-observable: <https://ontology.unifiedcyberontology.org/uco/observable/> .
+@prefix uco-identity: <https://ontology.unifiedcyberontology.org/uco/identity/> .
+@prefix cacontology-claims: <https://cacontology.projectvic.org/claims#> .
+@prefix cacontology-synthesis: <https://cacontology.projectvic.org/synthesis#> .
+@prefix cacontology-communications: <https://cacontology.projectvic.org/communications#> .
+@prefix cacontology-detection: <https://cacontology.projectvic.org/detection#> .
+@prefix cacontology-communications-shapes: <https://cacontology.projectvic.org/communications/shapes#> .
+
+<https://cacontology.projectvic.org/communications/shapes> a owl:Ontology ;
+    rdfs:label "CAC communication constraints"@en ;
+    rdfs:comment "Checks quotation integrity, detection scope, interpretation provenance, reviewed vocabulary metadata and message roles."@en ;
+    owl:versionIRI <https://cacontology.projectvic.org/communications/shapes/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
+    dcterms:creator "CAC Ontology Team" ;
+    dcterms:issued "2026-12-17"^^xsd:date ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/53> ,
+                   <https://github.com/Project-VIC-International/CAC-Ontology/issues/54> ,
+                   <https://github.com/Project-VIC-International/CAC-Ontology/issues/55> ;
+    owl:imports <https://cacontology.projectvic.org/communications/3.2.0> ,
+                <https://cacontology.projectvic.org/claims/shapes/3.2.0> ,
+                <https://cacontology.projectvic.org/synthesis/shapes/3.2.0> ,
+                <https://cacontology.projectvic.org/detection/shapes/3.2.0> ,
+                <https://ontology.unifiedcyberontology.org/uco/analysis/1.5.0> ,
+                <https://ontology.unifiedcyberontology.org/uco/action/1.5.0> .
+
+cacontology-communications-shapes:ExcerptShape a sh:NodeShape ;
+    sh:targetObjectsOf cacontology-communications:evidenceQuote ;
+    rdfs:label "Message evidence span"@en ;
+    sh:class cacontology-synthesis:TextEvidencePointer ;
+    sh:property [ sh:path cacontology-synthesis:referencesArtifact ; sh:class uco-observable:Message ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cacontology-synthesis:exactQuote ; sh:datatype xsd:string ; sh:minLength 1 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cacontology-communications:language ; sh:datatype xsd:language ; sh:minCount 1 ] ;
+    sh:property [ sh:path cacontology-communications:characterStart ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxCount 1 ; sh:lessThan cacontology-communications:characterEnd ] ;
+    sh:property [ sh:path cacontology-communications:characterEnd ; sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxCount 1 ] ;
+    sh:or (
+        [ sh:property [ sh:path cacontology-communications:characterStart ; sh:minCount 1 ] ;
+          sh:property [ sh:path cacontology-communications:characterEnd ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path cacontology-communications:characterStart ; sh:maxCount 0 ] ;
+          sh:property [ sh:path cacontology-communications:characterEnd ; sh:maxCount 0 ] ]
+    ) ;
+    sh:sparql [
+        sh:message "The verbatim SHA-256 digest does not match the UTF-8 quote."@en ;
+        sh:select """
+            PREFIX s: <https://cacontology.projectvic.org/synthesis#>
+            PREFIX obs: <https://ontology.unifiedcyberontology.org/uco/observable/>
+            PREFIX core: <https://ontology.unifiedcyberontology.org/uco/core/>
+            PREFIX types: <https://ontology.unifiedcyberontology.org/uco/types/>
+            SELECT $this WHERE {
+              $this s:exactQuote ?quote ; s:hashScope "exactQuote:unicode:verbatim" .
+              { $this s:quoteHashSha256 ?hash }
+              UNION {
+                $this core:hasFacet/obs:hash ?digest .
+                ?digest types:hashMethod "SHA256" ; types:hashValue ?hash .
+              }
+              FILTER (LCASE(STR(?hash)) != SHA256(STR(?quote)))
+            }
+        """
+    ] ;
+    sh:sparql [
+        sh:message "Quote or offsets differ from the original message text."@en ;
+        sh:select """
+            PREFIX c: <https://cacontology.projectvic.org/communications#>
+            PREFIX s: <https://cacontology.projectvic.org/synthesis#>
+            PREFIX obs: <https://ontology.unifiedcyberontology.org/uco/observable/>
+            PREFIX core: <https://ontology.unifiedcyberontology.org/uco/core/>
+            SELECT $this WHERE {
+              $this s:exactQuote ?quote .
+              OPTIONAL { $this s:referencesArtifact/core:hasFacet/obs:messageText ?text }
+              OPTIONAL { $this c:characterStart ?start ; c:characterEnd ?end }
+              FILTER (
+                (BOUND(?start) && ?end - ?start != STRLEN(?quote)) ||
+                (BOUND(?text) && !CONTAINS(?text, ?quote)) ||
+                (BOUND(?text) && BOUND(?start) && SUBSTR(?text, ?start + 1, ?end - ?start) != ?quote)
+              )
+            }
+        """
+    ] .
+
+cacontology-communications-shapes:FindingShape a sh:NodeShape ;
+    sh:targetClass cacontology-communications:CommunicationDetectionResult , cacontology-communications:CodedLanguageUse ;
+    sh:targetSubjectsOf cacontology-communications:evidenceQuote ;
+    rdfs:label "Claim about written messages"@en ;
+    sh:class cacontology-claims:AnalyticClaim ;
+    sh:property [ sh:path cacontology-communications:evidenceQuote ; sh:nodeKind sh:IRI ; sh:minCount 1 ] ;
+    sh:property [ sh:path cac-core:assesses ; sh:class uco-observable:Message ; sh:minCount 1 ] ;
+    sh:property [ sh:path ( cacontology-communications:evidenceQuote cacontology-synthesis:referencesArtifact ) ; sh:equals cac-core:assesses ] .
+
+cacontology-communications-shapes:DetectionShape a sh:NodeShape ;
+    sh:targetClass cacontology-communications:CommunicationDetectionResult ;
+    rdfs:label "Automated communication finding"@en ;
+    sh:class cacontology-detection:DetectionResult ;
+    sh:property [ sh:path cacontology-claims:claimKind ; sh:hasValue "communication" ] ;
+    sh:property [ sh:path cacontology-communications:signalsConcept ; sh:nodeKind sh:IRI ; sh:minCount 1 ] ;
+    sh:property [ sh:path uco-analysis:originatingAnalysis ; sh:class cacontology-detection:AutomatedDetectionAction ; sh:minCount 1 ] ;
+    sh:property [ sh:path cacontology-detection:confidenceScore ; sh:equals cac-core:hasConfidence ; sh:minCount 1 ] ;
+    sh:sparql [
+        sh:message "A manual review must record the reviewer's identity and decision."@en ;
+        sh:select """
+            PREFIX det: <https://cacontology.projectvic.org/detection#>
+            PREFIX act: <https://ontology.unifiedcyberontology.org/uco/action/>
+            SELECT $this WHERE {
+              ?review a det:ManualClassificationAction ; act:object $this .
+              FILTER NOT EXISTS {
+                ?review act:performer ?person ; det:reviewedBy ?person ; det:reviewDecision ?decision .
+              }
+            }
+        """
+    ] ;
+    sh:sparql [
+        sh:message "The analysis must return the finding and identify each quoted message as detected content."@en ;
+        sh:select """
+            PREFIX spine: <https://cacontology.projectvic.org/core#>
+            PREFIX an: <https://ontology.unifiedcyberontology.org/uco/analysis/>
+            PREFIX det: <https://cacontology.projectvic.org/detection#>
+            PREFIX act: <https://ontology.unifiedcyberontology.org/uco/action/>
+            SELECT $this WHERE {
+              $this an:originatingAnalysis ?run ; spine:assesses ?message .
+              FILTER NOT EXISTS { ?run act:result $this ; det:detectedContent ?message }
+            }
+        """
+    ] .
+
+cacontology-communications-shapes:CodedUseShape a sh:NodeShape ;
+    sh:targetClass cacontology-communications:CodedLanguageUse ;
+    sh:targetSubjectsOf cacontology-communications:decodedMeaning , cacontology-communications:lexiconEntry ;
+    sh:class cacontology-communications:CodedLanguageUse ;
+    rdfs:label "Attributed reading of an expression"@en ;
+    sh:property [ sh:path cacontology-claims:claimKind ; sh:hasValue "coded_language" ] ;
+    sh:property [ sh:path cacontology-communications:evidenceQuote ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cacontology-communications:decodedMeaning ; sh:datatype xsd:string ; sh:minLength 1 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cacontology-communications:lexiconEntry ; sh:class cacontology-communications:CodedLanguageLexiconEntry ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path ( uco-analysis:originatingAnalysis [ sh:alternativePath ( uco-action:instrument uco-action:performer ) ] ) ; sh:nodeKind sh:IRI ; sh:minCount 1 ] .
+
+cacontology-communications-shapes:LexiconShape a sh:NodeShape ;
+    sh:targetClass cacontology-communications:CodedLanguageLexiconEntry ;
+    rdfs:label "Reviewed lexicon version"@en ;
+    sh:property [ sh:path owl:versionInfo ; sh:datatype xsd:string ; sh:minLength 1 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cacontology-communications:language ; sh:datatype xsd:language ; sh:minCount 1 ] ;
+    sh:property [ sh:path cacontology-communications:term ; sh:datatype xsd:string ; sh:minLength 1 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cacontology-communications:possibleMeaning ; sh:datatype xsd:string ; sh:minLength 1 ; sh:minCount 1 ] ;
+    sh:property [ sh:path cacontology-communications:benignReading ; sh:datatype xsd:string ; sh:minLength 1 ; sh:minCount 1 ] ;
+    sh:property [ sh:path cacontology-communications:lexiconReviewer ; sh:class uco-identity:Identity ; sh:nodeKind sh:IRI ; sh:minCount 1 ] ;
+    sh:property [ sh:path cacontology-communications:signalsConcept ; sh:nodeKind sh:IRI ; sh:minCount 1 ] .
+
+cacontology-communications-shapes:TradeShape a sh:NodeShape ;
+    sh:targetClass cacontology-communications:CSAMTradeSolicitationMessage ;
+    sh:targetSubjectsOf cacontology-communications:tradeDirection ;
+    sh:class cacontology-communications:CSAMTradeSolicitationMessage ;
+    rdfs:label "Trade solicitation message"@en ;
+    sh:class uco-observable:Message ;
+    sh:property [ sh:path cacontology-communications:tradeDirection ; sh:minCount 1 ;
+        sh:in ( "request" "offer" "advertisement" "exchange" ) ] ;
+    sh:property [ sh:path cacontology-communications:senderIdentity ; sh:nodeKind sh:IRI ; sh:class uco-identity:Identity ; sh:disjoint cacontology-communications:recipientIdentity ] ;
+    sh:property [ sh:path cacontology-communications:recipientIdentity ; sh:nodeKind sh:IRI ; sh:class uco-identity:Identity ] ;
+    sh:property [ sh:path cacontology-communications:referencedFile ; sh:nodeKind sh:IRI ; sh:class uco-observable:File ] ;
+    sh:property [ sh:path cacontology-communications:attachedFile ; sh:nodeKind sh:IRI ; sh:class uco-observable:File ] .

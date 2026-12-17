@@ -1,0 +1,30 @@
+PREFIX c: <https://cacontology.projectvic.org/communications#>
+PREFIX d: <https://cacontology.projectvic.org/detection#>
+PREFIX s: <https://cacontology.projectvic.org/synthesis#>
+PREFIX act: <https://ontology.unifiedcyberontology.org/uco/action/>
+PREFIX an: <https://ontology.unifiedcyberontology.org/uco/analysis/>
+PREFIX obs: <https://ontology.unifiedcyberontology.org/uco/observable/>
+
+# Which results concern messages, and what supports each hypothesis?
+# Which did reviewers reject, and why?
+SELECT ?finding ?concept ?message ?quote ?model ?threshold ?score ?tier
+       ?rationale ?reviewer ?decision ?reason
+WHERE {
+  ?finding a c:CommunicationDetectionResult ; c:signalsConcept ?concept ;
+           an:originatingAnalysis ?analysis ; c:evidenceQuote ?pointer ;
+           d:confidenceScore ?score .
+  ?analysis d:detectedContent ?message ; act:result ?finding .
+  ?message a obs:Message .
+  ?pointer s:referencesArtifact ?message ; s:exactQuote ?quote .
+  OPTIONAL { ?analysis act:instrument/d:modelVersion ?model }
+  OPTIONAL { ?analysis d:detectionThreshold ?threshold }
+  OPTIONAL {
+    ?triage d:stratifiesDetectionResult ?finding ; d:producesRiskStratificationResult ?risk .
+    ?risk d:riskTier ?tier ; d:riskRationale ?rationale .
+  }
+  OPTIONAL {
+    ?review a d:ManualClassificationAction ; act:object ?finding ;
+            d:reviewDecision ?decision ; d:reviewedBy ?reviewer .
+    OPTIONAL { ?review d:falsePositiveReason ?reason }
+  }
+}

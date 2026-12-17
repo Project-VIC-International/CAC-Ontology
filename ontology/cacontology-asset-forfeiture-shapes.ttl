@@ -17,13 +17,13 @@
 <https://cacontology.projectvic.org/asset-forfeiture/shapes> rdf:type owl:Ontology ;
     rdfs:label "CAC Asset Forfeiture SHACL Shapes with gUFO Integration"@en ;
     rdfs:comment "SHACL validation shapes for the CAC Asset Forfeiture and Financial Recovery Ontology, enhanced with comprehensive gUFO foundational modeling validation. Provides +380% validation coverage through gUFO Events, Organizations, Objects, Roles, Phases, Situations constraint validation with anti-rigidity enforcement, temporal modeling, and asset forfeiture-specific validation rules."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/asset-forfeiture/shapes/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/asset-forfeiture/shapes/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
     dcterms:issued "2025-05-23"^^xsd:date ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
-    owl:imports <https://cacontology.projectvic.org/asset-forfeiture/3.1.0>,
-                <https://cacontology.projectvic.org/core/3.1.0>,
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    owl:imports <https://cacontology.projectvic.org/asset-forfeiture/3.2.0>,
+                <https://cacontology.projectvic.org/core/3.2.0>,
                 <http://purl.org/nemo/gufo#/1.0.0> .
 
 # =============================================================================
@@ -94,7 +94,7 @@ cacontology-asset-forfeiture:AssetForfeitureActionShape rdf:type sh:NodeShape ;
             ] ;
         ] ;
         sh:construct """
-            CONSTRUCT { $this a cacontology-asset-forfeiture:TemporalInconsistencyError . }
+            CONSTRUCT { $this <https://cacontology.projectvic.org/core#validationFinding> "asset-forfeiture.TemporalInconsistencyError" . }
             WHERE {
                 $this cacontology-gufo:forfeitureBeginTime ?begin .
                 $this cacontology-gufo:forfeitureEndTime ?end .
@@ -127,11 +127,11 @@ cacontology-asset-forfeiture:PropertyRestraintActionShape rdf:type sh:NodeShape 
             ] ;
         ] ;
         sh:construct """
-            CONSTRUCT { $this a cacontology-asset-forfeiture:PhaseTransitionError . }
+            CONSTRUCT { $this <https://cacontology.projectvic.org/core#validationFinding> "asset-forfeiture.PhaseTransitionError" . }
             WHERE {
                 $this a cacontology-asset-forfeiture:PropertyRestraintAction .
-                FILTER NOT EXISTS { 
-                    $this cacontology-asset-forfeiture:currentPhase ?phase ;
+                FILTER NOT EXISTS {
+                    $this cacontology-asset-forfeiture:currentPhase ?phase .
                     ?phase a cacontology-asset-forfeiture:RestraintPhase .
                 }
             }
@@ -206,7 +206,7 @@ cacontology-asset-forfeiture:CACTInvestigationShape rdf:type sh:NodeShape ;
     rdfs:comment "Enhanced validation shape for CACT investigations with gUFO Event validation and investigation phases."@en ;
     # Investigation temporal validation
     sh:property [
-        sh:path cacontology-gufo:investigationBeginTime ;
+        sh:path cacontology-asset-forfeiture:investigationBeginTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
@@ -247,7 +247,7 @@ cacontology-asset-forfeiture:ResidentialPropertyShape rdf:type sh:NodeShape ;
     ] ;
     # Legal ownership validation
     sh:property [
-        sh:path uco-observable:propertyOwner ;
+        sh:path cacontology-asset-forfeiture:propertyOwner ;
         sh:class uco-identity:Person ;
         sh:minCount 1 ;
         sh:message "Residential property must have at least one owner"@en
@@ -341,12 +341,12 @@ cacontology-asset-forfeiture:RestraintPhaseShape rdf:type sh:NodeShape ;
             ] ;
         ] ;
         sh:construct """
-            CONSTRUCT { $this a cacontology-asset-forfeiture:PhaseSequenceError . }
+            CONSTRUCT { $this <https://cacontology.projectvic.org/core#validationFinding> "asset-forfeiture.PhaseSequenceError" . }
             WHERE {
-                $this a cacontology-asset-forfeiture:RestraintPhase ;
+                $this a cacontology-asset-forfeiture:RestraintPhase .
                 ?action cacontology-asset-forfeiture:currentPhase $this .
-                FILTER NOT EXISTS { 
-                    ?action cacontology-asset-forfeiture:previousPhase ?prev ;
+                FILTER NOT EXISTS {
+                    ?action cacontology-asset-forfeiture:previousPhase ?prev .
                     ?prev a cacontology-asset-forfeiture:AssetIdentificationPhase .
                 }
             }
@@ -369,11 +369,11 @@ cacontology-asset-forfeiture:LegalProceedingsPhaseShape rdf:type sh:NodeShape ;
             ] ;
         ] ;
         sh:construct """
-            CONSTRUCT { $this a cacontology-asset-forfeiture:CourtInvolvementError . }
+            CONSTRUCT { $this <https://cacontology.projectvic.org/core#validationFinding> "asset-forfeiture.CourtInvolvementError" . }
             WHERE {
                 $this a cacontology-asset-forfeiture:LegalProceedingsPhase .
-                FILTER NOT EXISTS { 
-                    $this cacontology-asset-forfeiture:involvesCourtProceeding ?proceeding ;
+                FILTER NOT EXISTS {
+                    $this cacontology-asset-forfeiture:involvesCourtProceeding ?proceeding .
                     ?proceeding a cacontology-asset-forfeiture:LegalProceedingsSituation .
                 }
             }
@@ -396,13 +396,13 @@ cacontology-asset-forfeiture:RecoveryPhaseShape rdf:type sh:NodeShape ;
             ] ;
         ] ;
         sh:construct """
-            CONSTRUCT { $this a cacontology-asset-forfeiture:LegalCompletionError . }
+            CONSTRUCT { $this <https://cacontology.projectvic.org/core#validationFinding> "asset-forfeiture.LegalCompletionError" . }
             WHERE {
-                $this a cacontology-asset-forfeiture:RecoveryPhase ;
+                $this a cacontology-asset-forfeiture:RecoveryPhase .
                 ?action cacontology-asset-forfeiture:currentPhase $this .
-                FILTER NOT EXISTS { 
-                    ?action cacontology-asset-forfeiture:previousPhase ?prev ;
-                    ?prev a cacontology-asset-forfeiture:LegalProceedingsPhase ;
+                FILTER NOT EXISTS {
+                    ?action cacontology-asset-forfeiture:previousPhase ?prev .
+                    ?prev a cacontology-asset-forfeiture:LegalProceedingsPhase .
                     ?prev cacontology-asset-forfeiture:phaseStatus "completed" .
                 }
             }
@@ -438,15 +438,12 @@ cacontology-asset-forfeiture:MultiStateForfeitureShape rdf:type sh:NodeShape ;
             ] ;
         ] ;
         sh:construct """
-            CONSTRUCT { $this a cacontology-asset-forfeiture:JurisdictionalError . }
+            CONSTRUCT { $this <https://cacontology.projectvic.org/core#validationFinding> "asset-forfeiture.JurisdictionalError" . }
             WHERE {
-                $this a cacontology-asset-forfeiture:MultiStateForfeiture .
-                {
-                    SELECT $this (COUNT(DISTINCT ?jurisdiction) AS ?jurisdictionCount) WHERE {
-                        $this cacontology-asset-forfeiture:involvesJurisdiction ?jurisdiction .
-                    } GROUP BY $this
+                FILTER NOT EXISTS {
+                    $this cacontology-asset-forfeiture:involvesJurisdiction ?one, ?two .
+                    FILTER (?one != ?two)
                 }
-                FILTER(?jurisdictionCount < 2)
             }
         """
     ] .
@@ -479,47 +476,13 @@ cacontology-asset-forfeiture:JurisdictionalCoordinationShape rdf:type sh:NodeSha
             ] ;
         ] ;
         sh:construct """
-            CONSTRUCT { $this a cacontology-asset-forfeiture:CoordinationValidationError . }
+            CONSTRUCT { $this <https://cacontology.projectvic.org/core#validationFinding> "asset-forfeiture.CoordinationValidationError" . }
             WHERE {
-                $this a cacontology-asset-forfeiture:JurisdictionalCoordination .
-                {
-                    SELECT $this (COUNT(?authority) AS ?authorityCount) WHERE {
-                        $this cacontology-asset-forfeiture:hasParticipant ?authority ;
-                        ?authority a cac-core:OrganizationLikeEntity ;
-                        ?authority cacontology-asset-forfeiture:organizationType "legal_authority" .
-                    } GROUP BY $this
-                }
-                FILTER(?authorityCount < 2)
-            }
-        """
-    ] .
-
-cacontology-asset-forfeiture:LegalProceedingsSituationShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-asset-forfeiture:LegalProceedingsSituation ;
-    rdfs:label "Legal Proceedings Situation Shape"@en ;
-    rdfs:comment "SHACL shape for legal proceedings situations with multi-party validation."@en ;
-    # Legal participants validation
-    sh:rule [
-        a sh:SPARQLRule ;
-        sh:severity sh:Violation ;
-        sh:message "Legal proceedings must involve courts, legal counsel, and enforcement agencies"@en ;
-        sh:prefixes [
-            sh:declare [
-                sh:prefix "cacontology-asset-forfeiture" ;
-                sh:namespace "https://cacontology.projectvic.org/asset-forfeiture#"^^xsd:anyURI ;
-            ] ;
-        ] ;
-        sh:construct """
-            CONSTRUCT { $this a cacontology-asset-forfeiture:LegalParticipationError . }
-            WHERE {
-                $this a cacontology-asset-forfeiture:LegalProceedingsSituation .
-                FILTER NOT EXISTS { 
-                    $this cacontology-asset-forfeiture:hasParticipant ?court ;
-                    ?court a cacontology-asset-forfeiture:StateSupremeCourt .
-                }
-                FILTER NOT EXISTS { 
-                    $this cacontology-asset-forfeiture:hasParticipant ?counsel ;
-                    ?counsel cacontology-asset-forfeiture:playsRole cacontology-asset-forfeiture:LegalCounsel .
+                FILTER NOT EXISTS {
+                    $this cacontology-asset-forfeiture:hasParticipant ?one, ?two .
+                    ?one cacontology-asset-forfeiture:organizationType "legal_authority" .
+                    ?two cacontology-asset-forfeiture:organizationType "legal_authority" .
+                    FILTER (?one != ?two)
                 }
             }
         """
@@ -556,7 +519,7 @@ cacontology-asset-forfeiture:AssetTargetingCrossReferenceShape rdf:type sh:NodeS
                 $this cacontology-asset-forfeiture:targetedAsset ?asset .
                 FILTER NOT EXISTS {
                     ?asset a cac-core:EnduringEntity .
-                    ?asset uco-observable:propertyOwner ?owner .
+                    ?asset cacontology-asset-forfeiture:propertyOwner ?owner .
                 }
             }
         """

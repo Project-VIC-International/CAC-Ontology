@@ -13,11 +13,11 @@
 <https://cacontology.projectvic.org/platforms/shapes> rdf:type owl:Ontology ;
     rdfs:label "CAC Platforms SHACL Shapes"@en ;
     rdfs:comment "SHACL validation shapes for the CAC Platforms Ontology, providing validation for technology platforms, digital services, and Electronic Service Provider capabilities."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/platforms/shapes/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/platforms/shapes/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
-    owl:imports <https://cacontology.projectvic.org/platforms/3.1.0> ,
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    owl:imports <https://cacontology.projectvic.org/platforms/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> .
 
@@ -418,12 +418,11 @@ cacontology-platforms:AccountSuspensionActionShape rdf:type sh:NodeShape ;
     ] ;
     sh:property [
         sh:path cacontology-platforms:suspensionDuration ;
-        sh:datatype xsd:integer ;
+        sh:datatype xsd:string ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
-        sh:minInclusive 1 ;
-        sh:maxInclusive 3650 ;
-        sh:message "Suspension duration must be between 1 and 3650 days."@en
+        sh:pattern "^([1-9][0-9]*|permanent)$" ;
+        sh:message "Use a positive whole number of days as text or permanent."@en
     ] .
 
 cacontology-platforms:DataPreservationActionShape rdf:type sh:NodeShape ;

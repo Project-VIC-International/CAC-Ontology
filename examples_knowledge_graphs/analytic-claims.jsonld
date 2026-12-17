@@ -1,0 +1,962 @@
+{
+  "@context": {
+    "act": "https://ontology.unifiedcyberontology.org/uco/action/",
+    "an": "https://ontology.unifiedcyberontology.org/uco/analysis/",
+    "c": "https://cacontology.projectvic.org/communications#",
+    "cl": "https://cacontology.projectvic.org/claims#",
+    "core": "https://ontology.unifiedcyberontology.org/uco/core/",
+    "d": "https://cacontology.projectvic.org/detection#",
+    "groom": "https://cacontology.projectvic.org/grooming#",
+    "gufo": "http://purl.org/nemo/gufo#",
+    "inv": "https://ontology.caseontology.org/case/investigation/",
+    "obs": "https://ontology.unifiedcyberontology.org/uco/observable/",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "s": "https://cacontology.projectvic.org/synthesis#",
+    "sex": "https://cacontology.projectvic.org/sextortion#",
+    "spine": "https://cacontology.projectvic.org/core#",
+    "tool": "https://ontology.unifiedcyberontology.org/uco/tool/",
+    "types": "https://ontology.unifiedcyberontology.org/uco/types/",
+    "who": "https://ontology.unifiedcyberontology.org/uco/identity/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "urn:uuid:095b356a-91bc-5012-9318-930b0d42723c",
+      "@type": "obs:Account",
+      "core:name": "Demo account"
+    },
+    {
+      "@id": "urn:uuid:0a3a22c2-5c66-5f3c-af2c-eb0a569337fc",
+      "@type": "obs:ObservableObject",
+      "core:name": "Session 9"
+    },
+    {
+      "@id": "urn:uuid:0a930fd3-6939-5609-8ca2-e27a3eca9221",
+      "@type": [
+        "core:Facet",
+        "obs:ContentDataFacet"
+      ],
+      "obs:hash": {
+        "@id": "urn:uuid:73bd49b1-0cc5-5159-a87f-5f7208b7ea60"
+      }
+    },
+    {
+      "@id": "urn:uuid:0ef0514b-33ce-522e-ac4c-f65d5bbd1120",
+      "@type": [
+        "an:Analysis",
+        "inv:InvestigativeAction"
+      ],
+      "act:instrument": {
+        "@id": "urn:uuid:2b39b845-3139-55d6-a7d0-00702a8b7dd6"
+      },
+      "act:object": {
+        "@id": "urn:uuid:7c93ddc3-4978-556d-99fc-a5f7b96d6a23"
+      },
+      "act:performer": {
+        "@id": "urn:uuid:fb1316a5-51ae-520d-8941-f77c1d9077ad"
+      },
+      "act:result": [
+        {
+          "@id": "urn:uuid:420c558a-a67e-5fbd-b041-efdd9c8e1fcd"
+        },
+        {
+          "@id": "urn:uuid:469537e3-5190-5a6c-b7c6-97fe04eca28b"
+        },
+        {
+          "@id": "urn:uuid:7ce6f5ea-3403-5b6b-87a9-d18ace9da291"
+        }
+      ],
+      "act:startTime": {
+        "@type": "xsd:dateTime",
+        "@value": "2026-03-01T12:00:00+00:00"
+      },
+      "cl:detectorConfiguration": {
+        "@id": "urn:uuid:203d6a84-5ada-5c2c-b73a-2f6bdc44c8c5"
+      }
+    },
+    {
+      "@id": "urn:uuid:10175449-80e9-5055-ac47-45fbc8b4c1d9",
+      "@type": [
+        "an:Analysis",
+        "inv:InvestigativeAction"
+      ],
+      "act:object": [
+        {
+          "@id": "urn:uuid:7c93ddc3-4978-556d-99fc-a5f7b96d6a23"
+        },
+        {
+          "@id": "urn:uuid:819519dc-26b1-5cd7-939e-ef2f64ffd7e2"
+        },
+        {
+          "@id": "urn:uuid:837edd1a-dcbe-5665-951f-caa306f109bd"
+        },
+        {
+          "@id": "urn:uuid:d344f277-c518-53be-aa08-411f1c5c6503"
+        },
+        {
+          "@id": "urn:uuid:d53b8fe9-48bc-5069-b9d0-f6c9691610f6"
+        }
+      ],
+      "act:performer": {
+        "@id": "urn:uuid:fb1316a5-51ae-520d-8941-f77c1d9077ad"
+      },
+      "act:result": {
+        "@id": "urn:uuid:44e7dafc-d5fe-5d07-8a6c-66eae9ad7119"
+      },
+      "act:startTime": {
+        "@type": "xsd:dateTime",
+        "@value": "2026-03-01T14:00:00+00:00"
+      }
+    },
+    {
+      "@id": "urn:uuid:1a6f72da-a656-5a54-aed1-9eb7566fdd63",
+      "@type": [
+        "obs:File",
+        "obs:ObservableObject"
+      ],
+      "core:name": "Experiment output"
+    },
+    {
+      "@id": "urn:uuid:1b2d9453-be99-58de-8058-54e4347064dc",
+      "@type": [
+        "an:Analysis",
+        "cl:ExaminerReconstructionAction",
+        "inv:InvestigativeAction"
+      ],
+      "act:environment": {
+        "@id": "urn:uuid:d7e4e246-21b7-5e7b-929b-4d7b8c6ab3fd"
+      },
+      "act:instrument": {
+        "@id": "urn:uuid:a9214da1-1b4d-5233-82c3-debc37fefe83"
+      },
+      "act:object": {
+        "@id": "urn:uuid:76bb51ce-4e15-55e5-869c-6647196596b7"
+      },
+      "act:performer": {
+        "@id": "urn:uuid:fb1316a5-51ae-520d-8941-f77c1d9077ad"
+      },
+      "act:result": [
+        {
+          "@id": "urn:uuid:1a6f72da-a656-5a54-aed1-9eb7566fdd63"
+        },
+        {
+          "@id": "urn:uuid:8e84678d-7bde-57d4-a740-73313368f5af"
+        }
+      ],
+      "act:startTime": {
+        "@type": "xsd:dateTime",
+        "@value": "2026-03-01T16:00:00+00:00"
+      },
+      "cl:reconstructionConditions": "Synthetic test profile, default settings",
+      "rdfs:label": "Reconstruction experiment"
+    },
+    {
+      "@id": "urn:uuid:1ba76077-ba70-5b2d-acea-0d9b2967326b",
+      "@type": "cl:AnalyticClaim",
+      "an:originatingAnalysis": {
+        "@id": "urn:uuid:10175449-80e9-5055-ac47-45fbc8b4c1d9"
+      },
+      "cl:attributionBasis": [
+        "account",
+        "session"
+      ],
+      "cl:candidateActor": {
+        "@id": "urn:uuid:095b356a-91bc-5012-9318-930b0d42723c"
+      },
+      "cl:claimKind": "actor_attribution",
+      "cl:claimState": "supported",
+      "cl:supportingEvidence": {
+        "@id": "urn:uuid:d344f277-c518-53be-aa08-411f1c5c6503"
+      },
+      "cl:uncertainty": "The human operator remains unknown.",
+      "core:statement": "The session used the demo account.",
+      "rdfs:label": "Account attribution",
+      "spine:assesses": {
+        "@id": "urn:uuid:0a3a22c2-5c66-5f3c-af2c-eb0a569337fc"
+      },
+      "spine:usesMethod": {
+        "@id": "urn:uuid:b2e0d830-0980-540d-a9e8-4f77fe6c91d0"
+      }
+    },
+    {
+      "@id": "urn:uuid:1f01e694-d4b5-51b8-95be-a13e2a05f570",
+      "@type": "c:CodedLanguageLexiconEntry",
+      "c:benignReading": "Traffic signal",
+      "c:language": {
+        "@type": "xsd:language",
+        "@value": "en"
+      },
+      "c:lexiconReviewer": {
+        "@id": "urn:uuid:fb1316a5-51ae-520d-8941-f77c1d9077ad"
+      },
+      "c:possibleMeaning": "Wait for permission",
+      "c:signalsConcept": {
+        "@id": "groom:SecrecyRequest"
+      },
+      "c:term": "🚦",
+      "owl:versionInfo": "1",
+      "rdfs:label": "Fictional entry"
+    },
+    {
+      "@id": "urn:uuid:203d6a84-5ada-5c2c-b73a-2f6bdc44c8c5",
+      "@type": "obs:ObservableObject",
+      "core:name": "Analysis profile A"
+    },
+    {
+      "@id": "urn:uuid:29b4b646-9066-520c-b26a-0656eed39f9f",
+      "@type": "obs:File",
+      "core:name": "Reference placeholder"
+    },
+    {
+      "@id": "urn:uuid:2b39b845-3139-55d6-a7d0-00702a8b7dd6",
+      "@type": [
+        "d:MachineLearningDetectionTool",
+        "tool:AnalyticTool"
+      ],
+      "cl:detectorModelID": "test-detector",
+      "cl:detectorModelSHA256": "8cacf495764b42a61619117bf59d7b2fa9970f0b53ea52520ea19036dc1148c5",
+      "core:name": "Fixture analyzer",
+      "d:modelVersion": "1.0"
+    },
+    {
+      "@id": "urn:uuid:388cc253-662f-5a1b-af07-9e011e48130a",
+      "@type": [
+        "c:CodedLanguageUse",
+        "cl:AnalyticClaim"
+      ],
+      "an:originatingAnalysis": {
+        "@id": "urn:uuid:9d057cc0-edfb-5d14-aeaa-b28777472fec"
+      },
+      "c:decodedMeaning": "Selection",
+      "c:evidenceQuote": {
+        "@id": "urn:uuid:88a19431-4564-565b-b4ee-401a9549c5fe"
+      },
+      "cl:claimKind": "coded_language",
+      "cl:claimState": "inconclusive",
+      "cl:uncertainty": "Context limited.",
+      "core:statement": "Draft might indicate a selection process.",
+      "rdfs:label": "Model-only reading",
+      "spine:assesses": {
+        "@id": "urn:uuid:4fecfc19-f581-599b-9aeb-4f3f18846c43"
+      },
+      "spine:hasConfidence": {
+        "@type": "xsd:decimal",
+        "@value": "0.23"
+      },
+      "spine:usesMethod": {
+        "@id": "urn:uuid:cd707b3b-b365-5a7f-ba0a-8b7ffb70d5a4"
+      }
+    },
+    {
+      "@id": "urn:uuid:38cc22b0-c44a-5da5-aef3-22ee0919dc7a",
+      "@type": "d:ClassificationResult",
+      "core:objectCreatedTime": {
+        "@type": "xsd:dateTime",
+        "@value": "2026-03-01T10:21:00+00:00"
+      },
+      "rdfs:label": "Rejected finding",
+      "spine:assesses": {
+        "@id": "urn:uuid:cd567e7f-3c72-5ddb-b249-0e8877edc40a"
+      }
+    },
+    {
+      "@id": "urn:uuid:420c558a-a67e-5fbd-b041-efdd9c8e1fcd",
+      "@type": "inv:ProvenanceRecord",
+      "core:object": [
+        {
+          "@id": "urn:uuid:469537e3-5190-5a6c-b7c6-97fe04eca28b"
+        },
+        {
+          "@id": "urn:uuid:7ce6f5ea-3403-5b6b-87a9-d18ace9da291"
+        }
+      ]
+    },
+    {
+      "@id": "urn:uuid:44e7dafc-d5fe-5d07-8a6c-66eae9ad7119",
+      "@type": "inv:ProvenanceRecord",
+      "core:object": [
+        {
+          "@id": "urn:uuid:1ba76077-ba70-5b2d-acea-0d9b2967326b"
+        },
+        {
+          "@id": "urn:uuid:50a158dd-b364-53e5-bb50-b5681be26101"
+        },
+        {
+          "@id": "urn:uuid:53a8a933-013f-542d-82e4-8f4d27723892"
+        },
+        {
+          "@id": "urn:uuid:5e0718ed-be17-59cd-ab6a-f3f2ae94a962"
+        },
+        {
+          "@id": "urn:uuid:5f57a35f-b2b7-5c0c-89c7-dc92c68fe1f0"
+        },
+        {
+          "@id": "urn:uuid:78470048-f24c-56d7-bb63-32c00a44c396"
+        },
+        {
+          "@id": "urn:uuid:8e6b9a5a-4bca-509e-8e00-fbd15a0e8011"
+        },
+        {
+          "@id": "urn:uuid:90e5c616-0b70-5986-a81c-649846ac9302"
+        },
+        {
+          "@id": "urn:uuid:d6aad54e-521c-5696-b0af-a0a3402311df"
+        }
+      ]
+    },
+    {
+      "@id": "urn:uuid:469537e3-5190-5a6c-b7c6-97fe04eca28b",
+      "@type": "obs:File",
+      "core:name": "First analyzer report"
+    },
+    {
+      "@id": "urn:uuid:4c1be7e4-1f16-5e5b-a69d-eb378b744552",
+      "@type": [
+        "c:CSAMTradeSolicitationMessage",
+        "obs:Message"
+      ],
+      "c:attachedFile": {
+        "@id": "urn:uuid:f8b27de8-8417-5a61-88f7-0d4e75664f60"
+      },
+      "c:recipientIdentity": {
+        "@id": "urn:uuid:9aac22a0-99f0-5af9-9fb7-a6b6647c2663"
+      },
+      "c:referencedFile": {
+        "@id": "urn:uuid:29b4b646-9066-520c-b26a-0656eed39f9f"
+      },
+      "c:senderIdentity": {
+        "@id": "urn:uuid:fbf62775-4707-56cb-9ca4-65d8550e6ac5"
+      },
+      "c:tradeDirection": "request",
+      "rdfs:label": "Synthetic solicitation"
+    },
+    {
+      "@id": "urn:uuid:4fecfc19-f581-599b-9aeb-4f3f18846c43",
+      "@type": [
+        "obs:Message",
+        "obs:ObservableObject"
+      ],
+      "core:hasFacet": {
+        "@id": "urn:uuid:966d9707-9315-5598-80b3-ba4fac377c5a"
+      }
+    },
+    {
+      "@id": "urn:uuid:50a158dd-b364-53e5-bb50-b5681be26101",
+      "@type": "cl:AnalyticClaim",
+      "an:originatingAnalysis": {
+        "@id": "urn:uuid:10175449-80e9-5055-ac47-45fbc8b4c1d9"
+      },
+      "cl:claimKind": "media_assessment",
+      "cl:claimState": "inconclusive",
+      "cl:contradictingEvidence": {
+        "@id": "urn:uuid:d53b8fe9-48bc-5069-b9d0-f6c9691610f6"
+      },
+      "cl:supportingEvidence": {
+        "@id": "urn:uuid:469537e3-5190-5a6c-b7c6-97fe04eca28b"
+      },
+      "cl:uncertainty": "The report and the ingredient manifest disagree about the extent of synthesis.",
+      "core:statement": "The entire image was synthesized.",
+      "rdfs:label": "Conflicting sources",
+      "spine:assesses": {
+        "@id": "urn:uuid:7c93ddc3-4978-556d-99fc-a5f7b96d6a23"
+      },
+      "spine:usesMethod": {
+        "@id": "urn:uuid:b2e0d830-0980-540d-a9e8-4f77fe6c91d0"
+      }
+    },
+    {
+      "@id": "urn:uuid:53a8a933-013f-542d-82e4-8f4d27723892",
+      "@type": "cl:AnalyticClaim",
+      "an:originatingAnalysis": {
+        "@id": "urn:uuid:10175449-80e9-5055-ac47-45fbc8b4c1d9"
+      },
+      "cl:claimKind": "derivation",
+      "cl:claimState": "supported",
+      "cl:sourceIngredient": {
+        "@id": "urn:uuid:76bb51ce-4e15-55e5-869c-6647196596b7"
+      },
+      "cl:supportingEvidence": {
+        "@id": "urn:uuid:d53b8fe9-48bc-5069-b9d0-f6c9691610f6"
+      },
+      "cl:uncertainty": "Other inputs are unknown.",
+      "core:statement": "The original photograph was used in the render.",
+      "rdfs:label": "Ingredient relationship",
+      "spine:assesses": {
+        "@id": "urn:uuid:7c93ddc3-4978-556d-99fc-a5f7b96d6a23"
+      },
+      "spine:usesMethod": {
+        "@id": "urn:uuid:b2e0d830-0980-540d-a9e8-4f77fe6c91d0"
+      }
+    },
+    {
+      "@id": "urn:uuid:58e7086b-2405-586a-abcf-122a3b9424a4",
+      "@type": "cl:AnalyticClaim",
+      "an:originatingAnalysis": {
+        "@id": "urn:uuid:1b2d9453-be99-58de-8058-54e4347064dc"
+      },
+      "cl:claimKind": "reconstruction",
+      "cl:claimState": "supported",
+      "cl:supportingEvidence": {
+        "@id": "urn:uuid:1a6f72da-a656-5a54-aed1-9eb7566fdd63"
+      },
+      "cl:uncertainty": "This establishes no historical use.",
+      "core:statement": "The lab profile reproduced the color shift.",
+      "rdfs:label": "Reconstruction finding",
+      "spine:assesses": {
+        "@id": "urn:uuid:1b2d9453-be99-58de-8058-54e4347064dc"
+      },
+      "spine:usesMethod": {
+        "@id": "urn:uuid:b2e0d830-0980-540d-a9e8-4f77fe6c91d0"
+      }
+    },
+    {
+      "@id": "urn:uuid:5e0718ed-be17-59cd-ab6a-f3f2ae94a962",
+      "@type": "cl:AnalyticClaim",
+      "an:originatingAnalysis": {
+        "@id": "urn:uuid:10175449-80e9-5055-ac47-45fbc8b4c1d9"
+      },
+      "cl:claimKind": "generator_hypothesis",
+      "cl:claimState": "inconclusive",
+      "cl:generatorCandidate": "Service B",
+      "cl:supportingEvidence": {
+        "@id": "urn:uuid:d344f277-c518-53be-aa08-411f1c5c6503"
+      },
+      "cl:uncertainty": "The job may have used a subcontractor.",
+      "core:statement": "Service B supplied the generation engine.",
+      "rdfs:label": "Service hypothesis",
+      "spine:assesses": {
+        "@id": "urn:uuid:7c93ddc3-4978-556d-99fc-a5f7b96d6a23"
+      },
+      "spine:usesMethod": {
+        "@id": "urn:uuid:b2e0d830-0980-540d-a9e8-4f77fe6c91d0"
+      }
+    },
+    {
+      "@id": "urn:uuid:5e11df4c-3f9b-549d-a45f-c36a1d16d42e",
+      "@type": "d:RiskStratificationResult",
+      "d:riskRationale": "Check ambiguous terms against the wider thread.",
+      "d:riskResultFor": {
+        "@id": "urn:uuid:4fecfc19-f581-599b-9aeb-4f3f18846c43"
+      },
+      "d:riskTier": "medium",
+      "rdfs:label": "Review priority",
+      "spine:assesses": {
+        "@id": "urn:uuid:cd567e7f-3c72-5ddb-b249-0e8877edc40a"
+      }
+    },
+    {
+      "@id": "urn:uuid:5f57a35f-b2b7-5c0c-89c7-dc92c68fe1f0",
+      "@type": "cl:AnalyticClaim",
+      "an:originatingAnalysis": {
+        "@id": "urn:uuid:10175449-80e9-5055-ac47-45fbc8b4c1d9"
+      },
+      "cl:claimKind": "artifact_recovery",
+      "cl:claimState": "supported",
+      "cl:recoveredGenerator": {
+        "@id": "urn:uuid:96ff2c98-b5bf-589e-9786-db0ab805827b"
+      },
+      "cl:supportingEvidence": {
+        "@id": "urn:uuid:837edd1a-dcbe-5665-951f-caa306f109bd"
+      },
+      "cl:uncertainty": "Inventory does not establish installation.",
+      "core:statement": "The workstation holds a model file.",
+      "rdfs:label": "Model present",
+      "spine:assesses": {
+        "@id": "urn:uuid:819519dc-26b1-5cd7-939e-ef2f64ffd7e2"
+      },
+      "spine:usesMethod": {
+        "@id": "urn:uuid:b2e0d830-0980-540d-a9e8-4f77fe6c91d0"
+      }
+    },
+    {
+      "@id": "urn:uuid:61519ef4-d5cd-5ed9-88e9-d50886ad73c7",
+      "@type": "types:Hash",
+      "types:hashMethod": "SHA256",
+      "types:hashValue": {
+        "@type": "xsd:hexBinary",
+        "@value": "34b8a886f470f0401eb95e2db7bad1361cf1030ed00d559e4f546425d616134b"
+      }
+    },
+    {
+      "@id": "urn:uuid:73bd49b1-0cc5-5159-a87f-5f7208b7ea60",
+      "@type": "types:Hash",
+      "types:hashMethod": "SHA256",
+      "types:hashValue": {
+        "@type": "xsd:hexBinary",
+        "@value": "62e60de5f9b743f71d27a5fb611ea4d88676f9dcc4a591de8d245db377e2c17f"
+      }
+    },
+    {
+      "@id": "urn:uuid:76bb51ce-4e15-55e5-869c-6647196596b7",
+      "@type": [
+        "obs:File",
+        "obs:ObservableObject"
+      ],
+      "core:name": "landscape.png"
+    },
+    {
+      "@id": "urn:uuid:78470048-f24c-56d7-bb63-32c00a44c396",
+      "@type": "cl:AnalyticClaim",
+      "an:originatingAnalysis": {
+        "@id": "urn:uuid:10175449-80e9-5055-ac47-45fbc8b4c1d9"
+      },
+      "cl:claimKind": "historical_execution",
+      "cl:claimState": "supported",
+      "cl:supportingEvidence": {
+        "@id": "urn:uuid:d344f277-c518-53be-aa08-411f1c5c6503"
+      },
+      "cl:uncertainty": "No operator or local model identified for the job.",
+      "core:statement": "A remote job generated the derivative.",
+      "rdfs:label": "Remote generation",
+      "spine:assesses": {
+        "@id": "urn:uuid:7c93ddc3-4978-556d-99fc-a5f7b96d6a23"
+      },
+      "spine:usesMethod": {
+        "@id": "urn:uuid:b2e0d830-0980-540d-a9e8-4f77fe6c91d0"
+      }
+    },
+    {
+      "@id": "urn:uuid:7a877ddc-a646-5c17-b7b2-b4b62b622c94",
+      "@type": "s:TextEvidencePointer",
+      "c:characterEnd": 16,
+      "c:characterStart": 15,
+      "c:language": {
+        "@type": "xsd:language",
+        "@value": "und"
+      },
+      "core:hasFacet": {
+        "@id": "urn:uuid:cf8d294e-1553-5302-8e8f-606df1fccf40"
+      },
+      "s:exactQuote": "🚦",
+      "s:hashScope": "exactQuote:unicode:verbatim",
+      "s:lineEnd": 1,
+      "s:lineStart": 1,
+      "s:referencesArtifact": {
+        "@id": "urn:uuid:4fecfc19-f581-599b-9aeb-4f3f18846c43"
+      }
+    },
+    {
+      "@id": "urn:uuid:7c93ddc3-4978-556d-99fc-a5f7b96d6a23",
+      "@type": [
+        "obs:File",
+        "obs:ObservableObject"
+      ],
+      "core:name": "landscape-render.png"
+    },
+    {
+      "@id": "urn:uuid:7ce6f5ea-3403-5b6b-87a9-d18ace9da291",
+      "@type": "cl:AnalyticClaim",
+      "an:originatingAnalysis": {
+        "@id": "urn:uuid:0ef0514b-33ce-522e-ac4c-f65d5bbd1120"
+      },
+      "cl:claimKind": "media_assessment",
+      "cl:claimState": "supported",
+      "cl:supportingEvidence": {
+        "@id": "urn:uuid:469537e3-5190-5a6c-b7c6-97fe04eca28b"
+      },
+      "cl:uncertainty": "Source device unknown.",
+      "core:statement": "The landscape contains synthetic pixels.",
+      "rdfs:label": "Media assessment",
+      "spine:assesses": {
+        "@id": "urn:uuid:7c93ddc3-4978-556d-99fc-a5f7b96d6a23"
+      },
+      "spine:hasConfidence": {
+        "@type": "xsd:decimal",
+        "@value": "0.81"
+      },
+      "spine:usesMethod": {
+        "@id": "urn:uuid:2b39b845-3139-55d6-a7d0-00702a8b7dd6"
+      }
+    },
+    {
+      "@id": "urn:uuid:819519dc-26b1-5cd7-939e-ef2f64ffd7e2",
+      "@type": "obs:ObservableObject",
+      "core:name": "Examined workstation"
+    },
+    {
+      "@id": "urn:uuid:837edd1a-dcbe-5665-951f-caa306f109bd",
+      "@type": "obs:File",
+      "core:name": "Installed component inventory"
+    },
+    {
+      "@id": "urn:uuid:83ce99e1-b534-5ead-a6c5-48df1d5166ac",
+      "@type": [
+        "core:Facet",
+        "obs:ContentDataFacet"
+      ],
+      "obs:hash": {
+        "@id": "urn:uuid:b119afad-af35-5a1d-ab69-faf6d9a5218b"
+      }
+    },
+    {
+      "@id": "urn:uuid:88a19431-4564-565b-b4ee-401a9549c5fe",
+      "@type": "s:TextEvidencePointer",
+      "c:characterEnd": 14,
+      "c:characterStart": 9,
+      "c:language": {
+        "@type": "xsd:language",
+        "@value": "en"
+      },
+      "core:hasFacet": {
+        "@id": "urn:uuid:83ce99e1-b534-5ead-a6c5-48df1d5166ac"
+      },
+      "s:exactQuote": "draft",
+      "s:hashScope": "exactQuote:unicode:verbatim",
+      "s:lineEnd": 1,
+      "s:lineStart": 1,
+      "s:referencesArtifact": {
+        "@id": "urn:uuid:4fecfc19-f581-599b-9aeb-4f3f18846c43"
+      }
+    },
+    {
+      "@id": "urn:uuid:8e6b9a5a-4bca-509e-8e00-fbd15a0e8011",
+      "@type": "cl:AnalyticClaim",
+      "an:originatingAnalysis": {
+        "@id": "urn:uuid:10175449-80e9-5055-ac47-45fbc8b4c1d9"
+      },
+      "cl:claimKind": "capability",
+      "cl:claimState": "inconclusive",
+      "cl:supportingEvidence": {
+        "@id": "urn:uuid:837edd1a-dcbe-5665-951f-caa306f109bd"
+      },
+      "cl:uncertainty": "The runtime version is unknown.",
+      "core:statement": "The workstation could run the recovered model.",
+      "rdfs:label": "Environment capability",
+      "spine:assesses": {
+        "@id": "urn:uuid:819519dc-26b1-5cd7-939e-ef2f64ffd7e2"
+      },
+      "spine:usesMethod": {
+        "@id": "urn:uuid:b2e0d830-0980-540d-a9e8-4f77fe6c91d0"
+      }
+    },
+    {
+      "@id": "urn:uuid:8e84678d-7bde-57d4-a740-73313368f5af",
+      "@type": "inv:ProvenanceRecord",
+      "core:object": [
+        {
+          "@id": "urn:uuid:1a6f72da-a656-5a54-aed1-9eb7566fdd63"
+        },
+        {
+          "@id": "urn:uuid:58e7086b-2405-586a-abcf-122a3b9424a4"
+        }
+      ]
+    },
+    {
+      "@id": "urn:uuid:90e5c616-0b70-5986-a81c-649846ac9302",
+      "@type": "cl:AnalyticClaim",
+      "an:originatingAnalysis": {
+        "@id": "urn:uuid:10175449-80e9-5055-ac47-45fbc8b4c1d9"
+      },
+      "cl:claimKind": "historical_execution",
+      "cl:claimState": "not_supported",
+      "cl:contradictingEvidence": {
+        "@id": "urn:uuid:d344f277-c518-53be-aa08-411f1c5c6503"
+      },
+      "cl:uncertainty": "The available logs cover only part of the day.",
+      "core:statement": "The workstation produced the derivative.",
+      "rdfs:label": "Local execution",
+      "spine:assesses": {
+        "@id": "urn:uuid:819519dc-26b1-5cd7-939e-ef2f64ffd7e2"
+      },
+      "spine:usesMethod": {
+        "@id": "urn:uuid:b2e0d830-0980-540d-a9e8-4f77fe6c91d0"
+      }
+    },
+    {
+      "@id": "urn:uuid:966d9707-9315-5598-80b3-ba4fac377c5a",
+      "@type": [
+        "core:Facet",
+        "obs:MessageFacet"
+      ],
+      "obs:messageText": "Send the draft 🚦 at five"
+    },
+    {
+      "@id": "urn:uuid:96ff2c98-b5bf-589e-9786-db0ab805827b",
+      "@type": [
+        "cl:RecoveredGeneratorArtifact",
+        "obs:File",
+        "obs:ObservableObject"
+      ],
+      "cl:artifactKind": "model",
+      "rdfs:label": "Recovered model file"
+    },
+    {
+      "@id": "urn:uuid:9aac22a0-99f0-5af9-9fb7-a6b6647c2663",
+      "@type": "who:Identity",
+      "core:name": "Synthetic recipient"
+    },
+    {
+      "@id": "urn:uuid:9d057cc0-edfb-5d14-aeaa-b28777472fec",
+      "@type": [
+        "an:Analysis",
+        "d:AutomatedDetectionAction",
+        "gufo:Event"
+      ],
+      "act:instrument": {
+        "@id": "urn:uuid:cd707b3b-b365-5a7f-ba0a-8b7ffb70d5a4"
+      },
+      "act:object": {
+        "@id": "urn:uuid:4fecfc19-f581-599b-9aeb-4f3f18846c43"
+      },
+      "act:result": [
+        {
+          "@id": "urn:uuid:388cc253-662f-5a1b-af07-9e011e48130a"
+        },
+        {
+          "@id": "urn:uuid:b93c16bb-4bdb-5723-a567-7845c0a3f4fc"
+        },
+        {
+          "@id": "urn:uuid:bce2eb5d-1b0b-5e1b-adfb-d8dc5451af34"
+        },
+        {
+          "@id": "urn:uuid:cd567e7f-3c72-5ddb-b249-0e8877edc40a"
+        }
+      ],
+      "act:startTime": {
+        "@type": "xsd:dateTime",
+        "@value": "2026-03-01T10:00:00+00:00"
+      },
+      "d:detectedContent": {
+        "@id": "urn:uuid:4fecfc19-f581-599b-9aeb-4f3f18846c43"
+      },
+      "d:detectionThreshold": {
+        "@type": "xsd:decimal",
+        "@value": "0.70"
+      },
+      "rdfs:label": "Automated screening"
+    },
+    {
+      "@id": "urn:uuid:a861becc-c46f-5943-9351-67c55cf85b97",
+      "@type": "s:TextEvidencePointer",
+      "c:characterEnd": 14,
+      "c:characterStart": 0,
+      "c:language": {
+        "@type": "xsd:language",
+        "@value": "en"
+      },
+      "core:hasFacet": {
+        "@id": "urn:uuid:0a930fd3-6939-5609-8ca2-e27a3eca9221"
+      },
+      "s:exactQuote": "Send the draft",
+      "s:hashScope": "exactQuote:unicode:verbatim",
+      "s:lineEnd": 1,
+      "s:lineStart": 1,
+      "s:referencesArtifact": {
+        "@id": "urn:uuid:4fecfc19-f581-599b-9aeb-4f3f18846c43"
+      }
+    },
+    {
+      "@id": "urn:uuid:a9214da1-1b4d-5233-82c3-debc37fefe83",
+      "@type": "tool:Tool",
+      "core:name": "Fixture renderer"
+    },
+    {
+      "@id": "urn:uuid:b119afad-af35-5a1d-ab69-faf6d9a5218b",
+      "@type": "types:Hash",
+      "types:hashMethod": "SHA256",
+      "types:hashValue": {
+        "@type": "xsd:hexBinary",
+        "@value": "7743ce348d9284d677a185f33295b92266cc435a5b5f775029b300066d26693a"
+      }
+    },
+    {
+      "@id": "urn:uuid:b2e0d830-0980-540d-a9e8-4f77fe6c91d0",
+      "@type": "core:UcoObject",
+      "core:name": "Compare manifests and run records"
+    },
+    {
+      "@id": "urn:uuid:b8fbd14f-b272-506c-9bc5-b160359caf52",
+      "@type": "d:ManualClassificationAction",
+      "act:object": {
+        "@id": "urn:uuid:cd567e7f-3c72-5ddb-b249-0e8877edc40a"
+      },
+      "act:performer": {
+        "@id": "urn:uuid:fb1316a5-51ae-520d-8941-f77c1d9077ad"
+      },
+      "act:result": {
+        "@id": "urn:uuid:38cc22b0-c44a-5da5-aef3-22ee0919dc7a"
+      },
+      "act:startTime": {
+        "@type": "xsd:dateTime",
+        "@value": "2026-03-01T10:20:00+00:00"
+      },
+      "d:falsePositiveReason": "A scheduled document review, with no threat.",
+      "d:reviewDecision": "rejected",
+      "d:reviewedBy": {
+        "@id": "urn:uuid:fb1316a5-51ae-520d-8941-f77c1d9077ad"
+      },
+      "rdfs:label": "Review"
+    },
+    {
+      "@id": "urn:uuid:b93c16bb-4bdb-5723-a567-7845c0a3f4fc",
+      "@type": "inv:ProvenanceRecord",
+      "core:object": [
+        {
+          "@id": "urn:uuid:388cc253-662f-5a1b-af07-9e011e48130a"
+        },
+        {
+          "@id": "urn:uuid:bce2eb5d-1b0b-5e1b-adfb-d8dc5451af34"
+        },
+        {
+          "@id": "urn:uuid:cd567e7f-3c72-5ddb-b249-0e8877edc40a"
+        }
+      ]
+    },
+    {
+      "@id": "urn:uuid:bce2eb5d-1b0b-5e1b-adfb-d8dc5451af34",
+      "@type": [
+        "c:CodedLanguageUse",
+        "cl:AnalyticClaim"
+      ],
+      "an:originatingAnalysis": {
+        "@id": "urn:uuid:9d057cc0-edfb-5d14-aeaa-b28777472fec"
+      },
+      "c:decodedMeaning": "Wait for permission",
+      "c:evidenceQuote": {
+        "@id": "urn:uuid:7a877ddc-a646-5c17-b7b2-b4b62b622c94"
+      },
+      "c:lexiconEntry": {
+        "@id": "urn:uuid:1f01e694-d4b5-51b8-95be-a13e2a05f570"
+      },
+      "cl:claimKind": "coded_language",
+      "cl:claimState": "inconclusive",
+      "cl:uncertainty": "A literal reading also fits.",
+      "core:statement": "A traffic signal suggests a request to wait.",
+      "rdfs:label": "Reviewed vocabulary consulted",
+      "spine:assesses": {
+        "@id": "urn:uuid:4fecfc19-f581-599b-9aeb-4f3f18846c43"
+      },
+      "spine:hasConfidence": {
+        "@type": "xsd:decimal",
+        "@value": "0.41"
+      },
+      "spine:usesMethod": {
+        "@id": "urn:uuid:cd707b3b-b365-5a7f-ba0a-8b7ffb70d5a4"
+      }
+    },
+    {
+      "@id": "urn:uuid:cd567e7f-3c72-5ddb-b249-0e8877edc40a",
+      "@type": [
+        "c:CommunicationDetectionResult",
+        "cl:AnalyticClaim",
+        "d:DetectionResult",
+        "gufo:Object"
+      ],
+      "an:originatingAnalysis": {
+        "@id": "urn:uuid:9d057cc0-edfb-5d14-aeaa-b28777472fec"
+      },
+      "c:evidenceQuote": {
+        "@id": "urn:uuid:a861becc-c46f-5943-9351-67c55cf85b97"
+      },
+      "c:signalsConcept": {
+        "@id": "sex:ImageLeakThreat"
+      },
+      "cl:claimKind": "communication",
+      "cl:claimState": "inconclusive",
+      "cl:uncertainty": "No explicit threat in the quoted text.",
+      "core:objectCreatedTime": {
+        "@type": "xsd:dateTime",
+        "@value": "2026-03-01T10:00:02+00:00"
+      },
+      "core:statement": "The message threatens publication.",
+      "d:confidenceScore": {
+        "@type": "xsd:decimal",
+        "@value": "0.91"
+      },
+      "rdfs:label": "Provisional threat finding",
+      "spine:assesses": {
+        "@id": "urn:uuid:4fecfc19-f581-599b-9aeb-4f3f18846c43"
+      },
+      "spine:hasConfidence": {
+        "@type": "xsd:decimal",
+        "@value": "0.91"
+      },
+      "spine:usesMethod": {
+        "@id": "urn:uuid:cd707b3b-b365-5a7f-ba0a-8b7ffb70d5a4"
+      }
+    },
+    {
+      "@id": "urn:uuid:cd707b3b-b365-5a7f-ba0a-8b7ffb70d5a4",
+      "@type": [
+        "d:MachineLearningDetectionTool",
+        "tool:AnalyticTool"
+      ],
+      "cl:detectorModelID": "fixture-text",
+      "core:name": "Fixture reader",
+      "d:modelVersion": "2.0"
+    },
+    {
+      "@id": "urn:uuid:cf8d294e-1553-5302-8e8f-606df1fccf40",
+      "@type": [
+        "core:Facet",
+        "obs:ContentDataFacet"
+      ],
+      "obs:hash": {
+        "@id": "urn:uuid:61519ef4-d5cd-5ed9-88e9-d50886ad73c7"
+      }
+    },
+    {
+      "@id": "urn:uuid:d344f277-c518-53be-aa08-411f1c5c6503",
+      "@type": "obs:File",
+      "core:name": "Remote service job log"
+    },
+    {
+      "@id": "urn:uuid:d4a5eb1e-83c0-5515-9ac6-bde9b99cf000",
+      "@type": "d:RiskStratificationAction",
+      "d:producesRiskStratificationResult": {
+        "@id": "urn:uuid:5e11df4c-3f9b-549d-a45f-c36a1d16d42e"
+      },
+      "d:stratifiesDetectionResult": {
+        "@id": "urn:uuid:cd567e7f-3c72-5ddb-b249-0e8877edc40a"
+      },
+      "rdfs:label": "Triage"
+    },
+    {
+      "@id": "urn:uuid:d53b8fe9-48bc-5069-b9d0-f6c9691610f6",
+      "@type": "obs:File",
+      "core:name": "Ingredient manifest"
+    },
+    {
+      "@id": "urn:uuid:d6aad54e-521c-5696-b0af-a0a3402311df",
+      "@type": "cl:AnalyticClaim",
+      "an:originatingAnalysis": {
+        "@id": "urn:uuid:10175449-80e9-5055-ac47-45fbc8b4c1d9"
+      },
+      "cl:claimKind": "intent_context",
+      "cl:claimState": "not_examined",
+      "cl:uncertainty": "No contextual review was requested.",
+      "core:statement": "The operator intended to mislead a viewer.",
+      "rdfs:label": "Intent",
+      "spine:assesses": {
+        "@id": "urn:uuid:0a3a22c2-5c66-5f3c-af2c-eb0a569337fc"
+      },
+      "spine:usesMethod": {
+        "@id": "urn:uuid:b2e0d830-0980-540d-a9e8-4f77fe6c91d0"
+      }
+    },
+    {
+      "@id": "urn:uuid:d7e4e246-21b7-5e7b-929b-4d7b8c6ab3fd",
+      "@type": "obs:ObservableObject",
+      "core:name": "Offline lab"
+    },
+    {
+      "@id": "urn:uuid:f8b27de8-8417-5a61-88f7-0d4e75664f60",
+      "@type": "obs:File",
+      "core:name": "Attachment placeholder"
+    },
+    {
+      "@id": "urn:uuid:fb1316a5-51ae-520d-8941-f77c1d9077ad",
+      "@type": [
+        "who:Identity",
+        "who:Person"
+      ],
+      "core:name": "Synthetic examiner"
+    },
+    {
+      "@id": "urn:uuid:fbf62775-4707-56cb-9ca4-65d8550e6ac5",
+      "@type": "who:Identity",
+      "core:name": "Synthetic sender"
+    }
+  ]
+}

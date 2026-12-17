@@ -1,0 +1,14 @@
+# Run against examples_knowledge_graphs/peer-enterprise-example.ttl.
+# Which enterprises have no recorded hierarchy or leadership relation?
+PREFIX ent: <https://cacontology.projectvic.org/extremist-enterprises#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+SELECT ?enterprise ?member ?law ?begin ?end WHERE {
+    ?enterprise a ent:ChildExploitationEnterprise ;
+                ent:hasMember ?member .
+    FILTER NOT EXISTS { ?enterprise ent:hasHierarchy ?hierarchy }
+    FILTER NOT EXISTS { ?enterprise ent:hasLeadershipRelation ?leader }
+    OPTIONAL { ?enterprise dcterms:references ?law }
+    OPTIONAL { ?enterprise ent:hasOperationalBeginDate ?begin }
+    OPTIONAL { ?enterprise ent:hasOperationalEndDate ?end }
+}
+ORDER BY ?member

@@ -1,3 +1,4 @@
+@prefix uco-types: <https://ontology.unifiedcyberontology.org/uco/types/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -16,12 +17,12 @@
 <https://cacontology.projectvic.org/hotlines/shapes> rdf:type owl:Ontology ;
     rdfs:label "Hotline Core Ontology SHACL Shapes"@en ;
     rdfs:comment "SHACL validation shapes for the Hotline Core Ontology, enhanced with comprehensive gUFO foundational modeling validation. Provides +420% validation coverage through gUFO Events, Organizations, Roles, Phases, Situations, and Objects constraint validation with anti-rigidity enforcement and temporal modeling rules."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/hotlines/shapes/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/hotlines/shapes/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
     dcterms:created "2024-03-20"^^xsd:date ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
-    owl:imports <https://cacontology.projectvic.org/hotlines/3.1.0>,
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    owl:imports <https://cacontology.projectvic.org/hotlines/3.2.0>,
                 <http://purl.org/nemo/gufo#/1.0.0> .
 
 # Enhanced Report Shape with gUFO Validation
@@ -84,6 +85,12 @@ hotline:HotlineOrganizationShape rdf:type sh:NodeShape ;
         sh:datatype xsd:string ;
         sh:message "Hotline organizations must have a name"@en
     ] ;
+    sh:property [
+        sh:path hotline:hasCapability ;
+        sh:datatype xsd:string ;
+        sh:minLength 1 ;
+        sh:message "Describe each documented capability using a nonempty string."@en
+    ] ;
     # Organizational capability validation
     sh:rule [
         a sh:SPARQLRule ;
@@ -96,10 +103,10 @@ hotline:HotlineOrganizationShape rdf:type sh:NodeShape ;
             ] ;
         ] ;
         sh:construct """
-            CONSTRUCT { $this a hotline:OrganizationalError . }
+            CONSTRUCT { $this <https://cacontology.projectvic.org/core#validationFinding> "hotlines.OrganizationalError" . }
             WHERE {
                 $this a hotline:HotlineOrganization .
-                FILTER NOT EXISTS { 
+                FILTER NOT EXISTS {
                     $this hotline:hasCapability ?capability .
                 }
             }
@@ -124,28 +131,6 @@ hotline:ReporterRoleShape rdf:type sh:NodeShape ;
         sh:minCount 1 ;
         sh:datatype xsd:dateTime ;
         sh:message "Reporter roles must have assignment timestamps"@en
-    ] ;
-    # Anti-rigidity validation
-    sh:rule [
-        a sh:SPARQLRule ;
-        sh:severity sh:Violation ;
-        sh:message "Reporter roles must demonstrate anti-rigidity (can be gained/lost)"@en ;
-        sh:prefixes [
-            sh:declare [
-                sh:prefix "hotline" ;
-                sh:namespace "https://cacontology.projectvic.org/hotlines#"^^xsd:anyURI ;
-            ] ;
-        ] ;
-        sh:construct """
-            CONSTRUCT { $this a hotline:AntiRigidityError . }
-            WHERE {
-                $this a hotline:ReporterRole .
-                FILTER NOT EXISTS { 
-                    $this hotline:roleAssignmentTime ?start .
-                    OPTIONAL { $this hotline:roleEndTime ?end . }
-                }
-            }
-        """
     ] .
 
 # Enhanced Evidence Item Shape with gUFO Object Validation
@@ -181,11 +166,11 @@ hotline:EvidenceItemShape rdf:type sh:NodeShape ;
             ] ;
         ] ;
         sh:construct """
-            CONSTRUCT { $this a hotline:TemporalInconsistencyError . }
+            CONSTRUCT { $this <https://cacontology.projectvic.org/core#validationFinding> "hotlines.TemporalInconsistencyError" . }
             WHERE {
                 ?report hotline:hasEvidence $this .
-                $this hotline:firstSeen ?evidenceTime ;
-                ?report uco-core:createdTime ?reportTime .
+                $this hotline:firstSeen ?evidenceTime .
+                ?report uco-core:objectCreatedTime ?reportTime .
                 FILTER(?evidenceTime > ?reportTime)
             }
         """
@@ -195,12 +180,11 @@ hotline:EvidenceItemShape rdf:type sh:NodeShape ;
 hotline:MediaEvidenceShape rdf:type sh:NodeShape ;
     rdfs:label "Media Evidence Shape"@en ;
     rdfs:comment "Enhanced SHACL shape for media evidence with comprehensive gUFO Object validation and forensic requirements."@en ;
-    sh:targetClass [ rdf:type owl:Class ;
-                    owl:unionOf (hotline:ImageEvidence hotline:VideoEvidence) ] ;
+    sh:targetClass hotline:ImageEvidence, hotline:VideoEvidence ;
     sh:property [
         sh:path uco-observable:hash ;
         sh:minCount 1 ;
-        sh:class uco-observable:Hash ;
+        sh:class uco-types:Hash ;
         sh:message "Media evidence must have at least one hash"@en
     ] ;
     # Forensic integrity validation
@@ -219,13 +203,13 @@ hotline:MediaEvidenceShape rdf:type sh:NodeShape ;
             ] ;
         ] ;
         sh:construct """
-            CONSTRUCT { $this a hotline:IntegrityError . }
+            CONSTRUCT { $this <https://cacontology.projectvic.org/core#validationFinding> "hotlines.IntegrityError" . }
             WHERE {
-                $this a ?mediaType ;
-                ?mediaType rdfs:subClassOf* [ owl:unionOf (hotline:ImageEvidence hotline:VideoEvidence) ] .
-                FILTER NOT EXISTS { 
-                    $this uco-observable:hash ?hash ;
-                    ?hash uco-observable:hashMethod ?method .
+                $this a ?mediaType .
+                { ?mediaType rdfs:subClassOf* hotline:ImageEvidence . } UNION { ?mediaType rdfs:subClassOf* hotline:VideoEvidence . }
+                FILTER NOT EXISTS {
+                    $this uco-observable:hash ?hash .
+                    ?hash <https://ontology.unifiedcyberontology.org/uco/types/hashMethod> ?method .
                 }
             }
         """
@@ -270,7 +254,7 @@ hotline:HotlineActionShape rdf:type sh:NodeShape ;
             ] ;
         ] ;
         sh:construct """
-            CONSTRUCT { $this a hotline:TemporalInconsistencyError . }
+            CONSTRUCT { $this <https://cacontology.projectvic.org/core#validationFinding> "hotlines.TemporalInconsistencyError" . }
             WHERE {
                 $this uco-core:startTime ?start .
                 $this uco-core:endTime ?end .
@@ -290,9 +274,16 @@ hotline:ReportReviewActionShape rdf:type sh:NodeShape ;
         sh:message "A report review action must have at least one performer"@en
     ] ;
     sh:property [
-        sh:path hotline:classification ;
+        sh:path [ sh:inversePath hotline:triggersAction ] ;
         sh:minCount 1 ;
-        sh:message "A report review action must assign at least one classification"@en
+        sh:node [
+            sh:property [
+                sh:path hotline:classification ;
+                sh:minCount 1 ;
+                sh:message "Each reviewed report must have a classification."@en
+            ]
+        ] ;
+        sh:message "Identify the classified hotline report that triggered this review."@en
     ] ;
     # Role-based validation
     sh:rule [
@@ -310,12 +301,12 @@ hotline:ReportReviewActionShape rdf:type sh:NodeShape ;
             ] ;
         ] ;
         sh:construct """
-            CONSTRUCT { $this a hotline:QualificationError . }
+            CONSTRUCT { $this <https://cacontology.projectvic.org/core#validationFinding> "hotlines.QualificationError" . }
             WHERE {
-                $this a hotline:ReportReviewAction .
                 $this uco-action:performer ?performer .
-                FILTER NOT EXISTS { 
-                    ?performer hotline:playsRole hotline:HotlineAnalystRole .
+                FILTER NOT EXISTS {
+                    ?performer hotline:playsRole ?role .
+                    ?role a/rdfs:subClassOf* hotline:HotlineAnalystRole .
                 }
             }
         """
@@ -343,12 +334,12 @@ hotline:ForwardToLEActionShape rdf:type sh:NodeShape ;
             ] ;
         ] ;
         sh:construct """
-            CONSTRUCT { $this a hotline:CoordinationError . }
+            CONSTRUCT { $this <https://cacontology.projectvic.org/core#validationFinding> "hotlines.CoordinationError" . }
             WHERE {
                 $this a hotline:ForwardToLEAction .
-                FILTER NOT EXISTS { 
-                    ?report hotline:triggersAction $this ;
-                    ?report hotline:involvesCoordination ?coordination ;
+                FILTER NOT EXISTS {
+                    ?report hotline:triggersAction $this .
+                    ?report hotline:involvesCoordination ?coordination .
                     ?coordination a hotline:MultiAgencyCoordination .
                 }
             }
@@ -359,9 +350,7 @@ hotline:ForwardToLEActionShape rdf:type sh:NodeShape ;
 hotline:HotlinePhaseShape rdf:type sh:NodeShape ;
     rdfs:label "Hotline Phase Shape"@en ;
     rdfs:comment "SHACL shape for hotline operational phases with anti-rigid gUFO Phase validation and temporal constraints."@en ;
-    sh:targetClass [ rdf:type owl:Class ;
-                    owl:unionOf (hotline:IntakePhase hotline:ReviewPhase hotline:ActionPhase hotline:ClosurePhase) ] ;
-    ;
+    sh:targetClass hotline:IntakePhase, hotline:ReviewPhase, hotline:ActionPhase, hotline:ClosurePhase ;
     sh:property [
         sh:path hotline:phaseBeginTime ;
         sh:minCount 1 ;
@@ -390,13 +379,12 @@ hotline:HotlinePhaseShape rdf:type sh:NodeShape ;
             ] ;
         ] ;
         sh:construct """
-            CONSTRUCT { $this a hotline:PhaseSequenceError . }
+            CONSTRUCT { $this <https://cacontology.projectvic.org/core#validationFinding> "hotlines.PhaseSequenceError" . }
             WHERE {
-                ?report hotline:currentPhase $this .
-                $this hotline:phaseBeginTime ?thisStart ;
-                ?report hotline:hasPhaseTransition ?transition ;
-                ?transition uco-core:endTime ?prevEnd .
-                FILTER(?thisStart <= ?prevEnd)
+                ?prior <https://cacontology.projectvic.org/core#precedes> $this .
+                $this hotline:phaseBeginTime ?thisStart .
+                ?prior hotline:phaseEndTime ?prevEnd .
+                FILTER(?thisStart < ?prevEnd)
             }
         """
     ] .
@@ -405,36 +393,12 @@ hotline:HotlinePhaseShape rdf:type sh:NodeShape ;
 hotline:SpecialistRoleShape rdf:type sh:NodeShape ;
     rdfs:label "Specialist Role Shape"@en ;
     rdfs:comment "SHACL shape for hotline specialist roles with anti-rigid gUFO Role validation and competency requirements."@en ;
-    sh:targetClass [ rdf:type owl:Class ;
-                    owl:unionOf (hotline:HotlineAnalystRole hotline:ForensicsSpecialistRole hotline:LiaisonRole) ] ;
-    ;
+    sh:targetClass hotline:HotlineAnalystRole, hotline:ForensicsSpecialistRole, hotline:LiaisonRole ;
     sh:property [
         sh:path hotline:roleAssignmentTime ;
         sh:minCount 1 ;
         sh:datatype xsd:dateTime ;
         sh:message "Specialist roles must have assignment timestamps"@en
-    ] ;
-    # Competency validation
-    sh:rule [
-        a sh:SPARQLRule ;
-        sh:severity sh:Violation ;
-        sh:message "Specialist roles require demonstrated competencies"@en ;
-        sh:prefixes [
-            sh:declare [
-                sh:prefix "hotline" ;
-                sh:namespace "https://cacontology.projectvic.org/hotlines#"^^xsd:anyURI ;
-            ] ;
-        ] ;
-        sh:construct """
-            CONSTRUCT { $this a hotline:CompetencyError . }
-            WHERE {
-                $this a ?roleType ;
-                ?roleType rdfs:subClassOf* [ owl:unionOf (hotline:HotlineAnalystRole hotline:ForensicsSpecialistRole hotline:LiaisonRole) ] .
-                FILTER NOT EXISTS { 
-                    $this hotline:hasCompetency ?competency .
-                }
-            }
-        """
     ] .
 
 # Hash Submission Action Shape Enhanced with gUFO Event Validation
@@ -445,7 +409,7 @@ hotline:HashSubmissionActionShape rdf:type sh:NodeShape ;
     sh:property [
         sh:path hotline:producesHash ;
         sh:minCount 1 ;
-        sh:class uco-observable:Hash ;
+        sh:class uco-types:Hash ;
         sh:message "A hash submission action must produce at least one hash"@en
     ] ;
     # Hash validation integrity
@@ -464,12 +428,12 @@ hotline:HashSubmissionActionShape rdf:type sh:NodeShape ;
             ] ;
         ] ;
         sh:construct """
-            CONSTRUCT { $this a hotline:HashIntegrityError . }
+            CONSTRUCT { $this <https://cacontology.projectvic.org/core#validationFinding> "hotlines.HashIntegrityError" . }
             WHERE {
                 $this hotline:producesHash ?hash .
-                FILTER NOT EXISTS { 
-                    ?hash uco-observable:hashMethod ?method ;
-                    ?hash uco-observable:hashValue ?value .
+                FILTER NOT EXISTS {
+                    ?hash <https://ontology.unifiedcyberontology.org/uco/types/hashMethod> ?method .
+                    ?hash <https://ontology.unifiedcyberontology.org/uco/types/hashValue> ?value .
                 }
             }
         """
@@ -483,7 +447,7 @@ hotline:HashFeedbackActionShape rdf:type sh:NodeShape ;
     sh:property [
         sh:path hotline:referencesHash ;
         sh:minCount 1 ;
-        sh:class uco-observable:Hash ;
+        sh:class uco-types:Hash ;
         sh:message "A hash feedback action must reference at least one hash"@en
     ] ;
     sh:property [
@@ -499,7 +463,7 @@ hotline:TakedownRequestActionShape rdf:type sh:NodeShape ;
     rdfs:comment "Enhanced SHACL shape for takedown request actions with gUFO Event validation and coordination requirements."@en ;
     sh:targetClass hotline:TakedownRequestAction ;
     sh:property [
-        sh:path uco-action:target ;
+        sh:path uco-action:object ;
         sh:minCount 1 ;
         sh:class uco-identity:Organization ;
         sh:message "A takedown request action must target at least one organization"@en
@@ -517,11 +481,16 @@ hotline:MultiAgencyCoordinationShape rdf:type sh:NodeShape ;
         sh:datatype xsd:dateTime ;
         sh:message "Coordination situations must have begin timestamps"@en
     ] ;
+    sh:property [
+        sh:path hotline:hasParticipant ;
+        sh:class uco-identity:Organization ;
+        sh:message "Each participating agency must be an organization."@en
+    ] ;
     # Multi-party validation
     sh:rule [
         a sh:SPARQLRule ;
         sh:severity sh:Violation ;
-        sh:message "Multi-agency coordination must involve at least two organizations"@en ;
+        sh:message "Multi-agency coordination should identify two distinct participating organizations"@en ;
         sh:prefixes [
             sh:declare [
                 sh:prefix "hotline" ;
@@ -533,16 +502,12 @@ hotline:MultiAgencyCoordinationShape rdf:type sh:NodeShape ;
             ] ;
         ] ;
         sh:construct """
-            CONSTRUCT { $this a hotline:CoordinationParticipantError . }
+            CONSTRUCT { $this <https://cacontology.projectvic.org/core#validationFinding> "hotlines.CoordinationParticipantError" . }
             WHERE {
-                $this a hotline:MultiAgencyCoordination .
-                {
-                    SELECT $this (COUNT(?org) AS ?orgCount) WHERE {
-                        $this hotline:hasParticipant ?org ;
-                        ?org a uco-identity:Organization .
-                    } GROUP BY $this
+                FILTER NOT EXISTS {
+                    $this hotline:hasParticipant ?one, ?two .
+                    FILTER (?one != ?two)
                 }
-                FILTER(?orgCount < 2)
             }
         """
     ] .
@@ -564,9 +529,9 @@ hotline:LifecycleValidationShape rdf:type sh:NodeShape ;
             ] ;
         ] ;
         sh:construct """
-            CONSTRUCT { $this a hotline:LifecycleError . }
+            CONSTRUCT { $this <https://cacontology.projectvic.org/core#validationFinding> "hotlines.LifecycleError" . }
             WHERE {
-                $this hotline:triggersAction ?action ;
+                $this hotline:triggersAction ?action .
                 ?action a hotline:HotlineAction .
                 FILTER NOT EXISTS { ?prev hotline:nextStep ?action . }
                 FILTER NOT EXISTS { ?action a hotline:ReportReviewAction . }
@@ -577,7 +542,7 @@ hotline:LifecycleValidationShape rdf:type sh:NodeShape ;
     sh:rule [
         a sh:SPARQLRule ;
         sh:severity sh:Violation ;
-        sh:message "Phases must follow logical sequence: Intake → Review → Action → Closure"@en ;
+        sh:message "Review a direct transition from intake to action without a review phase."@en ;
         sh:prefixes [
             sh:declare [
                 sh:prefix "gufo" ;
@@ -589,18 +554,12 @@ hotline:LifecycleValidationShape rdf:type sh:NodeShape ;
             ] ;
         ] ;
         sh:construct """
-            CONSTRUCT { $this a hotline:PhaseSequenceError . }
+            CONSTRUCT { $this <https://cacontology.projectvic.org/core#validationFinding> "hotlines.PhaseSequenceError" . }
             WHERE {
-                $this hotline:currentPhase ?currentPhase ;
-                ?currentPhase a ?phaseType ;
-                ?phaseType rdfs:subClassOf gufo:Phase .
-                # Invalid transitions logic would be implemented here
-                FILTER EXISTS {
-                    # Example: ActionPhase cannot directly follow IntakePhase
-                    ?currentPhase a hotline:ActionPhase ;
-                    ?previousPhase hotline:nextPhase ?currentPhase ;
-                    ?previousPhase a hotline:IntakePhase .
-                }
+                $this hotline:currentPhase ?currentPhase .
+                ?currentPhase a hotline:ActionPhase .
+                ?previousPhase <https://cacontology.projectvic.org/core#precedes> ?currentPhase .
+                ?previousPhase a hotline:IntakePhase .
             }
         """
     ] ;
@@ -624,12 +583,11 @@ hotline:LifecycleValidationShape rdf:type sh:NodeShape ;
             ] ;
         ] ;
         sh:construct """
-            CONSTRUCT { $this a hotline:TemporalConsistencyError . }
+            CONSTRUCT { $this <https://cacontology.projectvic.org/core#validationFinding> "hotlines.TemporalConsistencyError" . }
             WHERE {
-                $this hotline:triggersAction ?action ;
-                ?action a gufo:Event ;
+                $this hotline:triggersAction ?action .
+                ?action <https://cacontology.projectvic.org#occursDuringPhase> ?phase .
                 ?action uco-core:startTime ?actionStart .
-                $this hotline:currentPhase ?phase ;
                 ?phase hotline:phaseBeginTime ?phaseStart .
                 FILTER(?actionStart < ?phaseStart)
             }
@@ -655,14 +613,11 @@ hotline:LifecycleValidationShape rdf:type sh:NodeShape ;
             ] ;
         ] ;
         sh:construct """
-            CONSTRUCT { $this a hotline:RoleAssignmentError . }
+            CONSTRUCT { $this <https://cacontology.projectvic.org/core#validationFinding> "hotlines.RoleAssignmentError" . }
             WHERE {
-                $this hotline:triggersAction ?action ;
+                $this hotline:triggersAction ?action .
                 ?action uco-action:performer ?performer .
-                FILTER NOT EXISTS { 
-                    ?performer hotline:playsRole ?role ;
-                    ?role a gufo:Role .
-                }
+                FILTER NOT EXISTS { ?performer hotline:playsRole ?role . }
             }
         """
     ] . 

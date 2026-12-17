@@ -1,3 +1,6 @@
+# Partial example. Unmapped source fields below are comments, not RDF assertions.
+# See docs/example-migration.md for the review record and original graph.
+@prefix cac-core: <https://cacontology.projectvic.org/core#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -24,18 +27,19 @@
 :brooklyn_teacher_investigation rdf:type cacontology-educational:EducationalInstitutionInvestigation ;
     rdfs:label "Brooklyn Teacher Investigation - Winston Nguyen"@en ;
     rdfs:comment "Investigation into former math teacher Winston Nguyen for soliciting sexual content from 6 students aged 13-15 via Snapchat impersonation."@en ;
-    uco-core:startTime "2024-05-01T00:00:00Z"^^xsd:dateTime ;
-    case-investigation:investigationStatus "completed" ;
-    cacontology-educational:investigatesNetwork :nguyen_exploitation_operation .
+    uco-action:startTime "2024-05-01T00:00:00Z"^^xsd:dateTime ;
+    case-investigation:investigationStatus "completed" .
+    # Unmapped source fields
+    # Investigates network = :nguyen_exploitation_operation
 
 # =============================================================================
 # DEFENDANT AND EDUCATOR ROLE
 # =============================================================================
 
 :winston_nguyen rdf:type uco-identity:Person ;
-    uco-identity:fullName "Winston Nguyen"@en ;
-    uco-identity:birthDate "1987-01-01"^^xsd:date ; # Age 38 in 2025
-    uco-location:hasLocation :harlem_residence ;
+    uco-core:name "Winston Nguyen" ;
+    rdfs:comment "Age 38 in 2025 in the original example. Exact birth date unconfirmed." ;
+    cacontology:located_at :harlem_residence ;
     cacontology-educational:employedAt :saint_anns_school ;
     cacontology-educational:exploitsPosition :math_teacher_role .
 
@@ -57,8 +61,8 @@
     cacontology-educational:institutionType "independent" ;
     cacontology-educational:institutionLocation "Brooklyn Heights, New York" ;
     cacontology-educational:institutionReputation "elite" ;
-    cacontology-educational:studentPopulation 1200 ;
-    uco-location:hasLocation :brooklyn_heights_location ;
+    cacontology-educational:studentPopulation "1200"^^xsd:nonNegativeInteger ;
+    cacontology:located_at :brooklyn_heights_location ;
     cacontology-educational:hasVulnerability :trust_based_vulnerability ,
                                      :privileged_environment_vulnerability .
 
@@ -99,21 +103,21 @@
 # =============================================================================
 
 :brooklyn_heights_location rdf:type uco-location:Location ;
-    uco-location:addressLine1 "Brooklyn Heights"@en ;
-    uco-location:locality "Brooklyn"@en ;
-    uco-location:administrativeArea "New York"@en ;
-    uco-location:country "United States"@en .
+    uco-location:street "Brooklyn Heights" ;
+    uco-location:locality "Brooklyn" ;
+    uco-location:region "New York" ;
+    uco-location:country "United States" .
 
 :harlem_residence rdf:type uco-location:Location ;
-    uco-location:addressLine1 "Harlem Residence"@en ;
-    uco-location:locality "Manhattan"@en ;
-    uco-location:administrativeArea "New York"@en ;
-    uco-location:country "United States"@en .
+    uco-location:street "Harlem Residence" ;
+    uco-location:locality "Manhattan" ;
+    uco-location:region "New York" ;
+    uco-location:country "United States" .
 
 :brooklyn_location rdf:type uco-location:Location ;
-    uco-location:addressLine1 "Brooklyn"@en ;
-    uco-location:administrativeArea "New York"@en ;
-    uco-location:country "United States"@en .
+    uco-location:street "Brooklyn" ;
+    uco-location:region "New York" ;
+    uco-location:country "United States" .
 
 # =============================================================================
 # VICTIMS AND TARGETING
@@ -121,51 +125,51 @@
 
 :victim_13_year_old_1 rdf:type uco-identity:Person ;
     rdfs:label "13-Year-Old Victim 1"@en ;
-    uco-identity:birthDate "2011-01-01"^^xsd:date ; # 13 in 2024
+    rdfs:comment "Age 13 in 2024 in the original example. Exact birth date unconfirmed." ;
     cacontology-educational:attendsInstitution :brooklyn_independent_school_1 .
 
 :victim_13_year_old_2 rdf:type uco-identity:Person ;
     rdfs:label "13-Year-Old Victim 2"@en ;
-    uco-identity:birthDate "2011-06-01"^^xsd:date ; # 13 in 2024
+    rdfs:comment "Age 13 in 2024 in the original example. Exact birth date unconfirmed." ;
     cacontology-educational:attendsInstitution :brooklyn_independent_school_2 .
 
 :victim_14_year_old_1 rdf:type uco-identity:Person ;
     rdfs:label "14-Year-Old Victim 1"@en ;
-    uco-identity:birthDate "2010-01-01"^^xsd:date ; # 14 in 2024
+    rdfs:comment "Age 14 in 2024 in the original example. Exact birth date unconfirmed." ;
     cacontology-educational:attendsInstitution :brooklyn_independent_school_3 .
 
 :victim_14_year_old_2 rdf:type uco-identity:Person ;
     rdfs:label "14-Year-Old Victim 2"@en ;
-    uco-identity:birthDate "2010-06-01"^^xsd:date ; # 14 in 2024
+    rdfs:comment "Age 14 in 2024 in the original example. Exact birth date unconfirmed." ;
     cacontology-educational:attendsInstitution :brooklyn_independent_school_4 .
 
 :victim_15_year_old_1 rdf:type uco-identity:Person ;
     rdfs:label "15-Year-Old Victim 1"@en ;
-    uco-identity:birthDate "2009-01-01"^^xsd:date ; # 15 in 2024
+    rdfs:comment "Age 15 in 2024 in the original example. Exact birth date unconfirmed." ;
     cacontology-educational:attendsInstitution :brooklyn_independent_school_1 .
 
 :victim_15_year_old_2 rdf:type uco-identity:Person ;
     rdfs:label "15-Year-Old Victim 2"@en ;
-    uco-identity:birthDate "2009-06-01"^^xsd:date ; # 15 in 2024
+    rdfs:comment "Age 15 in 2024 in the original example. Exact birth date unconfirmed." ;
     cacontology-educational:attendsInstitution :brooklyn_independent_school_2 .
 
 # =============================================================================
 # INSTITUTIONAL VULNERABILITIES
 # =============================================================================
 
-:trust_based_vulnerability rdf:type cacontology-educational:TrustBasedVulnerability ;
+:trust_based_vulnerability uco-core:informalType "Trust Based Vulnerability" ;
     rdfs:label "Trust Based Vulnerability at Elite Schools"@en ;
     rdfs:comment "Inherent trust relationship between educators and students in elite educational environments."@en .
 
-:privileged_environment_vulnerability rdf:type cacontology-educational:PrivilegedEnvironmentVulnerability ;
+:privileged_environment_vulnerability uco-core:informalType "Privileged Environment Vulnerability" ;
     rdfs:label "Privileged Environment Vulnerability"@en ;
     rdfs:comment "Vulnerability in elite educational environments where students may be less likely to report due to institutional reputation."@en .
 
-:authority_based_vulnerability rdf:type cacontology-educational:AuthorityBasedVulnerability ;
+:authority_based_vulnerability uco-core:informalType "Authority Based Vulnerability" ;
     rdfs:label "Authority Based Vulnerability"@en ;
     rdfs:comment "Power differential between math teacher and students creating exploitation vulnerability."@en .
 
-:access_based_vulnerability rdf:type cacontology-educational:AccessBasedVulnerability ;
+:access_based_vulnerability uco-core:informalType "Access Based Vulnerability" ;
     rdfs:label "Access Based Vulnerability"@en ;
     rdfs:comment "Teacher's privileged access to student information and contact details."@en .
 
@@ -173,29 +177,35 @@
 # DIGITAL PLATFORMS AND ACCOUNTS
 # =============================================================================
 
-:snapchat_platform rdf:type cacontology-platforms:SnapchatPlatform ;
+:snapchat_platform rdf:type uco-observable:OnlineService ;
+    uco-core:informalType "Snapchat Platform" ;
     rdfs:label "Snapchat Platform"@en ;
     rdfs:comment "Snapchat messaging application used for impersonation and exploitation."@en ;
-    cacontology-platforms:platformType "messaging" ;
-    cacontology-platforms:ephemeralContent true ;
-    cacontology-platforms:videoCapability true ;
-    cacontology-platforms:imageCapability true .
+    cacontology-platforms:platformType "messaging" .
+    # Unmapped source fields
+    # Ephemeral content = true
+    # Video capability = true
+    # Image capability = true
 
-:hunterkristoff_account rdf:type cacontology-platforms:SnapchatAccount ;
+:hunterkristoff_account rdf:type uco-observable:DigitalAccount ;
+    uco-core:informalType "Snapchat Account" ;
     rdfs:label "hunterkristoff Snapchat Account"@en ;
-    rdfs:comment "First fake Snapchat account used by Winston Nguyen to impersonate teenage boy."@en ;
-    cacontology-platforms:username "hunterkristoff" ;
-    cacontology-platforms:accountType "fake" ;
-    cacontology-platforms:creationDate "2022-10-01T00:00:00Z"^^xsd:dateTime ;
-    cacontology-platforms:operatesOn :snapchat_platform .
+    rdfs:comment "First fake Snapchat account used by Winston Nguyen to impersonate teenage boy."@en .
+    # Unmapped source fields
+    # Username = "hunterkristoff"
+    # Account type = "fake"
+    # Creation date = "2022-10-01T00:00:00Z"^^xsd:dateTime
+    # Operates on = :snapchat_platform
 
-:haircutbongos_account rdf:type cacontology-platforms:SnapchatAccount ;
+:haircutbongos_account rdf:type uco-observable:DigitalAccount ;
+    uco-core:informalType "Snapchat Account" ;
     rdfs:label "haircutbongos Snapchat Account"@en ;
-    rdfs:comment "Second fake Snapchat account used by Winston Nguyen to impersonate teenage boy."@en ;
-    cacontology-platforms:username "haircutbongos" ;
-    cacontology-platforms:accountType "fake" ;
-    cacontology-platforms:creationDate "2022-10-15T00:00:00Z"^^xsd:dateTime ;
-    cacontology-platforms:operatesOn :snapchat_platform .
+    rdfs:comment "Second fake Snapchat account used by Winston Nguyen to impersonate teenage boy."@en .
+    # Unmapped source fields
+    # Username = "haircutbongos"
+    # Account type = "fake"
+    # Creation date = "2022-10-15T00:00:00Z"^^xsd:dateTime
+    # Operates on = :snapchat_platform
 
 # =============================================================================
 # EXPLOITATION OPERATION
@@ -207,56 +217,59 @@
     rdfs:label "Nguyen Cross-Institutional Exploitation Operation"@en ;
     rdfs:comment "Systematic exploitation of 6 students from 4 elite Brooklyn independent schools using fake teenage personas on Snapchat."@en ;
     cacontology-educational:exploitationDuration 19.0 ; # 19 months (October 2022 - May 2024)
-    cacontology-educational:victimCount 6 ;
-    cacontology-educational:institutionCount 4 ;
-    cacontology-educational:victimAgeRange "13-15" ;
+    cacontology-educational:victimCount "6"^^xsd:nonNegativeInteger ;
+    cacontology-educational:institutionCount "4"^^xsd:nonNegativeInteger ;
     uco-core:startTime "2022-10-01T00:00:00Z"^^xsd:dateTime ;
     uco-core:endTime "2024-05-31T00:00:00Z"^^xsd:dateTime ;
     cacontology-educational:exploitsPosition :math_teacher_role ;
     cacontology-educational:usesImpersonation :teenage_impersonation ,
-                                      :multiple_account_deception ;
-    cacontology-educational:communicatesVia :snapchat_platform .
+                                      :multiple_account_deception .
+    # Unmapped source fields
+    # Victim age range = "13-15"
+    # Communicates via = :snapchat_platform
 
 # =============================================================================
 # VICTIM TARGETING
 # =============================================================================
 
-:elite_school_targeting rdf:type cacontology-educational:EliteSchoolTargeting ,
-                                cacontology-educational:MultipleInstitutionTargeting ,
-                                cacontology-educational:AgeSpecificTargeting ;
+:elite_school_targeting rdf:type cacontology-educational:AgeSpecificTargeting ;
+    uco-core:informalType "Elite School Targeting", "Multiple Institution Targeting" ;
     rdfs:label "Elite Brooklyn Schools Targeting"@en ;
     rdfs:comment "Systematic targeting of students aged 13-15 from four elite Brooklyn independent schools."@en ;
-    cacontology-educational:institutionCount 4 ;
-    cacontology-educational:victimAgeRange "13-15" ;
+    cacontology-educational:institutionCount "4"^^xsd:nonNegativeInteger ;
     cacontology-grooming:institutionPrestige "elite" ;
-    cacontology-educational:targetsStudent :victim_13_year_old_1 ,
-                                   :victim_13_year_old_2 ,
-                                   :victim_14_year_old_1 ,
-                                   :victim_14_year_old_2 ,
-                                   :victim_15_year_old_1 ,
-                                   :victim_15_year_old_2 ;
     cacontology-grooming:targetsInstitution :brooklyn_independent_school_1 ,
                                     :brooklyn_independent_school_2 ,
                                     :brooklyn_independent_school_3 ,
                                     :brooklyn_independent_school_4 .
+    # Unmapped source fields
+    # Victim age range = "13-15"
+    # Targets student = :victim_13_year_old_1 ,
+    #                                    :victim_13_year_old_2 ,
+    #                                    :victim_14_year_old_1 ,
+    #                                    :victim_14_year_old_2 ,
+    #                                    :victim_15_year_old_1 ,
+    #                                    :victim_15_year_old_2
 
 # =============================================================================
 # DIGITAL IMPERSONATION
 # =============================================================================
 
-:teenage_impersonation rdf:type cacontology-educational:StudentImpersonation ,
-                               cacontology-educational:AgeDeception ;
+:teenage_impersonation rdf:type cacontology-educational:AgeDeception ;
+    uco-core:informalType "Student Impersonation" ;
     rdfs:label "Teenage Boy Impersonation"@en ;
     rdfs:comment "Impersonation of teenage boy to establish rapport and trust with victims."@en ;
-    cacontology-educational:impersonatedAge 16 ;
-    cacontology-educational:platformUsed "Snapchat" ;
-    cacontology-educational:accountUsername "hunterkristoff" .
+    cacontology-educational:impersonatedAge "16"^^xsd:nonNegativeInteger ;
+    cacontology-educational:platformUsed "Snapchat" .
+    # Unmapped source fields
+    # Account username = "hunterkristoff"
 
 :multiple_account_deception rdf:type cacontology-educational:MultipleAccountDeception ;
     rdfs:label "Multiple Account Deception Strategy"@en ;
     rdfs:comment "Use of two fake Snapchat accounts to maintain deceptive teenage identity."@en ;
-    cacontology-educational:accountCount 2 ;
     cacontology-educational:platformUsed "Snapchat" .
+    # Unmapped source fields
+    # Account count = 2
 
 # =============================================================================
 # GROOMING ACTIVITIES
@@ -270,17 +283,18 @@
                                      cacontology-grooming:CrossInstitutionalGrooming ;
     rdfs:label "Nguyen Educator Grooming Operation"@en ;
     rdfs:comment "Comprehensive grooming operation leveraging educator position while impersonating teenage peer."@en ;
-    cacontology-grooming:groomingDuration 19.0 ; # 19 months
-    cacontology-grooming:victimCount 6 ;
     cacontology-grooming:impersonatedRole "teenage_student" ;
-    cacontology-grooming:accountsUsed 2 ;
-    cacontology-grooming:institutionsTargeted 4 ;
+    cacontology-grooming:accountsUsed "2"^^xsd:nonNegativeInteger ;
+    cacontology-grooming:institutionsTargeted "4"^^xsd:nonNegativeInteger ;
     cacontology-grooming:leveragesPosition :math_teacher_role ;
     cacontology-grooming:targetsInstitution :saint_anns_school ,
                                     :brooklyn_independent_school_1 ,
                                     :brooklyn_independent_school_2 ,
                                     :brooklyn_independent_school_3 ,
                                     :brooklyn_independent_school_4 .
+    # Unmapped source fields
+    # Grooming duration = 19.0
+    # Victim count = 6
 
 :sexual_content_exchange rdf:type cacontology-grooming:SexualContentExchangeGrooming ,
                                  cacontology-grooming:InitiatorContentSending ,
@@ -311,83 +325,92 @@
 # SEXUAL PERFORMANCE SOLICITATION
 # =============================================================================
 
-:image_solicitation rdf:type cacontology-educational:ImageSolicitation ;
+:image_solicitation uco-core:informalType "Image Solicitation" ;
     rdfs:label "Nude Image Solicitation"@en ;
     rdfs:comment "Solicitation of nude images from 6 victims through fake teenage personas."@en ;
     uco-core:startTime "2022-10-15T00:00:00Z"^^xsd:dateTime ;
-    uco-core:endTime "2024-05-31T00:00:00Z"^^xsd:dateTime ;
-    cacontology-educational:solicitsFrom :victim_13_year_old_1 ,
-                                 :victim_13_year_old_2 ,
-                                 :victim_14_year_old_1 ,
-                                 :victim_14_year_old_2 ,
-                                 :victim_15_year_old_1 ,
-                                 :victim_15_year_old_2 .
+    uco-core:endTime "2024-05-31T00:00:00Z"^^xsd:dateTime .
+    # Unmapped source fields
+    # Solicits from = :victim_13_year_old_1 ,
+    #                                  :victim_13_year_old_2 ,
+    #                                  :victim_14_year_old_1 ,
+    #                                  :victim_14_year_old_2 ,
+    #                                  :victim_15_year_old_1 ,
+    #                                  :victim_15_year_old_2
 
-:video_solicitation rdf:type cacontology-educational:VideoSolicitation ;
+:video_solicitation uco-core:informalType "Video Solicitation" ;
     rdfs:label "Sexual Performance Video Solicitation"@en ;
     rdfs:comment "Solicitation of sexual performance videos from victims."@en ;
     uco-core:startTime "2022-11-01T00:00:00Z"^^xsd:dateTime ;
-    uco-core:endTime "2024-05-31T00:00:00Z"^^xsd:dateTime ;
-    cacontology-educational:solicitsFrom :victim_13_year_old_1 ,
-                                 :victim_13_year_old_2 ,
-                                 :victim_14_year_old_1 ,
-                                 :victim_14_year_old_2 ,
-                                 :victim_15_year_old_1 ,
-                                 :victim_15_year_old_2 .
+    uco-core:endTime "2024-05-31T00:00:00Z"^^xsd:dateTime .
+    # Unmapped source fields
+    # Solicits from = :victim_13_year_old_1 ,
+    #                                  :victim_13_year_old_2 ,
+    #                                  :victim_14_year_old_1 ,
+    #                                  :victim_14_year_old_2 ,
+    #                                  :victim_15_year_old_1 ,
+    #                                  :victim_15_year_old_2
 
-:graphic_conversation_solicitation rdf:type cacontology-educational:GraphicConversationSolicitation ;
+:graphic_conversation_solicitation uco-core:informalType "Graphic Conversation Solicitation" ;
     rdfs:label "Graphic Sexual Conversation Solicitation"@en ;
     rdfs:comment "Solicitation of graphic sexual conversations and descriptions from victims."@en ;
     uco-core:startTime "2022-10-01T00:00:00Z"^^xsd:dateTime ;
-    uco-core:endTime "2024-05-31T00:00:00Z"^^xsd:dateTime ;
-    cacontology-educational:solicitsFrom :victim_13_year_old_1 ,
-                                 :victim_13_year_old_2 ,
-                                 :victim_14_year_old_1 ,
-                                 :victim_14_year_old_2 ,
-                                 :victim_15_year_old_1 ,
-                                 :victim_15_year_old_2 .
+    uco-core:endTime "2024-05-31T00:00:00Z"^^xsd:dateTime .
+    # Unmapped source fields
+    # Solicits from = :victim_13_year_old_1 ,
+    #                                  :victim_13_year_old_2 ,
+    #                                  :victim_14_year_old_1 ,
+    #                                  :victim_14_year_old_2 ,
+    #                                  :victim_15_year_old_1 ,
+    #                                  :victim_15_year_old_2
 
 # =============================================================================
 # EVIDENCE
 # =============================================================================
 
-:ip_address_evidence rdf:type cacontology-educational:IPAddressEvidence ;
+:ip_address_evidence rdf:type cac-core:Artifact ;
+    uco-core:informalType "IP Address Evidence" ;
     rdfs:label "IP Address Evidence"@en ;
-    rdfs:comment "IP addresses linking hunterkristoff and haircutbongos accounts to Winston Nguyen's Harlem residence."@en ;
-    cacontology-educational:linkedToLocation :harlem_residence ;
-    cacontology-educational:documentsExploitation :nguyen_exploitation_operation .
+    rdfs:comment "IP addresses linking hunterkristoff and haircutbongos accounts to Winston Nguyen's Harlem residence."@en .
+    # Unmapped source fields
+    # Linked to location = :harlem_residence
+    # Documents exploitation = :nguyen_exploitation_operation
 
-:digital_communication_evidence rdf:type cacontology-educational:DigitalCommunicationEvidence ;
+:digital_communication_evidence rdf:type cac-core:Artifact ;
+    uco-core:informalType "Digital Communication Evidence" ;
     rdfs:label "Snapchat Communication Evidence"@en ;
-    rdfs:comment "Digital communications between Nguyen's fake accounts and victims including messages, images, and videos."@en ;
-    cacontology-educational:documentsExploitation :nguyen_exploitation_operation .
+    rdfs:comment "Digital communications between Nguyen's fake accounts and victims including messages, images, and videos."@en .
+    # Unmapped source fields
+    # Documents exploitation = :nguyen_exploitation_operation
 
 :nude_images_sent rdf:type uco-observable:ObservableObject ;
     rdfs:label "Nude Images Sent to Victims"@en ;
     rdfs:comment "Nude images depicting teenage boy masturbating sent by Nguyen to victims."@en ;
-    uco-core:createdTime "2022-10-15T00:00:00Z"^^xsd:dateTime .
+    uco-core:objectCreatedTime "2022-10-15T00:00:00Z"^^xsd:dateTime .
 
 :nude_videos_sent rdf:type uco-observable:ObservableObject ;
     rdfs:label "Nude Videos Sent to Victims"@en ;
     rdfs:comment "Videos depicting teenage boy masturbating sent by Nguyen to victims."@en ;
-    uco-core:createdTime "2022-10-20T00:00:00Z"^^xsd:dateTime .
+    uco-core:objectCreatedTime "2022-10-20T00:00:00Z"^^xsd:dateTime .
 
 :graphic_conversations rdf:type uco-observable:ObservableObject ;
     rdfs:label "Graphic Sexual Conversations"@en ;
     rdfs:comment "Prolonged graphic sexual conversations between Nguyen and victims."@en ;
-    uco-core:createdTime "2022-10-01T00:00:00Z"^^xsd:dateTime .
+    uco-core:objectCreatedTime "2022-10-01T00:00:00Z"^^xsd:dateTime .
 
 :victim_account_evidence rdf:type cacontology-educational:VictimAccountEvidence ;
     rdfs:label "Victim Testimony Evidence"@en ;
-    rdfs:comment "Accounts from 6 victims describing exploitation experiences."@en ;
-    cacontology-educational:providedBy :victim_13_year_old_1 ,
-                               :victim_13_year_old_2 ,
-                               :victim_14_year_old_1 ,
-                               :victim_14_year_old_2 ,
-                               :victim_15_year_old_1 ,
-                               :victim_15_year_old_2 .
+    rdfs:comment "Accounts from 6 victims describing exploitation experiences."@en .
+    # Unmapped source fields
+    # Provided by = :victim_13_year_old_1 ,
+    #                                :victim_13_year_old_2 ,
+    #                                :victim_14_year_old_1 ,
+    #                                :victim_14_year_old_2 ,
+    #                                :victim_15_year_old_1 ,
+    #                                :victim_15_year_old_2
 
-:institutional_record_evidence rdf:type cacontology-educational:InstitutionalRecordEvidence ;
+:institutional_record_evidence rdf:type cac-core:Artifact ;
+    uco-core:informalType "Institutional Record Evidence" ;
     rdfs:label "Saint Ann's School Employment Records"@en ;
     rdfs:comment "Employment records from Saint Ann's School documenting Nguyen's position and access."@en .
 
@@ -395,18 +418,18 @@
 # LEGAL CHARGES
 # =============================================================================
 
-:use_of_child_charge rdf:type cacontology-educational:UseOfChildInSexualPerformance ;
+:use_of_child_charge uco-core:informalType "Use Of Child In Sexual Performance" ;
     rdfs:label "Use of Child in Sexual Performance Charge"@en ;
     rdfs:comment "Charge for using child in sexual performance as sexually motivated felony."@en ;
     cacontology-educational:resultsInCharge :nguyen_exploitation_operation .
 
-:endangering_welfare_charges rdf:type cacontology-educational:EndangeringWelfareOfChild ;
+:endangering_welfare_charges uco-core:informalType "Endangering Welfare Of Child" ;
     rdfs:label "Five Counts Endangering Welfare of Child"@en ;
     rdfs:comment "Five counts of endangering the welfare of children through exploitation."@en ;
-    cacontology-educational:chargeCount 5 ;
+    cacontology-educational:chargeCount "5"^^xsd:nonNegativeInteger ;
     cacontology-educational:resultsInCharge :nguyen_exploitation_operation .
 
-:sexually_motivated_felony rdf:type cacontology-educational:SexuallyMotivatedFelony ;
+:sexually_motivated_felony uco-core:informalType "Sexually Motivated Felony" ;
     rdfs:label "Sexually Motivated Felony Enhancement"@en ;
     rdfs:comment "Sexual motivation enhancement for use of child in sexual performance charge."@en .
 
@@ -414,70 +437,74 @@
 # SENTENCING AND POST-CONVICTION REQUIREMENTS
 # =============================================================================
 
-:nguyen_sentencing rdf:type cacontology-legal-outcomes:EducatorSentencing ,
-                           cacontology-legal-outcomes:PositionOfTrustSentencing ,
-                           cacontology-legal-outcomes:UseOfChildInSexualPerformanceSentencing ,
-                           cacontology-legal-outcomes:EndangeringWelfareOfChildSentencing ,
-                           cacontology-legal-outcomes:SexuallyMotivatedFelonySentencing ,
-                           cacontology-legal-outcomes:InstitutionalImpactSentencing ,
-                           cacontology-legal-outcomes:TrustViolationSentencing ,
-                           cacontology-legal-outcomes:CommunityImpactSentencing ;
+:nguyen_sentencing rdf:type cac-core:LegalEvent, cac-core:LegalEvent, cac-core:LegalEvent, cac-core:LegalEvent, cac-core:LegalEvent, cac-core:LegalEvent, cac-core:LegalEvent, cac-core:LegalEvent ;
+    uco-core:informalType "Educator Sentencing", "Position Of Trust Sentencing", "Use Of Child In Sexual Performance Sentencing", "Endangering Welfare Of Child Sentencing", "Sexually Motivated Felony Sentencing", "Institutional Impact Sentencing", "Trust Violation Sentencing", "Community Impact Sentencing" ;
     rdfs:label "Winston Nguyen Sentencing"@en ;
-    rdfs:comment "Seven years prison plus 10 years post-release supervision and sex offender registration for former math teacher."@en ;
-    cacontology-legal-outcomes:sentenceLength 7.0 ; # 7 years prison
-    cacontology-legal-outcomes:sentenceDate "2025-03-19T00:00:00Z"^^xsd:dateTime ;
-    cacontology-legal-outcomes:educatorRole "math_teacher" ;
-    cacontology-legal-outcomes:institutionType "elite_independent_school" ;
-    cacontology-legal-outcomes:trustViolationSeverity "extreme" ;
-    cacontology-legal-outcomes:communityImpactLevel "institutional" ;
-    cacontology-legal-outcomes:victimTraumaSparing true ; # Guilty plea spared victims from testifying
-    cacontology-legal-outcomes:involvesEducationalInstitution :saint_anns_school ;
-    cacontology-legal-outcomes:enhancedForTrustViolation :trust_violation_sentencing ;
-    cacontology-legal-outcomes:considersInstitutionalImpact :institutional_impact_sentencing ;
-    cacontology-legal-outcomes:requiresPostConvictionRequirement :extended_supervision ,
-                                                     :sex_offender_registration ,
-                                                     :educational_employment_prohibition ,
-                                                     :digital_communication_restriction .
+    rdfs:comment "Seven years prison plus 10 years post-release supervision and sex offender registration for former math teacher."@en .
+    # Unmapped source fields
+    # Sentence length = 7.0
+    # Sentence date = "2025-03-19T00:00:00Z"^^xsd:dateTime
+    # Educator role = "math_teacher"
+    # Institution type = "elite_independent_school"
+    # Trust violation severity = "extreme"
+    # Community impact level = "institutional"
+    # Victim trauma sparing = true
+    # Involves educational institution = :saint_anns_school
+    # Enhanced for trust violation = :trust_violation_sentencing
+    # Considers institutional impact = :institutional_impact_sentencing
+    # Requires post conviction requirement = :extended_supervision ,
+    #                                                      :sex_offender_registration ,
+    #                                                      :educational_employment_prohibition ,
+    #                                                      :digital_communication_restriction
 
-:trust_violation_sentencing rdf:type cacontology-legal-outcomes:TrustViolationSentencing ;
+:trust_violation_sentencing rdf:type cac-core:LegalEvent ;
+    uco-core:informalType "Trust Violation Sentencing" ;
     rdfs:label "Trust Violation Sentencing Enhancement"@en ;
-    rdfs:comment "Sentencing enhancement for extreme violation of public trust in educational role."@en ;
-    cacontology-legal-outcomes:trustViolationSeverity "extreme" .
+    rdfs:comment "Sentencing enhancement for extreme violation of public trust in educational role."@en .
+    # Unmapped source fields
+    # Trust violation severity = "extreme"
 
-:institutional_impact_sentencing rdf:type cacontology-legal-outcomes:InstitutionalImpactSentencing ;
+:institutional_impact_sentencing rdf:type cac-core:LegalEvent ;
+    uco-core:informalType "Institutional Impact Sentencing" ;
     rdfs:label "Institutional Impact Sentencing Consideration"@en ;
-    rdfs:comment "Sentencing consideration of impact on Saint Ann's School and broader educational community."@en ;
-    cacontology-legal-outcomes:communityImpactLevel "institutional" .
+    rdfs:comment "Sentencing consideration of impact on Saint Ann's School and broader educational community."@en .
+    # Unmapped source fields
+    # Community impact level = "institutional"
 
 # =============================================================================
 # POST-CONVICTION REQUIREMENTS
 # =============================================================================
 
-:extended_supervision rdf:type cacontology-legal-outcomes:ExtendedPostReleaseSupervision ;
+:extended_supervision rdf:type cacontology-legal-outcomes:SupervisedRelease ;
+    uco-core:informalType "Extended Post Release Supervision" ;
     rdfs:label "10-Year Post-Release Supervision"@en ;
-    rdfs:comment "Extended 10-year supervision period following 7-year incarceration."@en ;
-    cacontology-legal-outcomes:supervisionYears 10.0 .
+    rdfs:comment "Extended 10-year supervision period following 7-year incarceration."@en .
+    # Unmapped source fields
+    # Supervision years = 10.0
 
-:sex_offender_registration rdf:type cacontology-legal-outcomes:MandatorySexOffenderRegistration ;
+:sex_offender_registration uco-core:informalType "Mandatory Sex Offender Registration" ;
     rdfs:label "Mandatory Sex Offender Registration"@en ;
-    rdfs:comment "Mandatory registration as sex offender upon release from prison."@en ;
-    cacontology-legal-outcomes:registrationDuration "lifetime" .
+    rdfs:comment "Mandatory registration as sex offender upon release from prison."@en .
+    # Unmapped source fields
+    # Registration duration = "lifetime"
 
-:educational_employment_prohibition rdf:type cacontology-legal-outcomes:EducationalEmploymentProhibition ;
+:educational_employment_prohibition uco-core:informalType "Educational Employment Prohibition" ;
     rdfs:label "Educational Employment Prohibition"@en ;
-    rdfs:comment "Prohibition from employment in any educational institution."@en ;
-    cacontology-legal-outcomes:employmentProhibitionScope "all_educational" ;
-    cacontology-legal-outcomes:prohibitsEmploymentAt :saint_anns_school ,
-                                         :brooklyn_independent_school_1 ,
-                                         :brooklyn_independent_school_2 ,
-                                         :brooklyn_independent_school_3 ,
-                                         :brooklyn_independent_school_4 .
+    rdfs:comment "Prohibition from employment in any educational institution."@en .
+    # Unmapped source fields
+    # Employment prohibition scope = "all_educational"
+    # Prohibits employment at = :saint_anns_school ,
+    #                                          :brooklyn_independent_school_1 ,
+    #                                          :brooklyn_independent_school_2 ,
+    #                                          :brooklyn_independent_school_3 ,
+    #                                          :brooklyn_independent_school_4
 
-:digital_communication_restriction rdf:type cacontology-legal-outcomes:DigitalCommunicationRestriction ;
+:digital_communication_restriction uco-core:informalType "Digital Communication Restriction" ;
     rdfs:label "Digital Communication with Minors Restriction"@en ;
-    rdfs:comment "Restrictions on digital communication with minors via social media and messaging platforms."@en ;
-    cacontology-legal-outcomes:communicationRestrictionType "social_media" ;
-    cacontology-legal-outcomes:restrictsAccessTo :snapchat_platform .
+    rdfs:comment "Restrictions on digital communication with minors via social media and messaging platforms."@en .
+    # Unmapped source fields
+    # Communication restriction type = "social_media"
+    # Restricts access to = :snapchat_platform
 
 # =============================================================================
 # LAW ENFORCEMENT AGENCIES
@@ -500,12 +527,12 @@
 # =============================================================================
 
 :sourov_talukder rdf:type uco-identity:Person ;
-    uco-identity:fullName "Sourov Talukder"@en ;
-    uco-role:hasRole :senior_digital_forensic_analyst_role .
+    uco-core:name "Sourov Talukder" ;
+    cacontology:playsRole :senior_digital_forensic_analyst_role .
 
 :richard_rojas rdf:type uco-identity:Person ;
-    uco-identity:fullName "Richard Rojas"@en ;
-    uco-role:hasRole :digital_forensic_analyst_role .
+    uco-core:name "Richard Rojas" ;
+    cacontology:playsRole :digital_forensic_analyst_role .
 
 :senior_digital_forensic_analyst_role rdf:type uco-role:Role ;
     rdfs:label "Senior Digital Forensic Analyst"@en .
@@ -518,20 +545,20 @@
 # =============================================================================
 
 :daniel_brian_newcombe rdf:type uco-identity:Person ;
-    uco-identity:fullName "Daniel Brian Newcombe"@en ;
-    uco-role:hasRole :senior_assistant_da_role .
+    uco-core:name "Daniel Brian Newcombe" ;
+    cacontology:playsRole :senior_assistant_da_role .
 
 :kevin_odonnell rdf:type uco-identity:Person ;
-    uco-identity:fullName "Kevin O'Donnell"@en ;
-    uco-role:hasRole :deputy_bureau_chief_role .
+    uco-core:name "Kevin O'Donnell" ;
+    cacontology:playsRole :deputy_bureau_chief_role .
 
 :olatokunbo_olaniyan rdf:type uco-identity:Person ;
-    uco-identity:fullName "Olatokunbo Olaniyan"@en ;
-    uco-role:hasRole :first_deputy_bureau_chief_role .
+    uco-core:name "Olatokunbo Olaniyan" ;
+    cacontology:playsRole :first_deputy_bureau_chief_role .
 
 :miss_gregory rdf:type uco-identity:Person ;
-    uco-identity:fullName "Miss Gregory"@en ;
-    uco-role:hasRole :bureau_chief_role .
+    uco-core:name "Miss Gregory" ;
+    cacontology:playsRole :bureau_chief_role .
 
 :senior_assistant_da_role rdf:type uco-role:Role ;
     rdfs:label "Senior Assistant District Attorney"@en .
@@ -550,24 +577,29 @@
 # =============================================================================
 
 # Exploitation Relationships
-:nguyen_exploitation_operation cacontology-educational:involvesVictim :victim_13_year_old_1 ,
-                                                              :victim_13_year_old_2 ,
-                                                              :victim_14_year_old_1 ,
-                                                              :victim_14_year_old_2 ,
-                                                              :victim_15_year_old_1 ,
-                                                              :victim_15_year_old_2 .
+# Unmapped source fields for :nguyen_exploitation_operation
+# Involves victim = :victim_13_year_old_1 ,
+#                                                               :victim_13_year_old_2 ,
+#                                                               :victim_14_year_old_1 ,
+#                                                               :victim_14_year_old_2 ,
+#                                                               :victim_15_year_old_1 ,
+#                                                               :victim_15_year_old_2
 
 # Account Relationships
-:winston_nguyen cacontology-educational:sendsContent :nude_images_sent ,
-                                             :nude_videos_sent ,
-                                             :graphic_conversations .
+# Unmapped source fields for :winston_nguyen
+# Sends content = :nude_images_sent ,
+#                                              :nude_videos_sent ,
+#                                              :graphic_conversations
 
 # Investigation Relationships
-:brooklyn_teacher_investigation cacontology-educational:investigatesNetwork :nguyen_exploitation_operation .
+# Unmapped source fields for :brooklyn_teacher_investigation
+# Investigates network = :nguyen_exploitation_operation
 
 # Evidence Relationships
-:digital_communication_evidence cacontology-educational:documentsExploitation :nguyen_exploitation_operation .
-:ip_address_evidence cacontology-educational:documentsExploitation :nguyen_exploitation_operation .
+# Unmapped source fields for :digital_communication_evidence
+# Documents exploitation = :nguyen_exploitation_operation
+# Unmapped source fields for :ip_address_evidence
+# Documents exploitation = :nguyen_exploitation_operation
 
 # Institutional Vulnerability Relationships
 :saint_anns_school cacontology-educational:hasVulnerability :trust_based_vulnerability ,
@@ -577,4 +609,5 @@
 
 # Sentencing Relationships
 :use_of_child_charge cacontology-educational:requiresRegistration :sex_offender_registration .
-:use_of_child_charge cacontology-educational:followedBySupervision :extended_supervision . 
+# Unmapped source fields for :use_of_child_charge
+# Followed by supervision = :extended_supervision

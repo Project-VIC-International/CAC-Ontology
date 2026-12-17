@@ -1,0 +1,15 @@
+PREFIX mc: <https://cacontology.projectvic.org/missing-child#>
+PREFIX uco-action: <https://ontology.unifiedcyberontology.org/uco/action/>
+
+# Which declined alerts had unresolved criteria and what was the alternative?
+SELECT ?evaluation ?decider ?criterion ?status ?alternative ?issued WHERE {
+    ?evaluation a mc:AlertCriteriaEvaluation ; mc:alertDecision "decline" ;
+        uco-action:performer ?decider ; mc:hasCriterionAssessment ?assessment .
+    ?assessment mc:alertCriterion ?criterion ; mc:criterionStatus ?status .
+    FILTER (?status IN ("unknown", "not_met"))
+    OPTIONAL {
+        ?evaluation mc:alternativeAction ?alternative .
+        OPTIONAL { ?alternative uco-action:startTime ?issued }
+    }
+}
+ORDER BY ?evaluation ?criterion

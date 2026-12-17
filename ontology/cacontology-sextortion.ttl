@@ -14,19 +14,19 @@
 <https://cacontology.projectvic.org/sextortion> rdf:type owl:Ontology ;
     rdfs:label "CAC Sextortion Ontology"@en ;
     rdfs:comment "An ontology for representing sextortion incidents, progression patterns, and investigation approaches in Internet Crimes Against Children cases. Sextortion is online blackmail where offenders trick or coerce someone into sending sexual images, then threaten to share unless demands are met."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/sextortion/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/sextortion/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
     dcterms:issued "2025-05-23"^^xsd:date ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
     owl:imports <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/identity/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/observable/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/action/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/role/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/types/1.5.0> ,
-                <https://cacontology.projectvic.org/3.1.0> ,
-                <https://cacontology.projectvic.org/core/3.1.0> .
+                <https://cacontology.projectvic.org/3.2.0> ,
+                <https://cacontology.projectvic.org/core/3.2.0> .
 
 # =============================================================================
 # SEXTORTION INCIDENT CLASSES (extending CAC Core)
@@ -564,7 +564,7 @@ cacontology-sextortion:analyzesDevice rdf:type owl:ObjectProperty ;
     rdfs:label "analyzes device"@en ;
     rdfs:comment "Links forensic analysis to devices examined."@en ;
     rdfs:domain cacontology-sextortion:DeviceForensicAnalysis ;
-    rdfs:range uco-observable:DigitalDevice .
+    rdfs:range uco-observable:Device .
 
 cacontology-sextortion:reconstructsConversation rdf:type owl:ObjectProperty ;
     rdfs:label "reconstructs conversation"@en ;
@@ -622,4 +622,97 @@ cacontology-sextortion:coercionCycleDemandType rdf:type owl:DatatypeProperty ;
     rdfs:label "coercion cycle demand type"@en ;
     rdfs:comment "Type of demand driving a coercion cycle iteration (imagery_quota, live_conduct, financial, victim_recruitment)."@en ;
     rdfs:domain cacontology-sextortion:CoercionCycle ;
-    rdfs:range xsd:string . 
+    rdfs:range xsd:string .
+
+# Vocabulary for constraints and relationships in this module (#67, #68).
+
+cacontology-sextortion:complianceDuration a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-sextortion-shapes.ttl#L397> ;
+    rdfs:label "compliance duration"@en ;
+    rdfs:comment "Reported duration of the response, in days."@en ;
+    rdfs:domain cacontology-sextortion:ComplianceResponse ;
+    rdfs:range xsd:decimal .
+
+cacontology-sextortion:complianceLevel a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-sextortion-shapes.ttl#L389> ;
+    rdfs:label "compliance level"@en ;
+    rdfs:comment "Description of the response under coercion. The value does not establish consent."@en ;
+    rdfs:domain cacontology-sextortion:ComplianceResponse ;
+    rdfs:range xsd:string .
+
+cacontology-sextortion:impersonationMethod a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-sextortion-shapes.ttl#L260> ;
+    rdfs:label "impersonation method"@en ;
+    rdfs:comment "Method used to misrepresent the actor as a peer."@en ;
+    rdfs:domain cacontology-sextortion:PeerImpersonation ;
+    rdfs:range xsd:string .
+
+cacontology-sextortion:targetAgeGroup a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-sextortion-shapes.ttl#L268> ;
+    rdfs:label "target age group"@en ;
+    rdfs:comment "Age band of those targeted by the recorded impersonation."@en ;
+    rdfs:domain cacontology-sextortion:PeerImpersonation ;
+    rdfs:range xsd:string .
+
+cacontology-sextortion:escalationStages a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-sextortion-shapes.ttl#L465> ;
+    rdfs:label "escalation stages"@en ;
+    rdfs:comment "Number of escalation stages recorded."@en ;
+    rdfs:domain cacontology-sextortion:ProgressiveEscalation ;
+    rdfs:range xsd:nonNegativeInteger .
+
+cacontology-sextortion:stageProgression a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-sextortion-shapes.ttl#L474> ;
+    rdfs:label "stage progression"@en ;
+    rdfs:comment "Observed progression through escalation stages."@en ;
+    rdfs:domain cacontology-sextortion:ProgressiveEscalation ;
+    rdfs:range xsd:string .
+
+cacontology-sextortion:screenshotCount a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-sextortion-shapes.ttl#L321> ;
+    rdfs:label "screenshot count"@en ;
+    rdfs:comment "Count of screenshots associated with the threat."@en ;
+    rdfs:domain cacontology-sextortion:ScreenshotThreat ;
+    rdfs:range xsd:nonNegativeInteger .
+
+cacontology-sextortion:screenshotEvidence a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-sextortion-shapes.ttl#L314> ;
+    rdfs:label "screenshot evidence"@en ;
+    rdfs:comment "Whether screenshot evidence of the threat is recorded."@en ;
+    rdfs:domain cacontology-sextortion:ScreenshotThreat ;
+    rdfs:range xsd:boolean .
+
+cacontology-sextortion:incidentType a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-sextortion-shapes.ttl#L33> ;
+    rdfs:label "incident type"@en ;
+    rdfs:comment "Classification of the reported incident."@en ;
+    rdfs:domain cacontology-sextortion:SextortionIncident ;
+    rdfs:range xsd:string .
+
+cacontology-sextortion:severityLevel a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-sextortion-shapes.ttl#L41> ;
+    rdfs:label "severity level"@en ;
+    rdfs:comment "Assessed severity of the reported incident."@en ;
+    rdfs:domain cacontology-sextortion:SextortionIncident ;
+    rdfs:range xsd:string .
+
+cacontology-sextortion:contactListAccess a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-sextortion-shapes.ttl#L344> ;
+    rdfs:label "contact list access"@en ;
+    rdfs:comment "Whether access to a contact list was reported."@en ;
+    rdfs:domain cacontology-sextortion:SocialMediaSharingThreat ;
+    rdfs:range xsd:boolean .
+
+cacontology-sextortion:targetPlatforms a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-sextortion-shapes.ttl#L335> ;
+    rdfs:label "target platforms"@en ;
+    rdfs:comment "Services identified in the threat."@en ;
+    rdfs:domain cacontology-sextortion:SocialMediaSharingThreat ;
+    rdfs:range xsd:string .
+
+cacontology-sextortion:responseType a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-sextortion-shapes.ttl#L360> ;
+    rdfs:label "response type"@en ;
+    rdfs:comment "Category assigned to the documented response."@en ;
+    rdfs:domain cacontology-sextortion:VictimResponse ;
+    rdfs:range xsd:string .

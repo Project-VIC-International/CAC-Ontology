@@ -110,19 +110,16 @@ else:
 # ============================================================
 print("\n[Stage 2] Checking shapes for stale gufo: patterns...")
 gufo_issues = []
-gufo_spine_re = re.compile(r'gufo:(Event|Object|Situation|Role|Phase|Organization)\b(?!Type)')
-
+gufo = rdflib.Namespace("http://purl.org/nemo/gufo#")
+sh = rdflib.namespace.SH
+stale_targets = {gufo.Event, gufo.Object, gufo.Situation, gufo.Role, gufo.Phase, gufo.Organization}
 for f in sorted(glob.glob(os.path.join('ontology', '*-shapes.ttl'))):
-    with open(f, 'r', encoding='utf-8') as fh:
-        content = fh.read()
-    
-    bn = os.path.basename(f)
-    
-    for line_num, line in enumerate(content.split('\n'), 1):
-        if 'sh:hasValue' in line and gufo_spine_re.search(line):
-            gufo_issues.append(f'{bn}:{line_num}: {line.strip()[:60]}')
-        elif 'sh:targetClass' in line and gufo_spine_re.search(line):
-            gufo_issues.append(f'{bn}:{line_num}: {line.strip()[:60]}')
+    shapes = rdflib.Graph().parse(f)
+    for predicate in (sh.hasValue, sh.targetClass):
+        for owner, target in shapes.subject_objects(predicate):
+            if target not in stale_targets:
+                continue
+            gufo_issues.append(f"{f}: {owner} {predicate} {target}")
 
 if gufo_issues:
     for issue in gufo_issues:
@@ -458,7 +455,7 @@ print(
 )
 print(f"  Import IRIs:       {'PASS' if not imports_issues else f'{len(imports_issues)} issues'}")
 print(f"  Cross-references:  {'PASS' if not xref_issues else f'{len(xref_issues)} issues'}")
-print(f"  v3.1 artifacts:    {'PASS' if not artifact_issues else f'{len(artifact_issues)} issues'}")
+print(f"  v3.2 artifacts:    {'PASS' if not artifact_issues else f'{len(artifact_issues)} issues'}")
 print()
 
 if total_issues == 0:

@@ -1,0 +1,11 @@
+# Run against examples_knowledge_graphs/prevention-audiences-example.ttl.
+# Return every listed audience for resources addressing more than one audience.
+PREFIX prevention: <https://cacontology.projectvic.org/prevention#>
+PREFIX core: <https://ontology.unifiedcyberontology.org/uco/core/>
+SELECT DISTINCT ?name ?audience WHERE {
+    ?resource a prevention:EducationalResource ;
+              core:name ?name ;
+              prevention:targetAudience ?audience , ?other .
+    FILTER (?audience != ?other)
+}
+ORDER BY ?name ?audience

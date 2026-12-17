@@ -1,62 +1,17 @@
-# Query: Q5 find_open_reports
-# Purpose: Operations dashboard - active reports requiring attention
-# Parameters: ?from (dateTime), ?to (dateTime), ?limit (integer)
-# Security: TLP-RED content excluded by default
+# Open reports, including those without attachments or a known creation time.
+# Use an authorized input graph. Direct marking checks cannot enforce access policy.
+PREFIX hot: <https://cacontology.projectvic.org/hotlines#>
+PREFIX core: <https://ontology.unifiedcyberontology.org/uco/core/>
 
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
-PREFIX cacontology-hotlines: <https://cacontology.projectvic.org/hotlines#>
-PREFIX cacontology: <https://cacontology.projectvic.org#>
-PREFIX uco-core: <https://ontology.unifiedcyberontology.org/uco/core/>
-PREFIX uco-observable: <https://ontology.unifiedcyberontology.org/uco/observable/>
-PREFIX uco-confidentiality: <https://ontology.unifiedcyberontology.org/uco/confidentiality/>
-
-SELECT ?report ?reportType ?status ?createdTime ?age ?evidenceCount ?priority
+SELECT ?report ?status ?created (COUNT(DISTINCT ?evidence) AS ?evidenceCount)
 WHERE {
-    # Parameter defaults
-    VALUES (?from ?to ?limit) {
-        ("2025-01-01T00:00:00Z"^^xsd:dateTime "2025-12-31T23:59:59Z"^^xsd:dateTime 100)
-    }
-    
-    # Core report data
-    ?report a ?reportType ;
-            cacontology-hotlines:status ?status ;
-            cacontology-hotlines:createdTime ?createdTime ;
-            cacontology-hotlines:hasEvidence ?evidence .
-    
-    # Status filter using VALUES for better performance
-    VALUES ?status { # Explicit open statuses
-        cacontology-hotlines:status-new
-        cacontology-hotlines:status-in-progress
-        cacontology-hotlines:status-in-review
-        cacontology-hotlines:status-forwarded # Considered open until explicitly closed by LEA side
-    }
-    
-    # Evidence count
-    {
-        SELECT ?report (COUNT(?evidence) as ?evidenceCount)
-        WHERE {
-            ?report cacontology-hotlines:hasEvidence ?evidence .
-        }
-        GROUP BY ?report
-    }
-    
-    # Calculate age in days
-    BIND((NOW() - ?createdTime) / "P1D"^^xsd:duration AS ?age)
-    
-    # Calculate priority based on age and evidence
-    BIND(
-        IF(?age > 7, "high",
-        IF(?age > 3, "medium", "low")) AS ?priority
-    )
-    
-    # Date range filter
-    FILTER(?createdTime >= ?from && ?createdTime <= ?to)
-    
-    # Security filter
-    FILTER NOT EXISTS {
-        ?report uco-confidentiality:TLP-RED ?whatever .
-    }
+    VALUES ?status { hot:status-new hot:status-in-progress hot:status-in-review
+                     hot:status-forwarded hot:status-reopened }
+    ?report hot:status ?status .
+    OPTIONAL { ?report core:objectCreatedTime ?created }
+    FILTER NOT EXISTS { ?report core:objectMarking ?mark }
+    OPTIONAL { ?report hot:hasEvidence ?evidence }
 }
-ORDER BY DESC(?age) # Show oldest open reports first
+GROUP BY ?report ?status ?created
+ORDER BY ?created ?report
 LIMIT 100

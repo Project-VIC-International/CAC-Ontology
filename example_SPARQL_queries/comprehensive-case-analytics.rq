@@ -1,526 +1,148 @@
-# SPARQL Query: Comprehensive CAC Case Analytics
-# This query demonstrates cross-ontology integration and analytics capabilities
-# across the CAC Ontology family for complex investigation analysis
-# Updated for CAC Ontology v3.1.0
+# Cross-module case analytics for CAC Ontology 3.2.0.
+# Run each SELECT with the shared prefixes. These examples count explicit
+# records. Missing evidence or missing links are not negative findings.
+PREFIX investigation: <https://ontology.caseontology.org/case/investigation/>
+PREFIX cac: <https://cacontology.projectvic.org#>
+PREFIX undercover: <https://cacontology.projectvic.org/undercover#>
+PREFIX grooming: <https://cacontology.projectvic.org/grooming#>
+PREFIX physical: <https://cacontology.projectvic.org/physical#>
+PREFIX tactical: <https://cacontology.projectvic.org/tactical#>
+PREFIX multi: <https://cacontology.projectvic.org/multi-jurisdiction#>
+PREFIX legal: <https://cacontology.projectvic.org/legal-outcomes#>
+PREFIX task: <https://cacontology.projectvic.org/taskforce#>
+PREFIX social: <https://cacontology.projectvic.org/platforms#>
+PREFIX units: <https://cacontology.projectvic.org/specialized-units#>
+PREFIX registry: <https://cacontology.projectvic.org/sex-offender-registry#>
+PREFIX production: <https://cacontology.projectvic.org/production#>
 
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
-PREFIX uco-core: <https://ontology.unifiedcyberontology.org/uco/core/>
-PREFIX uco-identity: <https://ontology.unifiedcyberontology.org/uco/identity/>
-PREFIX uco-action: <https://ontology.unifiedcyberontology.org/uco/action/>
-PREFIX cacontology: <https://cacontology.projectvic.org#>
-PREFIX cacontology-undercover: <https://cacontology.projectvic.org/undercover#>
-PREFIX cacontology-grooming: <https://cacontology.projectvic.org/grooming#>
-PREFIX cacontology-physical: <https://cacontology.projectvic.org/physical#>
-PREFIX cacontology-tactical: <https://cacontology.projectvic.org/tactical#>
-PREFIX cacontology-multi: <https://cacontology.projectvic.org/multi-jurisdiction#>
-PREFIX cacontology-legal-outcomes: <https://cacontology.projectvic.org/legal-outcomes#>
-PREFIX cacontology-taskforce: <https://cacontology.projectvic.org/taskforce#>
-PREFIX cacontology-platforms: <https://cacontology.projectvic.org/platforms#>
-PREFIX cacontology-specialized: <https://cacontology.projectvic.org/specialized-units#>
-PREFIX cacontology-registry: <https://cacontology.projectvic.org/sex-offender-registry#>
-PREFIX cacontology-production: <https://cacontology.projectvic.org/production#>
-PREFIX cacontology-victim: <https://cacontology.projectvic.org/victim-impact#>
-PREFIX cacontology-international: <https://cacontology.projectvic.org/international#>
-
-# =============================================================================
-# COMPREHENSIVE CASE ANALYSIS QUERY
-# Analyzes investigation complexity, outcomes, and operational effectiveness
-# =============================================================================
-
-SELECT DISTINCT
-    ?investigation
-    ?investigationLabel
-    ?subject
-    ?subjectLabel
-    ?victimCount
-    ?investigationDurationDays
-    
-    # Multi-jurisdictional Coordination
-    ?agencyCount
-    ?jurisdictionCount
-    ?coordinationMechanism
-    
-    # Undercover Operations
-    ?undercoverOperations
-    ?undercoverOutcome
-    ?undercoverDuration
-    
-    # Grooming Analysis
-    ?groomingBehaviors
-    ?groomingStage
-    ?groomingDuration
-    ?escalationRate
-    
-    # Physical Evidence
-    ?evidenceItems
-    ?criticalEvidence
-    ?digitalContentFound
-    
-    # Tactical Operations
-    ?tacticalOperations
-    ?tacticalOutcome
-    ?tacticalRiskLevel
-    
-    # Production Cases
-    ?productionOffense
-    ?productionMethod
-    ?sessionCount
-    
-    # Social Media Evidence
-    ?socialMediaEvidence
-    ?platformsInvestigated
-    ?crossPlatformMatch
-    
-    # Task Force Metrics
-    ?taskForceInvolved
-    ?cyberTipsSince2019
-    ?arrestsSince2019
-    
-    # Sex Offender Registry
-    ?registeredOffender
-    ?registrationStatus
-    ?complianceViolation
-    
-    # Legal Outcomes
-    ?chargeCount
-    ?sentenceLength
-    ?restitutionAmount
-    ?projectSafeChildhood
-    ?stateChargeClassification
-
+# 1. What has been linked to each investigation?
+# Separate union branches prevent multiple roles, proceedings and task forces
+# from multiplying each other. Subject counts use the CASE subject role.
+SELECT ?case (COUNT(DISTINCT ?subject) AS ?subjects)
+       (COUNT(DISTINCT ?victim) AS ?victims)
+       (COUNT(DISTINCT ?undercoverOp) AS ?undercoverOperations)
+       (COUNT(DISTINCT ?tacticalOp) AS ?tacticalOperations)
+       (COUNT(DISTINCT ?k9Search) AS ?k9Searches)
+       (COUNT(DISTINCT ?groomingEvent) AS ?groomingEvents)
+       (COUNT(DISTINCT ?productionEvent) AS ?productionEvents)
+       (COUNT(DISTINCT ?taskForce) AS ?taskForces)
+       (COUNT(DISTINCT ?record) AS ?registrationRecords)
+       (COUNT(DISTINCT ?charge) AS ?charges)
+       (MAX(?months) AS ?longestRecordedPrisonTermMonths)
 WHERE {
-    # Core Investigation
-    ?investigation rdf:type cacontology:CACInvestigation ;
-        rdfs:label ?investigationLabel ;
-        cacontology:hasSubject ?subject ;
-        uco-core:startTime ?startTime ;
-        uco-core:endTime ?endTime .
-    
-    ?subject rdfs:label ?subjectLabel .
-    
-    # Calculate investigation duration
-    BIND((?endTime - ?startTime) / (24 * 60 * 60) AS ?investigationDurationDays)
-    
-    # Count victims
+  ?case a cac:CACInvestigation .
+  OPTIONAL {
     {
-        SELECT ?investigation (COUNT(DISTINCT ?victim) AS ?victimCount) WHERE {
-            ?investigation cacontology:hasVictim ?victim .
-        }
-        GROUP BY ?investigation
-    }
-    
-    # Multi-jurisdictional Analysis
-    OPTIONAL {
-        ?multiJurisInvestigation rdf:type cacontology-multi:MultiJurisdictionalInvestigation ;
-            cacontology-multi:agencyCount ?agencyCount ;
-            cacontology-multi:jurisdictionCount ?jurisdictionCount ;
-            cacontology-multi:coordinationMechanism ?coordinationMechanism .
-    }
-    
-    # Undercover Operations Analysis
-    OPTIONAL {
-      {
-        SELECT ?investigation 
-               (COUNT(DISTINCT ?undercoverOp) AS ?undercoverOperations)
-               (GROUP_CONCAT(DISTINCT ?undercoverOutcome; separator=", ") AS ?undercoverOutcome)
-               (AVG(?undercoverDur) AS ?undercoverDuration)
-        WHERE {
-            ?undercoverOp rdf:type cacontology-undercover:UndercoverOperation ;
-                cacontology-undercover:targetsSubject ?subject ;
-                cacontology-undercover:operationOutcome ?undercoverOutcome .
-            OPTIONAL { ?undercoverOp cacontology-undercover:infiltrationDuration ?undercoverDur }
-        }
-        GROUP BY ?investigation
+      ?subject cac:playsRole ?subjectRole .
+      ?subjectRole a investigation:Subject ; cac:participatesInInvestigation ?case .
+    } UNION {
+      ?victim cac:playsRole ?victimRole .
+      ?victimRole a cac:VictimRole ; cac:participatesInInvestigation ?case .
+    } UNION {
+      ?case cac:hasStep ?undercoverOp .
+      ?undercoverOp a undercover:UndercoverOperation .
+    } UNION {
+      ?case cac:hasStep ?tacticalOp .
+      ?tacticalOp a tactical:TacticalOperation .
+    } UNION {
+      ?case cac:hasStep ?k9Search .
+      ?k9Search a units:K9SearchOperation .
+    } UNION {
+      ?participant cac:participatesInInvestigation ?case ; cac:participatesInEvent ?groomingEvent .
+      ?groomingEvent a grooming:GroomingBehavior .
+    } UNION {
+      ?participant cac:participatesInInvestigation ?case ; cac:participatesInEvent ?productionEvent .
+      ?productionEvent a production:ProductionOffense .
+    } UNION {
+      ?taskForce task:handledInvestigation ?case .
+    } UNION {
+      ?registered a registry:RegisteredSexOffender ;
+          cac:participatesInInvestigation ?case ; registry:hasRegistrationRecord ?record .
+    } UNION {
+      ?participant cac:participatesInInvestigation ?case ;
+          legal:participatesInProceeding ?proceeding .
+      ?proceeding legal:hasCharge ?charge .
+      OPTIONAL {
+        ?proceeding legal:resultsSentence ?sentence .
+        ?sentence a legal:PrisonSentence ; legal:appliesTo ?charge ;
+            legal:sentenceDurationMonths ?months .
       }
     }
-    
-    # Grooming Behavior Analysis
-    OPTIONAL {
-      {
-        SELECT ?investigation
-               (COUNT(DISTINCT ?groomingBehavior) AS ?groomingBehaviors)
-               (GROUP_CONCAT(DISTINCT ?groomingStage; separator=", ") AS ?groomingStage)
-               (AVG(?groomingDur) AS ?groomingDuration)
-               (AVG(?escalationRate) AS ?escalationRate)
-        WHERE {
-            ?groomingBehavior rdf:type cacontology-grooming:GroomingBehavior ;
-                cacontology-grooming:groomingStage ?groomingStage ;
-                cacontology-grooming:behaviorDuration ?groomingDur .
-            OPTIONAL {
-                ?groomingBehavior cacontology-grooming:exhibitsPattern ?pattern .
-                ?pattern cacontology-grooming:escalationRate ?escalationRate .
-            }
-        }
-        GROUP BY ?investigation
-      }
-    }
-    
-    # Physical Evidence Analysis
-    OPTIONAL {
-      {
-        SELECT ?investigation
-               (COUNT(DISTINCT ?evidence) AS ?evidenceItems)
-               (COUNT(DISTINCT ?criticalEv) AS ?criticalEvidence)
-               (COUNT(DISTINCT ?digitalContent) AS ?digitalContentFound)
-        WHERE {
-            ?evidence rdf:type cacontology-physical:PhysicalEvidence ;
-                cacontology-physical:associatedWithSubject ?subject .
-            OPTIONAL {
-                ?evidence cacontology-physical:evidentiarySignificance "critical" .
-                BIND(?evidence AS ?criticalEv)
-            }
-            OPTIONAL {
-                ?evidence cacontology-physical:digitalContentFound true .
-                BIND(?evidence AS ?digitalContent)
-            }
-        }
-        GROUP BY ?investigation
-      }
-    }
-    
-    # Tactical Operations Analysis
-    OPTIONAL {
-      {
-        SELECT ?investigation
-               (COUNT(DISTINCT ?tacticalOp) AS ?tacticalOperations)
-               (GROUP_CONCAT(DISTINCT ?tacticalOutcome; separator=", ") AS ?tacticalOutcome)
-               (GROUP_CONCAT(DISTINCT ?tacticalRiskLevel; separator=", ") AS ?tacticalRiskLevel)
-        WHERE {
-            ?tacticalOp rdf:type cacontology-tactical:TacticalOperation ;
-                cacontology-tactical:operationOutcome ?tacticalOutcome ;
-                cacontology-tactical:riskLevel ?tacticalRiskLevel .
-        }
-        GROUP BY ?investigation
-      }
-    }
-    
-    # Production Case Analysis
-    OPTIONAL {
-        ?productionOffense rdf:type cacontology-production:ProductionOffense ;
-            cacontology-production:productionMethod ?productionMethod ;
-            cacontology-production:sessionCount ?sessionCount .
-    }
-    
-    # Social Media Evidence Analysis
-    OPTIONAL {
-      {
-        SELECT ?investigation
-               (COUNT(DISTINCT ?socialMedia) AS ?socialMediaEvidence)
-               (MAX(?platformCount) AS ?platformsInvestigated)
-               (COUNT(DISTINCT ?crossPlatform) AS ?crossPlatformMatch)
-        WHERE {
-            ?socialMedia rdf:type cacontology-platforms:SocialMediaEvidence ;
-                cacontology-platforms:foundOnSocialMedia true .
-            OPTIONAL {
-                ?crossPlatform rdf:type cacontology-platforms:CrossPlatformEvidence ;
-                    cacontology-platforms:platformsInvestigated ?platformCount .
-            }
-        }
-        GROUP BY ?investigation
-      }
-    }
-    
-    # Task Force Analysis
-    OPTIONAL {
-        ?taskForceInvolved rdf:type cacontology-taskforce:ICACtaskForce ;
-            cacontology-taskforce:handledInvestigation ?investigation .
-        OPTIONAL {
-            ?taskForceInvolved cacontology-taskforce:hasMetrics ?cyberTipMetrics .
-            ?cyberTipMetrics cacontology-taskforce:cyberTipsSince2019 ?cyberTipsSince2019 .
-        }
-        OPTIONAL {
-            ?taskForceInvolved cacontology-taskforce:hasMetrics ?arrestMetrics .
-            ?arrestMetrics cacontology-taskforce:arrestsSince2019 ?arrestsSince2019 .
-        }
-    }
-    
-    # Sex Offender Registry Analysis
-    OPTIONAL {
-        ?subject cacontology-registry:hasRegistrationRecord ?registrationRecord .
-        BIND(true AS ?registeredOffender)
-        ?registrationRecord cacontology-registry:registrationStatus ?registrationStatus .
-        OPTIONAL {
-            ?registrationRecord cacontology-registry:complianceStatus "violation" .
-            BIND(true AS ?complianceViolation)
-        }
-    }
-    
-    # Legal Outcomes Analysis
-    OPTIONAL {
-      {
-        SELECT ?investigation
-               (COUNT(DISTINCT ?charge) AS ?chargeCount)
-               (MAX(?sentenceLength) AS ?sentenceLength)
-               (SUM(?restitutionAmount) AS ?restitutionAmount)
-               (SAMPLE(?projectSafeChildhood) AS ?projectSafeChildhood)
-               (GROUP_CONCAT(DISTINCT ?chargeClass; separator=", ") AS ?stateChargeClassification)
-        WHERE {
-            ?subject cacontology-legal-outcomes:chargedWith ?charge .
-            OPTIONAL {
-                ?charge cacontology-legal-outcomes:chargeClassification ?chargeClass .
-            }
-            OPTIONAL {
-                ?subject cacontology-legal-outcomes:sentencedTo ?sentence .
-                ?sentence cacontology-legal-outcomes:sentenceLength ?sentenceLength .
-            }
-            OPTIONAL {
-                ?subject cacontology-legal-outcomes:sentencedTo ?penalty .
-                ?penalty cacontology-legal-outcomes:restitutionAmount ?restitutionAmount .
-            }
-            OPTIONAL {
-                ?legalProceeding cacontology-legal-outcomes:projectSafeChildhood ?projectSafeChildhood .
-            }
-        }
-        GROUP BY ?investigation
-      }
-    }
+  }
 }
-ORDER BY DESC(?investigationDurationDays) DESC(?sentenceLength)
+GROUP BY ?case
+ORDER BY ?case
 
-# =============================================================================
-# INVESTIGATION EFFECTIVENESS METRICS QUERY
-# Calculates key performance indicators across operational domains
-# =============================================================================
-
-;
-
-SELECT 
-    # Operational Success Rates
-    (AVG(IF(?undercoverOutcome = "successful", 1.0, 0.0)) AS ?undercoverSuccessRate)
-    (AVG(IF(?tacticalOutcome = "successful", 1.0, 0.0)) AS ?tacticalSuccessRate)
-    (AVG(IF(?pleaBargainAccepted = true, 1.0, 0.0)) AS ?pleaBargainRate)
-    
-    # Evidence Quality Metrics
-    (AVG(IF(?evidenceSignificance = "critical", 1.0, 0.0)) AS ?criticalEvidenceRate)
-    (AVG(IF(?digitalContentFound = true, 1.0, 0.0)) AS ?digitalEvidenceRate)
-    (AVG(IF(?foundOnSocialMedia = true, 1.0, 0.0)) AS ?socialMediaEvidenceRate)
-    
-    # Grooming Pattern Analysis
-    (AVG(?patternConfidence) AS ?avgPatternConfidence)
-    (AVG(?escalationRate) AS ?avgEscalationRate)
-    
-    # Coordination Efficiency
-    (AVG(?agencyCount) AS ?avgAgencyCount)
-    (AVG(?coordinationComplexity) AS ?avgCoordinationComplexity)
-    
-    # Task Force Performance
-    (AVG(?cyberTipsSince2019) AS ?avgCyberTipsProcessed)
-    (AVG(?arrestsSince2019) AS ?avgArrestsMade)
-    (AVG(?partnerAgencyCount) AS ?avgPartnerAgencies)
-    
-    # Specialized Units Effectiveness
-    (AVG(IF(?k9Assisted = true, 1.0, 0.0)) AS ?k9AssistedRate)
-    (AVG(?communityEngagementEvents) AS ?avgCommunityEngagement)
-    
-    # Sentencing Outcomes
-    (AVG(?sentenceLength) AS ?avgSentenceLength)
-    (AVG(?restitutionAmount) AS ?avgRestitution)
-    (AVG(IF(?projectSafeChildhood = true, 1.0, 0.0)) AS ?projectSafeChildhoodRate)
-    (AVG(?maximumSentenceYears) AS ?avgMaximumSentence)
-
+# 2. Corpus-wide measures, reported separately by predicate.
+# Each observation is a recorded value. Never combine currency, durations,
+# agency counts or percentages in one average. For booleans the mean is
+# the fraction of explicitly recorded values that are true.
+SELECT ?measure (COUNT(DISTINCT ?record) AS ?records)
+       (COUNT(?value) AS ?observations) (AVG(?value) AS ?mean)
 WHERE {
-    # Undercover Operation Success
-    OPTIONAL {
-        ?undercoverOp rdf:type cacontology-undercover:UndercoverOperation ;
-            cacontology-undercover:operationOutcome ?undercoverOutcome .
+  {
+    VALUES ?measure {
+      grooming:patternConfidence grooming:escalationRate
+      multi:agencyCount multi:jurisdictionCount social:platformsInvestigated
+      task:cyberTipsSince2019 task:arrestsSince2019 task:partnerAgencyCount
+      legal:sentenceDurationMonths legal:totalAmountUSD
     }
-    
-    # Tactical Operation Success
-    OPTIONAL {
-        ?tacticalOp rdf:type cacontology-tactical:TacticalOperation ;
-            cacontology-tactical:operationOutcome ?tacticalOutcome .
-    }
-    
-    # Plea Bargain Acceptance
-    OPTIONAL {
-        ?pleaBargaining rdf:type cacontology-legal-outcomes:PleaBargaining ;
-            cacontology-legal-outcomes:pleaBargainAccepted ?pleaBargainAccepted .
-    }
-    
-    # Evidence Quality
-    OPTIONAL {
-        ?evidence rdf:type cacontology-physical:PhysicalEvidence ;
-            cacontology-physical:evidentiarySignificance ?evidenceSignificance ;
-            cacontology-physical:digitalContentFound ?digitalContentFound .
-    }
-    
-    # Social Media Evidence
-    OPTIONAL {
-        ?socialEvidence rdf:type cacontology-platforms:SocialMediaEvidence ;
-            cacontology-platforms:foundOnSocialMedia ?foundOnSocialMedia .
-    }
-    
-    # Grooming Pattern Analysis
-    OPTIONAL {
-        ?pattern rdf:type cacontology-grooming:GroomingPattern ;
-            cacontology-grooming:patternConfidence ?patternConfidence .
-        OPTIONAL { ?pattern cacontology-grooming:escalationRate ?escalationRate }
-    }
-    
-    # Multi-jurisdictional Coordination
-    OPTIONAL {
-        ?multiJuris rdf:type cacontology-multi:MultiJurisdictionalInvestigation ;
-            cacontology-multi:agencyCount ?agencyCount .
-        BIND((?agencyCount * ?agencyCount) AS ?coordinationComplexity)
-    }
-    
-    # Task Force Performance Metrics
-    OPTIONAL {
-        ?taskforce rdf:type cacontology-taskforce:ICACtaskForce ;
-            cacontology-taskforce:hasMetrics ?metrics .
-        ?metrics cacontology-taskforce:cyberTipsSince2019 ?cyberTipsSince2019 ;
-                 cacontology-taskforce:arrestsSince2019 ?arrestsSince2019 ;
-                 cacontology-taskforce:partnerAgencyCount ?partnerAgencyCount .
-    }
-    
-    # Specialized Units Performance
-    OPTIONAL {
-        ?k9Unit rdf:type cacontology-specialized:K9DetectionUnit ;
-            cacontology-specialized:k9AssistedSearches ?k9Assisted .
-        ?communityUnit rdf:type cacontology-specialized:CommunityEngagementUnit ;
-            cacontology-specialized:communityEvents ?communityEngagementEvents .
-    }
-    
-    # Sentencing Outcomes
-    OPTIONAL {
-        ?sentence rdf:type cacontology-legal-outcomes:PrisonSentence ;
-            cacontology-legal-outcomes:sentenceLength ?sentenceLength .
-    }
-    OPTIONAL {
-        ?penalty rdf:type cacontology-legal-outcomes:MonetaryPenalty ;
-            cacontology-legal-outcomes:restitutionAmount ?restitutionAmount .
-    }
-    OPTIONAL {
-        ?proceeding rdf:type cacontology-legal-outcomes:LegalProceeding ;
-            cacontology-legal-outcomes:projectSafeChildhood ?projectSafeChildhood .
-    }
-    OPTIONAL {
-        ?charge cacontology-legal-outcomes:maximumSentenceYears ?maximumSentenceYears .
-    }
+    ?record ?measure ?value .
+    FILTER(isNumeric(?value))
+  } UNION {
+    VALUES ?measure { physical:digitalContentFound social:foundOnSocialMedia }
+    ?record ?measure ?flag .
+    FILTER(?flag IN (true, false))
+    BIND(IF(?flag, 1, 0) AS ?value)
+  }
 }
+GROUP BY ?measure
+ORDER BY ?measure
 
-# =============================================================================
-# RISK FACTOR CORRELATION ANALYSIS WITH ENHANCED FEATURES
-# Identifies correlations between risk factors and investigation outcomes
-# =============================================================================
-
-;
-
-SELECT DISTINCT
-    ?riskProfile
-    ?groomingPatternConfidence
-    ?tacticalRiskLevel
-    ?weaponsPossible
-    ?suicidalRisk
-    ?victimCount
-    ?sentenceLength
-    ?enhancementApplied
-    ?productionOffense
-    ?socialMediaComplexity
-    ?registrationViolation
-    
+# 3. Which high-confidence grooming patterns and longer prison terms
+# are joined by a documented defendant role in the same investigation?
+# Require an explicit chain to a charge and its sentence. The thresholds
+# are illustrative filters. Co-occurrence does not establish causation.
+SELECT DISTINCT ?case ?person ?event ?pattern ?confidence ?proceeding ?charge ?sentence ?months
 WHERE {
-    # Grooming Risk Assessment
-    ?groomingBehavior rdf:type cacontology-grooming:GroomingBehavior ;
-        cacontology-grooming:exhibitsPattern ?pattern .
-    ?pattern cacontology-grooming:patternConfidence ?groomingPatternConfidence .
-    
-    # Tactical Risk Assessment
-    ?threatAssessment rdf:type cacontology-tactical:ThreatAssessment ;
-        cacontology-tactical:threatLevel ?tacticalRiskLevel ;
-        cacontology-tactical:weaponsPossible ?weaponsPossible ;
-        cacontology-tactical:suicidalRisk ?suicidalRisk .
-    
-    # Case Outcomes
-    ?sentencingHearing rdf:type cacontology-legal-outcomes:SentencingHearing ;
-        cacontology-legal-outcomes:victimCount ?victimCount ;
-        cacontology-legal-outcomes:enhancementApplied ?enhancementApplied .
-    
-    ?sentence rdf:type cacontology-legal-outcomes:PrisonSentence ;
-        cacontology-legal-outcomes:sentenceLength ?sentenceLength .
-    
-    # Production Offense Factor
-    OPTIONAL {
-        ?productionOffense rdf:type cacontology-production:ProductionOffense .
-        BIND("PRODUCTION" AS ?productionOffense)
-    }
-    
-    # Social Media Complexity
-    OPTIONAL {
-        ?crossPlatform rdf:type cacontology-platforms:CrossPlatformEvidence ;
-            cacontology-platforms:platformsInvestigated ?platformCount .
-        BIND(IF(?platformCount > 3, "HIGH_COMPLEXITY", "STANDARD") AS ?socialMediaComplexity)
-    }
-    
-    # Registration Violation Factor
-    OPTIONAL {
-        ?subject cacontology-registry:hasRegistrationRecord ?registration .
-        ?registration cacontology-registry:complianceStatus "violation" .
-        BIND("REGISTRY_VIOLATION" AS ?registrationViolation)
-    }
-    
-    # Create enhanced risk profile
-    BIND(CONCAT(?tacticalRiskLevel, "-", 
-                IF(?weaponsPossible, "ARMED", "UNARMED"), "-",
-                ?suicidalRisk, "-",
-                COALESCE(?productionOffense, "NON_PRODUCTION"), "-",
-                COALESCE(?socialMediaComplexity, "STANDARD"), "-",
-                COALESCE(?registrationViolation, "NO_VIOLATION")) AS ?riskProfile)
-    
-    # Filter for high-confidence patterns and significant sentences
-    FILTER(?groomingPatternConfidence > 0.8 && ?sentenceLength > 60)
+  ?case a cac:CACInvestigation .
+  ?person cac:playsRole ?role ; legal:chargedWith ?charge .
+  ?role a legal:DefendantRole ;
+      cac:participatesInInvestigation ?case ;
+      cac:participatesInEvent ?event ;
+      legal:participatesInProceeding ?proceeding .
+  ?event a grooming:GroomingBehavior ; grooming:exhibitsPattern ?pattern .
+  ?pattern grooming:patternConfidence ?confidence .
+  ?proceeding legal:hasCharge ?charge ; legal:resultsSentence ?sentence .
+  ?sentence a legal:PrisonSentence ; legal:appliesTo ?charge ;
+      legal:sentenceDurationMonths ?months .
+  FILTER(?confidence > 0.8 && ?months > 60)
 }
-ORDER BY DESC(?groomingPatternConfidence) DESC(?sentenceLength)
+ORDER BY DESC(?confidence) DESC(?months)
 
-# =============================================================================
-# MULTI-JURISDICTIONAL COORDINATION EFFECTIVENESS WITH TASK FORCE METRICS
-# Analyzes effectiveness of inter-agency coordination mechanisms
-# =============================================================================
-
-;
-
-SELECT 
-    ?coordinationMechanism
-    (COUNT(DISTINCT ?investigation) AS ?caseCount)
-    (AVG(?agencyCount) AS ?avgAgencies)
-    (AVG(?jurisdictionCount) AS ?avgJurisdictions)
-    (AVG(?sentenceLength) AS ?avgSentenceLength)
-    (AVG(?cyberTipsSince2019) AS ?avgCyberTipsProcessed)
-    (AVG(?arrestsSince2019) AS ?avgArrests)
-    (GROUP_CONCAT(DISTINCT ?challenge; separator=" | ") AS ?commonChallenges)
-    (AVG(?yearOverYearIncrease) AS ?avgGrowthRate)
-    
+# 4. How many multi-jurisdictional operations used each mechanism?
+# MultiJurisdictionalInvestigation denotes a coordination event. Require a
+# shared role to associate it with a CAC case and any handling task force.
+# Roll up to one row per event before averaging its reported counts.
+SELECT ?mechanism (COUNT(DISTINCT ?operation) AS ?operations)
+       (AVG(?agencies) AS ?meanAgencies) (AVG(?jurisdictions) AS ?meanJurisdictions)
+       (AVG(?taskForces) AS ?meanLinkedTaskForces)
 WHERE {
-    ?investigation rdf:type cacontology-multi:MultiJurisdictionalInvestigation ;
-        cacontology-multi:coordinationMechanism ?coordinationMechanism ;
-        cacontology-multi:agencyCount ?agencyCount ;
-        cacontology-multi:jurisdictionCount ?jurisdictionCount .
-    
-    OPTIONAL {
-        ?investigation cacontology-multi:coordinationChallenges ?challenge .
+  {
+    SELECT ?operation ?mechanism ?agencies ?jurisdictions
+           (COUNT(DISTINCT ?taskForce) AS ?taskForces)
+    WHERE {
+      ?operation a multi:MultiJurisdictionalInvestigation ;
+          multi:coordinationMechanism ?mechanism ;
+          multi:agencyCount ?agencies ; multi:jurisdictionCount ?jurisdictions .
+      OPTIONAL {
+        ?participant cac:participatesInEvent ?operation ; cac:participatesInInvestigation ?case .
+        ?case a cac:CACInvestigation .
+        ?taskForce task:handledInvestigation ?case .
+      }
     }
-    
-    # Link to sentencing outcomes
-    OPTIONAL {
-        ?sentence rdf:type cacontology-legal-outcomes:PrisonSentence ;
-            cacontology-legal-outcomes:sentenceLength ?sentenceLength .
-    }
-    
-    # Link to task force performance
-    OPTIONAL {
-        ?taskforce cacontology-taskforce:handledInvestigation ?investigation ;
-                   cacontology-taskforce:hasMetrics ?metrics .
-        ?metrics cacontology-taskforce:cyberTipsSince2019 ?cyberTipsSince2019 ;
-                 cacontology-taskforce:arrestsSince2019 ?arrestsSince2019 .
-    }
-    
-    # Annual performance trends
-    OPTIONAL {
-        ?annualPerformance rdf:type cacontology-taskforce:AnnualPerformance ;
-            cacontology-taskforce:yearOverYearIncrease ?yearOverYearIncrease .
-    }
+    GROUP BY ?operation ?mechanism ?agencies ?jurisdictions
+  }
 }
-GROUP BY ?coordinationMechanism
-ORDER BY DESC(?avgSentenceLength) DESC(?caseCount) 
+GROUP BY ?mechanism
+ORDER BY DESC(?operations) ?mechanism

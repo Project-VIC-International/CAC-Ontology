@@ -15,17 +15,17 @@
 <https://cacontology.projectvic.org/undercover> rdf:type owl:Ontology ;
     rdfs:label "CAC Undercover Operations Ontology"@en ;
     rdfs:comment "An ontology for representing undercover law enforcement operations in Internet Crimes Against Children investigations, extending UCO and CASE with gUFO foundational ontology enhancements. This ontology covers undercover identities, infiltration tactics, surveillance operations, and evidence collection through covert means."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/undercover/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/undercover/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
     dcterms:issued "2024-12-19"^^xsd:date ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
     owl:imports <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/identity/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/observable/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/action/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/role/1.5.0> ,
-                <https://cacontology.projectvic.org/3.1.0> ,
+                <https://cacontology.projectvic.org/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> .
 
 # =============================================================================
@@ -535,7 +535,7 @@ cacontology-undercover:monitorsPhoneCommunication rdf:type owl:ObjectProperty ;
     rdfs:label "monitors phone communication"@en ;
     rdfs:comment "Links investigation to phone communications being monitored."@en ;
     rdfs:domain cacontology-undercover:PhoneInstructionMonitoring ;
-    rdfs:range uco-observable:PhoneCall .
+    rdfs:range uco-observable:Call .
 
 cacontology-undercover:interceptsInstruction rdf:type owl:ObjectProperty ;
     rdfs:label "intercepts instruction"@en ;
@@ -997,4 +997,83 @@ cacontology-undercover:arrangedForMeeting rdf:type owl:ObjectProperty ;
     rdfs:label "arranged for meeting"@en ;
     rdfs:comment "Links a meeting location arrangement action to the meeting location."@en ;
     rdfs:domain cacontology-undercover:MeetingLocationArrangement ;
-    rdfs:range cacontology-undercover:MeetingLocation . 
+    rdfs:range cacontology-undercover:MeetingLocation .
+
+# Vocabulary for constraints and relationships in this module (#67, #68).
+
+cacontology-undercover:chainOfCustodyMaintained a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-undercover-shapes.ttl#L291> ;
+    rdfs:label "chain of custody maintained"@en ;
+    rdfs:comment "Whether the record indicates continuity of custody."@en ;
+    rdfs:domain cacontology-undercover:UndercoverEvidence ;
+    rdfs:range xsd:boolean .
+
+cacontology-undercover:collectionDate a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-undercover-shapes.ttl#L306> ;
+    rdfs:label "collection date"@en ;
+    rdfs:comment "Date and time the evidence was collected."@en ;
+    rdfs:domain cacontology-undercover:UndercoverEvidence ;
+    rdfs:range xsd:dateTime .
+
+cacontology-undercover:collectionMethod a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-undercover-shapes.ttl#L283> ;
+    rdfs:label "collection method"@en ;
+    rdfs:comment "Category of collection method recorded for the item."@en ;
+    rdfs:domain cacontology-undercover:UndercoverEvidence ;
+    rdfs:range xsd:string .
+
+cacontology-undercover:evidenceAuthenticity a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-undercover-shapes.ttl#L298> ;
+    rdfs:label "evidence authenticity"@en ;
+    rdfs:comment "Reported assessment of authenticity."@en ;
+    rdfs:domain cacontology-undercover:UndercoverEvidence ;
+    rdfs:range xsd:string .
+
+cacontology-undercover:evidenceType a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-undercover-shapes.ttl#L275> ;
+    rdfs:label "evidence type"@en ;
+    rdfs:comment "Category assigned to this evidence item."@en ;
+    rdfs:domain cacontology-undercover:UndercoverEvidence ;
+    rdfs:range xsd:string .
+
+cacontology-undercover:identityType a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-undercover-shapes.ttl#L108> ;
+    rdfs:label "identity type"@en ;
+    rdfs:comment "Category assigned to the documented undercover identity."@en ;
+    rdfs:domain cacontology-undercover:UndercoverIdentity ;
+    rdfs:range xsd:string .
+
+cacontology-undercover:identityLifespan a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-undercover-shapes.ttl#L140> ;
+    rdfs:label "identity lifespan"@en ;
+    rdfs:comment "Time in days for which the identity was used."@en ;
+    rdfs:domain cacontology-undercover:UndercoverIdentity ;
+    rdfs:range xsd:decimal .
+
+cacontology-undercover:operationDuration a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-undercover-shapes.ttl#L55> ;
+    rdfs:label "operation duration"@en ;
+    rdfs:comment "Duration of the documented operation in days."@en ;
+    rdfs:domain cacontology-undercover:UndercoverOperation ;
+    rdfs:range xsd:decimal .
+
+cacontology-undercover:operationStatus a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-undercover-shapes.ttl#L39> ;
+    rdfs:label "operation status"@en ;
+    rdfs:comment "Status recorded for the operation."@en ;
+    rdfs:domain cacontology-undercover:UndercoverOperation ;
+    rdfs:range xsd:string .
+
+cacontology-undercover:operationType a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-undercover-shapes.ttl#L31> ;
+    rdfs:label "operation type"@en ;
+    rdfs:comment "Classification of the operation."@en ;
+    rdfs:domain cacontology-undercover:UndercoverOperation ;
+    rdfs:range xsd:string .
+
+cacontology-undercover:riskLevel a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-undercover-shapes.ttl#L47> ;
+    rdfs:label "risk level"@en ;
+    rdfs:comment "Risk category recorded for the operation."@en ;
+    rdfs:domain cacontology-undercover:UndercoverOperation ;
+    rdfs:range xsd:string .

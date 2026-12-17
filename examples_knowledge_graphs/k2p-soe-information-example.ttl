@@ -1,3 +1,5 @@
+# Partial example. Unmapped source fields below are comments, not RDF assertions.
+# See docs/example-migration.md for the review record and original graph.
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -42,14 +44,14 @@ ex:4679fef8-9687-5f7d-952e-afb7b2ac6eca a uco-observable:FileFacet ;
     uco-observable:filePath "K2P SOE Information.pdf" .
 
 ex:dccf1301-70d9-506c-a66d-0dd0463cebd0 a uco-observable:URLFacet ;
-    uco-observable:url <https://know2protect.gov> .
+    uco-observable:fullValue "https://know2protect.gov" .
 
 ex:34bc5c42-0f8e-5eec-9f32-23b332d30dcc a uco-observable:ContentDataFacet ;
     uco-observable:hash ex:9f731870-0d4c-56f1-9d25-e51c76143d98 .
 
 ex:9f731870-0d4c-56f1-9d25-e51c76143d98 a uco-types:Hash ;
     uco-types:hashMethod "SHA-256" ;
-    uco-types:hashValue "7e76dd7ab749bce560cb2c8ed8c75b3a6e7e725cb9795137d6e1c5bb78010742" .
+    uco-types:hashValue "7e76dd7ab749bce560cb2c8ed8c75b3a6e7e725cb9795137d6e1c5bb78010742"^^xsd:hexBinary .
 
 ex:89cabed7-44a1-5893-b895-ab3d154f1b78 a uco-observable:ObservableObject ;
     rdfs:label "Extracted text (source.txt): Know2Protect SOE brochure"@en ;
@@ -69,7 +71,7 @@ ex:e6313445-df64-52ad-8c6c-254ea1f77e03 a uco-observable:ContentDataFacet ;
 
 ex:28ac3857-8c50-5063-9359-1084885faeee a uco-types:Hash ;
     uco-types:hashMethod "SHA-256" ;
-    uco-types:hashValue "579994b7b085d1b201985150a0dc20c422feba124c7727a304a5328bf613989a" .
+    uco-types:hashValue "579994b7b085d1b201985150a0dc20c422feba124c7727a304a5328bf613989a"^^xsd:hexBinary .
 
 ex:1b6b01b7-ece9-5ab9-a236-287f03093c52 a uco-observable:ObservableObject ;
     rdfs:label "Normalized text (normalized.txt): Know2Protect SOE brochure"@en ;
@@ -89,7 +91,7 @@ ex:f79727c7-f33e-5d21-90c8-70513234b20d a uco-observable:ContentDataFacet ;
 
 ex:de61feb8-f0f9-5770-a0cd-eb3a9d0b59a3 a uco-types:Hash ;
     uco-types:hashMethod "SHA-256" ;
-    uco-types:hashValue "04a9e4a262e4410b3c6556e7e02bbd01581503ba20cfa9a4377961553688fc8a" .
+    uco-types:hashValue "04a9e4a262e4410b3c6556e7e02bbd01581503ba20cfa9a4377961553688fc8a"^^xsd:hexBinary .
 
 ex:deacef3c-7c6b-58cd-8e18-ab0c44ee1dd8 a uco-core:UcoObject ;
     rdfs:label "CAC Ontology Collection Agent (Cursor)"@en ;
@@ -151,14 +153,15 @@ ex:72dcea90-6784-5d9a-9985-9255d6b8355f a cacontology-sextortion:SadisticSextort
     cacontology-sextortion:incidentType "social_media_threat" ;
     cacontology-sextortion:severityLevel "critical" ;
     cacontology-sextortion:victimCount "1"^^xsd:nonNegativeInteger ;
-    cacontology-sextortion:incidentDuration 1.0 ;
-    cacontology-sextortion:targetsVictim ex:d82d7bab-e1f1-559f-b061-2fc212a2c706 ;
+    # incidentDuration omitted. The unit for 1.0 was unspecified.
     cacontology-sextortion:employsThreat ex:c162bff7-e322-5890-bf75-ca67f2b12647 ,
                                         ex:a6a96bf1-5333-55f7-9ffe-e11e1179dcb7 ,
                                         ex:29f427a0-1812-54e7-8abe-1edfa4e90916 ,
                                         ex:5a5d70fa-51be-5544-a5b4-c2d0e442c3ef ,
                                         ex:e5da4fe3-49c0-5e20-a81c-3f25a4222353 ;
     uco-core:description "Modeled to demonstrate CAC sextortion + threat-mechanism extensions for SOE contexts; grounded in normalized.txt line 46." .
+    # Unmapped source fields
+    # Targets victim = ex:d82d7bab-e1f1-559f-b061-2fc212a2c706
 
 ex:d82d7bab-e1f1-559f-b061-2fc212a2c706 a uco-identity:Person ;
     rdfs:label "Victim (unidentified placeholder for shape satisfaction)" ;

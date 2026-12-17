@@ -1,7 +1,10 @@
+# Partial example. Unmapped source fields below are comments, not RDF assertions.
+# See docs/example-migration.md for the review record and original graph.
 # Bushwick Case Example
-# This example demonstrates the ICAC ontology modules applied to the Bushwick sex trafficking case
+# This example demonstrates the CAC ontology modules applied to the Bushwick sex trafficking case
 # Based on Brooklyn DA press release: "Bushwick Man Indicted for Sex Trafficking Teenage Girls"
 
+@prefix cacontology: <https://cacontology.projectvic.org#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -23,15 +26,16 @@
 # CASE INVESTIGATION
 # =============================================================================
 
-ex:bushwick-investigation a cacontology-core:Investigation ;
+ex:bushwick-investigation a cacontology:CACInvestigation ;
     uco-core:name "Bushwick Sex Trafficking Investigation" ;
     uco-core:description "Investigation into sex trafficking of teenage girls in Bushwick, Brooklyn" ;
-    cacontology-core:caseNumber "BKDA-2024-ST-001" ;
-    cacontology-core:investigationStatus "Indictment Filed" ;
-    cacontology-core:startDate "2024-01-15"^^xsd:date ;
-    cacontology-core:leadAgency "Brooklyn District Attorney's Office" ;
-    cacontology-core:jurisdiction "Kings County, New York" ;
+    cacontology:caseNumber "BKDA-2024-ST-001" ;
+    cacontology:investigationStatus "Indictment Filed" ;
+    cacontology:jurisdiction "Kings County, New York" ;
     uco-core:object ex:defendant-john-doe, ex:victim-jane-smith, ex:victim-mary-jones .
+    # Unmapped source fields
+    # Start date = "2024-01-15"^^xsd:date
+    # Lead agency = "Brooklyn District Attorney's Office"
 
 # =============================================================================
 # DEFENDANT
@@ -39,17 +43,18 @@ ex:bushwick-investigation a cacontology-core:Investigation ;
 
 ex:defendant-john-doe a uco-identity:Person ;
     uco-core:name "John Doe" ;
-    uco-identity:birthDate "1985-03-15"^^xsd:date ;
-    uco-location:address ex:bushwick-address ;
-    cacontology-sex-trafficking:traffickerRole ex:primary-trafficker-role .
+    uco-core:hasFacet <urn:uuid:2022cee1-9fe2-5947-91ca-1df1bcc179f3> ;
+    cacontology:located_at ex:bushwick-address ;
+    cacontology:playsRole ex:primary-trafficker-role .
 
 ex:primary-trafficker-role a cacontology-sex-trafficking:TraffickerRole ;
-    cacontology-sex-trafficking:traffickerType "Primary Trafficker" ;
-    cacontology-sex-trafficking:operationScope "Local" ;
-    cacontology-sex-trafficking:victimCount 2 ;
-    cacontology-sex-trafficking:operationDuration "P6M"^^xsd:duration .
+    uco-core:informalType "Primary Trafficker" .
+    # Unmapped source fields
+    # Operation scope = "Local"
+    # Victim count = 2
+    # Operation duration = "P6M"^^xsd:duration
 
-ex:bushwick-address a uco-location:SimpleAddress ;
+ex:bushwick-address a uco-location:Location ;
     uco-location:street "123 Bushwick Avenue" ;
     uco-location:locality "Brooklyn" ;
     uco-location:region "NY" ;
@@ -61,42 +66,50 @@ ex:bushwick-address a uco-location:SimpleAddress ;
 # =============================================================================
 
 ex:victim-jane-smith a uco-identity:Person ;
+    cacontology-recruitment:reportsToSchool ex:local-high-school ;
+    cacontology-recruitment:recruitsVictim ex:victim-mary-jones ;
     uco-core:name "Jane Smith" ;
-    uco-identity:birthDate "2009-06-20"^^xsd:date ;
-    cacontology-sex-trafficking:victimRole ex:primary-victim-role ;
-    cacontology-recruitment:recruitmentRole ex:jane-recruitment-role ;
-    cacontology-recruitment:schoolAffiliation ex:local-high-school .
+    uco-core:hasFacet <urn:uuid:e8745cdc-2191-50bc-88e7-912c82961603> ;
+    cacontology:playsRole ex:primary-victim-role ;
+    cacontology:playsRole ex:jane-recruitment-role ;
+    cacontology-recruitment:attendsSchool ex:local-high-school .
 
-ex:primary-victim-role a cacontology-sex-trafficking:VictimRole ;
-    cacontology-sex-trafficking:victimType "Minor Victim" ;
-    cacontology-sex-trafficking:ageAtExploitation 15 ;
-    cacontology-sex-trafficking:exploitationDuration "P4M"^^xsd:duration ;
-    cacontology-sex-trafficking:reportingMethod "School Social Worker" .
+ex:primary-victim-role a cacontology-sex-trafficking:TraffickingVictimRole ;
+    uco-core:informalType "Minor Victim" .
+    # Unmapped source fields
+    # Age at exploitation = 15
+    # Exploitation duration = "P4M"^^xsd:duration
+    # Reporting method = "School Social Worker"
 
-ex:jane-recruitment-role a cacontology-recruitment:VictimRecruitmentRole ;
-    cacontology-recruitment:recruitmentMethod "Classmate Introduction" ;
-    cacontology-recruitment:recruiterRelationship "Peer Victim" ;
-    cacontology-recruitment:recruitmentLocation ex:local-high-school ;
-    cacontology-recruitment:vulnerabilityFactors "Social Isolation", "Economic Hardship" .
+ex:jane-recruitment-role a cacontology-core:Role ;
+    uco-core:informalType "Victim Recruitment Role" .
+    # Unmapped source fields
+    # Recruitment method = "Classmate Introduction"
+    # Recruiter relationship = "Peer Victim"
+    # Recruitment location = ex:local-high-school
+    # Vulnerability factors = "Social Isolation", "Economic Hardship"
 
 ex:victim-mary-jones a uco-identity:Person ;
     uco-core:name "Mary Jones" ;
-    uco-identity:birthDate "2009-08-10"^^xsd:date ;
-    cacontology-sex-trafficking:victimRole ex:secondary-victim-role ;
-    cacontology-recruitment:recruitmentRole ex:mary-recruitment-role ;
-    cacontology-recruitment:schoolAffiliation ex:local-high-school .
+    uco-core:hasFacet <urn:uuid:1c5042f4-bd99-5df2-8b7e-4d630df3af7a> ;
+    cacontology:playsRole ex:secondary-victim-role ;
+    cacontology:playsRole ex:mary-recruitment-role ;
+    cacontology-recruitment:attendsSchool ex:local-high-school .
 
-ex:secondary-victim-role a cacontology-sex-trafficking:VictimRole ;
-    cacontology-sex-trafficking:victimType "Minor Victim" ;
-    cacontology-sex-trafficking:ageAtExploitation 15 ;
-    cacontology-sex-trafficking:exploitationDuration "P2M"^^xsd:duration ;
-    cacontology-sex-trafficking:reportingMethod "Peer Disclosure" .
+ex:secondary-victim-role a cacontology-sex-trafficking:TraffickingVictimRole ;
+    uco-core:informalType "Minor Victim" .
+    # Unmapped source fields
+    # Age at exploitation = 15
+    # Exploitation duration = "P2M"^^xsd:duration
+    # Reporting method = "Peer Disclosure"
 
-ex:mary-recruitment-role a cacontology-recruitment:VictimRecruitmentRole ;
-    cacontology-recruitment:recruitmentMethod "Peer Recruitment" ;
-    cacontology-recruitment:recruiterRelationship "Classmate" ;
-    cacontology-recruitment:recruitmentLocation ex:local-high-school ;
-    cacontology-recruitment:vulnerabilityFactors "Peer Pressure", "Family Issues" .
+ex:mary-recruitment-role a cacontology-core:Role ;
+    uco-core:informalType "Victim Recruitment Role" .
+    # Unmapped source fields
+    # Recruitment method = "Peer Recruitment"
+    # Recruiter relationship = "Classmate"
+    # Recruitment location = ex:local-high-school
+    # Vulnerability factors = "Peer Pressure", "Family Issues"
 
 # =============================================================================
 # EDUCATIONAL INSTITUTION
@@ -105,13 +118,14 @@ ex:mary-recruitment-role a cacontology-recruitment:VictimRecruitmentRole ;
 ex:local-high-school a cacontology-recruitment:EducationalInstitution ;
     uco-core:name "Bushwick Community High School" ;
     cacontology-recruitment:schoolType "Public High School" ;
-    cacontology-recruitment:studentPopulation 1200 ;
-    cacontology-recruitment:gradeRange "9-12" ;
+    cacontology-recruitment:studentPopulation "1200"^^xsd:nonNegativeInteger ;
     cacontology-recruitment:socioeconomicLevel "Low Income" ;
-    uco-location:address ex:school-address ;
-    cacontology-recruitment:hasStaff ex:social-worker-smith .
+    cacontology:located_at ex:school-address .
+    # Unmapped source fields
+    # Grade range = "9-12"
+    # Has staff = ex:social-worker-smith
 
-ex:school-address a uco-location:SimpleAddress ;
+ex:school-address a uco-location:Location ;
     uco-location:street "456 Education Boulevard" ;
     uco-location:locality "Brooklyn" ;
     uco-location:region "NY" ;
@@ -119,11 +133,14 @@ ex:school-address a uco-location:SimpleAddress ;
     uco-location:country "US" .
 
 ex:social-worker-smith a cacontology-recruitment:SchoolSocialWorker ;
-    uco-core:name "Sarah Smith" ;
-    cacontology-recruitment:staffRole "Licensed Social Worker" ;
-    cacontology-recruitment:yearsExperience 8 ;
-    cacontology-recruitment:mandatoryReporter true ;
-    cacontology-recruitment:specialization "Trauma-Informed Care" .
+    cacontology-recruitment:employedAt ex:local-high-school ;
+    cacontology-recruitment:receivesReport ex:school-disclosure ;
+    uco-core:name "Sarah Smith" .
+    # Unmapped source fields
+    # Staff role = "Licensed Social Worker"
+    # Years experience = 8
+    # Mandatory reporter = true
+    # Specialization = "Trauma-Informed Care"
 
 # =============================================================================
 # RECRUITMENT NETWORK
@@ -131,54 +148,61 @@ ex:social-worker-smith a cacontology-recruitment:SchoolSocialWorker ;
 
 ex:bushwick-recruitment-network a cacontology-recruitment:ClassmateRecruitmentNetwork ;
     uco-core:name "Bushwick High School Recruitment Network" ;
-    cacontology-recruitment:networkSize 3 ;
-    cacontology-recruitment:victimRecruitersCount 1 ;
-    cacontology-recruitment:schoolsInvolved 1 ;
-    cacontology-recruitment:operationDuration "P6M"^^xsd:duration ;
-    cacontology-recruitment:networkMembers ex:victim-jane-smith, ex:victim-mary-jones, ex:defendant-john-doe ;
-    cacontology-recruitment:primarySchool ex:local-high-school .
+    cacontology-recruitment:networkSize "3"^^xsd:nonNegativeInteger ;
+    cacontology-recruitment:includesRecruitingVictim ex:victim-jane-smith ;
+    cacontology-recruitment:victimRecruitersCount "1"^^xsd:nonNegativeInteger ;
+    cacontology-recruitment:schoolsInvolved "1"^^xsd:nonNegativeInteger ;
+    cacontology-recruitment:targetsSchool ex:local-high-school .
+    # Unmapped source fields
+    # Operation duration = "P6M"^^xsd:duration
+    # Network members = ex:victim-jane-smith, ex:victim-mary-jones, ex:defendant-john-doe
 
 ex:classmate-introduction a cacontology-recruitment:ClassmateIntroduction ;
     uco-core:name "Jane introduces Mary to trafficker" ;
-    cacontology-recruitment:introducer ex:victim-jane-smith ;
-    cacontology-recruitment:introducee ex:victim-mary-jones ;
-    cacontology-recruitment:targetPerson ex:defendant-john-doe ;
-    cacontology-recruitment:introductionDate "2024-02-15"^^xsd:date ;
-    cacontology-recruitment:introductionLocation ex:local-high-school ;
-    cacontology-recruitment:introductionMethod "In-Person Meeting" ;
-    cacontology-recruitment:successfulRecruitment true .
+    cacontology-recruitment:introducesTo ex:defendant-john-doe .
+    # Unmapped source fields
+    # Introducer = ex:victim-jane-smith
+    # Introducee = ex:victim-mary-jones
+    # Introduction date = "2024-02-15"^^xsd:date
+    # Introduction location = ex:local-high-school
+    # Introduction method = "In-Person Meeting"
+    # Successful recruitment = true
 
 ex:peer-recruitment-pattern a cacontology-recruitment:VictimMediatedRecruitment ;
     uco-core:name "Victim-to-victim recruitment pattern" ;
-    cacontology-recruitment:victimRecruiter ex:victim-jane-smith ;
-    cacontology-recruitment:recruitedVictim ex:victim-mary-jones ;
-    cacontology-recruitment:recruitmentDate "2024-02-15"^^xsd:date ;
-    cacontology-recruitment:recruitmentSuccess true ;
-    cacontology-recruitment:recruitmentIncentive "Friendship and Protection" ;
-    cacontology-recruitment:coercionLevel "Moderate" .
+    cacontology-recruitment:facilitatedBy ex:victim-jane-smith .
+    # Unmapped source fields
+    # Recruited victim = ex:victim-mary-jones
+    # Recruitment date = "2024-02-15"^^xsd:date
+    # Recruitment success = true
+    # Recruitment incentive = "Friendship and Protection"
+    # Coercion level = "Moderate"
 
 # =============================================================================
 # SCHOOL-BASED REPORTING
 # =============================================================================
 
-ex:school-disclosure a cacontology-recruitment:SchoolBasedReporting ;
+ex:school-disclosure a cacontology-recruitment:VictimSchoolDisclosure ;
     uco-core:name "Victim disclosure to school social worker" ;
-    cacontology-recruitment:reportingVictim ex:victim-jane-smith ;
-    cacontology-recruitment:reportingStaff ex:social-worker-smith ;
-    cacontology-recruitment:reportingDate "2024-03-20"^^xsd:date ;
-    cacontology-recruitment:reportingMethod "Private Counseling Session" ;
-    cacontology-recruitment:reportingDelay "P1D"^^xsd:duration ;
-    cacontology-recruitment:mandatoryReportingTrigger true ;
-    cacontology-recruitment:reportingOutcome "Police Notification" .
+    cacontology-recruitment:reportingDelay 1.0 ;
+    cacontology-recruitment:mandatoryReportingTrigger true .
+    # Unmapped source fields
+    # Reporting victim = ex:victim-jane-smith
+    # Reporting staff = ex:social-worker-smith
+    # Reporting date = "2024-03-20"^^xsd:date
+    # Reporting method = "Private Counseling Session"
+    # Reporting outcome = "Police Notification"
 
 ex:social-worker-report a cacontology-recruitment:SocialWorkerReport ;
+    cacontology-recruitment:reportingStaffRole "social_worker" ;
     uco-core:name "Mandatory report to authorities" ;
-    cacontology-recruitment:reportingStaff ex:social-worker-smith ;
-    cacontology-recruitment:reportDate "2024-03-21"^^xsd:date ;
-    cacontology-recruitment:reportingAgency "NYPD Special Victims Unit" ;
-    cacontology-recruitment:reportType "Suspected Child Abuse" ;
-    cacontology-recruitment:urgencyLevel "High" ;
-    cacontology-recruitment:followUpRequired true .
+    uco-core:informalType "Suspected Child Abuse" .
+    # Unmapped source fields
+    # Reporting staff = ex:social-worker-smith
+    # Report date = "2024-03-21"^^xsd:date
+    # Reporting agency = "NYPD Special Victims Unit"
+    # Urgency level = "High"
+    # Follow up required = true
 
 # =============================================================================
 # UNDERCOVER OPERATIONS
@@ -188,26 +212,28 @@ ex:website-monitoring-operation a cacontology-undercover:WebsiteAdvertisementRes
     uco-core:name "Backpage advertisement monitoring" ;
     cacontology-undercover:operationType "Website Advertisement Response" ;
     cacontology-undercover:websitePlatform "Backpage.com" ;
-    cacontology-undercover:advertisementURL "https://backpage.com/ad/12345" ;
-    cacontology-undercover:advertisementLiveTime "P2D"^^xsd:duration ;
-    cacontology-undercover:victimPhotoCount 3 ;
-    cacontology-undercover:responseTime "PT2H"^^xsd:duration ;
-    cacontology-undercover:operationDate "2024-03-25"^^xsd:date ;
-    cacontology-undercover:leadAgency "NYPD" .
+    cacontology-undercover:advertisementURL "https://backpage.com/ad/12345"^^xsd:anyURI ;
+    cacontology-undercover:advertisementLiveTime 48.0 ;
+    cacontology-undercover:victimPhotoCount "3"^^xsd:nonNegativeInteger .
+    # Unmapped source fields
+    # Response time = "PT2H"^^xsd:duration
+    # Operation date = "2024-03-25"^^xsd:date
+    # Lead agency = "NYPD"
 
 ex:apartment-sting-operation a cacontology-undercover:ApartmentStingOperation ;
     uco-core:name "Bushwick apartment sting operation" ;
     cacontology-undercover:operationType "Physical Location Sting" ;
-    cacontology-undercover:stingLocation ex:sting-apartment ;
     cacontology-undercover:apartmentType "Residential" ;
     cacontology-undercover:floorLevel 3 ;
     cacontology-undercover:hasSecureExit true ;
-    cacontology-undercover:surveillanceTeamCount 6 ;
-    cacontology-undercover:operationDate "2024-03-28"^^xsd:date ;
-    cacontology-undercover:operationDuration "PT4H"^^xsd:duration ;
-    cacontology-undercover:arrestsMade 1 .
+    cacontology-undercover:surveillanceTeamCount "6"^^xsd:nonNegativeInteger ;
+    rdfs:comment "Operation duration 4 hours." .
+    # Unmapped source fields
+    # Sting location = ex:sting-apartment
+    # Operation date = "2024-03-28"^^xsd:date
+    # Arrests made = 1
 
-ex:sting-apartment a uco-location:SimpleAddress ;
+ex:sting-apartment a uco-location:Location ;
     uco-location:street "789 Sting Street" ;
     uco-location:locality "Brooklyn" ;
     uco-location:region "NY" ;
@@ -218,10 +244,11 @@ ex:phone-instruction-monitoring a cacontology-undercover:PhoneInstructionMonitor
     uco-core:name "Phone communication interception" ;
     cacontology-undercover:phoneNumberMonitored "+1-718-555-0123" ;
     cacontology-undercover:instructionType "Client Communication Training" ;
-    cacontology-undercover:clientContactMethod "Text Messaging" ;
-    cacontology-undercover:monitoringDuration "P7D"^^xsd:duration ;
-    cacontology-undercover:instructionsIntercepted 15 ;
-    cacontology-undercover:evidenceCollected true .
+    cacontology-undercover:clientContactMethod "Text Messaging" .
+    # Unmapped source fields
+    # Monitoring duration = "P7D"^^xsd:duration
+    # Instructions intercepted = 15
+    # Evidence collected true
 
 # =============================================================================
 # PRIVACY VIOLATION INVESTIGATION
@@ -231,86 +258,100 @@ ex:bathroom-violation-investigation a cacontology-undercover:PrivacyViolationInv
     uco-core:name "Forced undressing investigation" ;
     cacontology-undercover:violationType "Forced Undressing" ;
     cacontology-undercover:violationLocation "Bathroom" ;
-    cacontology-undercover:victim ex:victim-jane-smith ;
-    cacontology-undercover:perpetrator ex:defendant-john-doe ;
-    cacontology-undercover:violationDate "2024-02-20"^^xsd:date ;
-    cacontology-undercover:evidenceType "Victim Testimony" ;
-    cacontology-undercover:witnessPresent false .
+    cacontology-undercover:evidenceType "Victim Testimony" .
+    # Unmapped source fields
+    # Victim = ex:victim-jane-smith
+    # Perpetrator = ex:defendant-john-doe
+    # Violation date = "2024-02-20"^^xsd:date
+    # Witness present = false
 
 # =============================================================================
 # EVIDENCE COLLECTION
 # =============================================================================
 
-ex:victim-photo-evidence a cacontology-sex-trafficking:PhotographyEvidence ;
+ex:victim-photo-evidence a cacontology-core:Artifact ;
+    uco-core:informalType "Photography Evidence" ;
     uco-core:name "Victim photographs from website" ;
-    cacontology-sex-trafficking:evidenceType "Digital Photography" ;
-    cacontology-sex-trafficking:victim ex:victim-jane-smith ;
-    cacontology-sex-trafficking:photographCount 3 ;
-    cacontology-sex-trafficking:platform "Backpage.com" ;
-    cacontology-sex-trafficking:collectionDate "2024-03-25"^^xsd:date ;
-    cacontology-sex-trafficking:evidenceStatus "Authenticated" .
+    uco-core:informalType "Digital Photography" .
+    # Unmapped source fields
+    # Victim = ex:victim-jane-smith
+    # Photograph count = 3
+    # Platform = "Backpage.com"
+    # Collection date = "2024-03-25"^^xsd:date
+    # Evidence status = "Authenticated"
 
-ex:instruction-evidence a cacontology-undercover:InstructionEvidence ;
+ex:instruction-evidence a cacontology-undercover:VictimInstructionEvidence ;
     uco-core:name "Phone instruction evidence" ;
-    cacontology-undercover:evidenceType "Communication Instructions" ;
-    cacontology-undercover:instructionContent "How to communicate with clients via text" ;
-    cacontology-undercover:instructionDate "2024-02-18"^^xsd:date ;
-    cacontology-undercover:evidenceSource "Phone Monitoring" ;
-    cacontology-undercover:evidenceStatus "Verified" .
+    cacontology-undercover:evidenceType "Communication Instructions" .
+    # Unmapped source fields
+    # Instruction content = "How to communicate with clients via text"
+    # Instruction date = "2024-02-18"^^xsd:date
+    # Evidence source = "Phone Monitoring"
+    # Evidence status = "Verified"
 
-ex:violation-evidence a cacontology-undercover:ViolationEvidence ;
+ex:violation-evidence a cacontology-core:Artifact ;
+    uco-core:informalType "Violation Evidence" ;
     uco-core:name "Privacy violation evidence" ;
     cacontology-undercover:evidenceType "Victim Testimony" ;
     cacontology-undercover:violationType "Forced Undressing" ;
-    cacontology-undercover:violationLocation "Bathroom" ;
-    cacontology-undercover:evidenceDate "2024-03-21"^^xsd:date ;
-    cacontology-undercover:evidenceReliability "High" .
+    cacontology-undercover:violationLocation "Bathroom" .
+    # Unmapped source fields
+    # Evidence date = "2024-03-21"^^xsd:date
+    # Evidence reliability = "High"
 
 # =============================================================================
 # VULNERABILITY ASSESSMENT
 # =============================================================================
 
-ex:jane-vulnerability-assessment a cacontology-recruitment:VulnerabilityAssessment ;
-    uco-core:name "Jane Smith vulnerability assessment" ;
-    cacontology-recruitment:assessedVictim ex:victim-jane-smith ;
-    cacontology-recruitment:vulnerabilityScore 8.5 ;
-    cacontology-recruitment:assessmentDate "2024-03-22"^^xsd:date ;
-    cacontology-recruitment:primaryFactors ex:social-isolation-factor, ex:economic-hardship-factor .
+ex:jane-vulnerability-assessment a cacontology-core:AssessmentResult ;
+    uco-core:informalType "Vulnerability Assessment" ;
+    uco-core:name "Jane Smith vulnerability assessment" .
+    # Unmapped source fields
+    # Assessed victim = ex:victim-jane-smith
+    # Original score 8.5 (no verified scale)
+    # Assessment date = "2024-03-22"^^xsd:date
+    # Primary factors = ex:social-isolation-factor, ex:economic-hardship-factor
 
-ex:social-isolation-factor a cacontology-recruitment:SocialIsolationVulnerability ;
-    uco-core:name "Social isolation vulnerability" ;
-    cacontology-recruitment:isolationLevel "High" ;
-    cacontology-recruitment:friendshipCount 1 ;
-    cacontology-recruitment:familySupport "Limited" ;
-    cacontology-recruitment:communityConnection "Weak" .
+ex:social-isolation-factor uco-core:informalType "Social Isolation Vulnerability" ;
+    uco-core:name "Social isolation vulnerability" .
+    # Unmapped source fields
+    # Isolation level = "High"
+    # Friendship count = 1
+    # Family support = "Limited"
+    # Community connection = "Weak"
 
-ex:economic-hardship-factor a cacontology-recruitment:EconomicVulnerabilityFactor ;
-    uco-core:name "Economic hardship vulnerability" ;
-    cacontology-recruitment:householdIncome "Below Poverty Line" ;
-    cacontology-recruitment:employmentStatus "Unemployed Family" ;
-    cacontology-recruitment:housingStability "Unstable" ;
-    cacontology-recruitment:financialStress "High" .
+ex:economic-hardship-factor uco-core:informalType "Economic Vulnerability Factor" ;
+    uco-core:name "Economic hardship vulnerability" .
+    # Unmapped source fields
+    # Household income = "Below Poverty Line"
+    # Employment status = "Unemployed Family"
+    # Housing stability = "Unstable"
+    # Financial stress = "High"
 
-ex:mary-vulnerability-assessment a cacontology-recruitment:VulnerabilityAssessment ;
-    uco-core:name "Mary Jones vulnerability assessment" ;
-    cacontology-recruitment:assessedVictim ex:victim-mary-jones ;
-    cacontology-recruitment:vulnerabilityScore 7.2 ;
-    cacontology-recruitment:assessmentDate "2024-03-22"^^xsd:date ;
-    cacontology-recruitment:primaryFactors ex:peer-pressure-factor, ex:family-issues-factor .
+ex:mary-vulnerability-assessment a cacontology-core:AssessmentResult ;
+    uco-core:informalType "Vulnerability Assessment" ;
+    uco-core:name "Mary Jones vulnerability assessment" .
+    # Unmapped source fields
+    # Assessed victim = ex:victim-mary-jones
+    # Original score 7.2 (no verified scale)
+    # Assessment date = "2024-03-22"^^xsd:date
+    # Primary factors = ex:peer-pressure-factor, ex:family-issues-factor
 
 ex:peer-pressure-factor a cacontology-recruitment:PeerPressureVulnerability ;
-    uco-core:name "Peer pressure vulnerability" ;
-    cacontology-recruitment:susceptibilityLevel "High" ;
-    cacontology-recruitment:peerInfluenceStrength "Strong" ;
-    cacontology-recruitment:resistanceCapacity "Low" ;
-    cacontology-recruitment:socialAcceptanceNeed "High" .
+    uco-core:name "Peer pressure vulnerability" .
+    # Unmapped source fields
+    # Susceptibility level = "High"
+    # Peer influence strength = "Strong"
+    # Resistance capacity = "Low"
+    # Social acceptance need = "High"
 
-ex:family-issues-factor a cacontology-recruitment:FamilyVulnerabilityFactor ;
-    uco-core:name "Family issues vulnerability" ;
-    cacontology-recruitment:familyStability "Unstable" ;
-    cacontology-recruitment:parentalSupervision "Limited" ;
-    cacontology-recruitment:domesticConflict "Present" ;
-    cacontology-recruitment:familyCommunication "Poor" .
+ex:family-issues-factor uco-core:informalType "Family Vulnerability Factor" ;
+    uco-core:name "Family issues vulnerability" .
+    # Unmapped source fields
+    # Family stability = "Unstable"
+    # Parental supervision = "Limited"
+    # Domestic conflict = "Present"
+    # Family communication = "Poor"
 
 # =============================================================================
 # SCHOOL ENVIRONMENT FACTORS
@@ -318,37 +359,55 @@ ex:family-issues-factor a cacontology-recruitment:FamilyVulnerabilityFactor ;
 
 ex:school-vulnerability-factor a cacontology-recruitment:SchoolVulnerabilityFactor ;
     uco-core:name "School environment vulnerability" ;
-    cacontology-recruitment:school ex:local-high-school ;
     cacontology-recruitment:attendanceRate 0.75 ;
-    cacontology-recruitment:academicPerformanceLevel "Below Average" ;
-    cacontology-recruitment:disciplinaryIssues true ;
-    cacontology-recruitment:socialWorkerAccess true ;
-    cacontology-recruitment:peerGroupInfluence "Negative" .
+    cacontology-recruitment:academicPerformanceLevel "Below Average" .
+    # Unmapped source fields
+    # School = ex:local-high-school
+    # Disciplinary issues = true
+    # Social worker access = true
+    # Peer group influence = "Negative"
 
 # =============================================================================
 # CASE OUTCOMES
 # =============================================================================
 
-ex:case-outcome a cacontology-core:CaseOutcome ;
-    uco-core:name "Bushwick case indictment" ;
-    cacontology-core:investigation ex:bushwick-investigation ;
-    cacontology-core:outcomeType "Indictment" ;
-    cacontology-core:outcomeDate "2024-04-01"^^xsd:date ;
-    cacontology-core:charges "Sex Trafficking of Minors", "Promoting Prostitution" ;
-    cacontology-core:defendant ex:defendant-john-doe ;
-    cacontology-core:prosecutingAgency "Brooklyn District Attorney's Office" .
+ex:case-outcome uco-core:informalType "Case Outcome" ;
+    uco-core:name "Bushwick case indictment" .
+    # Unmapped source fields
+    # Investigation = ex:bushwick-investigation
+    # Outcome type = "Indictment"
+    # Outcome date = "2024-04-01"^^xsd:date
+    # Charges = "Sex Trafficking of Minors", "Promoting Prostitution"
+    # Defendant = ex:defendant-john-doe
+    # Prosecuting agency = "Brooklyn District Attorney's Office"
 
 # =============================================================================
 # INVESTIGATION METRICS
 # =============================================================================
 
-ex:investigation-metrics a cacontology-core:InvestigationMetrics ;
-    uco-core:name "Bushwick case investigation metrics" ;
-    cacontology-core:investigation ex:bushwick-investigation ;
-    cacontology-core:investigationDuration "P75D"^^xsd:duration ;
-    cacontology-core:evidenceItemsCollected 25 ;
-    cacontology-core:witnessesInterviewed 8 ;
-    cacontology-core:undercoverOperations 3 ;
-    cacontology-core:victimsRescued 2 ;
-    cacontology-core:arrestsMade 1 ;
-    cacontology-core:agenciesInvolved 3 .
+ex:investigation-metrics a cacontology-core:AssessmentResult ;
+    uco-core:informalType "Investigation Metrics" ;
+    uco-core:name "Bushwick case investigation metrics" .
+    # Unmapped source fields
+    # Investigation = ex:bushwick-investigation
+    # Investigation duration = "P75D"^^xsd:duration
+    # Evidence items collected = 25
+    # Witnesses interviewed = 8
+    # Undercover operations = 3
+    # Victims rescued = 2
+    # Arrests made = 1
+    # Agencies involved = 3
+
+# Date-only birth records
+
+<urn:uuid:2022cee1-9fe2-5947-91ca-1df1bcc179f3> a uco-identity:BirthInformationFacet ;
+    rdf:value "1985-03-15"^^xsd:date ;
+    rdfs:comment "Only the calendar date is given. Time of birth is unspecified." .
+
+<urn:uuid:e8745cdc-2191-50bc-88e7-912c82961603> a uco-identity:BirthInformationFacet ;
+    rdf:value "2009-06-20"^^xsd:date ;
+    rdfs:comment "Only the calendar date is given. Time of birth is unspecified." .
+
+<urn:uuid:1c5042f4-bd99-5df2-8b7e-4d630df3af7a> a uco-identity:BirthInformationFacet ;
+    rdf:value "2009-08-10"^^xsd:date ;
+    rdfs:comment "Only the calendar date is given. Time of birth is unspecified." .

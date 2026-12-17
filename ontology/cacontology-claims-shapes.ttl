@@ -1,0 +1,178 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix cac-core: <https://cacontology.projectvic.org/core#> .
+@prefix cacontology-ai: <https://cacontology.projectvic.org/ai-csam#> .
+@prefix uco-core: <https://ontology.unifiedcyberontology.org/uco/core/> .
+@prefix uco-analysis: <https://ontology.unifiedcyberontology.org/uco/analysis/> .
+@prefix uco-action: <https://ontology.unifiedcyberontology.org/uco/action/> .
+@prefix uco-observable: <https://ontology.unifiedcyberontology.org/uco/observable/> .
+@prefix cacontology-claims: <https://cacontology.projectvic.org/claims#> .
+@prefix cacontology-detection: <https://cacontology.projectvic.org/detection#> .
+@prefix cacontology-claims-shapes: <https://cacontology.projectvic.org/claims/shapes#> .
+
+<https://cacontology.projectvic.org/claims/shapes> a owl:Ontology ;
+    rdfs:label "CAC analytic claim constraints"@en ;
+    rdfs:comment "Requires traceable, qualified propositions. Separates detector identities, recovered artifacts and examiner experiments."@en ;
+    owl:versionIRI <https://cacontology.projectvic.org/claims/shapes/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
+    dcterms:creator "CAC Ontology Team" ;
+    dcterms:issued "2026-12-17"^^xsd:date ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/52> ;
+    owl:imports <https://cacontology.projectvic.org/claims/3.2.0> ,
+                <https://cacontology.projectvic.org/ai-csam/3.2.0> ,
+                <https://ontology.caseontology.org/case/investigation/1.5.0> ,
+                <https://ontology.unifiedcyberontology.org/uco/analysis/1.5.0> ,
+                <https://ontology.unifiedcyberontology.org/uco/observable/1.5.0> ,
+                <https://ontology.unifiedcyberontology.org/uco/action/1.5.0> .
+
+cacontology-claims-shapes:ClaimShape a sh:NodeShape ;
+    rdfs:label "Reviewed proposition and provenance"@en ;
+    sh:targetClass cacontology-claims:AnalyticClaim ;
+    sh:targetSubjectsOf cacontology-claims:claimKind , cacontology-claims:claimState ,
+        cacontology-claims:uncertainty , cacontology-claims:supportingEvidence ,
+        cacontology-claims:contradictingEvidence , cacontology-claims:generatorCandidate ,
+        cacontology-claims:recoveredGenerator , cacontology-claims:sourceIngredient ,
+        cacontology-claims:candidateActor , cacontology-claims:attributionBasis ;
+    sh:class cacontology-claims:AnalyticClaim ;
+    sh:nodeKind sh:IRI ;
+    sh:property [ sh:path cacontology-claims:claimKind ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( "media_assessment" "generator_hypothesis" "artifact_recovery" "capability"
+                "historical_execution" "derivation" "actor_attribution" "intent_context"
+                "reconstruction" "communication" "coded_language" ) ] ;
+    sh:property [ sh:path cacontology-claims:claimState ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( "supported" "not_supported" "inconclusive" "not_examined" ) ] ;
+    sh:property [ sh:path uco-core:statement ; sh:datatype xsd:string ; sh:minLength 1 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cac-core:assesses ; sh:nodeKind sh:IRI ; sh:minCount 1 ] ;
+    sh:property [ sh:path cac-core:usesMethod ; sh:nodeKind sh:IRI ; sh:minCount 1 ] ;
+    sh:property [ sh:path cac-core:hasConfidence ; sh:datatype xsd:decimal ; sh:minInclusive 0 ; sh:maxInclusive 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cacontology-claims:uncertainty ; sh:datatype xsd:string ; sh:minLength 1 ; sh:minCount 1 ] ;
+    sh:property [ sh:path cacontology-claims:supportingEvidence ; sh:nodeKind sh:IRI ;
+        sh:disjoint cacontology-claims:contradictingEvidence ] ;
+    sh:property [ sh:path cacontology-claims:contradictingEvidence ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path uco-analysis:originatingAnalysis ; sh:class uco-analysis:Analysis ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:or (
+        [ sh:property [ sh:path cacontology-claims:claimState ; sh:hasValue "supported" ] ;
+          sh:property [ sh:path cacontology-claims:supportingEvidence ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path cacontology-claims:claimState ; sh:in ( "not_supported" "inconclusive" ) ] ]
+        [ sh:property [ sh:path cacontology-claims:claimState ; sh:hasValue "not_examined" ] ;
+          sh:property [ sh:path cac-core:hasConfidence ; sh:maxCount 0 ] ;
+          sh:property [ sh:path cacontology-claims:supportingEvidence ; sh:maxCount 0 ] ;
+          sh:property [ sh:path cacontology-claims:contradictingEvidence ; sh:maxCount 0 ] ]
+    ) ;
+    sh:sparql [
+        sh:message "The originating analysis must produce a CASE provenance record grouping this claim."@en ;
+        sh:select """
+            PREFIX a: <https://ontology.unifiedcyberontology.org/uco/analysis/>
+            PREFIX act: <https://ontology.unifiedcyberontology.org/uco/action/>
+            PREFIX core: <https://ontology.unifiedcyberontology.org/uco/core/>
+            PREFIX inv: <https://ontology.caseontology.org/case/investigation/>
+            SELECT $this WHERE {
+              FILTER NOT EXISTS {
+                $this a:originatingAnalysis/act:result ?record .
+                ?record a inv:ProvenanceRecord ; core:object $this .
+              }
+            }
+        """
+    ] ;
+    sh:sparql [
+        sh:message "Evidence cannot be self-referential or an unresolved IRI."@en ;
+        sh:select """
+            PREFIX cl: <https://cacontology.projectvic.org/claims#>
+            SELECT $this ?value WHERE {
+              $this (cl:supportingEvidence|cl:contradictingEvidence) ?value .
+              FILTER ($this = ?value || NOT EXISTS { ?value a ?type })
+            }
+        """
+    ] ;
+    # One claim may describe just one aspect of an item.
+    sh:sparql [
+        sh:message "The claim kind and its specialized fields must agree."@en ;
+        sh:select """
+            PREFIX cl: <https://cacontology.projectvic.org/claims#>
+            PREFIX spine: <https://cacontology.projectvic.org/core#>
+            SELECT $this WHERE {
+              $this cl:claimKind ?kind .
+              FILTER (
+                ((?kind = "generator_hypothesis") != EXISTS { $this cl:generatorCandidate ?candidate }) ||
+                ((?kind = "artifact_recovery") != EXISTS { $this cl:recoveredGenerator ?item }) ||
+                ((?kind = "derivation") != EXISTS { $this cl:sourceIngredient ?input }) ||
+                ((?kind = "actor_attribution") != EXISTS { $this cl:attributionBasis ?basis }) ||
+                (?kind != "actor_attribution" && EXISTS { $this cl:candidateActor ?actor }) ||
+                (?kind = "actor_attribution" && EXISTS { $this cl:claimState "supported" } &&
+                    NOT EXISTS { $this cl:candidateActor ?who }) ||
+                (?kind = "reconstruction" && NOT EXISTS {
+                   $this spine:assesses ?action . ?action a cl:ExaminerReconstructionAction .
+                })
+              )
+            }
+        """
+    ] ;
+    sh:property [ sh:path cacontology-claims:generatorCandidate ; sh:datatype xsd:string ; sh:minLength 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cacontology-claims:recoveredGenerator ; sh:class cacontology-claims:RecoveredGeneratorArtifact ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path cacontology-claims:sourceIngredient ; sh:class uco-observable:ObservableObject ; sh:nodeKind sh:IRI ; sh:disjoint cac-core:assesses ] ;
+    sh:property [ sh:path cacontology-claims:candidateActor ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path cacontology-claims:attributionBasis ; sh:in ( "os" "application" "account" "session" "remote_service" ) ] .
+
+cacontology-claims-shapes:DetectorShape a sh:NodeShape ;
+    rdfs:label "Analytic model metadata"@en ;
+    sh:targetSubjectsOf cacontology-claims:detectorModelID , cacontology-claims:detectorModelSHA256 ;
+    sh:class cacontology-detection:MachineLearningDetectionTool ;
+    sh:property [ sh:path cacontology-claims:detectorModelID ; sh:minLength 1 ; sh:datatype xsd:string ; sh:maxCount 1 ] ;
+    sh:property [ sh:path cacontology-claims:detectorModelSHA256 ; sh:datatype xsd:string ; sh:pattern "^[0-9A-Fa-f]{64}$" ; sh:maxCount 1 ] .
+
+cacontology-claims-shapes:ConfigurationShape a sh:NodeShape ;
+    rdfs:label "Analysis run configuration"@en ;
+    sh:targetSubjectsOf cacontology-claims:detectorConfiguration ;
+    sh:class uco-analysis:Analysis ;
+    sh:property [ sh:path cacontology-claims:detectorConfiguration ; sh:nodeKind sh:IRI ; sh:class uco-observable:ObservableObject ] .
+
+cacontology-claims-shapes:RecoveredArtifactShape a sh:NodeShape ;
+    rdfs:label "Recovered generation evidence"@en ;
+    sh:targetClass cacontology-claims:RecoveredGeneratorArtifact ;
+    sh:targetObjectsOf cacontology-claims:recoveredGenerator ;
+    sh:targetSubjectsOf cacontology-claims:artifactKind ;
+    sh:class cacontology-claims:RecoveredGeneratorArtifact ;
+    sh:nodeKind sh:IRI ;
+    sh:property [ sh:path cacontology-claims:artifactKind ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( "application" "model" "adapter" "workflow" "configuration" ) ] .
+
+cacontology-claims-shapes:GeneratorIdentityShape a sh:NodeShape ;
+    rdfs:label "Detector and generator identity separation"@en ;
+    sh:targetClass cacontology-claims:RecoveredGeneratorArtifact ;
+    sh:targetObjectsOf cacontology-claims:recoveredGenerator , cacontology-ai:basedOnModel ;
+    sh:not [ sh:class cacontology-detection:MachineLearningDetectionTool ] ;
+    sh:property [ sh:path cacontology-claims:detectorModelID ; sh:maxCount 0 ] ;
+    sh:property [ sh:path cacontology-claims:detectorModelSHA256 ; sh:maxCount 0 ] ;
+    sh:property [ sh:path cacontology-detection:modelVersion ; sh:maxCount 0 ] ;
+    sh:property [ sh:path [ sh:inversePath cacontology-claims:detectorConfiguration ] ; sh:maxCount 0 ] ;
+    sh:sparql [
+        sh:message "An analytic instrument or its alias cannot serve as generation evidence."@en ;
+        sh:select """
+            PREFIX det: <https://cacontology.projectvic.org/detection#>
+            PREFIX act: <https://ontology.unifiedcyberontology.org/uco/action/>
+            PREFIX an: <https://ontology.unifiedcyberontology.org/uco/analysis/>
+            PREFIX owl: <http://www.w3.org/2002/07/owl#>
+            SELECT $this WHERE {
+              $this (owl:sameAs|^owl:sameAs)* ?tool .
+              { ?tool a det:MachineLearningDetectionTool }
+              UNION { ?run a an:Analysis ; act:instrument ?tool }
+            }
+        """
+    ] .
+
+cacontology-claims-shapes:ReconstructionShape a sh:NodeShape ;
+    rdfs:label "Documented examiner experiment"@en ;
+    sh:targetClass cacontology-claims:ExaminerReconstructionAction ;
+    sh:targetSubjectsOf cacontology-claims:reconstructionConditions ;
+    sh:class cacontology-claims:ExaminerReconstructionAction ;
+    sh:property [ sh:path uco-action:performer ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path uco-action:object ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:disjoint uco-action:result ] ;
+    sh:property [ sh:path uco-action:instrument ; sh:nodeKind sh:IRI ; sh:minCount 1 ] ;
+    sh:property [ sh:path uco-action:environment ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path uco-action:result ; sh:nodeKind sh:IRI ;
+        sh:qualifiedValueShape [ sh:class uco-observable:ObservableObject ] ; sh:qualifiedMinCount 1 ] ;
+    sh:property [ sh:path cacontology-claims:reconstructionConditions ; sh:datatype xsd:string ; sh:minLength 1 ; sh:minCount 1 ] .

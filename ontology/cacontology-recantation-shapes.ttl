@@ -1,3 +1,4 @@
+@prefix cac-core: <https://cacontology.projectvic.org/core#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -12,11 +13,11 @@
 <https://cacontology.projectvic.org/recantation/shapes> rdf:type owl:Ontology ;
     rdfs:label "CAC Victim Recantation SHACL Shapes"@en ;
     rdfs:comment "SHACL validation shapes for the CAC Victim Recantation Ontology."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/recantation/shapes/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/recantation/shapes/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
-    owl:imports <https://cacontology.projectvic.org/recantation/3.1.0> ,
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    owl:imports <https://cacontology.projectvic.org/recantation/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> .
 
@@ -44,7 +45,7 @@ cacontology-recantation:VictimStatementShape rdf:type sh:NodeShape ;
     ] ;
     sh:property [
         sh:path cacontology-recantation:statementAboutEvent ;
-        sh:class uco-action:Crime ;
+        sh:class cac-core:ExploitationEvent ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:message "Victim statement must identify the abuse or exploitation event it concerns."@en

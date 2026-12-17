@@ -20,7 +20,15 @@ class TestDetectionSparqlSyntax(unittest.TestCase):
         )
         queries = list(shapes.objects(None, SH.select))
 
-        self.assertEqual(14, len(queries))
+        repaired = {
+            "MassContentAnalysisSituationShape", "DetectionTemporalConsistencyShape",
+            "DetectionActionResultCrossReferenceShape", "HashingActionResultCrossReferenceShape",
+            "ClassificationActionResultCrossReferenceShape", "DatabaseMatchInputCrossReferenceShape",
+            "DetectionRoleParticipationShape",
+        }
+        ns = rdflib.Namespace("https://cacontology.projectvic.org/detection#")
+        for name in repaired:
+            self.assertTrue(any(shapes.objects(ns[name], SH.sparql)), name)
         for query in queries:
             with self.subTest(query=str(query)[:80]):
                 parseQuery(str(query))

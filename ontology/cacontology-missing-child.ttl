@@ -41,42 +41,42 @@ mc:MissingChildReport a owl:Class ;
     rdfs:subClassOf cac-core:InvestigativeAction, investigation:InvestigativeAction .
 
 mc:missingChild a owl:ObjectProperty ;
-    rdfs:label "missing Child"@en ;
+    rdfs:label "missing child"@en ;
     rdfs:comment "The child reported missing or identified in a sighting."@en ;
     dcterms:source <https://www.missingkids.org/content/dam/missingkids/pdfs/publications/nc74.pdf> ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( mc:MissingChildReport mc:LastSeenEvent ) ] ;
     rdfs:range uco-identity:Person .
 
 mc:reportsLastSeenEvent a owl:ObjectProperty ;
-    rdfs:label "reports Last Seen Event"@en ;
+    rdfs:label "reports last seen event"@en ;
     rdfs:comment "A sighting described in this report. Keep conflicting accounts as separate events."@en ;
     dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/69> ;
     rdfs:domain mc:MissingChildReport ;
     rdfs:range mc:LastSeenEvent .
 
 mc:lastSeenBy a owl:ObjectProperty ;
-    rdfs:label "last Seen By"@en ;
+    rdfs:label "last seen by"@en ;
     rdfs:comment "Witness to the reported sighting."@en ;
     dcterms:source <https://www.missingkids.org/content/dam/missingkids/pdfs/publications/nc74.pdf> ;
     rdfs:domain mc:LastSeenEvent ;
     rdfs:range uco-identity:Identity .
 
 mc:pointLastSeen a owl:ObjectProperty ;
-    rdfs:label "point Last Seen"@en ;
+    rdfs:label "point last seen"@en ;
     rdfs:comment "Place where a witness saw the child at this sighting."@en ;
     dcterms:source <https://usngi.org/wp-content/uploads/2023/06/Published_Land-SAR-Addendum-1118111.pdf> ;
     rdfs:domain mc:LastSeenEvent ;
     rdfs:range uco-location:Location .
 
 mc:lastKnownPoint a owl:ObjectProperty ;
-    rdfs:label "last Known Point"@en ;
+    rdfs:label "last known point"@en ;
     rdfs:comment "Last known position established by this action. It can differ from the point last seen."@en ;
     dcterms:source <https://usngi.org/wp-content/uploads/2023/06/Published_Land-SAR-Addendum-1118111.pdf> ;
     rdfs:domain uco-action:Action ;
     rdfs:range uco-location:Location .
 
 mc:discoveredMissingTime a owl:DatatypeProperty ;
-    rdfs:label "discovered Missing Time"@en ;
+    rdfs:label "discovered missing time"@en ;
     rdfs:comment "Reported time at which the child's absence was discovered."@en ;
     dcterms:source <https://www.missingkids.org/content/dam/missingkids/pdfs/publications/nc74.pdf> ;
     rdfs:domain mc:MissingChildReport ;
@@ -89,14 +89,14 @@ mc:CaseClassificationAction a owl:Class ;
     rdfs:subClassOf cac-core:InvestigativeAction, investigation:InvestigativeAction .
 
 mc:missingChildCaseType a owl:DatatypeProperty ;
-    rdfs:label "missing Child Case Type"@en ;
+    rdfs:label "missing child case type"@en ;
     rdfs:comment "Working classification of the episode. The CAC code list adapts NISMART categories and includes unknown for unresolved circumstances."@en ;
     dcterms:source <https://www.ojp.gov/pdffiles1/ojjdp/196465.pdf> ;
     rdfs:domain mc:CaseClassificationAction ;
     rdfs:range xsd:string .
 
 mc:classifiesInvestigation a owl:ObjectProperty ;
-    rdfs:label "classifies Investigation"@en ;
+    rdfs:label "classifies investigation"@en ;
     rdfs:comment "Investigation to which this classification applies."@en ;
     dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/69> ;
     rdfs:domain mc:CaseClassificationAction ;
@@ -109,28 +109,28 @@ mc:NCICEntryAction a owl:Class ;
     rdfs:subClassOf cac-core:InvestigativeAction, investigation:InvestigativeAction .
 
 mc:ncicFile a owl:DatatypeProperty ;
-    rdfs:label "NCIC File"@en ;
+    rdfs:label "NCIC file"@en ;
     rdfs:comment "NCIC file receiving the record."@en ;
     dcterms:source <https://www.missingkids.org/content/dam/missingkids/pdfs/publications/nc74.pdf> ;
     rdfs:domain mc:NCICEntryAction ;
     rdfs:range xsd:string .
 
 mc:ncicMissingPersonCategory a owl:DatatypeProperty ;
-    rdfs:label "NCIC Missing Person Category"@en ;
+    rdfs:label "NCIC missing person category"@en ;
     rdfs:comment "Category of the Missing Person File record."@en ;
     dcterms:source <https://www.fbi.gov/file-repository/2025-ncic-missing-person-and-unidentified-person-statistics.pdf> ;
     rdfs:domain mc:NCICEntryAction ;
     rdfs:range xsd:string .
 
 mc:childAbductionFlag a owl:DatatypeProperty ;
-    rdfs:label "child Abduction Flag"@en ;
+    rdfs:label "child abduction flag"@en ;
     rdfs:comment "Whether the entry includes the Child Abduction flag. An omitted flag leaves the value unknown."@en ;
     dcterms:source <https://amberalert.ojp.gov/about/guidelines-for-issuing-alerts> ;
     rdfs:domain mc:NCICEntryAction ;
     rdfs:range xsd:boolean .
 
 mc:entryForReport a owl:ObjectProperty ;
-    rdfs:label "entry For Report"@en ;
+    rdfs:label "entry for report"@en ;
     rdfs:comment "Report whose receipt provides the reference time for this entry."@en ;
     dcterms:source <https://www.law.cornell.edu/uscode/text/34/41308> ;
     rdfs:domain mc:NCICEntryAction ;
@@ -151,35 +151,35 @@ mc:CriterionAssessment a owl:Class ;
     rdfs:subClassOf uco-core:Assertion, cac-core:AssessmentResult .
 
 mc:hasCriterionAssessment a owl:ObjectProperty ;
-    rdfs:label "has Criterion Assessment"@en ;
+    rdfs:label "has criterion assessment"@en ;
     rdfs:comment "Individual criterion assessment considered during the decision."@en ;
     dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/70> ;
     rdfs:domain mc:AlertCriteriaEvaluation ;
     rdfs:range mc:CriterionAssessment .
 
 mc:alertCriterion a owl:DatatypeProperty ;
-    rdfs:label "alert Criterion"@en ;
+    rdfs:label "alert criterion"@en ;
     rdfs:comment "Identifier for a criterion in the applicable alert plan. Local plans may extend the DOJ list."@en ;
     dcterms:source <https://amberalert.ojp.gov/about/guidelines-for-issuing-alerts> ;
     rdfs:domain mc:CriterionAssessment ;
     rdfs:range xsd:string .
 
 mc:criterionStatus a owl:DatatypeProperty ;
-    rdfs:label "criterion Status"@en ;
+    rdfs:label "criterion status"@en ;
     rdfs:comment "Whether the criterion was met, unmet or still unresolved."@en ;
     dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/70> ;
     rdfs:domain mc:CriterionAssessment ;
     rdfs:range xsd:string .
 
 mc:alertDecision a owl:DatatypeProperty ;
-    rdfs:label "alert Decision"@en ;
+    rdfs:label "alert decision"@en ;
     rdfs:comment "Disposition of the proposed alert as decided by the evaluator."@en ;
     dcterms:source <https://ojjdp.ojp.gov/sites/ojjdp/files/pubs/252759.pdf> ;
     rdfs:domain mc:AlertCriteriaEvaluation ;
     rdfs:range xsd:string .
 
 mc:alternativeAction a owl:ObjectProperty ;
-    rdfs:label "alternative Action"@en ;
+    rdfs:label "alternative action"@en ;
     rdfs:comment "Alternative action selected when declining an alert, for example issuing a different advisory."@en ;
     dcterms:source <https://ojjdp.ojp.gov/sites/ojjdp/files/pubs/252759.pdf> ;
     rdfs:domain mc:AlertCriteriaEvaluation ;
@@ -192,42 +192,42 @@ mc:PublicAlertAction a owl:Class ;
     rdfs:subClassOf cac-core:InvestigativeAction, investigation:InvestigativeAction .
 
 mc:alertType a owl:DatatypeProperty ;
-    rdfs:label "alert Type"@en ;
+    rdfs:label "alert type"@en ;
     rdfs:comment "Type of alert or advisory affected by this action."@en ;
     dcterms:source <https://ojjdp.ojp.gov/sites/ojjdp/files/pubs/252759.pdf> ;
     rdfs:domain mc:PublicAlertAction ;
     rdfs:range xsd:string .
 
 mc:alertActionType a owl:DatatypeProperty ;
-    rdfs:label "alert Action Type"@en ;
+    rdfs:label "alert action type"@en ;
     rdfs:comment "Operation performed on the alert."@en ;
     dcterms:source <https://ojjdp.ojp.gov/sites/ojjdp/files/pubs/252759.pdf> ;
     rdfs:domain mc:PublicAlertAction ;
     rdfs:range xsd:string .
 
 mc:alertText a owl:DatatypeProperty ;
-    rdfs:label "alert Text"@en ;
+    rdfs:label "alert text"@en ;
     rdfs:comment "Public message as disseminated in this action."@en ;
     dcterms:source <https://ojjdp.ojp.gov/sites/ojjdp/files/pubs/252759.pdf> ;
     rdfs:domain mc:PublicAlertAction ;
     rdfs:range xsd:string .
 
 mc:alertDistributionChannel a owl:DatatypeProperty ;
-    rdfs:label "alert Distribution Channel"@en ;
+    rdfs:label "alert distribution channel"@en ;
     rdfs:comment "Channel used to distribute this message. Repeat for each channel."@en ;
     dcterms:source <https://ojjdp.ojp.gov/sites/ojjdp/files/pubs/252759.pdf> ;
     rdfs:domain mc:PublicAlertAction ;
     rdfs:range xsd:string .
 
 mc:updatesAlert a owl:ObjectProperty ;
-    rdfs:label "updates Alert"@en ;
+    rdfs:label "updates alert"@en ;
     rdfs:comment "Previous public alert action revised or cancelled here."@en ;
     dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/70> ;
     rdfs:domain mc:PublicAlertAction ;
     rdfs:range mc:PublicAlertAction .
 
 mc:basedOnEvaluation a owl:ObjectProperty ;
-    rdfs:label "based On Evaluation"@en ;
+    rdfs:label "based on evaluation"@en ;
     rdfs:comment "Evaluation motivating this public message."@en ;
     dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/70> ;
     rdfs:domain mc:PublicAlertAction ;
@@ -240,14 +240,14 @@ mc:ExternalNotificationAction a owl:Class ;
     rdfs:subClassOf cac-core:InvestigativeAction, investigation:InvestigativeAction .
 
 mc:notifiedOrganization a owl:ObjectProperty ;
-    rdfs:label "notified Organization"@en ;
+    rdfs:label "notified organization"@en ;
     rdfs:comment "Organization receiving this notification."@en ;
     dcterms:source <https://www.missingkids.org/content/dam/missingkids/pdfs/publications/nc74.pdf> ;
     rdfs:domain mc:ExternalNotificationAction ;
     rdfs:range uco-identity:Organization .
 
 mc:notificationPurpose a owl:DatatypeProperty ;
-    rdfs:label "notification Purpose"@en ;
+    rdfs:label "notification purpose"@en ;
     rdfs:comment "Reason for contacting a partner organization."@en ;
     dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/70> ;
     rdfs:domain mc:ExternalNotificationAction ;
@@ -262,77 +262,77 @@ mc:InvestigativeLead a owl:Class ;
     rdfs:subClassOf cac-core:InvestigativeAction, investigation:InvestigativeAction .
 
 mc:leadNumber a owl:DatatypeProperty ;
-    rdfs:label "lead Number"@en ;
+    rdfs:label "lead number"@en ;
     rdfs:comment "Lead identifier unique within the investigation. Preserve any leading zeros."@en ;
     dcterms:source <https://iljoa.com/sites/default/files/inline-files/MACE%20Lead%20Sheet%201.2.pdf> ;
     rdfs:domain mc:InvestigativeLead ;
     rdfs:range xsd:string .
 
 mc:leadPriority a owl:DatatypeProperty ;
-    rdfs:label "lead Priority"@en ;
+    rdfs:label "lead priority"@en ;
     rdfs:comment "Current priority of a lead or the priority assigned by a specific change."@en ;
     dcterms:source <https://iljoa.com/sites/default/files/inline-files/MACE%20Lead%20Sheet%201.2.pdf> ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( mc:InvestigativeLead mc:LeadReprioritization ) ] ;
     rdfs:range xsd:string .
 
 mc:leadDueTime a owl:DatatypeProperty ;
-    rdfs:label "lead Due Time"@en ;
+    rdfs:label "lead due time"@en ;
     rdfs:comment "Explicit local deadline for the assigned lead."@en ;
     dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/71> ;
     rdfs:domain mc:InvestigativeLead ;
     rdfs:range xsd:dateTimeStamp .
 
 mc:leadIntakeTime a owl:DatatypeProperty ;
-    rdfs:label "lead Intake Time"@en ;
+    rdfs:label "lead intake time"@en ;
     rdfs:comment "Time when the lead information was received."@en ;
     dcterms:source <https://iljoa.com/sites/default/files/inline-files/MACE%20Lead%20Sheet%201.2.pdf> ;
     rdfs:domain mc:InvestigativeLead ;
     rdfs:range xsd:dateTimeStamp .
 
 mc:leadAssignedTime a owl:DatatypeProperty ;
-    rdfs:label "lead Assigned Time"@en ;
+    rdfs:label "lead assigned time"@en ;
     rdfs:comment "Time the investigator was assigned to the lead."@en ;
     dcterms:source <https://iljoa.com/sites/default/files/inline-files/MACE%20Lead%20Sheet%201.2.pdf> ;
     rdfs:domain mc:InvestigativeLead ;
     rdfs:range xsd:dateTimeStamp .
 
 mc:intakeBy a owl:ObjectProperty ;
-    rdfs:label "intake By"@en ;
+    rdfs:label "intake by"@en ;
     rdfs:comment "Identity of the intake specialist."@en ;
     dcterms:source <https://iljoa.com/sites/default/files/inline-files/MACE%20Lead%20Sheet%201.2.pdf> ;
     rdfs:domain mc:InvestigativeLead ;
     rdfs:range uco-identity:Identity .
 
 mc:assignedBy a owl:ObjectProperty ;
-    rdfs:label "assigned By"@en ;
+    rdfs:label "assigned by"@en ;
     rdfs:comment "Identity of the person assigning the task."@en ;
     dcterms:source <https://iljoa.com/sites/default/files/inline-files/MACE%20Lead%20Sheet%201.2.pdf> ;
     rdfs:domain mc:InvestigativeLead ;
     rdfs:range uco-identity:Identity .
 
 mc:leadSource a owl:ObjectProperty ;
-    rdfs:label "lead Source"@en ;
+    rdfs:label "lead source"@en ;
     rdfs:comment "Origin of the lead, such as a public tip or canvass contact."@en ;
     dcterms:source <https://iljoa.com/sites/default/files/inline-files/MACE%20Lead%20Sheet%201.2.pdf> ;
     rdfs:domain mc:InvestigativeLead ;
     rdfs:range uco-core:UcoObject .
 
 mc:leadDisposition a owl:DatatypeProperty ;
-    rdfs:label "lead Disposition"@en ;
+    rdfs:label "lead disposition"@en ;
     rdfs:comment "Recorded result of review. CAC extends the two MACE outcomes with unfounded, duplicate and referred."@en ;
     dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/71> ;
     rdfs:domain mc:InvestigativeLead ;
     rdfs:range xsd:string .
 
 mc:dispositionRationale a owl:DatatypeProperty ;
-    rdfs:label "disposition Rationale"@en ;
+    rdfs:label "disposition rationale"@en ;
     rdfs:comment "Reason and supporting basis for the recorded disposition."@en ;
     dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/71> ;
     rdfs:domain mc:InvestigativeLead ;
     rdfs:range xsd:string .
 
 mc:closedBy a owl:ObjectProperty ;
-    rdfs:label "closed By"@en ;
+    rdfs:label "closed by"@en ;
     rdfs:comment "Identity responsible for closure review."@en ;
     dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/71> ;
     rdfs:domain mc:InvestigativeLead ;
@@ -357,17 +357,17 @@ mc:SearchSegment a owl:Class ;
     rdfs:label "Search Segment"@en ;
     rdfs:comment "Delineated portion of the search area sized for the assigned resources."@en ;
     dcterms:source <https://usngi.org/wp-content/uploads/2023/06/Published_Land-SAR-Addendum-1118111.pdf> ;
-    rdfs:subClassOf uco-location:Location, cac-core:EnduringEntity .
+    rdfs:subClassOf uco-location:Location, cac-core:PlaceLikeEntity .
 
 mc:segmentIdentifier a owl:DatatypeProperty ;
-    rdfs:label "segment Identifier"@en ;
+    rdfs:label "segment identifier"@en ;
     rdfs:comment "Map designation of this search segment."@en ;
     dcterms:source <https://usngi.org/wp-content/uploads/2023/06/Published_Land-SAR-Addendum-1118111.pdf> ;
     rdfs:domain mc:SearchSegment ;
     rdfs:range xsd:string .
 
 mc:probabilityOfArea a owl:DatatypeProperty ;
-    rdfs:label "probability Of Area"@en ;
+    rdfs:label "probability of area"@en ;
     rdfs:comment "Planning estimate of the probability that the child is in the segment, from zero to one."@en ;
     dcterms:source <https://usngi.org/wp-content/uploads/2023/06/Published_Land-SAR-Addendum-1118111.pdf> ;
     rdfs:domain mc:SearchSegment ;
@@ -380,35 +380,35 @@ mc:SegmentSearchAction a owl:Class ;
     rdfs:subClassOf cac-core:InvestigativeAction, investigation:InvestigativeAction .
 
 mc:searchesSegment a owl:ObjectProperty ;
-    rdfs:label "searches Segment"@en ;
+    rdfs:label "searches segment"@en ;
     rdfs:comment "Segment covered by the search."@en ;
     dcterms:source <https://usngi.org/wp-content/uploads/2023/06/Published_Land-SAR-Addendum-1118111.pdf> ;
     rdfs:domain mc:SegmentSearchAction ;
     rdfs:range mc:SearchSegment .
 
 mc:searchTactic a owl:DatatypeProperty ;
-    rdfs:label "search Tactic"@en ;
+    rdfs:label "search tactic"@en ;
     rdfs:comment "Search method used on the segment."@en ;
     dcterms:source <https://usngi.org/wp-content/uploads/2023/06/Published_Land-SAR-Addendum-1118111.pdf> ;
     rdfs:domain mc:SegmentSearchAction ;
     rdfs:range xsd:string .
 
 mc:probabilityOfDetection a owl:DatatypeProperty ;
-    rdfs:label "probability Of Detection"@en ;
+    rdfs:label "probability of detection"@en ;
     rdfs:comment "Estimated probability of detecting the child during this search conditional on presence in the searched area."@en ;
     dcterms:source <https://usngi.org/wp-content/uploads/2023/06/Published_Land-SAR-Addendum-1118111.pdf> ;
     rdfs:domain mc:SegmentSearchAction ;
     rdfs:range xsd:decimal .
 
 mc:searchOutcome a owl:DatatypeProperty ;
-    rdfs:label "search Outcome"@en ;
+    rdfs:label "search outcome"@en ;
     rdfs:comment "Documented result of the search. An explicit negative result differs from an incomplete search or an absent record."@en ;
     dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/72> ;
     rdfs:domain mc:SegmentSearchAction ;
     rdfs:range xsd:string .
 
 mc:foundClue a owl:ObjectProperty ;
-    rdfs:label "found Clue"@en ;
+    rdfs:label "found clue"@en ;
     rdfs:comment "Clue located during this search."@en ;
     dcterms:source <https://www.missingkids.org/content/dam/missingkids/pdfs/publications/nc74.pdf> ;
     rdfs:domain mc:SegmentSearchAction ;
@@ -423,14 +423,14 @@ mc:CanvassContact a owl:Class ;
     rdfs:subClassOf cac-core:InvestigativeAction, investigation:InvestigativeAction .
 
 mc:canvassType a owl:DatatypeProperty ;
-    rdfs:label "canvass Type"@en ;
+    rdfs:label "canvass type"@en ;
     rdfs:comment "Kind of location, person or source covered by the canvass."@en ;
     dcterms:source <https://amberadvocate.org/wp-content/uploads/2024/10/CART_IMPLEMENTATION_GUIDE_2024.pdf> ;
     rdfs:domain mc:CanvassContact ;
     rdfs:range xsd:string .
 
 mc:contactOutcome a owl:DatatypeProperty ;
-    rdfs:label "contact Outcome"@en ;
+    rdfs:label "contact outcome"@en ;
     rdfs:comment "Result of this contact attempt."@en ;
     dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/72> ;
     rdfs:domain mc:CanvassContact ;
@@ -443,14 +443,14 @@ mc:CanvassQuestionnaire a owl:Class ;
     rdfs:subClassOf prov:Plan, cac-core:EnduringEntity .
 
 mc:questionnaireVersion a owl:DatatypeProperty ;
-    rdfs:label "questionnaire Version"@en ;
+    rdfs:label "questionnaire version"@en ;
     rdfs:comment "Version identifier of this question set."@en ;
     dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/72> ;
     rdfs:domain mc:CanvassQuestionnaire ;
     rdfs:range xsd:string .
 
 mc:usedQuestionnaire a owl:ObjectProperty ;
-    rdfs:label "used Questionnaire"@en ;
+    rdfs:label "used questionnaire"@en ;
     rdfs:comment "Questionnaire version used during this particular contact."@en ;
     dcterms:source <https://www.w3.org/TR/prov-o/> ;
     rdfs:subPropertyOf prov:used ;
@@ -458,14 +458,14 @@ mc:usedQuestionnaire a owl:ObjectProperty ;
     rdfs:range mc:CanvassQuestionnaire .
 
 mc:revisitRequired a owl:DatatypeProperty ;
-    rdfs:label "revisit Required"@en ;
+    rdfs:label "revisit required"@en ;
     rdfs:comment "Whether a further contact attempt is required."@en ;
     dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/72> ;
     rdfs:domain mc:CanvassContact ;
     rdfs:range xsd:boolean .
 
 mc:recanvassOf a owl:ObjectProperty ;
-    rdfs:label "recanvass Of"@en ;
+    rdfs:label "recanvass of"@en ;
     rdfs:comment "Earlier contact followed up by this canvass attempt."@en ;
     dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/72> ;
     rdfs:domain mc:CanvassContact ;
@@ -478,14 +478,14 @@ mc:VideoCanvassEntry a owl:Class ;
     rdfs:subClassOf cac-core:InvestigativeAction, investigation:InvestigativeAction .
 
 mc:videoRetentionDeadline a owl:DatatypeProperty ;
-    rdfs:label "video Retention Deadline"@en ;
+    rdfs:label "video retention deadline"@en ;
     rdfs:comment "Recorded time by which source footage may be overwritten or otherwise lost."@en ;
     dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/72> ;
     rdfs:domain mc:VideoCanvassEntry ;
     rdfs:range xsd:dateTimeStamp .
 
 mc:videoReviewStatus a owl:DatatypeProperty ;
-    rdfs:label "video Review Status"@en ;
+    rdfs:label "video review status"@en ;
     rdfs:comment "Current retrieval and review state of the footage."@en ;
     dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/72> ;
     rdfs:domain mc:VideoCanvassEntry ;

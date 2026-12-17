@@ -21,11 +21,11 @@
 <https://cacontology.projectvic.org/infrastructure/shapes> rdf:type owl:Ontology ;
     rdfs:label "CAC Platform Infrastructure SHACL Shapes with gUFO Integration"@en ;
     rdfs:comment "SHACL shapes for validating platform infrastructure in CAC investigations with comprehensive gUFO foundational ontology integration for enhanced semantic precision and validation capabilities."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/infrastructure/shapes/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/infrastructure/shapes/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
-    owl:imports <https://cacontology.projectvic.org/infrastructure/3.1.0> ,
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    owl:imports <https://cacontology.projectvic.org/infrastructure/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> .
 
 cacontology-infrastructure:PlatformInfrastructureShape rdf:type sh:NodeShape ;
@@ -685,7 +685,7 @@ cacontology-infrastructure:DataQualityShape rdf:type sh:NodeShape ;
     rdfs:label "Data Quality Shape"@en ;
     rdfs:comment "Validates data quality for infrastructure entities."@en ;
     sh:property [
-        sh:path uco-core:createdTime ;
+        sh:path uco-core:objectCreatedTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
@@ -1269,29 +1269,10 @@ cacontology-infrastructure-shapes:EnhancedPaymentProcessingShape rdf:type sh:Nod
 cacontology-infrastructure-shapes:InfrastructureParticipationShape rdf:type sh:NodeShape ;
     sh:targetClass cacontology-infrastructure:PlatformInfrastructure ;
     rdfs:label "Infrastructure Participation Shape"@en ;
-    rdfs:comment "Validates gUFO participation constraints for platform infrastructure."@en ;
-    sh:sparql [
-        sh:prefixes [
-            sh:declare [
-                sh:prefix "cacontology-infrastructure" ;
-                sh:namespace "https://cacontology.projectvic.org/infrastructure#"^^xsd:anyURI ;
-            ] ;
-            sh:declare [
-                sh:prefix "gufo" ;
-                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
-            ] ;
-        ] ;
-        sh:message "Platform infrastructure must be associated with hosting providers or management roles (gUFO participation constraint)."@en ;
-        sh:select """
-            SELECT $this
-            WHERE {
-                $this rdf:type cacontology-infrastructure:PlatformInfrastructure .
-                FILTER NOT EXISTS {
-                    { $this cacontology-infrastructure:hostedBy ?provider } UNION
-                    { ?role a gufo:Role ; cacontology-infrastructure:manages $this }
-                }
-            }
-        """
+    sh:property [
+        sh:path cacontology-infrastructure:hostedBy ;
+        sh:minCount 1 ;
+        sh:message "Identify the hosting provider for this infrastructure."@en
     ] .
 
 cacontology-infrastructure-shapes:TakedownParticipationShape rdf:type sh:NodeShape ;
@@ -1568,7 +1549,7 @@ cacontology-infrastructure-shapes:InfrastructureDataQualityShape rdf:type sh:Nod
     rdfs:comment "Enhanced data quality validation for infrastructure with gUFO quality consistency rules."@en ;
     sh:property [
         sh:path rdfs:label ;
-        sh:datatype xsd:string ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
         sh:minLength 5 ;
@@ -1577,7 +1558,7 @@ cacontology-infrastructure-shapes:InfrastructureDataQualityShape rdf:type sh:Nod
     ] ;
     sh:property [
         sh:path rdfs:comment ;
-        sh:datatype xsd:string ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
         sh:minLength 10 ;

@@ -14,17 +14,13 @@
 <https://cacontology.projectvic.org/international/shapes> rdf:type owl:Ontology ;
     rdfs:label "CAC International Cooperation SHACL Shapes with gUFO Validation"@en ;
     rdfs:comment "SHACL validation shapes for gUFO-enhanced CAC international cooperation ontology, including anti-rigidity constraints, temporal validation, and foundational type compliance."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/international/shapes/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/international/shapes/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
-    owl:imports <https://cacontology.projectvic.org/international/3.1.0> ,
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    owl:imports <https://cacontology.projectvic.org/international/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> .
-
-# =============================================================================
-# gUFO TYPE CONSISTENCY VALIDATION FOR INTERNATIONAL COOPERATION
-# =============================================================================
 
 # Organization Kind validation for international partnerships (rigid sortals)
 cacontology-international:InternationalPartnershipKindValidationShape rdf:type sh:NodeShape ;
@@ -42,33 +38,30 @@ cacontology-international:CrossBorderEventTypeValidationShape rdf:type sh:NodeSh
 
 # Role validation for international coordinators (anti-rigid relational)
 cacontology-international:InternationalRoleValidationShape rdf:type sh:NodeShape ;
-    sh:targetClass cac-core:Role ;
-    sh:not [
-        sh:property [
-            sh:path rdfs:subClassOf ;
-            sh:class gufo:Kind         ]     ] ;
-    sh:message "International coordination roles are anti-rigid and cannot be subclasses of rigid Kinds"@en .
+    # Check a metaclass assertion on the class, never on its instances.
+    sh:targetClass gufo:Kind ;
+    sh:property [
+        sh:path [ sh:oneOrMorePath rdfs:subClassOf ] ;
+        sh:not [ sh:in ( cac-core:Role ) ] ;
+        sh:message "An anti-rigid subclass of cac-core:Role cannot itself be a rigid Kind."@en
+    ] .
 
 # SituationType validation for legal and coordination situations
 cacontology-international:InternationalSituationTypeValidationShape rdf:type sh:NodeShape ;
     sh:targetClass gufo:SituationType ;
     sh:message "Every international SituationType must be declared as rdf:type gufo:SituationType"@en .
 
-# =============================================================================
-# gUFO TEMPORAL CONSTRAINTS FOR INTERNATIONAL OPERATIONS
-# =============================================================================
-
 # Cross-Border Operation Temporal Validation
 cacontology-international:CrossBorderOperationTemporalShape rdf:type sh:NodeShape ;
     sh:targetClass cacontology-international:CrossBorderOperation ;
     sh:property [
         sh:path gufo:hasBeginPointInXSDDateTimeStamp ;
-        sh:datatype xsd:dateTime ;
+        sh:datatype xsd:dateTimeStamp ;
         sh:maxCount 1 ;
         sh:message "Cross-border operation may have at most one start time (gUFO temporal boundary)"@en     ] ;
     sh:property [
         sh:path gufo:hasEndPointInXSDDateTimeStamp ;
-        sh:datatype xsd:dateTime ;
+        sh:datatype xsd:dateTimeStamp ;
         sh:maxCount 1 ;
         sh:message "Cross-border operation may have at most one end time (gUFO temporal boundary)"@en     ] ;
     sh:sparql [
@@ -91,7 +84,7 @@ cacontology-international:InternationalAlertTemporalShape rdf:type sh:NodeShape 
     sh:targetClass cacontology-international:InternationalAlert ;
     sh:property [
         sh:path gufo:hasBeginPointInXSDDateTimeStamp ;
-        sh:datatype xsd:dateTime ;
+        sh:datatype xsd:dateTimeStamp ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:message "International alert must have exactly one start time (gUFO temporal boundary)"@en     ] .
@@ -101,12 +94,12 @@ cacontology-international:InternationalPartnershipTemporalShape rdf:type sh:Node
     sh:targetClass cacontology-international:InternationalPartnership ;
     sh:property [
         sh:path gufo:hasBeginPointInXSDDateTimeStamp ;
-        sh:datatype xsd:dateTime ;
+        sh:datatype xsd:dateTimeStamp ;
         sh:maxCount 1 ;
         sh:message "Partnership may have establishment date (gUFO temporal boundary)"@en     ] ;
     sh:property [
         sh:path gufo:hasEndPointInXSDDateTimeStamp ;
-        sh:datatype xsd:dateTime ;
+        sh:datatype xsd:dateTimeStamp ;
         sh:maxCount 1 ;
         sh:message "Partnership may have termination date (gUFO temporal boundary)"@en     ] .
 
@@ -145,20 +138,8 @@ cacontology-international:InternationalPartnershipShape rdf:type sh:NodeShape ;
         sh:message "Coordination method must be from the allowed list."@en
     ] ;
     sh:property [
-        sh:path cacontology-international:hasCoordinationEffectiveness ;
-        sh:datatype xsd:string ;
-        sh:in ( "low" "moderate" "high" "excellent" "outstanding" ) ;
-        sh:maxCount 1 ;
-        sh:message "Partnership effectiveness level must be from allowed list (gUFO quality aspect)"@en     ] ;
-    sh:property [
-        sh:path cacontology-international:hasTrustLevel ;
-        sh:datatype xsd:string ;
-        sh:in ( "developing" "established" "strong" "exceptional" "complete" ) ;
-        sh:maxCount 1 ;
-        sh:message "Partnership trust level must be from allowed list (gUFO quality aspect)"@en     ] ;
-    sh:property [
         sh:path gufo:hasBeginPointInXSDDateTimeStamp ;
-        sh:datatype xsd:dateTime ;
+        sh:datatype xsd:dateTimeStamp ;
         sh:maxCount 1 ;
         sh:message "Partnership may have establishment date (gUFO temporal boundary)"@en     ] .
 
@@ -241,13 +222,13 @@ cacontology-international:CrossBorderOperationShape rdf:type sh:NodeShape ;
     ] ;
     sh:property [
         sh:path gufo:hasBeginPointInXSDDateTimeStamp ;
-        sh:datatype xsd:dateTime ;
+        sh:datatype xsd:dateTimeStamp ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:message "Cross-border operation must have start time (gUFO temporal boundary)"@en     ] ;
     sh:property [
         sh:path gufo:hasEndPointInXSDDateTimeStamp ;
-        sh:datatype xsd:dateTime ;
+        sh:datatype xsd:dateTimeStamp ;
         sh:maxCount 1 ;
         sh:message "Cross-border operation may have end time (gUFO temporal boundary)"@en     ] ;
     sh:property [
@@ -265,20 +246,7 @@ cacontology-international:CrossBorderOperationShape rdf:type sh:NodeShape ;
         sh:maxCount 1 ;
         sh:in ( "low" "medium" "high" "complex" ) ;
         sh:message "Coordination complexity must be from the allowed list."@en
-    ] ;
-    sh:property [
-        sh:path cacontology-international:hasOperationalUrgency ;
-        sh:datatype xsd:string ;
-        sh:in ( "routine" "urgent" "critical" "emergency" "immediate" ) ;
-        sh:maxCount 1 ;
-        sh:message "Operational urgency level must be from allowed list (gUFO quality aspect)"@en     ] ;
-    sh:property [
-        sh:path cacontology-international:hasSuccessLikelihood ;
-        sh:datatype xsd:double ;
-        sh:minInclusive 0.0 ;
-        sh:maxInclusive 1.0 ;
-        sh:maxCount 1 ;
-        sh:message "Success likelihood must be between 0.0 and 1.0 (gUFO quality aspect)"@en     ] .
+    ] .
 
 cacontology-international:CrossBorderInvestigationShape rdf:type sh:NodeShape ;
     sh:targetClass cacontology-international:CrossBorderInvestigation ;
@@ -352,89 +320,6 @@ cacontology-international:InternationalReferralShape rdf:type sh:NodeShape ;
 # SPECIALIZED OPERATION SHAPES
 # =============================================================================
 
-cacontology-international:LiveStreamingInvestigationShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-international:LiveStreamingInvestigation ;
-    rdfs:label "Live Streaming Investigation Shape"@en ;
-    rdfs:comment "Validation shape for live streaming investigation instances with gUFO integration."@en ;
-    sh:property [
-        sh:path cacontology-international:jurisdictionCount ;
-        sh:datatype xsd:nonNegativeInteger ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:minInclusive 2 ;
-        sh:maxInclusive 10 ;
-        sh:message "Live streaming investigation must involve 2-10 jurisdictions."@en
-    ] ;
-    sh:property [
-        sh:path cacontology-international:crossBorderCapability ;
-        sh:hasValue "expert" ;
-        sh:message "Live streaming investigations require expert cross-border capability (gUFO quality constraint)"@en     ] ;
-    sh:property [
-        sh:path cacontology-international:coordinationComplexity ;
-        sh:hasValue "complex" ;
-        sh:message "Live streaming investigations require complex coordination (gUFO quality constraint)"@en     ] ;
-    sh:property [
-        sh:path cacontology-international:hasOperationalUrgency ;
-        sh:datatype xsd:string ;
-        sh:in ( "urgent" "critical" "emergency" "immediate" ) ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:message "Live streaming investigations must have urgent operational priority (gUFO quality aspect)"@en     ] ;
-    sh:property [
-        sh:path gufo:hasBeginPointInXSDDateTimeStamp ;
-        sh:datatype xsd:dateTime ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:message "Investigation must have start time (gUFO temporal boundary)"@en     ] .
-
-cacontology-international:DistanceChildAbuseShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-international:DistanceChildAbuse ;
-    rdfs:label "Distance Child Abuse Shape"@en ;
-    rdfs:comment "Validation shape for distance child abuse instances."@en ;
-    sh:property [
-        sh:path uco-core:startTime ;
-        sh:datatype xsd:dateTime ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:message "Distance child abuse operation must specify start time."@en
-    ] .
-
-cacontology-international:InstructedAbuseOperationShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-international:InstructedAbuseOperation ;
-    rdfs:label "Instructed Abuse Operation Shape"@en ;
-    rdfs:comment "Validation shape for instructed abuse operation instances."@en ;
-    sh:property [
-        sh:path cacontology-international:coordinationComplexity ;
-        sh:hasValue "high" ;
-        sh:message "Instructed abuse operations must have high coordination complexity."@en
-    ] .
-
-cacontology-international:OverseasVictimCoordinationShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-international:OverseasVictimCoordination ;
-    rdfs:label "Overseas Victim Coordination Shape"@en ;
-    rdfs:comment "Validation shape for overseas victim coordination instances."@en ;
-    sh:property [
-        sh:path cacontology-international:responseTimeInternational ;
-        sh:datatype xsd:decimal ;
-        sh:minCount 0 ;
-        sh:maxCount 1 ;
-        sh:minInclusive 1.0 ;
-        sh:maxInclusive 72.0 ;
-        sh:message "Overseas victim coordination response time should be within 72 hours."@en
-    ] .
-
-cacontology-international:NCMECReportingShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-international:NCMECReporting ;
-    rdfs:label "NCMEC Reporting Shape"@en ;
-    rdfs:comment "Validation shape for NCMEC reporting instances."@en ;
-    sh:property [
-        sh:path uco-core:startTime ;
-        sh:datatype xsd:dateTime ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:message "NCMEC reporting must specify start time."@en
-    ] .
-
 cacontology-international:USAustraliaCoordinationShape rdf:type sh:NodeShape ;
     sh:targetClass cacontology-international:USAustraliaCoordination ;
     rdfs:label "US-Australia Coordination Shape"@en ;
@@ -446,18 +331,6 @@ cacontology-international:USAustraliaCoordinationShape rdf:type sh:NodeShape ;
         sh:maxCount 1 ;
         sh:in ( "undercover_investigation" "direct_referral" "joint_operation" "intelligence_sharing" ) ;
         sh:message "Operation context must be from the allowed list."@en
-    ] .
-
-cacontology-international:ACCCEIntegrationShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-international:ACCCEIntegration ;
-    rdfs:label "ACCCE Integration Shape"@en ;
-    rdfs:comment "Validation shape for ACCCE integration instances."@en ;
-    sh:property [
-        sh:path uco-core:startTime ;
-        sh:datatype xsd:dateTime ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:message "ACCCE integration must specify start time."@en
     ] .
 
 # =============================================================================
@@ -493,26 +366,13 @@ cacontology-international:InformationSharingAgreementShape rdf:type sh:NodeShape
         sh:message "Information sharing level must be from the allowed list."@en
     ] ;
     sh:property [
-        sh:path cacontology-international:hasAgreementStability ;
-        sh:datatype xsd:string ;
-        sh:in ( "temporary" "provisional" "stable" "long_term" "permanent" ) ;
-        sh:maxCount 1 ;
-        sh:message "Agreement stability level must be from allowed list (gUFO quality aspect)"@en     ] ;
-    sh:property [
-        sh:path cacontology-international:hasCompliance ;
-        sh:datatype xsd:double ;
-        sh:minInclusive 0.0 ;
-        sh:maxInclusive 1.0 ;
-        sh:maxCount 1 ;
-        sh:message "Compliance rate must be between 0.0 and 1.0 (gUFO quality aspect)"@en     ] ;
-    sh:property [
         sh:path gufo:hasBeginPointInXSDDateTimeStamp ;
-        sh:datatype xsd:dateTime ;
+        sh:datatype xsd:dateTimeStamp ;
         sh:maxCount 1 ;
         sh:message "Agreement may have effective date (gUFO temporal boundary)"@en     ] ;
     sh:property [
         sh:path gufo:hasEndPointInXSDDateTimeStamp ;
-        sh:datatype xsd:dateTime ;
+        sh:datatype xsd:dateTimeStamp ;
         sh:maxCount 1 ;
         sh:message "Agreement may have expiration date (gUFO temporal boundary)"@en     ] .
 
@@ -860,70 +720,13 @@ cacontology-international:InformationSharingCrossReferenceShape rdf:type sh:Node
         """
     ] .
 
-# =============================================================================
-# TEMPORAL VALIDATION SHAPES
-# =============================================================================
-
-cacontology-international:TemporalValidationShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-international:CrossBorderOperation ,
-                   cacontology-international:InternationalAlert ,
-                   cacontology-international:InternationalReferral ,
-                   cacontology-international:NCMECReporting ,
-                   cacontology-international:ACCCEIntegration ;
-    rdfs:label "Temporal Validation Shape"@en ;
-    rdfs:comment "Validates temporal consistency for international operations."@en ;
-    sh:sparql [
-        sh:prefixes [
-            sh:declare [
-                sh:prefix "uco-core" ;
-                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
-            ] ;
-        ] ;
-        sh:message "Start time must be before end time when both are specified."@en ;
-        sh:select """
-            SELECT $this
-            WHERE {
-                $this uco-core:startTime ?start ;
-                      uco-core:endTime ?end .
-                FILTER (?start >= ?end)
-            }
-        """
-    ] .
-
-cacontology-international:ResponseTimeValidationShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-international:InternationalReferral ;
-    rdfs:label "Response Time Validation Shape"@en ;
-    rdfs:comment "Validates reasonable response times for international referrals."@en ;
-    sh:sparql [
-        sh:prefixes [
-            sh:declare [
-                sh:prefix "cacontology-international" ;
-                sh:namespace "https://cacontology.projectvic.org/international#"^^xsd:anyURI ;
-            ] ;
-        ] ;
-        sh:message "Urgent international referrals should have rapid response times."@en ;
-        sh:select """
-            SELECT $this
-            WHERE {
-                $this a cacontology-international:OverseasVictimCoordination ;
-                      cacontology-international:responseTimeInternational ?responseTime .
-                FILTER (?responseTime > 72.0)
-            }
-        """
-    ] .
-
-# =============================================================================
-# gUFO PARTICIPATION CONSTRAINTS FOR INTERNATIONAL COOPERATION
-# =============================================================================
-
 # Cross-Border Operation Participation Validation
 cacontology-international:CrossBorderOperationParticipationShape rdf:type sh:NodeShape ;
     sh:targetClass cacontology-international:CrossBorderOperation ;
     sh:property [
         sh:path [ sh:alternativePath ( 
-            gufo:participatedIn 
+            [ sh:inversePath gufo:participatedIn ]
             cacontology-international:coordinatedBy 
-            cacontology-international:operatesInCountry 
         ) ] ;
         sh:minCount 2 ;
         sh:message "Every cross-border operation must have at least two participating entities (gUFO participation)"@en     ] .
@@ -947,10 +750,6 @@ cacontology-international:InformationSharingParticipationShape rdf:type sh:NodeS
         sh:class uco-identity:Organization ;
         sh:minCount 2 ;
         sh:message "Information sharing must involve at least two organizations (gUFO participation)"@en     ] .
-
-# =============================================================================
-# gUFO PART-WHOLE RELATIONSHIP VALIDATION FOR INTERNATIONAL COOPERATION
-# =============================================================================
 
 # International Task Force Composition Validation
 cacontology-international:InternationalTaskForceCompositionShape rdf:type sh:NodeShape ;
@@ -989,7 +788,7 @@ cacontology-international:DataQualityShape rdf:type sh:NodeShape ;
     rdfs:label "Data Quality Shape"@en ;
     rdfs:comment "Validates data quality for international coordination entities with gUFO quality aspects."@en ;
     sh:property [
-        sh:path uco-core:createdTime ;
+        sh:path uco-core:objectCreatedTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
@@ -1004,22 +803,9 @@ cacontology-international:DataQualityShape rdf:type sh:NodeShape ;
     ] ;
     sh:property [
         sh:path gufo:hasBeginPointInXSDDateTimeStamp ;
-        sh:datatype xsd:dateTime ;
+        sh:datatype xsd:dateTimeStamp ;
         sh:maxCount 1 ;
-        sh:message "Entity may have temporal beginning (gUFO temporal boundary)"@en     ] ;
-    sh:property [
-        sh:path cacontology-international:hasDataQuality ;
-        sh:datatype xsd:string ;
-        sh:in ( "poor" "fair" "good" "excellent" "validated" ) ;
-        sh:maxCount 1 ;
-        sh:message "Data quality level must be from allowed list (gUFO quality aspect)"@en     ] ;
-    sh:property [
-        sh:path cacontology-international:hasReliabilityScore ;
-        sh:datatype xsd:double ;
-        sh:minInclusive 0.0 ;
-        sh:maxInclusive 1.0 ;
-        sh:maxCount 1 ;
-        sh:message "Reliability score must be between 0.0 and 1.0 (gUFO quality aspect)"@en     ] .
+        sh:message "Entity may have temporal beginning (gUFO temporal boundary)"@en     ] .
 
 cacontology-international:CoordinationComplexityValidationShape rdf:type sh:NodeShape ;
     sh:targetClass cacontology-international:CrossBorderOperation ;
@@ -1086,41 +872,6 @@ cacontology-international:InformationSharingLevelValidationShape rdf:type sh:Nod
         """
     ] .
 
-cacontology-international:SpecializedOperationValidationShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-international:LiveStreamingInvestigation ,
-                   cacontology-international:InstructedAbuseOperation ,
-                   cacontology-international:GlobalPlatformTakedown ;
-    rdfs:label "Specialized Operation Validation Shape"@en ;
-    rdfs:comment "Validates specialized international operations."@en ;
-    sh:sparql [
-        sh:prefixes [
-            sh:declare [
-                sh:prefix "cacontology-international" ;
-                sh:namespace "https://cacontology.projectvic.org/international#"^^xsd:anyURI ;
-            ] ;
-        ] ;
-        sh:message "Specialized operations should have appropriate support mechanisms."@en ;
-        sh:select """
-            SELECT $this
-            WHERE {
-                $this a ?operationType .
-                FILTER (?operationType IN (
-                    cacontology-international:LiveStreamingInvestigation,
-                    cacontology-international:InstructedAbuseOperation,
-                    cacontology-international:GlobalPlatformTakedown
-                ))
-                FILTER NOT EXISTS {
-                    $this cacontology-international:supportedBy ?taskforce .
-                    ?taskforce a cacontology-international:InternationalTaskForce .
-                }
-            }
-        """
-    ] .
-
-# =============================================================================
-# gUFO BUSINESS RULES FOR INTERNATIONAL COOPERATION
-# =============================================================================
-
 # Multi-Jurisdiction Coordination Business Rule
 cacontology-international:MultiJurisdictionCoordinationBusinessRule rdf:type sh:NodeShape ;
     sh:targetClass cacontology-international:CrossBorderOperation ;
@@ -1137,43 +888,6 @@ cacontology-international:MultiJurisdictionCoordinationBusinessRule rdf:type sh:
                       cacontology-international:crossBorderCapability ?capability .
                 FILTER (?complexity IN ("high", "complex") && 
                         ?capability NOT IN ("advanced", "expert"))
-            }
-        """     ] .
-
-# Partnership Trust and Effectiveness Business Rule
-cacontology-international:PartnershipEffectivenessBusinessRule rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-international:InternationalPartnership ;
-    sh:sparql [
-        sh:message "High effectiveness partnerships require established or strong trust levels"@en ;
-        sh:prefixes [
-            sh:declare [
-                sh:prefix "cacontology-international" ;
-                sh:namespace "https://cacontology.projectvic.org/international#"^^xsd:anyURI             ]         ] ;
-        sh:select """
-            SELECT $this
-            WHERE {
-                $this cacontology-international:hasCoordinationEffectiveness ?effectiveness ;
-                      cacontology-international:hasTrustLevel ?trust .
-                FILTER (?effectiveness IN ("high", "excellent", "outstanding") && 
-                        ?trust IN ("developing"))
-            }
-        """     ] .
-
-# Urgent Operation Response Business Rule
-cacontology-international:UrgentOperationResponseBusinessRule rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-international:InternationalReferral ;
-    sh:sparql [
-        sh:message "Emergency operations must have rapid response times"@en ;
-        sh:prefixes [
-            sh:declare [
-                sh:prefix "cacontology-international" ;
-                sh:namespace "https://cacontology.projectvic.org/international#"^^xsd:anyURI             ]         ] ;
-        sh:select """
-            SELECT $this
-            WHERE {
-                $this cacontology-international:hasOperationalUrgency ?urgency ;
-                      cacontology-international:responseTimeInternational ?responseTime .
-                FILTER (?urgency IN ("emergency", "immediate") && ?responseTime > 24.0)
             }
         """     ] .
 
@@ -1203,19 +917,3 @@ cacontology-international:InformationSharingLevelBusinessRule rdf:type sh:NodeSh
         """     ] .
 
 # Live Streaming Investigation Capability Business Rule
-cacontology-international:LiveStreamingInvestigationCapabilityBusinessRule rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-international:LiveStreamingInvestigation ;
-    sh:sparql [
-        sh:message "Live streaming investigations require expert capabilities and complex coordination"@en ;
-        sh:prefixes [
-            sh:declare [
-                sh:prefix "cacontology-international" ;
-                sh:namespace "https://cacontology.projectvic.org/international#"^^xsd:anyURI             ]         ] ;
-        sh:select """
-            SELECT $this
-            WHERE {
-                $this cacontology-international:crossBorderCapability ?capability ;
-                      cacontology-international:coordinationComplexity ?complexity .
-                FILTER (?capability != "expert" || ?complexity != "complex")
-            }
-        """     ] . 

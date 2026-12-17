@@ -1,3 +1,4 @@
+@prefix cacontology: <https://cacontology.projectvic.org#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -20,18 +21,18 @@
 <https://cacontology.projectvic.org/grooming> rdf:type owl:Ontology ;
     rdfs:label "CAC Online Grooming & Enticement Ontology"@en ;
     rdfs:comment "An ontology for representing online grooming behaviors, enticement patterns, and predatory communication tactics in Internet Crimes Against Children cases, extending UCO and CASE with gUFO foundational ontology enhancements."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/grooming/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/grooming/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
     dcterms:issued "2024-12-19"^^xsd:date ;
-    dcterms:modified "2026-11-03"^^xsd:date ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
     owl:imports <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/identity/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/observable/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/action/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/pattern/1.5.0> ,
-                <https://cacontology.projectvic.org/3.1.0> ,
-                <https://cacontology.projectvic.org/core/3.1.0> ,
+                <https://cacontology.projectvic.org/3.2.0> ,
+                <https://cacontology.projectvic.org/core/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> .
 
 # =============================================================================
@@ -218,7 +219,7 @@ cacontology-grooming:OnlinePredator rdf:type owl:Class, gufo:Role ;
 cacontology-grooming:VictimVulnerability rdf:type owl:Class ;
     rdfs:label "Victim Vulnerability"@en ;
     rdfs:comment "Characteristics or circumstances that make a child more susceptible to grooming."@en ;
-    rdfs:subClassOf uco-core:UcoObject, gufo:IntrinsicMoment .
+    rdfs:subClassOf uco-core:UcoObject, gufo:IntrinsicAspect .
 
 # =============================================================================
 # gUFO TEMPORAL PROPERTIES
@@ -328,8 +329,11 @@ cacontology-grooming:exhibitsPattern rdf:type owl:ObjectProperty ;
     rdfs:range cacontology-grooming:GroomingPattern .
 
 cacontology-grooming:performedBy rdf:type owl:ObjectProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-grooming-shapes.ttl#L621> ;
     rdfs:label "performed by"@en ;
-    rdfs:comment "Links a grooming event to an entity that performed that event."@en .
+    rdfs:comment "Links a grooming event to an entity that performed that event."@en ;
+    rdfs:domain cac-core:Event ;
+    rdfs:range cac-core:EnduringEntity .
 
 # Communication Properties
 cacontology-grooming:communicationFrequency rdf:type owl:DatatypeProperty ;
@@ -492,7 +496,7 @@ cacontology-grooming:AnonymousInitiation rdf:type owl:Class ;
 cacontology-grooming:PlatformAnonymityFeature rdf:type owl:Class ;
     rdfs:label "Platform Anonymity Feature"@en ;
     rdfs:comment "Platform features that enable anonymous communication (guest messaging, temporary accounts, no profile requirements)."@en ;
-    rdfs:subClassOf uco-observable:DigitalServiceFeature .
+    rdfs:subClassOf cacontology:DigitalServiceFeature .
 
 cacontology-grooming:TrustThroughAnonymity rdf:type owl:Class ;
     rdfs:label "Trust Through Anonymity"@en ;
@@ -1136,4 +1140,85 @@ cacontology-grooming:replacementAccountId rdf:type owl:ObjectProperty ;
     rdfs:label "replacement account id"@en ;
     rdfs:comment "Reference to the new account used to resume contact if known."@en ;
     rdfs:domain cacontology-grooming:AccountReplacementEvent ;
-    rdfs:range uco-observable:Account . 
+    rdfs:range uco-observable:Account .
+
+# Vocabulary for constraints and relationships in this module (#67, #68).
+
+cacontology-grooming:behaviorType a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-grooming-shapes.ttl#L121> ;
+    rdfs:label "behavior type"@en ;
+    rdfs:comment "Category of behavior identified in the observation."@en ;
+    rdfs:domain cacontology-grooming:GroomingBehavior ;
+    rdfs:range xsd:string .
+
+cacontology-grooming:behaviorFrequency a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-grooming-shapes.ttl#L129> ;
+    rdfs:label "behavior frequency"@en ;
+    rdfs:comment "Frequency with which the behavior was observed."@en ;
+    rdfs:domain cacontology-grooming:GroomingBehavior ;
+    rdfs:range xsd:string .
+
+cacontology-grooming:behaviorIntensity a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-grooming-shapes.ttl#L137> ;
+    rdfs:label "behavior intensity"@en ;
+    rdfs:comment "Assessed intensity of the observed behavior."@en ;
+    rdfs:domain cacontology-grooming:GroomingBehavior ;
+    rdfs:range xsd:string .
+
+cacontology-grooming:escalationType a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-grooming-shapes.ttl#L437> ;
+    rdfs:label "escalation type"@en ;
+    rdfs:comment "Character of the observed change in behavior."@en ;
+    rdfs:domain cacontology-grooming:EscalationPattern ;
+    rdfs:range xsd:string .
+
+cacontology-grooming:escalationSpeed a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-grooming-shapes.ttl#L445> ;
+    rdfs:label "escalation speed"@en ;
+    rdfs:comment "Reported pace of change within the observed pattern."@en ;
+    rdfs:domain cacontology-grooming:EscalationPattern ;
+    rdfs:range xsd:string .
+
+cacontology-grooming:escalationDuration a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-grooming-shapes.ttl#L453> ;
+    rdfs:label "escalation duration"@en ;
+    rdfs:comment "Elapsed time in days across the observed escalation."@en ;
+    rdfs:domain cacontology-grooming:EscalationPattern ;
+    rdfs:range xsd:decimal .
+
+cacontology-grooming:vulnerabilityLevel a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-grooming-shapes.ttl#L332> ;
+    rdfs:label "vulnerability level"@en ;
+    rdfs:comment "Assessment of vulnerability in the documented context."@en ;
+    rdfs:domain cacontology-grooming:VictimVulnerability ;
+    rdfs:range xsd:string .
+
+# Vocabulary for constraints and relationships in this module (#67, #68).
+
+cacontology-grooming:witnessedBy a owl:ObjectProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-grooming-shapes.ttl#L622> ;
+    rdfs:label "witnessed by"@en ;
+    rdfs:comment "Relates an event to a witness of the interaction."@en ;
+    rdfs:domain cac-core:Event ;
+    rdfs:range uco-core:UcoObject .
+
+cacontology-grooming:facilitatedBy a owl:ObjectProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-grooming-shapes.ttl#L623> ;
+    rdfs:label "facilitated by"@en ;
+    rdfs:comment "Relates an event to a participant who facilitated the interaction."@en ;
+    rdfs:domain cac-core:Event ;
+    rdfs:range uco-core:UcoObject .
+
+# Process composition is distinct from participation in an individual event.
+cacontology-grooming:GroomingProcess a owl:Class ;
+    rdfs:label "Grooming process"@en ;
+    rdfs:comment "An unfolding process comprising one or more documented grooming behaviors. Its component events may occur during different phases."@en ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-grooming-shapes.ttl#L633-L639> ;
+    rdfs:subClassOf cac-core:Occurrent .
+
+cacontology-grooming:hasGroomingBehavior a owl:ObjectProperty ;
+    rdfs:label "has grooming behavior"@en ;
+    rdfs:comment "Links a grooming process to a constituent behavior event. A phase alone does not identify an event."@en ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-grooming-shapes.ttl#L633-L639> ;
+    rdfs:domain cacontology-grooming:GroomingProcess ;
+    rdfs:range cacontology-grooming:GroomingBehavior .

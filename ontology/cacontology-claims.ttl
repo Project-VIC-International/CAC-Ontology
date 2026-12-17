@@ -1,0 +1,151 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix cac-core: <https://cacontology.projectvic.org/core#> .
+@prefix uco-core: <https://ontology.unifiedcyberontology.org/uco/core/> .
+@prefix uco-analysis: <https://ontology.unifiedcyberontology.org/uco/analysis/> .
+@prefix uco-observable: <https://ontology.unifiedcyberontology.org/uco/observable/> .
+@prefix cacontology-claims: <https://cacontology.projectvic.org/claims#> .
+@prefix cacontology-detection: <https://cacontology.projectvic.org/detection#> .
+
+<https://cacontology.projectvic.org/claims> a owl:Ontology ;
+    rdfs:label "CAC analytic claims"@en ;
+    rdfs:comment "Separates interpretations of media, tools, environments, activity, authorship and intent from one another and from examination records."@en ;
+    owl:versionIRI <https://cacontology.projectvic.org/claims/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
+    dcterms:creator "CAC Ontology Team" ;
+    dcterms:issued "2026-12-17"^^xsd:date ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/52> ;
+    owl:imports <https://cacontology.projectvic.org/core/3.2.0> ,
+                <https://cacontology.projectvic.org/detection/3.2.0> ,
+                <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> ,
+                <https://ontology.unifiedcyberontology.org/uco/observable/1.5.0> ,
+                <https://ontology.unifiedcyberontology.org/uco/analysis/1.5.0> ,
+                <https://ontology.unifiedcyberontology.org/uco/action/1.5.0> ,
+                <https://ontology.caseontology.org/case/investigation/1.5.0> .
+
+cacontology-claims:AnalyticClaim a owl:Class ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/52> ;
+    rdfs:label "Analytic claim"@en ;
+    rdfs:comment "One scoped, reviewable assessment of a proposition from a particular analysis. The state qualifies the statement. It does not assert the event described by that statement."@en ;
+    rdfs:subClassOf cac-core:AssessmentResult , uco-analysis:AnalyticResult .
+
+cacontology-claims:RecoveredGeneratorArtifact a owl:Class ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/52> ;
+    rdfs:label "Recovered generator artifact"@en ;
+    rdfs:comment "An acquired application, model, adapter, workflow or configuration item recorded as potential generation evidence. Acquisition alone establishes neither usability nor execution."@en ;
+    rdfs:subClassOf cac-core:Artifact ;
+    owl:disjointWith cacontology-detection:MachineLearningDetectionTool .
+
+cacontology-claims:ExaminerReconstructionAction a owl:Class ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/52> ;
+    rdfs:label "Examiner reconstruction action"@en ;
+    rdfs:comment "A controlled investigative action reproducing or testing an operation under documented conditions. Its outputs belong to the experiment."@en ;
+    rdfs:subClassOf cac-core:InvestigativeAction .
+
+cacontology-claims:claimKind a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/52> ;
+    rdfs:label "claim kind"@en ;
+    rdfs:comment "The single question addressed by the claim. Separate claims can assess the same object."@en ;
+    rdfs:domain cacontology-claims:AnalyticClaim ;
+    rdfs:range xsd:string .
+
+cacontology-claims:claimState a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/52> ;
+    rdfs:label "claim state"@en ;
+    rdfs:comment "Disposition of the stated proposition within the recorded scope. Lack of support is distinct from disproving a proposition."@en ;
+    rdfs:domain cacontology-claims:AnalyticClaim ;
+    rdfs:range xsd:string .
+
+cacontology-claims:uncertainty a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/52> ;
+    rdfs:label "uncertainty"@en ;
+    rdfs:comment "Limitations, residual uncertainty or reason why this assessment could not be made."@en ;
+    rdfs:domain cacontology-claims:AnalyticClaim ;
+    rdfs:range xsd:string .
+
+cacontology-claims:supportingEvidence a owl:ObjectProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/52> ;
+    rdfs:label "supporting evidence"@en ;
+    rdfs:comment "A source, observation or result providing affirmative evidence for the stated proposition."@en ;
+    rdfs:domain cacontology-claims:AnalyticClaim ;
+    rdfs:range uco-core:UcoObject .
+
+cacontology-claims:contradictingEvidence a owl:ObjectProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/52> ;
+    rdfs:label "contradicting evidence"@en ;
+    rdfs:comment "An observation or other source weighing against the stated proposition. Preserve the competing sources independently."@en ;
+    rdfs:domain cacontology-claims:AnalyticClaim ;
+    rdfs:range uco-core:UcoObject .
+
+cacontology-claims:detectorModelID a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/52> ;
+    rdfs:label "detector model identifier"@en ;
+    rdfs:comment "Model identifier reported by the analytic tool. This identifier does not identify a generator."@en ;
+    rdfs:domain cacontology-detection:MachineLearningDetectionTool ;
+    rdfs:range xsd:string .
+
+cacontology-claims:detectorModelSHA256 a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/52> ;
+    rdfs:label "detector model SHA-256"@en ;
+    rdfs:comment "Hexadecimal SHA-256 digest of the model bytes used for analysis. Excludes the analyzed media and generation evidence."@en ;
+    rdfs:domain cacontology-detection:MachineLearningDetectionTool ;
+    rdfs:range xsd:string .
+
+cacontology-claims:detectorConfiguration a owl:ObjectProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/52> ;
+    rdfs:label "detector configuration"@en ;
+    rdfs:comment "Configuration artifact for this analysis run, separate from any configuration recovered from an examined system."@en ;
+    rdfs:domain uco-analysis:Analysis ;
+    rdfs:range uco-observable:ObservableObject .
+
+cacontology-claims:generatorCandidate a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/52> ;
+    rdfs:label "generator candidate"@en ;
+    rdfs:comment "Family or service label under consideration in a hypothesis. This label is neither an acquired artifact nor an analytic tool identifier."@en ;
+    rdfs:domain cacontology-claims:AnalyticClaim ;
+    rdfs:range xsd:string .
+
+cacontology-claims:recoveredGenerator a owl:ObjectProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/52> ;
+    rdfs:label "recovered generator"@en ;
+    rdfs:comment "An independently recovered artifact evaluated by a recovery claim."@en ;
+    rdfs:domain cacontology-claims:AnalyticClaim ;
+    rdfs:range cacontology-claims:RecoveredGeneratorArtifact .
+
+cacontology-claims:artifactKind a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/52> ;
+    rdfs:label "artifact kind"@en ;
+    rdfs:comment "Function of the acquired item in a possible generator installation."@en ;
+    rdfs:domain cacontology-claims:RecoveredGeneratorArtifact ;
+    rdfs:range xsd:string .
+
+cacontology-claims:sourceIngredient a owl:ObjectProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/52> ;
+    rdfs:label "source ingredient"@en ;
+    rdfs:comment "Proposed input for a derivation whose putative output is the assessed object. The connection remains qualified by the claim state."@en ;
+    rdfs:domain cacontology-claims:AnalyticClaim ;
+    rdfs:range uco-observable:ObservableObject .
+
+cacontology-claims:candidateActor a owl:ObjectProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/52> ;
+    rdfs:label "candidate actor"@en ;
+    rdfs:comment "Person, account or service proposed as responsible in an attribution claim. This does not assign an actor to the original action."@en ;
+    rdfs:domain cacontology-claims:AnalyticClaim ;
+    rdfs:range uco-core:UcoObject .
+
+cacontology-claims:attributionBasis a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/52> ;
+    rdfs:label "attribution basis"@en ;
+    rdfs:comment "Evidence channel considered for actor attribution. A session-to-account link alone does not establish a human operator."@en ;
+    rdfs:domain cacontology-claims:AnalyticClaim ;
+    rdfs:range xsd:string .
+
+cacontology-claims:reconstructionConditions a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/52> ;
+    rdfs:label "reconstruction conditions"@en ;
+    rdfs:comment "Known experimental settings, deviations from the original environment and other conditions needed to interpret a reconstruction."@en ;
+    rdfs:domain cacontology-claims:ExaminerReconstructionAction ;
+    rdfs:range xsd:string .

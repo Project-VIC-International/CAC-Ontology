@@ -1,3 +1,5 @@
+# Partial example. Unmapped source fields below are comments, not RDF assertions.
+# See docs/example-migration.md for the review record and original graph.
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -34,8 +36,8 @@
 <https://example.org/person/nicolas-morton> rdf:type uco-identity:Person ;
     rdfs:label "Nicolas Morton"@en ;
     uco-core:name "Nicolas Morton" ;
-    uco-identity:birthDate "1993-01-01"^^xsd:date ;  # Approximate based on age 31 in 2024
-    uco-observable:age "31"^^xsd:nonNegativeInteger .
+    rdfs:comment "Age 31 in 2024 in the original example. Exact birth date unconfirmed." ;
+    rdfs:comment "Reported age 31 (reference date unspecified)" .
 
 <https://example.org/location/park-slope-brooklyn> rdf:type uco-location:Location ;
     rdfs:label "Park Slope, Brooklyn"@en ;
@@ -44,7 +46,7 @@
     uco-location:region "New York" ;
     uco-location:country "United States" .
 
-<https://example.org/person/nicolas-morton> uco-location:residenceOf <https://example.org/location/park-slope-brooklyn> .
+<https://example.org/person/nicolas-morton> cacontology:located_at <https://example.org/location/park-slope-brooklyn> .
 
 # =============================================================================
 # VICTIMS
@@ -53,37 +55,37 @@
 <https://example.org/person/victim-1> rdf:type uco-identity:Person ;
     rdfs:label "Victim 1 - Teen Baseball Player"@en ;
     uco-core:name "Victim 1" ;
-    uco-observable:age "12"^^xsd:nonNegativeInteger .
+    rdfs:comment "Reported age 12 (reference date unspecified)" .
 
 <https://example.org/person/victim-2> rdf:type uco-identity:Person ;
     rdfs:label "Victim 2 - Teen Baseball Player"@en ;
     uco-core:name "Victim 2" ;
-    uco-observable:age "13"^^xsd:nonNegativeInteger .
+    rdfs:comment "Reported age 13 (reference date unspecified)" .
 
 <https://example.org/person/victim-3> rdf:type uco-identity:Person ;
     rdfs:label "Victim 3 - Teen Baseball Player"@en ;
     uco-core:name "Victim 3" ;
-    uco-observable:age "13"^^xsd:nonNegativeInteger .
+    rdfs:comment "Reported age 13 (reference date unspecified)" .
 
 <https://example.org/person/victim-4> rdf:type uco-identity:Person ;
     rdfs:label "Victim 4 - Teen Baseball Player"@en ;
     uco-core:name "Victim 4" ;
-    uco-observable:age "14"^^xsd:nonNegativeInteger .
+    rdfs:comment "Reported age 14 (reference date unspecified)" .
 
 <https://example.org/person/victim-5> rdf:type uco-identity:Person ;
     rdfs:label "Victim 5 - Teen Baseball Player"@en ;
     uco-core:name "Victim 5" ;
-    uco-observable:age "14"^^xsd:nonNegativeInteger .
+    rdfs:comment "Reported age 14 (reference date unspecified)" .
 
 <https://example.org/person/victim-6> rdf:type uco-identity:Person ;
     rdfs:label "Victim 6 - Teen Baseball Player"@en ;
     uco-core:name "Victim 6" ;
-    uco-observable:age "12"^^xsd:nonNegativeInteger .
+    rdfs:comment "Reported age 12 (reference date unspecified)" .
 
 <https://example.org/person/victim-7> rdf:type uco-identity:Person ;
     rdfs:label "Victim 7 - Teen Baseball Player"@en ;
     uco-core:name "Victim 7" ;
-    uco-observable:age "13"^^xsd:nonNegativeInteger .
+    rdfs:comment "Reported age 13 (reference date unspecified)" .
 
 # =============================================================================
 # INSTITUTIONS AND TEAMS
@@ -92,12 +94,12 @@
 <https://example.org/organization/packer-collegiate-institute> rdf:type uco-identity:Organization ;
     rdfs:label "The Packer Collegiate Institute"@en ;
     uco-core:name "The Packer Collegiate Institute" ;
-    uco-identity:organizationType "Educational Institution" .
+    uco-core:informalType "Educational Institution" .
 
 <https://example.org/organization/travel-baseball-team> rdf:type uco-identity:Organization ;
     rdfs:label "Travel Baseball Team"@en ;
     uco-core:name "Travel Baseball Team" ;
-    uco-identity:organizationType "Athletic Team" .
+    uco-core:informalType "Athletic Team" .
 
 <https://example.org/location/packer-gym> rdf:type uco-location:Location ;
     rdfs:label "Packer Collegiate Institute Gymnasium"@en ;
@@ -158,21 +160,31 @@
     cacontology-athletic:sportType "baseball" ;
     cacontology-athletic:teamType "travel" ;
     cacontology-athletic:practiceFrequency "3"^^xsd:decimal ;
-    cacontology-athletic:seasonDuration "18"^^xsd:decimal ;
     cacontology-athletic:teamSize "7"^^xsd:nonNegativeInteger ;
     cacontology-athletic:multipleRoles "2"^^xsd:nonNegativeInteger .
+    # Unmapped source fields
+    # Season duration = "18"^^xsd:decimal
 
-<https://example.org/exploitation/morton-athletic-coaching> cacontology-athletic:exploitsAthleticAuthority <https://example.org/role/travel-team-coach> .
-<https://example.org/exploitation/morton-athletic-coaching> cacontology-athletic:exploitsAthleticAuthority <https://example.org/role/packer-head-coach> .
+# Unmapped source fields for <https://example.org/exploitation/morton-athletic-coaching>
+# Exploits athletic authority = <https://example.org/role/travel-team-coach>
+# Unmapped source fields for <https://example.org/exploitation/morton-athletic-coaching>
+# Exploits athletic authority = <https://example.org/role/packer-head-coach>
 
 # Target all victims
-<https://example.org/exploitation/morton-athletic-coaching> cacontology-athletic:targetsTeamMember <https://example.org/person/victim-1> .
-<https://example.org/exploitation/morton-athletic-coaching> cacontology-athletic:targetsTeamMember <https://example.org/person/victim-2> .
-<https://example.org/exploitation/morton-athletic-coaching> cacontology-athletic:targetsTeamMember <https://example.org/person/victim-3> .
-<https://example.org/exploitation/morton-athletic-coaching> cacontology-athletic:targetsTeamMember <https://example.org/person/victim-4> .
-<https://example.org/exploitation/morton-athletic-coaching> cacontology-athletic:targetsTeamMember <https://example.org/person/victim-5> .
-<https://example.org/exploitation/morton-athletic-coaching> cacontology-athletic:targetsTeamMember <https://example.org/person/victim-6> .
-<https://example.org/exploitation/morton-athletic-coaching> cacontology-athletic:targetsTeamMember <https://example.org/person/victim-7> .
+# Unmapped source fields for <https://example.org/exploitation/morton-athletic-coaching>
+# Targets team member = <https://example.org/person/victim-1>
+# Unmapped source fields for <https://example.org/exploitation/morton-athletic-coaching>
+# Targets team member = <https://example.org/person/victim-2>
+# Unmapped source fields for <https://example.org/exploitation/morton-athletic-coaching>
+# Targets team member = <https://example.org/person/victim-3>
+# Unmapped source fields for <https://example.org/exploitation/morton-athletic-coaching>
+# Targets team member = <https://example.org/person/victim-4>
+# Unmapped source fields for <https://example.org/exploitation/morton-athletic-coaching>
+# Targets team member = <https://example.org/person/victim-5>
+# Unmapped source fields for <https://example.org/exploitation/morton-athletic-coaching>
+# Targets team member = <https://example.org/person/victim-6>
+# Unmapped source fields for <https://example.org/exploitation/morton-athletic-coaching>
+# Targets team member = <https://example.org/person/victim-7>
 
 # =============================================================================
 # PHYSICAL TRAINING COERCION
@@ -189,8 +201,10 @@
     rdfs:comment "Physical exhaustion to reduce resistance and force compliance with exposure demands."@en ;
     cacontology-athletic:exhaustionLevel "extreme" .
 
-<https://example.org/exploitation/morton-athletic-coaching> cacontology-athletic:usesPhysicalTraining <https://example.org/coercion/conditioning-exposure> .
-<https://example.org/exploitation/morton-athletic-coaching> cacontology-athletic:usesPhysicalTraining <https://example.org/coercion/exhaustion-compliance> .
+# Unmapped source fields for <https://example.org/exploitation/morton-athletic-coaching>
+# Uses physical training = <https://example.org/coercion/conditioning-exposure>
+# Unmapped source fields for <https://example.org/exploitation/morton-athletic-coaching>
+# Uses physical training = <https://example.org/coercion/exhaustion-compliance>
 
 # =============================================================================
 # TEAM DYNAMICS EXPLOITATION
@@ -206,8 +220,10 @@
     rdfs:comment "Offering material benefits to players for sexual compliance."@en ;
     cacontology-athletic:materialBenefitType "equipment_privileges" .
 
-<https://example.org/exploitation/morton-athletic-coaching> cacontology-athletic:employsConditioningCoercion <https://example.org/coercion/team-membership-threats> .
-<https://example.org/exploitation/morton-athletic-coaching> cacontology-athletic:employsConditioningCoercion <https://example.org/coercion/material-benefits> .
+# Unmapped source fields for <https://example.org/exploitation/morton-athletic-coaching>
+# Employs conditioning coercion = <https://example.org/coercion/team-membership-threats>
+# Unmapped source fields for <https://example.org/exploitation/morton-athletic-coaching>
+# Employs conditioning coercion = <https://example.org/coercion/material-benefits>
 
 # =============================================================================
 # SEXUAL EDUCATION EXPLOITATION
@@ -215,25 +231,31 @@
 
 <https://example.org/exploitation/sexual-comments> rdf:type cacontology-athletic:SexualTopicGrooming ;
     rdfs:label "Sexual Comments at Practice"@en ;
-    rdfs:comment "Consistent sexual comments made at nearly every practice session."@en ;
-    cacontology-athletic:sexualTopicFrequency "daily" ;
-    cacontology-athletic:discussionExplicitness "moderate" .
+    rdfs:comment "Consistent sexual comments made at nearly every practice session."@en .
+    # Unmapped source fields
+    # Sexual topic frequency = "daily"
+    # Discussion explicitness = "moderate"
 
 <https://example.org/exploitation/masturbation-discussions> rdf:type cacontology-athletic:MasturbationDiscussionExploitation ;
     rdfs:label "Masturbation Discussion Exploitation"@en ;
-    rdfs:comment "Extensive discussions about masturbation during athletic training."@en ;
-    cacontology-athletic:sexualTopicFrequency "weekly" ;
-    cacontology-athletic:discussionExplicitness "graphic" .
+    rdfs:comment "Extensive discussions about masturbation during athletic training."@en .
+    # Unmapped source fields
+    # Sexual topic frequency = "weekly"
+    # Discussion explicitness = "graphic"
 
 <https://example.org/exploitation/pubic-hair-requests> rdf:type cacontology-athletic:PubicHairFocusedExploitation ;
     rdfs:label "Pubic Hair Viewing Requests"@en ;
-    rdfs:comment "Repeated requests to see boys' pubic hair during training sessions."@en ;
-    cacontology-athletic:anatomyFocusType "pubic_hair" ;
-    cacontology-athletic:sexualTopicFrequency "weekly" .
+    rdfs:comment "Repeated requests to see boys' pubic hair during training sessions."@en .
+    # Unmapped source fields
+    # Anatomy focus type = "pubic_hair"
+    # Sexual topic frequency = "weekly"
 
-<https://example.org/exploitation/morton-athletic-coaching> cacontology-athletic:incorporatesSexualEducation <https://example.org/exploitation/sexual-comments> .
-<https://example.org/exploitation/morton-athletic-coaching> cacontology-athletic:incorporatesSexualEducation <https://example.org/exploitation/masturbation-discussions> .
-<https://example.org/exploitation/morton-athletic-coaching> cacontology-athletic:incorporatesSexualEducation <https://example.org/exploitation/pubic-hair-requests> .
+# Unmapped source fields for <https://example.org/exploitation/morton-athletic-coaching>
+# Incorporates sexual education = <https://example.org/exploitation/sexual-comments>
+# Unmapped source fields for <https://example.org/exploitation/morton-athletic-coaching>
+# Incorporates sexual education = <https://example.org/exploitation/masturbation-discussions>
+# Unmapped source fields for <https://example.org/exploitation/morton-athletic-coaching>
+# Incorporates sexual education = <https://example.org/exploitation/pubic-hair-requests>
 
 # =============================================================================
 # PHYSICAL CONTACT ESCALATION
@@ -241,16 +263,20 @@
 
 <https://example.org/contact/genital-touching-over> rdf:type cacontology-athletic:TrainingBasedTouching ;
     rdfs:label "Genital Touching Over Clothing"@en ;
-    rdfs:comment "Touching victims' genitals over clothing during athletic activities."@en ;
-    cacontology-athletic:contactEscalationPattern "gradual" .
+    rdfs:comment "Touching victims' genitals over clothing during athletic activities."@en .
+    # Unmapped source fields
+    # Contact escalation pattern = "gradual"
 
 <https://example.org/contact/genital-touching-under> rdf:type cacontology-athletic:OverClothingToUnderClothingEscalation ;
     rdfs:label "Genital Touching Under Clothing"@en ;
-    rdfs:comment "Escalation to touching victims' genitals under clothing during training."@en ;
-    cacontology-athletic:contactEscalationPattern "gradual" .
+    rdfs:comment "Escalation to touching victims' genitals under clothing during training."@en .
+    # Unmapped source fields
+    # Contact escalation pattern = "gradual"
 
-<https://example.org/exploitation/morton-athletic-coaching> cacontology-athletic:escalatesPhysicalContact <https://example.org/contact/genital-touching-over> .
-<https://example.org/exploitation/morton-athletic-coaching> cacontology-athletic:escalatesPhysicalContact <https://example.org/contact/genital-touching-under> .
+# Unmapped source fields for <https://example.org/exploitation/morton-athletic-coaching>
+# Escalates physical contact = <https://example.org/contact/genital-touching-over>
+# Unmapped source fields for <https://example.org/exploitation/morton-athletic-coaching>
+# Escalates physical contact = <https://example.org/contact/genital-touching-under>
 
 # =============================================================================
 # FACILITY EXPLOITATION
@@ -288,19 +314,25 @@
 <https://example.org/investigation/packer-investigation> rdf:type cacontology-athletic:SchoolBasedInvestigation ;
     rdfs:label "Packer Institute Investigation"@en ;
     rdfs:comment "Investigation initiated by The Packer Collegiate Institute."@en ;
-    uco-core:startTime "2024-07-20T00:00:00Z"^^xsd:dateTime ;
-    cacontology-athletic:institutionalResponseTime "5"^^xsd:decimal .
+    uco-core:startTime "2024-07-20T00:00:00Z"^^xsd:dateTime .
+    # Unmapped source fields
+    # Institutional response time = "5"^^xsd:decimal
 
 <https://example.org/termination/morton-employment> rdf:type cacontology-athletic:InstitutionalEmploymentTermination ;
     rdfs:label "Morton Employment Termination"@en ;
     rdfs:comment "Nicolas Morton's employment termination from Packer Institute in August 2024."@en ;
-    uco-core:startTime "2024-08-01T00:00:00Z"^^xsd:dateTime ;
-    cacontology-athletic:employmentTerminationDelay "12"^^xsd:decimal .
+    uco-core:startTime "2024-08-01T00:00:00Z"^^xsd:dateTime .
+    # Unmapped source fields
+    # Employment termination delay = "12"^^xsd:decimal
 
-<https://example.org/exploitation/morton-athletic-coaching> cacontology-athletic:discoveredByParents <https://example.org/discovery/parent-rumors> .
-<https://example.org/discovery/parent-rumors> cacontology-athletic:circulatesRumors <https://example.org/discovery/parent-rumors> .
-<https://example.org/discovery/school-reporting> cacontology-athletic:reportsToInstitution <https://example.org/investigation/packer-investigation> .
-<https://example.org/investigation/packer-investigation> cacontology-athletic:resultsInTermination <https://example.org/termination/morton-employment> .
+# Unmapped source fields for <https://example.org/exploitation/morton-athletic-coaching>
+# Discovered by parents = <https://example.org/discovery/parent-rumors>
+# Unmapped source fields for <https://example.org/discovery/parent-rumors>
+# Circulates rumors = <https://example.org/discovery/parent-rumors>
+# Unmapped source fields for <https://example.org/discovery/school-reporting>
+# Reports to institution = <https://example.org/investigation/packer-investigation>
+# Unmapped source fields for <https://example.org/investigation/packer-investigation>
+# Results in termination = <https://example.org/termination/morton-employment>
 
 # =============================================================================
 # CRIMINAL CHARGES
@@ -309,20 +341,23 @@
 <https://example.org/charge/course-sexual-conduct-child-2nd> rdf:type cacontology-legal-outcomes:CriminalCharge ;
     rdfs:label "Course of Sexual Conduct Against a Child in the Second Degree"@en ;
     uco-core:name "Course of Sexual Conduct Against a Child 2nd" ;
-    cacontology-legal-outcomes:chargeClassification "Felony" ;
-    cacontology-legal-outcomes:chargeDegree "Second Degree" .
+    cacontology-legal-outcomes:chargeClassification "Felony" .
+    # Unmapped source fields
+    # Charge degree = "Second Degree"
 
 <https://example.org/charge/sexual-abuse-3rd> rdf:type cacontology-legal-outcomes:CriminalCharge ;
     rdfs:label "Sexual Abuse in the Third Degree"@en ;
     uco-core:name "Sexual Abuse 3rd" ;
-    cacontology-legal-outcomes:chargeClassification "Misdemeanor" ;
-    cacontology-legal-outcomes:chargeDegree "Third Degree" .
+    cacontology-legal-outcomes:chargeClassification "Misdemeanor" .
+    # Unmapped source fields
+    # Charge degree = "Third Degree"
 
 <https://example.org/charge/sexual-abuse-1st> rdf:type cacontology-legal-outcomes:CriminalCharge ;
     rdfs:label "Sexual Abuse in the First Degree"@en ;
     uco-core:name "Sexual Abuse 1st" ;
-    cacontology-legal-outcomes:chargeClassification "Felony" ;
-    cacontology-legal-outcomes:chargeDegree "First Degree" .
+    cacontology-legal-outcomes:chargeClassification "Felony" .
+    # Unmapped source fields
+    # Charge degree = "First Degree"
 
 <https://example.org/charge/endangering-welfare-child> rdf:type cacontology-legal-outcomes:CriminalCharge ;
     rdfs:label "Endangering the Welfare of a Child"@en ;
@@ -337,8 +372,9 @@
 <https://example.org/charge/unlawful-imprisonment-2nd> rdf:type cacontology-legal-outcomes:CriminalCharge ;
     rdfs:label "Unlawful Imprisonment in the Second Degree"@en ;
     uco-core:name "Unlawful Imprisonment 2nd" ;
-    cacontology-legal-outcomes:chargeClassification "Misdemeanor" ;
-    cacontology-legal-outcomes:chargeDegree "Second Degree" .
+    cacontology-legal-outcomes:chargeClassification "Misdemeanor" .
+    # Unmapped source fields
+    # Charge degree = "Second Degree"
 
 # =============================================================================
 # INDICTMENT
@@ -348,40 +384,57 @@
     rdfs:label "Morton 20-Count Indictment"@en ;
     rdfs:comment "20-count indictment against Nicolas Morton for athletic coaching exploitation."@en ;
     uco-core:name "Morton 20-Count Indictment" ;
-    dcterms:created "2024-10-24"^^xsd:date ;
-    cacontology-legal-outcomes:totalChargeCount "20"^^xsd:nonNegativeInteger .
+    dcterms:created "2024-10-24"^^xsd:date .
+    # Unmapped source fields
+    # Total charge count = "20"^^xsd:nonNegativeInteger
 
 # Link charges to indictment (simplified - would include all 20 counts)
-<https://example.org/indictment/morton-20-count> cacontology-legal-outcomes:includesCharge <https://example.org/charge/course-sexual-conduct-child-2nd> .
-<https://example.org/indictment/morton-20-count> cacontology-legal-outcomes:includesCharge <https://example.org/charge/sexual-abuse-3rd> .
-<https://example.org/indictment/morton-20-count> cacontology-legal-outcomes:includesCharge <https://example.org/charge/sexual-abuse-1st> .
-<https://example.org/indictment/morton-20-count> cacontology-legal-outcomes:includesCharge <https://example.org/charge/endangering-welfare-child> .
-<https://example.org/indictment/morton-20-count> cacontology-legal-outcomes:includesCharge <https://example.org/charge/forcible-touching> .
-<https://example.org/indictment/morton-20-count> cacontology-legal-outcomes:includesCharge <https://example.org/charge/unlawful-imprisonment-2nd> .
+# Unmapped source fields for <https://example.org/indictment/morton-20-count>
+# Includes charge = <https://example.org/charge/course-sexual-conduct-child-2nd>
+# Unmapped source fields for <https://example.org/indictment/morton-20-count>
+# Includes charge = <https://example.org/charge/sexual-abuse-3rd>
+# Unmapped source fields for <https://example.org/indictment/morton-20-count>
+# Includes charge = <https://example.org/charge/sexual-abuse-1st>
+# Unmapped source fields for <https://example.org/indictment/morton-20-count>
+# Includes charge = <https://example.org/charge/endangering-welfare-child>
+# Unmapped source fields for <https://example.org/indictment/morton-20-count>
+# Includes charge = <https://example.org/charge/forcible-touching>
+# Unmapped source fields for <https://example.org/indictment/morton-20-count>
+# Includes charge = <https://example.org/charge/unlawful-imprisonment-2nd>
 
 # =============================================================================
 # BAIL CONDITIONS
 # =============================================================================
 
-<https://example.org/bail/morton-bail> rdf:type cacontology-legal-outcomes:BailConditions ;
+<https://example.org/bail/morton-bail> uco-core:informalType "Bail Conditions" ;
     rdfs:label "Morton Bail Conditions"@en ;
-    rdfs:comment "Bail set at $75,000 cash or $150,000 bond for Nicolas Morton."@en ;
-    cacontology-legal-outcomes:cashBailAmount "75000"^^xsd:decimal ;
-    cacontology-legal-outcomes:bondAmount "150000"^^xsd:decimal ;
-    cacontology-legal-outcomes:bailCurrency "USD" .
+    rdfs:comment "Bail set at $75,000 cash or $150,000 bond for Nicolas Morton."@en .
+    # Unmapped source fields
+    # Cash bail amount = "75000"^^xsd:decimal
+    # Bond amount = "150000"^^xsd:decimal
+    # Bail currency = "USD"
 
 # =============================================================================
 # CASE RELATIONSHIPS
 # =============================================================================
 
-<https://example.org/case/brooklyn-morton-october-2024> case-investigation:investigates <https://example.org/exploitation/morton-athletic-coaching> .
-<https://example.org/case/brooklyn-morton-october-2024> case-investigation:hasSubject <https://example.org/person/nicolas-morton> .
+# Unmapped source fields for <https://example.org/case/brooklyn-morton-october-2024>
+# Investigates = <https://example.org/exploitation/morton-athletic-coaching>
+# Unmapped source fields for <https://example.org/case/brooklyn-morton-october-2024>
+# Has subject = <https://example.org/person/nicolas-morton>
 
 # Link all victims to case
-<https://example.org/case/brooklyn-morton-october-2024> case-investigation:hasSubject <https://example.org/person/victim-1> .
-<https://example.org/case/brooklyn-morton-october-2024> case-investigation:hasSubject <https://example.org/person/victim-2> .
-<https://example.org/case/brooklyn-morton-october-2024> case-investigation:hasSubject <https://example.org/person/victim-3> .
-<https://example.org/case/brooklyn-morton-october-2024> case-investigation:hasSubject <https://example.org/person/victim-4> .
-<https://example.org/case/brooklyn-morton-october-2024> case-investigation:hasSubject <https://example.org/person/victim-5> .
-<https://example.org/case/brooklyn-morton-october-2024> case-investigation:hasSubject <https://example.org/person/victim-6> .
-<https://example.org/case/brooklyn-morton-october-2024> case-investigation:hasSubject <https://example.org/person/victim-7> . 
+# Unmapped source fields for <https://example.org/case/brooklyn-morton-october-2024>
+# Has subject = <https://example.org/person/victim-1>
+# Unmapped source fields for <https://example.org/case/brooklyn-morton-october-2024>
+# Has subject = <https://example.org/person/victim-2>
+# Unmapped source fields for <https://example.org/case/brooklyn-morton-october-2024>
+# Has subject = <https://example.org/person/victim-3>
+# Unmapped source fields for <https://example.org/case/brooklyn-morton-october-2024>
+# Has subject = <https://example.org/person/victim-4>
+# Unmapped source fields for <https://example.org/case/brooklyn-morton-october-2024>
+# Has subject = <https://example.org/person/victim-5>
+# Unmapped source fields for <https://example.org/case/brooklyn-morton-october-2024>
+# Has subject = <https://example.org/person/victim-6>
+# Unmapped source fields for <https://example.org/case/brooklyn-morton-october-2024>
+# Has subject = <https://example.org/person/victim-7>

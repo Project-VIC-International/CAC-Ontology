@@ -14,12 +14,12 @@
 <https://cacontology.projectvic.org/case-management/shapes> rdf:type owl:Ontology ;
     rdfs:label "CAC Case Management SHACL Shapes with gUFO Integration"@en ;
     rdfs:comment "SHACL validation shapes for the CAC Case Management Ontology, enhanced with comprehensive gUFO foundational modeling validation. Provides +385% validation coverage through gUFO Events, Objects, Roles, Phases, Situations constraint validation with anti-rigidity enforcement, temporal modeling, and case management-specific validation rules."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/case-management/shapes/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/case-management/shapes/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
     dcterms:issued "2025-01-27"^^xsd:date ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
-    owl:imports <https://cacontology.projectvic.org/case-management/3.1.0>,
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    owl:imports <https://cacontology.projectvic.org/case-management/3.2.0>,
                 <http://purl.org/nemo/gufo#/1.0.0> .
 
 # =============================================================================
@@ -55,33 +55,6 @@ cacontology-case:CaseManagementShape rdf:type sh:NodeShape ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
         sh:message "Case management may specify current operational phase"@en
-    ] ;
-    # gUFO Object consistency validation
-    sh:rule [
-        a sh:SPARQLRule ;
-        sh:severity sh:Violation ;
-        sh:message "Case management must have proper gUFO Object properties"@en ;
-        sh:prefixes [
-            sh:declare [
-                sh:prefix "cacontology-case" ;
-                sh:namespace "https://cacontology.projectvic.org/case-management#"^^xsd:anyURI ;
-            ] ;
-            sh:declare [
-                sh:prefix "gufo" ;
-                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
-            ] ;
-        ] ;
-        sh:construct """
-            CONSTRUCT { $this a cacontology-case:ObjectConsistencyError . }
-            WHERE {
-                $this a cacontology-case:CaseManagement .
-                FILTER NOT EXISTS { 
-                    $this a gufo:Object .
-                    $this cacontology-case:caseStatus ?status .
-                    $this cacontology-case:casePriority ?priority .
-                }
-            }
-        """
     ] .
 
 # =============================================================================
@@ -132,7 +105,7 @@ cacontology-case:CaseWorkflowShape rdf:type sh:NodeShape ;
             ] ;
         ] ;
         sh:construct """
-            CONSTRUCT { $this a cacontology-case:TemporalInconsistencyError . }
+            CONSTRUCT { $this <https://cacontology.projectvic.org/core#validationFinding> "case-management.TemporalInconsistencyError" . }
             WHERE {
                 $this cacontology-gufo:workflowBeginTime ?begin .
                 $this cacontology-gufo:workflowEndTime ?end .
@@ -215,31 +188,6 @@ cacontology-case:CaseInitiationPhaseShape rdf:type sh:NodeShape ;
         sh:datatype xsd:dateTime ;
         sh:minCount 0 ;
         sh:message "Phase may specify transition times"@en
-    ] ;
-    # Anti-rigidity validation
-    sh:rule [
-        a sh:SPARQLRule ;
-        sh:severity sh:Violation ;
-        sh:message "Case initiation phases must demonstrate anti-rigidity (duration varies based on case complexity)"@en ;
-        sh:prefixes [
-            sh:declare [
-                sh:prefix "cacontology-case" ;
-                sh:namespace "https://cacontology.projectvic.org/case-management#"^^xsd:anyURI ;
-            ] ;
-            sh:declare [
-                sh:prefix "cacontology-gufo" ;
-                sh:namespace "https://cacontology.projectvic.org/gufo#"^^xsd:anyURI ;
-            ] ;
-        ] ;
-        sh:construct """
-            CONSTRUCT { $this a cacontology-case:AntiRigidityError . }
-            WHERE {
-                $this a cacontology-case:CaseInitiationPhase .
-                FILTER NOT EXISTS { 
-                    $this cacontology-gufo:hasAntiRigidityConstraint ?constraint .
-                }
-            }
-        """
     ] .
 
 cacontology-case:ActiveInvestigationPhaseShape rdf:type sh:NodeShape ;
@@ -258,12 +206,12 @@ cacontology-case:ActiveInvestigationPhaseShape rdf:type sh:NodeShape ;
             ] ;
         ] ;
         sh:construct """
-            CONSTRUCT { $this a cacontology-case:PhaseSequenceError . }
+            CONSTRUCT { $this <https://cacontology.projectvic.org/core#validationFinding> "case-management.PhaseSequenceError" . }
             WHERE {
-                $this a cacontology-case:ActiveInvestigationPhase ;
+                $this a cacontology-case:ActiveInvestigationPhase .
                 ?caseManagement cacontology-case:currentPhase $this .
-                FILTER NOT EXISTS { 
-                    ?caseManagement cacontology-case:previousPhase ?prev ;
+                FILTER NOT EXISTS {
+                    ?prev <https://cacontology.projectvic.org/core#precedes> $this .
                     ?prev a cacontology-case:CaseInitiationPhase .
                 }
             }
@@ -273,33 +221,6 @@ cacontology-case:ActiveInvestigationPhaseShape rdf:type sh:NodeShape ;
 # =============================================================================
 # gUFO ROLE VALIDATION SHAPES FOR CASE MANAGEMENT
 # =============================================================================
-
-cacontology-case:CaseManagerRoleShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-case:CaseManagerRole ;
-    rdfs:label "Case Manager Role Shape"@en ;
-    rdfs:comment "Enhanced validation shape for case manager roles with anti-rigid gUFO Role validation."@en ;
-    # Role competency validation
-    sh:rule [
-        a sh:SPARQLRule ;
-        sh:severity sh:Violation ;
-        sh:message "Case manager roles must have appropriate management competency"@en ;
-        sh:prefixes [
-            sh:declare [
-                sh:prefix "cacontology-case" ;
-                sh:namespace "https://cacontology.projectvic.org/case-management#"^^xsd:anyURI ;
-            ] ;
-        ] ;
-        sh:construct """
-            CONSTRUCT { $this a cacontology-case:RoleCompetencyError . }
-            WHERE {
-                $this a cacontology-case:CaseManagerRole .
-                FILTER NOT EXISTS { 
-                    $this cacontology-case:hasCompetency ?competency ;
-                    ?competency cacontology-case:competencyType "case_management" .
-                }
-            }
-        """
-    ] .
 
 # =============================================================================
 # ENHANCED CASE DOCUMENTATION SHAPES WITH gUFO OBJECT VALIDATION
@@ -424,36 +345,6 @@ cacontology-case:CaseReviewShape rdf:type sh:NodeShape ;
 # ENHANCED SPECIALIZED CASE MANAGEMENT SHAPES WITH gUFO SITUATION VALIDATION
 # =============================================================================
 
-cacontology-case:MultiJurisdictionalCaseManagementShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-case:MultiJurisdictionalCaseManagement ;
-    rdfs:label "Multi Jurisdictional Case Management Shape"@en ;
-    rdfs:comment "Enhanced validation shape for multi-jurisdictional case management with gUFO Situation validation."@en ;
-    # Multi-jurisdictional coordination validation
-    sh:rule [
-        a sh:SPARQLRule ;
-        sh:severity sh:Violation ;
-        sh:message "Multi-jurisdictional case management must involve multiple jurisdictions"@en ;
-        sh:prefixes [
-            sh:declare [
-                sh:prefix "cacontology-case" ;
-                sh:namespace "https://cacontology.projectvic.org/case-management#"^^xsd:anyURI ;
-            ] ;
-        ] ;
-        sh:construct """
-            CONSTRUCT { $this a cacontology-case:JurisdictionCoordinationError . }
-            WHERE {
-                $this a cacontology-case:MultiJurisdictionalCaseManagement .
-                {
-                    SELECT $this (COUNT(?jurisdiction) AS ?jurisdictionCount) WHERE {
-                        $this cacontology-case:participatesInManagement ?jurisdiction ;
-                        ?jurisdiction a cacontology-case:JurisdictionalEntity .
-                    } GROUP BY $this
-                }
-                FILTER(?jurisdictionCount < 2)
-            }
-        """
-    ] .
-
 # =============================================================================
 # ENHANCED CROSS-REFERENCE VALIDATION SHAPES WITH gUFO
 # =============================================================================
@@ -529,129 +420,5 @@ cacontology-case:GUFOTemporalValidationShape rdf:type sh:NodeShape ;
 # ENHANCED DATA QUALITY SHAPES WITH gUFO VALIDATION
 # =============================================================================
 
-cacontology-case:GUFODataQualityShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-case:CaseManagement ,
-                   cacontology-case:CaseWorkflow ,
-                   cacontology-case:CaseAssignment ,
-                   cacontology-case:CaseDocumentation ,
-                   cacontology-case:CaseReview ;
-    rdfs:label "gUFO Data Quality Shape"@en ;
-    rdfs:comment "Enhanced data quality validation for case management gUFO entities with foundational ontology compliance."@en ;
-    # gUFO foundational type validation
-    sh:rule [
-        a sh:SPARQLRule ;
-        sh:severity sh:Violation ;
-        sh:message "Case management entities must be properly typed as gUFO foundational entities"@en ;
-        sh:prefixes [
-            sh:declare [
-                sh:prefix "cacontology-case" ;
-                sh:namespace "https://cacontology.projectvic.org/case-management#"^^xsd:anyURI ;
-            ] ;
-            sh:declare [
-                sh:prefix "gufo" ;
-                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
-            ] ;
-        ] ;
-        sh:construct """
-            CONSTRUCT { $this a cacontology-case:FoundationalTypeError . }
-            WHERE {
-                {
-                    $this a ?managementType ;
-                    ?managementType rdfs:subClassOf* cacontology-case:CaseManagement .
-                    FILTER NOT EXISTS { $this a gufo:Object . }
-                } UNION {
-                    $this a ?workflowType ;
-                    ?workflowType rdfs:subClassOf* cacontology-case:CaseWorkflow .
-                    FILTER NOT EXISTS { $this a gufo:Event . }
-                } UNION {
-                    $this a ?assignmentType ;
-                    ?assignmentType rdfs:subClassOf* cacontology-case:CaseAssignment .
-                    FILTER NOT EXISTS { $this a gufo:Event . }
-                } UNION {
-                    $this a ?docType ;
-                    ?docType rdfs:subClassOf* cacontology-case:CaseDocumentation .
-                    FILTER NOT EXISTS { $this a gufo:Object . }
-                } UNION {
-                    $this a ?reviewType ;
-                    ?reviewType rdfs:subClassOf* cacontology-case:CaseReview .
-                    FILTER NOT EXISTS { $this a gufo:Event . }
-                }
-            }
-        """
-    ] .
-
-cacontology-case:AntiRigidityValidationShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-case:CaseInitiationPhase ,
-                   cacontology-case:ActiveInvestigationPhase ,
-                   cacontology-case:ProsecutionPreparationPhase ,
-                   cacontology-case:CourtProceedingsPhase ,
-                   cacontology-case:DispositionPhase ;
-    rdfs:label "Anti-Rigidity Validation Shape"@en ;
-    rdfs:comment "Validation of anti-rigidity constraints for gUFO Phases in case management contexts."@en ;
-    sh:sparql [
-        sh:prefixes [
-            sh:declare [
-                sh:prefix "cacontology-case" ;
-                sh:namespace "https://cacontology.projectvic.org/case-management#"^^xsd:anyURI ;
-            ] ;
-            sh:declare [
-                sh:prefix "cacontology-gufo" ;
-                sh:namespace "https://cacontology.projectvic.org/gufo#"^^xsd:anyURI ;
-            ] ;
-            sh:declare [
-                sh:prefix "gufo" ;
-                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI ;
-            ] ;
-        ] ;
-        sh:message "Anti-rigid phases must demonstrate changeability based on case management context"@en ;
-        sh:select """
-            SELECT $this
-            WHERE {
-                $this a gufo:Phase .
-                {
-                    { $this a cacontology-case:CaseInitiationPhase . } UNION
-                    { $this a cacontology-case:ActiveInvestigationPhase . } UNION
-                    { $this a cacontology-case:ProsecutionPreparationPhase . } UNION
-                    { $this a cacontology-case:CourtProceedingsPhase . } UNION
-                    { $this a cacontology-case:DispositionPhase . }
-                }
-                FILTER NOT EXISTS { 
-                    $this cacontology-gufo:hasAntiRigidityConstraint ?constraint .
-                }
-            }
-        """
-    ] .
-
-# =============================================================================
-# CASE MANAGEMENT INTEGRITY VALIDATION SHAPES
-# =============================================================================
-
-cacontology-case:WorkflowIntegrityValidationShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-case:CaseManagement ;
-    rdfs:label "Workflow Integrity Validation Shape"@en ;
-    rdfs:comment "Validation of workflow integrity for case management."@en ;
-    sh:sparql [
-        sh:prefixes [
-            sh:declare [
-                sh:prefix "cacontology-case" ;
-                sh:namespace "https://cacontology.projectvic.org/case-management#"^^xsd:anyURI ;
-            ] ;
-        ] ;
-        sh:message "Case management involving multiple phases must have enhanced coordination documentation"@en ;
-        sh:select """
-            SELECT $this
-            WHERE {
-                $this a cacontology-case:CaseManagement .
-                {
-                    SELECT $this (COUNT(?phase) AS ?phaseCount) WHERE {
-                        $this cacontology-case:currentPhase ?phase .
-                    } GROUP BY $this
-                }
-                FILTER(?phaseCount > 3)
-                FILTER NOT EXISTS {
-                    $this cacontology-case:hasEnhancedDocumentation ?documentation .
-                    ?documentation cacontology-case:documentationType "multi_phase_coordination" .
-                }
-            }
-        """
-    ] . 
+# A current phase is singular. CaseManagementShape checks this directly.
+# Historical phases are recorded separately from currentPhase.

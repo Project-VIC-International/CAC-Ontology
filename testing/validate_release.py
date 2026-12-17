@@ -12,6 +12,7 @@ def main():
         ["testing/final_validation.py"],
         ["testing/check_undefined_terms.py", "--no-baseline"],
         ["testing/shacl_validation.py"],
+        ["testing/example_profiles.py"],
         ["-m", "unittest", "discover", "-s", "testing", "-p", "test_*.py", "-v"],
     )
     failed = []

@@ -14,18 +14,18 @@
 <https://cacontology.projectvic.org/asset-forfeiture> rdf:type owl:Ontology ;
     rdfs:label "CAC Asset Forfeiture and Financial Recovery Ontology with gUFO Integration"@en ;
     rdfs:comment "An ontology for representing asset forfeiture, property restraints, and financial recovery actions in Internet Crimes Against Children investigations, enhanced with comprehensive gUFO foundational modeling. Based on Criminal Assets Confiscation Taskforce (CACT) operations and Commonwealth financial penalties, featuring gUFO Events, Organizations, Objects, Roles, Phases, and Situations for enhanced semantic precision and anti-rigidity enforcement."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/asset-forfeiture/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/asset-forfeiture/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
     dcterms:issued "2025-05-23"^^xsd:date ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
     owl:imports <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/identity/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/observable/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/action/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/role/1.5.0> ,
-                <https://cacontology.projectvic.org/3.1.0> ,
-                <https://cacontology.projectvic.org/core/3.1.0> ,
+                <https://cacontology.projectvic.org/3.2.0> ,
+                <https://cacontology.projectvic.org/core/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> .
 
 # =============================================================================
@@ -77,14 +77,13 @@ cacontology-asset-forfeiture:CACTInvestigation rdf:type owl:Class ;
     rdfs:label "CACT Investigation"@en ;
     rdfs:comment "Investigation conducted by Criminal Assets Confiscation Taskforce targeting assets of child exploitation offenders. Enhanced as gUFO Event."@en ;
     rdfs:subClassOf cac-core:InvestigativeAction ;
-    cacontology-gufo:hasTemporalProperty cacontology-gufo:investigationBeginTime ,
+    cacontology-gufo:hasTemporalProperty cacontology-asset-forfeiture:investigationBeginTime ,
                                  cacontology-gufo:investigationEndTime .
 
 cacontology-asset-forfeiture:AssetAssessmentAction rdf:type owl:Class ;
     rdfs:label "Asset Assessment Action"@en ;
     rdfs:comment "Action to assess the value and ownership of assets for potential forfeiture. Enhanced as gUFO Event with assessment phases."@en ;
-    rdfs:subClassOf cac-core:LegalEvent ;
-    cacontology-gufo:hasTemporalProperty cacontology-gufo:assessmentCompletionTime .
+    rdfs:subClassOf cac-core:LegalEvent .
 
 # =============================================================================
 # FORFEITURE TARGET ASSETS AS gUFO OBJECTS
@@ -498,4 +497,29 @@ cacontology-asset-forfeiture:involvesCourtProceeding rdf:type owl:ObjectProperty
     rdfs:label "involves court proceeding"@en ;
     rdfs:comment "Links a legal proceedings phase to its associated court situation."@en ;
     rdfs:domain cacontology-asset-forfeiture:LegalProceedingsPhase ;
-    rdfs:range cacontology-asset-forfeiture:LegalProceedingsSituation . 
+    rdfs:range cacontology-asset-forfeiture:LegalProceedingsSituation .
+
+cacontology-asset-forfeiture:propertyOwner a owl:ObjectProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-asset-forfeiture-shapes.ttl#L236> ;
+    rdfs:label "property owner"@en ;
+    rdfs:comment "Links an asset in a forfeiture inquiry to a person identified as its owner."@en ;
+    rdfs:domain cac-core:EnduringEntity ;
+    rdfs:range uco-identity:Person .
+
+# Vocabulary for constraints and relationships in this module (#67, #68).
+
+cacontology-gufo:investigationEndTime a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-asset-forfeiture-shapes.ttl#L202> ;
+    rdfs:label "investigation end time"@en ;
+    rdfs:comment "Date and time when the asset investigation concluded."@en ;
+    rdfs:domain cacontology-asset-forfeiture:CACTInvestigation ;
+    rdfs:range xsd:dateTime .
+
+# Vocabulary for constraints and relationships in this module (#67, #68).
+
+cacontology-asset-forfeiture:investigationBeginTime a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-asset-forfeiture-shapes.ttl#L195> ;
+    rdfs:label "investigation begin time"@en ;
+    rdfs:comment "Start of the asset investigation, distinct from the case management workflow."@en ;
+    rdfs:domain cacontology-asset-forfeiture:CACTInvestigation ;
+    rdfs:range xsd:dateTime .

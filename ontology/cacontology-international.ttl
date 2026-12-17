@@ -17,12 +17,12 @@
 <https://cacontology.projectvic.org/international> rdf:type owl:Ontology ;
     rdfs:label "CAC International Cooperation Ontology"@en ;
     rdfs:comment "An ontology for modeling international cooperation, cross-border investigations, diplomatic protocols, and multilateral frameworks in Internet Crimes Against Children cases with gUFO foundational ontology enhancements for improved semantic precision, temporal modeling, and validation capabilities."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/international/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/international/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
     owl:imports <http://purl.org/nemo/gufo#/1.0.0> ,
-                <https://cacontology.projectvic.org/core/3.1.0> .
+                <https://cacontology.projectvic.org/core/3.2.0> .
 
 # =============================================================================
 # INTERNATIONAL PARTNERSHIP FRAMEWORK
@@ -955,4 +955,28 @@ cacontology-international:enablesAutomatedMatching rdf:type owl:ObjectProperty ;
     rdfs:label "enables automated matching"@en ;
     rdfs:comment "Links database network to automated cross-matching capabilities."@en ;
     rdfs:domain cacontology-international:GlobalDatabaseNetwork ;
-    rdfs:range cacontology-international:AutomatedCrossMatching . 
+    rdfs:range cacontology-international:AutomatedCrossMatching .
+
+# Vocabulary for constraints and relationships in this module (#67, #68).
+
+cacontology-international:USAustraliaCoordination a owl:Class ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-international-shapes.ttl#L439> ;
+    rdfs:label "USAustralia Coordination"@en ;
+    rdfs:comment "Coordination between participants in the United States and Australia on an investigation."@en ;
+    rdfs:subClassOf cac-core:CoordinationEvent .
+
+# Vocabulary for constraints and relationships in this module (#67, #68).
+
+cacontology-international:coordinatedBy a owl:ObjectProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-international-shapes.ttl#L881> ;
+    rdfs:label "coordinated by"@en ;
+    rdfs:comment "Identifies an organization coordinating this cross-border operation."@en ;
+    rdfs:domain cacontology-international:CrossBorderOperation ;
+    rdfs:range uco-identity:Organization .
+
+cacontology-international:partnerOrganization a owl:ObjectProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-international-shapes.ttl#L892> ;
+    rdfs:label "partner organization"@en ;
+    rdfs:comment "Identifies an organization participating in an international partnership."@en ;
+    rdfs:domain cacontology-international:InternationalPartnership ;
+    rdfs:range uco-identity:Organization .

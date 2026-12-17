@@ -19,17 +19,17 @@
 # Ontology Declaration
 <https://cacontology.projectvic.org> rdf:type owl:Ontology ;
     rdfs:label "CAC Ontology Core"@en ;
-    rdfs:comment "A core ontology for representing concepts and relationships specific to Crimes Against Children investigations, extending UCO and CASE with gUFO foundational ontology enhancements for improved semantic precision, temporal modeling, and validation capabilities. v3.1.0 introduces the semantic spine for disciplined ontological categorization."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    rdfs:comment "A core ontology for representing concepts and relationships specific to Crimes Against Children investigations, extending UCO and CASE with gUFO foundational ontology enhancements for improved semantic precision, temporal modeling, and validation capabilities. v3.0.0 introduced the semantic spine for disciplined ontological categorization."@en ;
+    owl:versionIRI <https://cacontology.projectvic.org/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
     dcterms:issued "2024-03-20"^^xsd:date ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
     owl:imports <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> ,
                 <https://ontology.caseontology.org/case/case/1.5.0> ,
-                <https://cacontology.projectvic.org/hotlines/3.1.0> ,
+                <https://cacontology.projectvic.org/hotlines/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> ,
-                <https://cacontology.projectvic.org/core/3.1.0> .
+                <https://cacontology.projectvic.org/core/3.2.0> .
 
 # =============================================================================
 # INVESTIGATION CLASSES (extending UCO with gUFO Object and Situation)
@@ -127,10 +127,16 @@ cacontology:UnknownVictimSubmission rdf:type owl:Class ;
 # =============================================================================
 
 # Base Criminal Events as gUFO Events
+cacontology:ChildCriminalExploitationEvent rdf:type owl:Class ;
+    rdfs:label "Child Criminal Exploitation Event"@en ;
+    rdfs:comment "An event in which someone exploits a power imbalance to coerce, control, manipulate or deceive a child into criminal activity. The child may also experience sexual exploitation. Describe each form of harm supported by the source."@en ;
+    rdfs:subClassOf cac-core:ExploitationEvent ;
+    dcterms:source <https://www.gov.uk/government/publications/child-exploitation-disruption-toolkit/child-exploitation-disruption-toolkit-accessible> .
+
 cacontology:ChildSexualAbuseEvent rdf:type owl:Class ;
     rdfs:label "Child Sexual Abuse Event"@en ;
-    rdfs:comment "A class representing any event involving child sexual abuse or exploitation. This is the base class for all CAC incidents modeled as gUFO Event. Victim and offender ages at the time of the event SHOULD be represented using cacontology-temporal:AgeAtTimeSituation instances rather than static age literals to support age-of-consent, Romeo-and-Juliet, and other temporal legal analyses."@en ;
-    rdfs:subClassOf cac-core:ExploitationEvent , uco-action:Crime .
+    rdfs:comment "A class representing any event involving child sexual abuse or exploitation. This is the base class for sexual abuse incidents. Victim and offender ages at the time of the event SHOULD be represented using cacontology-temporal:AgeAtTimeSituation instances rather than static age literals to support age-of-consent, Romeo-and-Juliet, and other temporal legal analyses."@en ;
+    rdfs:subClassOf cac-core:ExploitationEvent , uco-action:Action .
 
 cacontology:CSAMIncident rdf:type owl:Class ;
     rdfs:label "Child Sexual Abuse Material Incident"@en ;
@@ -164,13 +170,21 @@ cacontology:Sextortion rdf:type owl:Class ;
 # CAC Roles as gUFO Roles (anti-rigid)
 cacontology:VictimRole rdf:type owl:Class, gufo:Role ;
     rdfs:label "Victim Role"@en ;
-    rdfs:comment "Role of a person who is a victim of child sexual abuse or exploitation. Modeled as anti-rigid gUFO Role. When the victim's age is known at the time of a specific event or phase, it SHOULD be captured via one or more cacontology-temporal:AgeAtTimeSituation instances linked to the underlying person."@en ;
-    rdfs:subClassOf cac-core:Role , uco-role:VictimRole .
+    rdfs:comment "Role of a person who is a victim of child sexual abuse, sexual exploitation or criminal exploitation. Modeled as anti-rigid gUFO Role. When the victim's age is known at the time of a specific event or phase, it SHOULD be captured via one or more cacontology-temporal:AgeAtTimeSituation instances linked to the underlying person."@en ;
+    rdfs:subClassOf cac-core:Role .
+
+cacontology:CoercedParticipantRole rdf:type owl:Class, gufo:Role ;
+    rdfs:label "Coerced Participant Role"@en ;
+    rdfs:comment "Role held by an exploited person pressured or forced to participate in an event, including recruitment of peers. This records coercion without attributing culpability. The same person can also hold a VictimRole in the investigation."@en ;
+    rdfs:subClassOf cac-core:Role ;
+    owl:disjointWith cacontology:OffenderRole ;
+    dcterms:source <https://www.gov.uk/government/publications/child-exploitation-disruption-toolkit/child-exploitation-disruption-toolkit-accessible> ;
+    rdfs:seeAlso <https://github.com/Project-VIC-International/CAC-Ontology/issues/64> .
 
 cacontology:OffenderRole rdf:type owl:Class, gufo:Role ;
     rdfs:label "Offender Role"@en ;
     rdfs:comment "Role of a person who commits child sexual abuse or exploitation. Modeled as anti-rigid gUFO Role. When offender age or age-gap reasoning is relevant (e.g., Romeo-and-Juliet scenarios), age SHOULD be represented via cacontology-temporal:AgeAtTimeSituation instances for the corresponding person."@en ;
-    rdfs:subClassOf cac-core:Role , uco-role:OffenderRole .
+    rdfs:subClassOf cac-core:Role .
 
 cacontology:RescuerRole rdf:type owl:Class, gufo:Role ;
     rdfs:label "Rescuer Role"@en ;
@@ -263,7 +277,7 @@ cacontology:targetsService rdf:type owl:ObjectProperty ;
     rdfs:label "targets service"@en ;
     rdfs:comment "Links a legal process action to the digital service it targets."@en ;
     rdfs:domain cacontology:LegalProcessAction ;
-    rdfs:range uco-channel:DigitalService .
+    rdfs:range uco-observable:OnlineService .
 
 cacontology:legalInstrument rdf:type owl:ObjectProperty ;
     rdfs:label "legal instrument"@en ;
@@ -282,8 +296,15 @@ cacontology:rescuedVictim rdf:type owl:ObjectProperty ;
     rdfs:range uco-identity:Person .
 
 # =============================================================================
-# AGE-AT-TIME HELPER PROPERTIES (bridging core events/people to temporal age situations)
+# SOURCE-STATED PERSON ATTRIBUTES AND AGE-AT-TIME HELPER PROPERTIES
 # =============================================================================
+
+cacontology:gender rdf:type owl:DatatypeProperty ;
+    rdfs:label "gender"@en ;
+    rdfs:comment "Gender of a person as explicitly stated in the source record. Never infer a value. Use Unknown only when the source explicitly states that gender is unknown. Omit the property when the source is silent."@en ;
+    rdfs:domain uco-identity:Person ;
+    rdfs:range xsd:string ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/76> .
 
 cacontology:hasAgeSituation rdf:type owl:ObjectProperty ;
     rdfs:label "has age situation"@en ;
@@ -325,13 +346,13 @@ cacontology:usesChannel rdf:type owl:ObjectProperty ;
     rdfs:label "uses channel"@en ;
     rdfs:comment "Links an event to a digital service or communication channel."@en ;
     rdfs:domain cacontology:ChildSexualAbuseEvent ;
-    rdfs:range uco-channel:DigitalService .
+    rdfs:range uco-observable:OnlineService .
 
 cacontology:producesArtifact rdf:type owl:ObjectProperty ;
     rdfs:label "produces artifact"@en ;
     rdfs:comment "Links an event to a digital artifact it produces."@en ;
     rdfs:domain cacontology:ChildSexualAbuseEvent ;
-    rdfs:range uco-observable:DigitalArtifact .
+    rdfs:range cac-core:Artifact .
 
 cacontology:occursDuringPhase rdf:type owl:ObjectProperty ;
     rdfs:label "occurs during phase"@en ;
@@ -349,7 +370,7 @@ cacontology:severityLevel rdf:type owl:DatatypeProperty ;
 cacontology:depictsChild rdf:type owl:ObjectProperty ;
     rdfs:label "depicts child"@en ;
     rdfs:comment "Links a digital artifact to a child depicted in it."@en ;
-    rdfs:domain uco-observable:DigitalArtifact ;
+    rdfs:domain cac-core:Artifact ;
     rdfs:range uco-identity:Person .
 
 # Investigation Status Properties
@@ -399,7 +420,7 @@ cacontology:MultiDefendantIndictment rdf:type owl:Class ;
 cacontology:ConspiracyRole rdf:type owl:Class ;
     rdfs:label "Conspiracy Role"@en ;
     rdfs:comment "Role of individual within criminal conspiracy."@en ;
-    rdfs:subClassOf cac-core:Role , uco-role:OffenderRole .
+    rdfs:subClassOf cacontology:OffenderRole .
 
 cacontology:ConspiracyLeaderRole rdf:type owl:Class ;
     rdfs:label "Conspiracy Leader Role"@en ;
@@ -492,3 +513,46 @@ cacontology:Subject rdf:type owl:Class ;
     rdfs:comment "Continuity alias for the investigation-subject role. Deprecated in favor of case-investigation:Subject (a uco-role:Role whose conduct is within the scope of an investigation); new graphs should use the CASE class directly."@en ;
     owl:equivalentClass case-investigation:Subject ;
     owl:deprecated "true"^^xsd:boolean .
+
+# Relations used by the core participation and situation constraints (#68).
+
+cacontology:playsRole a owl:ObjectProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-core-shapes.ttl#L191> ;
+    rdfs:label "plays role"@en ;
+    rdfs:comment "Links a participant to a role it bears in a particular context."@en ;
+    rdfs:domain cac-core:EnduringEntity ;
+    rdfs:range cac-core:Role .
+
+cacontology:hasRole a owl:ObjectProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-core-shapes.ttl#L44> ;
+    rdfs:label "has role"@en ;
+    rdfs:comment "Relates an investigation to a role recorded for one of its participants."@en ;
+    rdfs:domain cacontology:CACInvestigation ;
+    rdfs:range cac-core:Role .
+
+cacontology:participatesInInvestigation a owl:ObjectProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-core-shapes.ttl#L151> ;
+    rdfs:label "participates in investigation"@en ;
+    rdfs:comment "Identifies the investigation in which this role is exercised."@en ;
+    rdfs:domain cac-core:Role ;
+    rdfs:range cacontology:CACInvestigation .
+
+cacontology:occursInSituation a owl:ObjectProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-core-shapes.ttl#L231> ;
+    rdfs:label "occurs in situation"@en ;
+    rdfs:comment "Identifies the circumstances in which an event occurred."@en ;
+    rdfs:domain cac-core:Event ;
+    rdfs:range cac-core:Situation .
+
+cacontology:createsSituation a owl:ObjectProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-core-shapes.ttl#L255> ;
+    rdfs:label "creates situation"@en ;
+    rdfs:comment "Identifies a situation brought about by an event."@en ;
+    rdfs:domain cac-core:Event ;
+    rdfs:range cac-core:Situation .
+
+cacontology:DigitalServiceFeature a owl:Class ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-grooming.ttl#L491> ;
+    rdfs:label "Digital Service Feature"@en ;
+    rdfs:comment "A capability offered by a digital service, such as guest messaging or a temporary account."@en ;
+    rdfs:subClassOf cac-core:EnduringEntity .

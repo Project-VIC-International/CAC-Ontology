@@ -15,14 +15,14 @@
 <https://cacontology.projectvic.org/investigation-coordination> rdf:type owl:Ontology ;
     rdfs:label "CAC Investigation Coordination Ontology"@en ;
     rdfs:comment "Comprehensive ontology for modeling investigation coordination processes, information sharing, resource sharing, communication protocols, and inter-agency collaboration within CAC investigations. Enhanced with gUFO (gentle Unified Foundational Ontology) integration for improved semantic precision and validation capabilities."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/investigation-coordination/3.1.0> ;
+    owl:versionIRI <https://cacontology.projectvic.org/investigation-coordination/3.2.0> ;
     dcterms:creator "CAC Ontology Team" ;
     dcterms:issued "2025-01-27"^^xsd:date ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
-    owl:versionInfo "3.1.0" ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    owl:versionInfo "3.2.0" ;
     owl:imports <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> ,
                 <https://ontology.caseontology.org/case/case/1.5.0> ,
-                <https://cacontology.projectvic.org/core/3.1.0> ,
+                <https://cacontology.projectvic.org/core/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> .
 
 # =============================================================================
@@ -840,35 +840,35 @@ cacontology-coord:hasCoordinationEffectiveness rdf:type owl:DatatypeProperty ;
     rdfs:comment "Coordination effectiveness level assessment (poor, fair, good, excellent, outstanding) - gUFO quality aspect."@en ;
     rdfs:domain cacontology-coord:InvestigationCoordination ;
     rdfs:range xsd:string ;
-    rdfs:subPropertyOf gufo:hasQuality .
+    rdfs:subPropertyOf gufo:hasQualityValue .
 
 cacontology-coord:hasComplexityLevel rdf:type owl:DatatypeProperty ;
     rdfs:label "has complexity level"@en ;
     rdfs:comment "Coordination complexity level assessment (simple, moderate, complex, highly_complex, extremely_complex) - gUFO quality aspect."@en ;
     rdfs:domain cacontology-coord:InvestigationCoordination ;
     rdfs:range xsd:string ;
-    rdfs:subPropertyOf gufo:hasQuality .
+    rdfs:subPropertyOf gufo:hasQualityValue .
 
 cacontology-coord:hasSuccessRate rdf:type owl:DatatypeProperty ;
     rdfs:label "has success rate"@en ;
     rdfs:comment "Success rate measurement (0.0 to 1.0) - gUFO quality aspect."@en ;
     rdfs:domain cacontology-coord:InvestigationCoordination ;
     rdfs:range xsd:double ;
-    rdfs:subPropertyOf gufo:hasQuality .
+    rdfs:subPropertyOf gufo:hasQualityValue .
 
 cacontology-coord:hasCoordinationIntensity rdf:type owl:DatatypeProperty ;
     rdfs:label "has coordination intensity"@en ;
     rdfs:comment "Coordination integration intensity (minimal, moderate, high, intensive, fully_integrated) - gUFO quality aspect."@en ;
     rdfs:domain cacontology-coord:JointInvestigation ;
     rdfs:range xsd:string ;
-    rdfs:subPropertyOf gufo:hasQuality .
+    rdfs:subPropertyOf gufo:hasQualityValue .
 
 cacontology-coord:hasUnificationLevel rdf:type owl:DatatypeProperty ;
     rdfs:label "has unification level"@en ;
     rdfs:comment "Unification degree measurement (0.0 to 1.0) - gUFO quality aspect."@en ;
     rdfs:domain cacontology-coord:JointInvestigation ;
     rdfs:range xsd:double ;
-    rdfs:subPropertyOf gufo:hasQuality .
+    rdfs:subPropertyOf gufo:hasQualityValue .
 
 # Information Sharing Quality Aspects
 cacontology-coord:hasSharingEfficiency rdf:type owl:DatatypeProperty ;
@@ -876,35 +876,35 @@ cacontology-coord:hasSharingEfficiency rdf:type owl:DatatypeProperty ;
     rdfs:comment "Information sharing efficiency level (poor, fair, good, excellent, optimal) - gUFO quality aspect."@en ;
     rdfs:domain cacontology-coord:InformationSharing ;
     rdfs:range xsd:string ;
-    rdfs:subPropertyOf gufo:hasQuality .
+    rdfs:subPropertyOf gufo:hasQualityValue .
 
 cacontology-coord:hasSecurityLevel rdf:type owl:DatatypeProperty ;
     rdfs:label "has security level"@en ;
     rdfs:comment "Security assessment level (basic, standard, enhanced, high, maximum) - gUFO quality aspect."@en ;
     rdfs:domain cacontology-coord:InformationSharing ;
     rdfs:range xsd:string ;
-    rdfs:subPropertyOf gufo:hasQuality .
+    rdfs:subPropertyOf gufo:hasQualityValue .
 
 cacontology-coord:hasTimeliness rdf:type owl:DatatypeProperty ;
     rdfs:label "has timeliness"@en ;
     rdfs:comment "Timeliness score measurement (0.0 to 1.0) - gUFO quality aspect."@en ;
     rdfs:domain cacontology-coord:InformationSharing ;
     rdfs:range xsd:double ;
-    rdfs:subPropertyOf gufo:hasQuality .
+    rdfs:subPropertyOf gufo:hasQualityValue .
 
 cacontology-coord:hasIntelligenceValue rdf:type owl:DatatypeProperty ;
     rdfs:label "has intelligence value"@en ;
     rdfs:comment "Intelligence value assessment (low, moderate, high, critical, exceptional) - gUFO quality aspect."@en ;
     rdfs:domain cacontology-coord:IntelligenceSharing ;
     rdfs:range xsd:string ;
-    rdfs:subPropertyOf gufo:hasQuality .
+    rdfs:subPropertyOf gufo:hasQualityValue .
 
 cacontology-coord:hasActionability rdf:type owl:DatatypeProperty ;
     rdfs:label "has actionability"@en ;
     rdfs:comment "Actionability score measurement (0.0 to 1.0) - gUFO quality aspect."@en ;
     rdfs:domain cacontology-coord:IntelligenceSharing ;
     rdfs:range xsd:double ;
-    rdfs:subPropertyOf gufo:hasQuality .
+    rdfs:subPropertyOf gufo:hasQualityValue .
 
 # Personnel Quality Aspects
 cacontology-coord:hasLiaisonEffectiveness rdf:type owl:DatatypeProperty ;
@@ -912,21 +912,21 @@ cacontology-coord:hasLiaisonEffectiveness rdf:type owl:DatatypeProperty ;
     rdfs:comment "Liaison effectiveness level (poor, adequate, good, excellent, exceptional) - gUFO quality aspect."@en ;
     rdfs:domain cacontology-coord:LiaisonOfficer ;
     rdfs:range xsd:string ;
-    rdfs:subPropertyOf gufo:hasQuality .
+    rdfs:subPropertyOf gufo:hasQualityValue .
 
 cacontology-coord:hasTrustLevel rdf:type owl:DatatypeProperty ;
     rdfs:label "has trust level"@en ;
     rdfs:comment "Trust relationship measurement (0.0 to 1.0) - gUFO quality aspect."@en ;
     rdfs:domain cacontology-coord:LiaisonOfficer ;
     rdfs:range xsd:double ;
-    rdfs:subPropertyOf gufo:hasQuality .
+    rdfs:subPropertyOf gufo:hasQualityValue .
 
 cacontology-coord:hasResponsiveness rdf:type owl:DatatypeProperty ;
     rdfs:label "has responsiveness"@en ;
     rdfs:comment "Response capability level (slow, moderate, good, rapid, immediate) - gUFO quality aspect."@en ;
     rdfs:domain cacontology-coord:LiaisonOfficer ;
     rdfs:range xsd:string ;
-    rdfs:subPropertyOf gufo:hasQuality .
+    rdfs:subPropertyOf gufo:hasQualityValue .
 
 # Data Quality Aspects
 cacontology-coord:hasDataQuality rdf:type owl:DatatypeProperty ;
@@ -943,7 +943,7 @@ cacontology-coord:hasDataQuality rdf:type owl:DatatypeProperty ;
         ) 
     ] ;
     rdfs:range xsd:string ;
-    rdfs:subPropertyOf gufo:hasQuality .
+    rdfs:subPropertyOf gufo:hasQualityValue .
 
 cacontology-coord:hasDataCompleteness rdf:type owl:DatatypeProperty ;
     rdfs:label "has data completeness"@en ;
@@ -959,7 +959,7 @@ cacontology-coord:hasDataCompleteness rdf:type owl:DatatypeProperty ;
         ) 
     ] ;
     rdfs:range xsd:double ;
-    rdfs:subPropertyOf gufo:hasQuality .
+    rdfs:subPropertyOf gufo:hasQualityValue .
 
 cacontology-coord:hasDataConsistency rdf:type owl:DatatypeProperty ;
     rdfs:label "has data consistency"@en ;
@@ -975,7 +975,7 @@ cacontology-coord:hasDataConsistency rdf:type owl:DatatypeProperty ;
         ) 
     ] ;
     rdfs:range xsd:double ;
-    rdfs:subPropertyOf gufo:hasQuality .
+    rdfs:subPropertyOf gufo:hasQualityValue .
 
 cacontology-coord:hasValidationLevel rdf:type owl:DatatypeProperty ;
     rdfs:label "has validation level"@en ;
@@ -991,21 +991,21 @@ cacontology-coord:hasValidationLevel rdf:type owl:DatatypeProperty ;
         ) 
     ] ;
     rdfs:range xsd:string ;
-    rdfs:subPropertyOf gufo:hasQuality .
+    rdfs:subPropertyOf gufo:hasQualityValue .
 
 cacontology-coord:hasReliability rdf:type owl:DatatypeProperty ;
     rdfs:label "has reliability"@en ;
     rdfs:comment "Reliability measurement (0.0 to 1.0) - gUFO quality aspect."@en ;
     rdfs:domain cacontology-coord:CoordinationMetrics ;
     rdfs:range xsd:double ;
-    rdfs:subPropertyOf gufo:hasQuality .
+    rdfs:subPropertyOf gufo:hasQualityValue .
 
 cacontology-coord:hasAccuracy rdf:type owl:DatatypeProperty ;
     rdfs:label "has accuracy"@en ;
     rdfs:comment "Accuracy measurement (0.0 to 1.0) - gUFO quality aspect."@en ;
     rdfs:domain cacontology-coord:CoordinationMetrics ;
     rdfs:range xsd:double ;
-    rdfs:subPropertyOf gufo:hasQuality .
+    rdfs:subPropertyOf gufo:hasQualityValue .
 
 # =============================================================================
 # gUFO PARTICIPATION AND PART-WHOLE RELATIONSHIPS
@@ -1066,7 +1066,7 @@ cacontology-coord:standsInQualifiedParticipation rdf:type owl:ObjectProperty ;
     rdfs:label "stands in qualified participation"@en ;
     rdfs:comment "Links entities to qualified participation situations in coordination - gUFO qualified relation."@en ;
     rdfs:domain [ owl:unionOf ( uco-identity:Organization uco-identity:Person ) ] ;
-    rdfs:range gufo:ParticipationSituation .
+    rdfs:range cacontology-coord:CoordinationParticipationSituation .
 
 cacontology-coord:standsInQualifiedParthood rdf:type owl:ObjectProperty ;
     rdfs:label "stands in qualified parthood"@en ;
@@ -1077,7 +1077,7 @@ cacontology-coord:standsInQualifiedParthood rdf:type owl:ObjectProperty ;
 cacontology-coord:concernsParticipant rdf:type owl:ObjectProperty ;
     rdfs:label "concerns participant"@en ;
     rdfs:comment "Links participation situations to the participating entities - gUFO qualified relation."@en ;
-    rdfs:domain gufo:ParticipationSituation ;
+    rdfs:domain cacontology-coord:CoordinationParticipationSituation ;
     rdfs:range [ owl:unionOf ( uco-identity:Organization uco-identity:Person ) ] .
 
 cacontology-coord:concernsTemporaryWhole rdf:type owl:ObjectProperty ;
@@ -1090,4 +1090,10 @@ cacontology-coord:concernsTemporaryPart rdf:type owl:ObjectProperty ;
     rdfs:label "concerns temporary part"@en ;
     rdfs:comment "Links part-whole situations to the part entity - gUFO qualified relation."@en ;
     rdfs:domain gufo:TemporaryParthoodSituation ;
-    rdfs:range [ owl:unionOf ( uco-identity:Organization case-investigation:Investigation ) ] . 
+    rdfs:range [ owl:unionOf ( uco-identity:Organization case-investigation:Investigation ) ] .
+
+cacontology-coord:CoordinationParticipationSituation a owl:Class ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-investigation-coordination.ttl#L1069> ;
+    rdfs:label "Coordination Participation Situation"@en ;
+    rdfs:comment "A situation qualifying the involvement of a participant in a coordination activity."@en ;
+    rdfs:subClassOf cac-core:Situation .

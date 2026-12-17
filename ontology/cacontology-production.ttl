@@ -16,18 +16,18 @@
 <https://cacontology.projectvic.org/production> rdf:type owl:Ontology ;
     rdfs:label "CAC Child Sexual Abuse Material Production Ontology"@en ;
     rdfs:comment "An ontology for representing the production of child sexual abuse material, including recording activities, equipment used, production sessions, and content creation patterns in CAC investigations, extending UCO and CASE with gUFO foundational ontology enhancements."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/production/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/production/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
     dcterms:issued "2024-12-19"^^xsd:date ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
     owl:imports <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/identity/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/observable/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/action/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/location/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/role/1.5.0> ,
-                <https://cacontology.projectvic.org/3.1.0> ,
+                <https://cacontology.projectvic.org/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> .
 
 # =============================================================================
@@ -37,7 +37,7 @@
 cacontology-production:ProductionOffense rdf:type owl:Class ;
     rdfs:label "Production Offense"@en ;
     rdfs:comment "Criminal offense involving the production, creation, or manufacturing of child sexual abuse material."@en ;
-    rdfs:subClassOf cac-core:ExploitationEvent, uco-action:Crime .
+    rdfs:subClassOf cac-core:ExploitationEvent, uco-action:Action .
 
 cacontology-production:LiveProductionEvent rdf:type owl:Class ;
     rdfs:label "Live Production Event"@en ;
@@ -168,7 +168,7 @@ cacontology-production:EditingEquipment rdf:type owl:Class ;
 cacontology-production:ProducedContent rdf:type owl:Class ;
     rdfs:label "Produced Content"@en ;
     rdfs:comment "Child sexual abuse material created through production activities."@en ;
-    rdfs:subClassOf uco-observable:DigitalArtifact, cac-core:Artifact .
+    rdfs:subClassOf cac-core:Artifact .
 
 cacontology-production:ProducedImage rdf:type owl:Class ;
     rdfs:label "Produced Image"@en ;
@@ -216,17 +216,17 @@ cacontology-production:ControlledEnvironment rdf:type owl:Class ;
 cacontology-production:ProductionVictim rdf:type owl:Class, gufo:Role ;
     rdfs:label "Production Victim"@en ;
     rdfs:comment "Child victim directly involved in production of sexual abuse material."@en ;
-    rdfs:subClassOf uco-role:VictimRole , cac-core:Role .
+    rdfs:subClassOf cacontology:VictimRole .
 
 cacontology-production:Producer rdf:type owl:Class, gufo:Role ;
     rdfs:label "Producer"@en ;
     rdfs:comment "Individual who creates, directs, or facilitates the production of child sexual abuse material."@en ;
-    rdfs:subClassOf uco-role:OffenderRole , cac-core:Role .
+    rdfs:subClassOf cacontology:OffenderRole .
 
 cacontology-production:ProductionFacilitator rdf:type owl:Class, gufo:Role ;
     rdfs:label "Production Facilitator"@en ;
     rdfs:comment "Individual who assists in or enables production activities without directly producing content."@en ;
-    rdfs:subClassOf uco-role:OffenderRole , cac-core:Role .
+    rdfs:subClassOf cacontology:OffenderRole .
 
 # =============================================================================
 # gUFO TEMPORAL PROPERTIES
@@ -558,4 +558,76 @@ cacontology-production:evidenceOf rdf:type owl:ObjectProperty ;
     rdfs:label "evidence of"@en ;
     rdfs:comment "Links produced content to the production offense it evidences."@en ;
     rdfs:domain cacontology-production:ProducedContent ;
-    rdfs:range cacontology-production:ProductionOffense . 
+    rdfs:range cacontology-production:ProductionOffense .
+
+# Vocabulary for constraints and relationships in this module (#67, #68).
+
+cacontology-production:durationMinutes a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-production-shapes.ttl#L308> ;
+    rdfs:label "duration minutes"@en ;
+    rdfs:comment "Duration of the recorded production activity in minutes."@en ;
+    rdfs:domain cacontology-production:ProductionOffense ;
+    rdfs:range xsd:decimal .
+
+cacontology-production:productionActivity a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-production-shapes.ttl#L92> ;
+    rdfs:label "production activity"@en ;
+    rdfs:comment "Activity recorded during this production phase."@en ;
+    rdfs:domain cacontology-production:ActiveProductionPhase ;
+    rdfs:range xsd:string .
+
+cacontology-production:streamingPlatform a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-production-shapes.ttl#L336> ;
+    rdfs:label "streaming platform"@en ;
+    rdfs:comment "Name of the service associated with the live event."@en ;
+    rdfs:domain cacontology-production:LiveProductionEvent ;
+    rdfs:range xsd:string .
+
+cacontology-production:viewerCount a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-production-shapes.ttl#L345> ;
+    rdfs:label "viewer count"@en ;
+    rdfs:comment "Reported number of viewers of the live event."@en ;
+    rdfs:domain cacontology-production:LiveProductionEvent ;
+    rdfs:range xsd:nonNegativeInteger .
+
+cacontology-production:productionExperience a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-production-shapes.ttl#L386> ;
+    rdfs:label "production experience"@en ;
+    rdfs:comment "Reported production experience in years."@en ;
+    rdfs:domain cacontology-production:Producer ;
+    rdfs:range xsd:decimal .
+
+cacontology-production:equipmentType a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-production-shapes.ttl#L438> ;
+    rdfs:label "equipment type"@en ;
+    rdfs:comment "Category of equipment associated with production."@en ;
+    rdfs:domain cacontology-production:ProductionEquipment ;
+    rdfs:range xsd:string .
+
+cacontology-production:equipmentCondition a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-production-shapes.ttl#L446> ;
+    rdfs:label "equipment condition"@en ;
+    rdfs:comment "Documented condition of the equipment when observed."@en ;
+    rdfs:domain cacontology-production:ProductionEquipment ;
+    rdfs:range xsd:string .
+
+cacontology-production:locationType a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-production-shapes.ttl#L485> ;
+    rdfs:label "location type"@en ;
+    rdfs:comment "Category of the location associated with production."@en ;
+    rdfs:domain cacontology-production:ProductionLocation ;
+    rdfs:range xsd:string .
+
+cacontology-production:accessControl a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-production-shapes.ttl#L501> ;
+    rdfs:label "access control"@en ;
+    rdfs:comment "Reported restrictions on entry to the location."@en ;
+    rdfs:domain cacontology-production:ProductionLocation ;
+    rdfs:range xsd:string .
+
+cacontology-production:privacyLevel a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-production-shapes.ttl#L493> ;
+    rdfs:label "privacy level"@en ;
+    rdfs:comment "Described level of privacy at the location."@en ;
+    rdfs:domain cacontology-production:ProductionLocation ;
+    rdfs:range xsd:string .

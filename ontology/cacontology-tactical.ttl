@@ -15,11 +15,11 @@
 <https://cacontology.projectvic.org/tactical> rdf:type owl:Ontology ;
     rdfs:label "CAC Tactical Law Enforcement Operations Ontology"@en ;
     rdfs:comment "An ontology for representing tactical law enforcement operations including SWAT operations, high-risk arrests, and specialized tactical procedures in Internet Crimes Against Children investigations, extending UCO and CASE with CASE Investigation ontology integration."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/tactical/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/tactical/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
     dcterms:issued "2024-12-19"^^xsd:date ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
     owl:imports <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/identity/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/observable/1.5.0> ,
@@ -28,8 +28,8 @@
                 <https://ontology.unifiedcyberontology.org/uco/role/1.5.0> ,
                 <https://ontology.caseontology.org/case/investigation/1.5.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> ,
-                <https://cacontology.projectvic.org/3.1.0> ,
-                <https://cacontology.projectvic.org/core/3.1.0> .
+                <https://cacontology.projectvic.org/3.2.0> ,
+                <https://cacontology.projectvic.org/core/3.2.0> .
 
 # =============================================================================
 # TACTICAL OPERATION CLASSES (extending UCO Action)
@@ -540,4 +540,106 @@ cacontology-tactical:afterActionReport rdf:type owl:DatatypeProperty ;
     rdfs:label "after action report"@en ;
     rdfs:comment "Whether formal after-action report was completed."@en ;
     rdfs:domain cacontology-tactical:TacticalOperation ;
-    rdfs:range xsd:boolean . 
+    rdfs:range xsd:boolean .
+
+# Vocabulary for constraints and relationships in this module (#67, #68).
+
+cacontology-tactical:documentsArrest a owl:ObjectProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-tactical-shapes.ttl#L955> ;
+    rdfs:label "documents arrest"@en ;
+    rdfs:comment "Identifies the arrest operation documented in this report."@en ;
+    rdfs:domain cacontology-tactical:ArrestReport ;
+    rdfs:range cacontology-tactical:ArrestOperation .
+
+cacontology-tactical:bookingDate a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-tactical-shapes.ttl#L840> ;
+    rdfs:label "booking date"@en ;
+    rdfs:comment "Date on which booking took place."@en ;
+    rdfs:domain cacontology-tactical:BookingAction ;
+    rdfs:range xsd:date .
+
+cacontology-tactical:bookingOfficer a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-tactical-shapes.ttl#L847> ;
+    rdfs:label "booking officer"@en ;
+    rdfs:comment "Name or identifier of the officer recorded for a booking."@en ;
+    rdfs:domain cacontology-tactical:BookingAction ;
+    rdfs:range xsd:string .
+
+cacontology-tactical:occursAtFacility a owl:ObjectProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-tactical-shapes.ttl#L854> ;
+    rdfs:label "occurs at facility"@en ;
+    rdfs:comment "Facility at which the booking was recorded."@en ;
+    rdfs:domain cacontology-tactical:BookingAction ;
+    rdfs:range cacontology-tactical:CorrectionalFacility .
+
+cacontology-tactical:correctionalFacilityName a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-tactical-shapes.ttl#L877> ;
+    rdfs:label "correctional facility name"@en ;
+    rdfs:comment "Name of the facility receiving persons in custody."@en ;
+    rdfs:domain cacontology-tactical:CorrectionalFacility ;
+    rdfs:range xsd:string .
+
+cacontology-tactical:immigrationHoldReason a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-tactical-shapes.ttl#L909> ;
+    rdfs:label "immigration hold reason"@en ;
+    rdfs:comment "Recorded basis given for a hold."@en ;
+    rdfs:domain cacontology-tactical:ImmigrationHold ;
+    rdfs:range xsd:string .
+
+cacontology-tactical:certificationRequired a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-tactical-shapes.ttl#L377> ;
+    rdfs:label "certification required"@en ;
+    rdfs:comment "Whether use of this item requires certification."@en ;
+    rdfs:domain cacontology-tactical:TacticalEquipment ;
+    rdfs:range xsd:boolean .
+
+cacontology-tactical:equipmentStatus a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-tactical-shapes.ttl#L369> ;
+    rdfs:label "equipment status"@en ;
+    rdfs:comment "Documented status of the equipment."@en ;
+    rdfs:domain cacontology-tactical:TacticalEquipment ;
+    rdfs:range xsd:string .
+
+cacontology-tactical:lastMaintenance a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-tactical-shapes.ttl#L393> ;
+    rdfs:label "last maintenance"@en ;
+    rdfs:comment "Date and time of the most recent recorded maintenance."@en ;
+    rdfs:domain cacontology-tactical:TacticalEquipment ;
+    rdfs:range xsd:dateTime .
+
+cacontology-tactical:maintenanceInterval a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-tactical-shapes.ttl#L384> ;
+    rdfs:label "maintenance interval"@en ;
+    rdfs:comment "Interval between maintenance activities in days."@en ;
+    rdfs:domain cacontology-tactical:TacticalEquipment ;
+    rdfs:range xsd:decimal .
+
+cacontology-tactical:operationScope a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-tactical-shapes.ttl#L39> ;
+    rdfs:label "operation scope"@en ;
+    rdfs:comment "Scope category assigned to the operation."@en ;
+    rdfs:domain cacontology-tactical:TacticalOperation ;
+    rdfs:range xsd:string .
+
+cacontology-tactical:operationStatus a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-tactical-shapes.ttl#L55> ;
+    rdfs:label "operation status"@en ;
+    rdfs:comment "Current recorded status of the operation."@en ;
+    rdfs:domain cacontology-tactical:TacticalOperation ;
+    rdfs:range xsd:string .
+
+cacontology-tactical:personnelCount a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-tactical-shapes.ttl#L63> ;
+    rdfs:label "personnel count"@en ;
+    rdfs:comment "Count of personnel recorded for the operation."@en ;
+    rdfs:domain cacontology-tactical:TacticalOperation ;
+    rdfs:range xsd:nonNegativeInteger .
+
+# Vocabulary for constraints and relationships in this module (#67, #68).
+
+cacontology-tactical:reportDate a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-tactical-shapes.ttl#L577> ;
+    rdfs:label "report date"@en ;
+    rdfs:comment "Date on the arrest report."@en ;
+    rdfs:domain cacontology-tactical:ArrestReport ;
+    rdfs:range xsd:date .

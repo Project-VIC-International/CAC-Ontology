@@ -1,0 +1,15 @@
+PREFIX mc: <https://cacontology.projectvic.org/missing-child#>
+PREFIX uco-action: <https://ontology.unifiedcyberontology.org/uco/action/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# Sources at risk in the next 24 hours and retrieved footage awaiting review.
+SELECT ?entry ?camera ?status ?deadline WHERE {
+    ?entry a mc:VideoCanvassEntry ; mc:videoReviewStatus ?status .
+    OPTIONAL { ?entry uco-action:object ?camera }
+    OPTIONAL { ?entry mc:videoRetentionDeadline ?deadline }
+    BIND (xsd:dateTime(STR(?deadline)) AS ?atRisk)
+    FILTER (?status = "retrieved_not_reviewed" ||
+            (?status = "not_retrieved" && ?atRisk >= NOW() &&
+             ?atRisk <= NOW() + "PT24H"^^xsd:dayTimeDuration))
+}
+ORDER BY ?deadline

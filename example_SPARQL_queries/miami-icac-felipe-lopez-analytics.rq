@@ -193,32 +193,21 @@ ORDER BY ?authorizationLabel
 ################################################################################
 #
 # Purpose:
-#   Query the booking information and immigration hold details for the
-#   defendant. Relevant for custody and deportation proceedings.
+#   Report only facilities and holds linked to the same booking.
 
-SELECT DISTINCT
-    ?defendant
-    ?defendantLabel
-    ?nationality
-    ?facility
-    ?facilityName
-    ?immigrationHold
-    ?holdReason
+SELECT DISTINCT ?booking ?facilityName ?immigrationHold ?agency
 WHERE {
-    ?defendant rdf:type uco-identity:Person ;
-               rdfs:label ?defendantLabel .
-
-    OPTIONAL { ?defendant cacontology:nationality ?nationality . }
+    ?booking a cacontology-tactical:BookingAction .
     OPTIONAL {
-        ?defendant cacontology-tactical:hasImmigrationHold ?immigrationHold .
-        ?immigrationHold cacontology-tactical:immigrationHoldReason ?holdReason .
+        ?booking cacontology-tactical:bookedAt ?facility .
+        ?facility cacontology-tactical:facilityName ?facilityName .
     }
     OPTIONAL {
-        ?booking cacontology-tactical:occursAtFacility ?facility .
-        ?facility cacontology-tactical:correctionalFacilityName ?facilityName .
+        ?booking cacontology-tactical:hasImmigrationHold ?immigrationHold .
+        OPTIONAL { ?immigrationHold cacontology-tactical:holdingAgency ?agency }
     }
 }
-ORDER BY ?defendantLabel
+ORDER BY ?booking
 
 ;
 
@@ -414,8 +403,8 @@ ORDER BY ?actionLabel
 SELECT DISTINCT
     ?defendant
     ?defendantLabel
-    ?age
-    ?nationality
+
+
     ?charge
     ?chargeLabel
     ?statute
@@ -424,8 +413,7 @@ WHERE {
 
     ?defendant rdfs:label ?defendantLabel .
 
-    OPTIONAL { ?defendant cacontology:age ?age . }
-    OPTIONAL { ?defendant cacontology:nationality ?nationality . }
+
 
     OPTIONAL {
         ?defendant cacontology-legal-outcomes:chargedWith ?charge .
@@ -465,4 +453,3 @@ WHERE {
     }
 }
 ORDER BY ?arrangementLabel
-

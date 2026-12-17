@@ -17,18 +17,18 @@
 <https://cacontology.projectvic.org/forensics> rdf:type owl:Ontology ;
     rdfs:label "CAC Digital Forensics Ontology"@en ;
     rdfs:comment "An ontology for representing digital forensics concepts specific to Internet Crimes Against Children investigations, extending UCO and CASE with gUFO foundational ontology enhancements. This ontology provides forensic acquisition, chain of custody, evidence handling, and tool provenance capabilities."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/forensics/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/forensics/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
     dcterms:issued "2024-12-19"^^xsd:date ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
     owl:imports <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/observable/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/action/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/tool/1.5.0> ,
                 <https://ontology.caseontology.org/case/case/1.5.0> ,
-                <https://cacontology.projectvic.org/3.1.0> ,
-                <https://cacontology.projectvic.org/core/3.1.0> ,
+                <https://cacontology.projectvic.org/3.2.0> ,
+                <https://cacontology.projectvic.org/core/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> .
 
 # =============================================================================
@@ -1074,3 +1074,196 @@ cacontology-forensics:supportsAttributionOf rdf:type owl:ObjectProperty ;
     rdfs:label "supports attribution of"@en ;
     rdfs:comment "Links an attribution assessment or correlation evidence to the person whose control of the observables it supports."@en ;
     rdfs:range uco-identity:Person .
+
+# Vocabulary for constraints and relationships in this module (#67, #68).
+
+cacontology-forensics:acquisitionQuality a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-forensics-shapes.ttl#L170> ;
+    rdfs:label "acquisition quality"@en ;
+    rdfs:comment "Assessed quality of the acquisition, distinct from the completeness of the copy."@en ;
+    rdfs:domain cacontology-forensics:ForensicAcquisitionAction ;
+    rdfs:range xsd:string .
+
+cacontology-forensics:acquisitionCompleteness a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-forensics-shapes.ttl#L176> ;
+    rdfs:label "acquisition completeness"@en ;
+    rdfs:comment "Estimated fraction of the intended acquisition completed, from zero to one."@en ;
+    rdfs:domain cacontology-forensics:ForensicAcquisitionAction ;
+    rdfs:range xsd:double .
+
+cacontology-forensics:custodyIntegrity a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-forensics-shapes.ttl#L228> ;
+    rdfs:label "custody integrity"@en ;
+    rdfs:comment "Recorded assessment of the integrity of this custody step."@en ;
+    rdfs:domain cacontology-forensics:ChainOfCustodyAction ;
+    rdfs:range xsd:string .
+
+cacontology-forensics:verificationMethod a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-forensics-shapes.ttl#L257> ;
+    rdfs:label "verification method"@en ;
+    rdfs:comment "Algorithm used to compute the digest or checksum compared during verification."@en ;
+    rdfs:domain cacontology-forensics:EvidenceVerificationAction ;
+    rdfs:range xsd:string .
+
+cacontology-forensics:verificationResult a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-forensics-shapes.ttl#L263> ;
+    rdfs:label "verification result"@en ;
+    rdfs:comment "Outcome of comparing the evidence to the expected verification value."@en ;
+    rdfs:domain cacontology-forensics:EvidenceVerificationAction ;
+    rdfs:range xsd:string .
+
+cacontology-forensics:timelineScope a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-forensics-shapes.ttl#L292> ;
+    rdfs:label "timeline scope"@en ;
+    rdfs:comment "Set of sources covered by the timeline analysis."@en ;
+    rdfs:domain cacontology-forensics:TimelineAnalysisAction ;
+    rdfs:range xsd:string .
+
+cacontology-forensics:temporalAccuracy a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-forensics-shapes.ttl#L298> ;
+    rdfs:label "temporal accuracy"@en ;
+    rdfs:comment "Reported accuracy score for the timeline, on a zero to one scale."@en ;
+    rdfs:domain cacontology-forensics:TimelineAnalysisAction ;
+    rdfs:range xsd:double .
+
+cacontology-forensics:extractionCompleteness a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-forensics-shapes.ttl#L328> ;
+    rdfs:label "extraction completeness"@en ;
+    rdfs:comment "Estimated fraction of the targeted metadata extracted."@en ;
+    rdfs:domain cacontology-forensics:MetadataExtractionAction ;
+    rdfs:range xsd:double .
+
+cacontology-forensics:metadataTypes a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-forensics-shapes.ttl#L335> ;
+    rdfs:label "metadata types"@en ;
+    rdfs:comment "Description of the kinds of metadata extracted."@en ;
+    rdfs:domain cacontology-forensics:MetadataExtractionAction ;
+    rdfs:range xsd:string .
+
+cacontology-forensics:imageFormat a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-forensics-shapes.ttl#L367> ;
+    rdfs:label "image format"@en ;
+    rdfs:comment "Container or representation used to store the forensic image."@en ;
+    rdfs:domain cacontology-forensics:ForensicImage ;
+    rdfs:range xsd:string .
+
+cacontology-forensics:compressionUsed a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-forensics-shapes.ttl#L373> ;
+    rdfs:label "compression used"@en ;
+    rdfs:comment "Whether the forensic image was stored with compression."@en ;
+    rdfs:domain cacontology-forensics:ForensicImage ;
+    rdfs:range xsd:boolean .
+
+cacontology-forensics:imageIntegrity a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-forensics-shapes.ttl#L378> ;
+    rdfs:label "image integrity"@en ;
+    rdfs:comment "Recorded verification status of the forensic image."@en ;
+    rdfs:domain cacontology-forensics:ForensicImage ;
+    rdfs:range xsd:string .
+
+cacontology-forensics:recoveryConfidence a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-forensics-shapes.ttl#L402> ;
+    rdfs:label "recovery confidence"@en ;
+    rdfs:comment "Reported confidence in the file recovery, from zero to one."@en ;
+    rdfs:domain cacontology-forensics:RecoveredFile ;
+    rdfs:range xsd:double .
+
+cacontology-forensics:dataIntegrity a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-forensics-shapes.ttl#L409> ;
+    rdfs:label "data integrity"@en ;
+    rdfs:comment "Recorded completeness or corruption of the recovered data."@en ;
+    rdfs:domain cacontology-forensics:RecoveredFile ;
+    rdfs:range xsd:string .
+
+cacontology-forensics:documentType a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-forensics-shapes.ttl#L433> ;
+    rdfs:label "document type"@en ;
+    rdfs:comment "Kind of transaction recorded in the custody document."@en ;
+    rdfs:domain cacontology-forensics:CustodyDocument ;
+    rdfs:range xsd:string .
+
+cacontology-forensics:documentStatus a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-forensics-shapes.ttl#L439> ;
+    rdfs:label "document status"@en ;
+    rdfs:comment "Current lifecycle state of the custody record."@en ;
+    rdfs:domain cacontology-forensics:CustodyDocument ;
+    rdfs:range xsd:string .
+
+cacontology-forensics:toolVersion a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-forensics-shapes.ttl#L465> ;
+    rdfs:label "tool version"@en ;
+    rdfs:comment "Version identifier for the forensic tool used."@en ;
+    rdfs:domain [ owl:unionOf ( cacontology-forensics:ForensicImagingTool cacontology-forensics:HashingTool cacontology-forensics:MemoryForensicTool cacontology-forensics:MobileForensicTool cacontology-forensics:NetworkForensicTool ) ] ;
+    rdfs:range xsd:string .
+
+cacontology-forensics:validationStatus a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-forensics-shapes.ttl#L470> ;
+    rdfs:label "validation status"@en ;
+    rdfs:comment "Recorded validation or approval status of the tool."@en ;
+    rdfs:domain [ owl:unionOf ( cacontology-forensics:ForensicImagingTool cacontology-forensics:HashingTool cacontology-forensics:MemoryForensicTool cacontology-forensics:MobileForensicTool cacontology-forensics:NetworkForensicTool ) ] ;
+    rdfs:range xsd:string .
+
+cacontology-forensics:toolReliability a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-forensics-shapes.ttl#L476> ;
+    rdfs:label "tool reliability"@en ;
+    rdfs:comment "Reported reliability score for the tool, from zero to one."@en ;
+    rdfs:domain [ owl:unionOf ( cacontology-forensics:ForensicImagingTool cacontology-forensics:HashingTool cacontology-forensics:MemoryForensicTool cacontology-forensics:MobileForensicTool cacontology-forensics:NetworkForensicTool ) ] ;
+    rdfs:range xsd:double .
+
+cacontology-forensics:certificationLevel a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-forensics-shapes.ttl#L508> ;
+    rdfs:label "certification level"@en ;
+    rdfs:comment "Recorded qualification level of the examiner."@en ;
+    rdfs:domain cacontology-forensics:ForensicExaminerRole ;
+    rdfs:range xsd:string .
+
+cacontology-forensics:specializationArea a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-forensics-shapes.ttl#L514> ;
+    rdfs:label "specialization area"@en ;
+    rdfs:comment "Area of practice recorded for this examiner role."@en ;
+    rdfs:domain cacontology-forensics:ForensicExaminerRole ;
+    rdfs:range xsd:string .
+
+cacontology-forensics:custodyAuthority a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-forensics-shapes.ttl#L540> ;
+    rdfs:label "custody authority"@en ;
+    rdfs:comment "Authority under which this custodian is permitted to hold evidence."@en ;
+    rdfs:domain cacontology-forensics:EvidenceCustodianRole ;
+    rdfs:range xsd:string .
+
+cacontology-forensics:accessLevel a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-forensics-shapes.ttl#L545> ;
+    rdfs:label "access level"@en ;
+    rdfs:comment "Access rights assigned to the custodian for the evidence."@en ;
+    rdfs:domain cacontology-forensics:EvidenceCustodianRole ;
+    rdfs:range xsd:string .
+
+# Vocabulary for constraints and relationships in this module (#67, #68).
+
+cacontology-forensics:examinedBy a owl:ObjectProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-forensics-shapes.ttl#L560> ;
+    rdfs:label "examined by"@en ;
+    rdfs:comment "Identifies the examiner or examiner role associated with a forensic event."@en ;
+    rdfs:domain cac-core:Event ;
+    rdfs:range uco-core:UcoObject .
+
+cacontology-forensics:performedBy a owl:ObjectProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-forensics-shapes.ttl#L561> ;
+    rdfs:label "performed by"@en ;
+    rdfs:comment "Identifies the participant responsible for carrying out the forensic event."@en ;
+    rdfs:domain cac-core:Event ;
+    rdfs:range uco-core:UcoObject .
+
+cacontology-forensics:witnessedBy a owl:ObjectProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-forensics-shapes.ttl#L562> ;
+    rdfs:label "witnessed by"@en ;
+    rdfs:comment "Identifies a participant who observed the forensic event."@en ;
+    rdfs:domain cac-core:Event ;
+    rdfs:range uco-core:UcoObject .
+
+cacontology-forensics:authorizedBy a owl:ObjectProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-forensics-shapes.ttl#L563> ;
+    rdfs:label "authorized by"@en ;
+    rdfs:comment "Identifies a participant who granted authorization for the forensic event."@en ;
+    rdfs:domain cac-core:Event ;
+    rdfs:range uco-core:UcoObject .

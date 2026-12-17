@@ -17,14 +17,14 @@
 <https://cacontology.projectvic.org/abduction> rdf:type owl:Ontology ;
     rdfs:label "CAC Stranger Abduction & Weapon-Based Coercion Ontology"@en ;
     rdfs:comment "Specialized ontology for modeling stranger abduction patterns, weapon-based coercion, disguise use, and opportunistic predation in child sexual exploitation cases, based on cases like Brooklyn DA v. Christopher Fiesco (2024)."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/abduction/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/abduction/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
     dcterms:issued "2025-01-28"^^xsd:date ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
     owl:imports <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> ,
                 <https://ontology.caseontology.org/case/case/1.5.0> ,
-                <https://cacontology.projectvic.org/core/3.1.0> .
+                <https://cacontology.projectvic.org/core/3.2.0> .
 
 # =============================================================================
 # STRANGER ABDUCTION CORE CLASSES
@@ -716,4 +716,48 @@ cacontology-abduction:triggersInvestigation rdf:type owl:ObjectProperty ;
     rdfs:label "triggers investigation"@en ;
     rdfs:comment "Links victim reporting to investigation it triggers."@en ;
     rdfs:domain cacontology-abduction:PostAbductionReporting ;
-    rdfs:range cacontology-abduction:StrangerAbductionInvestigation . 
+    rdfs:range cacontology-abduction:StrangerAbductionInvestigation .
+
+# Vocabulary for constraints and relationships in this module (#67, #68).
+
+cacontology-abduction:abductionTime a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-stranger-abduction-shapes.ttl#L56> ;
+    rdfs:label "abduction time"@en ;
+    rdfs:comment "Date and time of the reported abduction, distinct from receipt of a report."@en ;
+    rdfs:domain cacontology-abduction:StrangerAbduction ;
+    rdfs:range xsd:dateTime .
+
+cacontology-abduction:reportedTime a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-stranger-abduction-shapes.ttl#L63> ;
+    rdfs:label "reported time"@en ;
+    rdfs:comment "Date and time when the abduction was reported to the receiving authority."@en ;
+    rdfs:domain cacontology-abduction:StrangerAbduction ;
+    rdfs:range xsd:dateTime .
+
+cacontology-abduction:abductionType a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-stranger-abduction-shapes.ttl#L31> ;
+    rdfs:label "abduction type"@en ;
+    rdfs:comment "Reported classification of the abduction."@en ;
+    rdfs:domain cacontology-abduction:StrangerAbduction ;
+    rdfs:range xsd:string .
+
+cacontology-abduction:riskLevel a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-stranger-abduction-shapes.ttl#L79> ;
+    rdfs:label "risk level"@en ;
+    rdfs:comment "Assessed level of risk in the reported incident."@en ;
+    rdfs:domain cacontology-abduction:StrangerAbduction ;
+    rdfs:range xsd:string .
+
+cacontology-abduction:victimAge a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-stranger-abduction-shapes.ttl#L47> ;
+    rdfs:label "victim age"@en ;
+    rdfs:comment "Reported age in completed years at the time of the incident."@en ;
+    rdfs:domain cacontology-abduction:StrangerAbduction ;
+    rdfs:range xsd:nonNegativeInteger .
+
+cacontology-abduction:responseTime a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-stranger-abduction-shapes.ttl#L70> ;
+    rdfs:label "response time"@en ;
+    rdfs:comment "Elapsed time in hours between the report and the documented response."@en ;
+    rdfs:domain cacontology-abduction:StrangerAbduction ;
+    rdfs:range xsd:decimal .

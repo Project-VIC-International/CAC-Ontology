@@ -1,3 +1,4 @@
+@prefix cacontology: <https://cacontology.projectvic.org#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -16,18 +17,18 @@
 <https://cacontology.projectvic.org/platforms> rdf:type owl:Ontology ;
     rdfs:label "CAC Technology Platforms & Service Providers Ontology"@en ;
     rdfs:comment "An ontology for representing technology platforms, digital services, and Electronic Service Provider (ESP) capabilities in the context of child protection with gUFO foundational ontology enhancements for improved semantic precision, temporal modeling, and validation capabilities, extending UCO and CASE. This ontology covers social media platforms, messaging services, content hosting, and service provider policies and capabilities."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/platforms/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/platforms/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
     dcterms:issued "2024-12-19"^^xsd:date ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
     owl:imports <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/observable/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/identity/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/action/1.5.0> ,
-                <https://cacontology.projectvic.org/3.1.0> ,
-                <https://cacontology.projectvic.org/core/3.1.0> ,
-                <https://cacontology.projectvic.org/grooming/3.1.0> ,
+                <https://cacontology.projectvic.org/3.2.0> ,
+                <https://cacontology.projectvic.org/core/3.2.0> ,
+                <https://cacontology.projectvic.org/grooming/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> .
 
 # =============================================================================
@@ -784,12 +785,12 @@ cacontology-platforms:AnonymousChatPlatform rdf:type owl:Class ;
 cacontology-platforms:GuestChatFeature rdf:type owl:Class ;
     rdfs:label "Guest Chat Feature"@en ;
     rdfs:comment "Platform feature allowing users to chat without creating accounts or verifying identity."@en ;
-    rdfs:subClassOf uco-observable:DigitalServiceFeature .
+    rdfs:subClassOf cacontology:DigitalServiceFeature .
 
 cacontology-platforms:TemporaryAccountSystem rdf:type owl:Class ;
     rdfs:label "Temporary Account System"@en ;
     rdfs:comment "System allowing creation of temporary accounts with minimal verification requirements."@en ;
-    rdfs:subClassOf uco-observable:DigitalServiceFeature .
+    rdfs:subClassOf cacontology:DigitalServiceFeature .
 
 cacontology-platforms:MinimalVerificationRequirement rdf:type owl:Class ;
     rdfs:label "Minimal Verification Requirement"@en ;
@@ -1063,4 +1064,69 @@ cacontology-platforms:misuseDescription rdf:type owl:DatatypeProperty ;
     rdfs:label "misuse description"@en ;
     rdfs:comment "Narrative description of how the affordance was misused to enable the phase transition."@en ;
     rdfs:domain cacontology-platforms:AffordanceMisuse ;
-    rdfs:range xsd:string . 
+    rdfs:range xsd:string .
+
+# Vocabulary for constraints and relationships in this module (#67, #68).
+
+cacontology-platforms:userCount a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-platforms-shapes.ttl#L497> ;
+    rdfs:label "user count"@en ;
+    rdfs:comment "Number of distinct users recorded in the database."@en ;
+    rdfs:domain cacontology-platforms:MassUserDatabase ;
+    rdfs:range xsd:nonNegativeInteger .
+
+cacontology-platforms:processingTimeframeDays a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-platforms-shapes.ttl#L506> ;
+    rdfs:label "processing timeframe days"@en ;
+    rdfs:comment "Elapsed time in days for the processing described."@en ;
+    rdfs:domain cacontology-platforms:MassUserDatabase ;
+    rdfs:range xsd:nonNegativeInteger .
+
+cacontology-platforms:platformScale a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-platforms-shapes.ttl#L520> ;
+    rdfs:label "platform scale"@en ;
+    rdfs:comment "Scale category assigned to the platform by user population."@en ;
+    rdfs:domain cacontology-platforms:UserScaleClassification ;
+    rdfs:range xsd:string .
+
+cacontology-platforms:millionPlusUsers a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-platforms-shapes.ttl#L528> ;
+    rdfs:label "million plus users"@en ;
+    rdfs:comment "Whether the reported user count reaches one million."@en ;
+    rdfs:domain cacontology-platforms:UserScaleClassification ;
+    rdfs:range xsd:boolean .
+
+cacontology-platforms:userRiskLevel a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-platforms-shapes.ttl#L561> ;
+    rdfs:label "user risk level"@en ;
+    rdfs:comment "Risk category assigned in this user assessment."@en ;
+    rdfs:domain cacontology-platforms:UserRiskClassification ;
+    rdfs:range xsd:string .
+
+cacontology-platforms:operationScale a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-platforms-shapes.ttl#L466> ;
+    rdfs:label "operation scale"@en ;
+    rdfs:comment "Scope category for the platform takedown."@en ;
+    rdfs:domain cacontology-platforms:LargeScalePlatformTakedown ;
+    rdfs:range xsd:string .
+
+cacontology-platforms:countriesInvolved a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-platforms-shapes.ttl#L474> ;
+    rdfs:label "countries involved"@en ;
+    rdfs:comment "Count of countries participating in the takedown."@en ;
+    rdfs:domain cacontology-platforms:LargeScalePlatformTakedown ;
+    rdfs:range xsd:nonNegativeInteger .
+
+cacontology-platforms:evidenceVolumeTerabytes a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-platforms-shapes.ttl#L483> ;
+    rdfs:label "evidence volume terabytes"@en ;
+    rdfs:comment "Volume of evidence recorded in terabytes."@en ;
+    rdfs:domain cacontology-platforms:LargeScalePlatformTakedown ;
+    rdfs:range xsd:decimal .
+
+cacontology-platforms:automatedProcessingPercentage a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-platforms-shapes.ttl#L547> ;
+    rdfs:label "automated processing percentage"@en ;
+    rdfs:comment "Percentage of processing documented as automated."@en ;
+    rdfs:domain cacontology-platforms:MassUserBehaviorAnalysis ;
+    rdfs:range xsd:decimal .

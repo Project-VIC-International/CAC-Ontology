@@ -12,11 +12,11 @@
 <https://cacontology.projectvic.org/prevention/shapes> rdf:type owl:Ontology ;
     rdfs:label "CAC Prevention SHACL Shapes"@en ;
     rdfs:comment "SHACL validation shapes for the CAC Prevention Ontology, providing validation for prevention programs, education initiatives, safety protocols, and community outreach efforts."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/prevention/shapes/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/prevention/shapes/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
-    owl:imports <https://cacontology.projectvic.org/prevention/3.1.0> ,
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    owl:imports <https://cacontology.projectvic.org/prevention/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> .
 
@@ -202,8 +202,7 @@ cacontology-prevention:EducationalResourceShape rdf:type sh:NodeShape ;
         sh:path cacontology-prevention:targetAudience ;
         sh:datatype xsd:string ;
         sh:minCount 0 ;
-        sh:maxCount 1 ;
-        sh:in ( "children" "parents" "educators" "healthcare_providers" "community_members" "professionals" "general_public" ) ;
+        sh:in ( "children" "youth" "victim_survivor" "parents" "educators" "healthcare_providers" "community_members" "professionals" "general_public" ) ;
         sh:message "Target audience must be from the allowed list."@en
     ] .
 
@@ -215,8 +214,7 @@ cacontology-prevention:PreventionMaterialShape rdf:type sh:NodeShape ;
         sh:path cacontology-prevention:targetAudience ;
         sh:datatype xsd:string ;
         sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:in ( "children" "parents" "educators" "healthcare_providers" "community_members" "professionals" "general_public" ) ;
+        sh:in ( "children" "youth" "victim_survivor" "parents" "educators" "healthcare_providers" "community_members" "professionals" "general_public" ) ;
         sh:message "Prevention material must specify target audience."@en
     ] .
 
@@ -264,8 +262,7 @@ cacontology-prevention:SafetyGuidelineShape rdf:type sh:NodeShape ;
         sh:path cacontology-prevention:targetAudience ;
         sh:datatype xsd:string ;
         sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:in ( "children" "parents" "educators" "healthcare_providers" "community_members" "professionals" "general_public" ) ;
+        sh:in ( "children" "youth" "victim_survivor" "parents" "educators" "healthcare_providers" "community_members" "professionals" "general_public" ) ;
         sh:message "Safety guideline must specify target audience."@en
     ] .
 
@@ -870,7 +867,7 @@ cacontology-prevention:DataQualityShape rdf:type sh:NodeShape ;
     rdfs:label "Data Quality Shape"@en ;
     rdfs:comment "Validates data quality for prevention entities."@en ;
     sh:property [
-        sh:path uco-core:createdTime ;
+        sh:path uco-core:objectCreatedTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 0 ;
         sh:maxCount 1 ;

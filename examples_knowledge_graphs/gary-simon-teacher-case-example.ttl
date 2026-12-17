@@ -2,6 +2,7 @@
 # This example demonstrates the ICAC educational exploitation ontology applied to the Gary Simon case
 # Based on Brooklyn DA press release: "Teacher Arraigned on Indictment Charging Him with Sexual Abuse of Two Students"
 
+@prefix cacontology-legal-outcomes: <https://cacontology.projectvic.org/legal-outcomes#> .
 @prefix : <https://example.org/gary-simon-case/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -39,7 +40,7 @@
     uco-core:name "Intermediate School 218" ;
     cacontology-educational:institutionType "public" ;
     cacontology-educational:gradeRange "6-8" ;
-    cacontology-educational:studentPopulation 800 ;
+    cacontology-educational:studentPopulation "800"^^xsd:nonNegativeInteger ;
     cacontology-educational:institutionLocation "Brooklyn, NY" ;
     cacontology-educational:schoolAddress "1 Intermediate School 218, Brooklyn, NY" ;
     cacontology-educational:hasVulnerability :classroom-isolation-vulnerability, :academic-power-vulnerability .
@@ -60,10 +61,10 @@
     rdfs:comment "Gary Simon's role as math teacher at I.S. 218."@en ;
     cacontology-educational:subjectTaught "Mathematics" ;
     cacontology-educational:gradeLevel "6-8" ;
-    cacontology-educational:educatorAge 59 ;
+    cacontology-educational:educatorAge "59"^^xsd:nonNegativeInteger ;
     cacontology-educational:yearsOfExperience 25.0 ;
     cacontology-educational:accessLevel "classroom_teacher" ;
-    cacontology-educational:employmentDuration 120 .
+    cacontology-educational:employmentDuration "120"^^xsd:decimal .
 
 # =============================================================================
 # VICTIMS
@@ -133,8 +134,8 @@
 :gary-simon-exploitation rdf:type cacontology-educational:ClassroomBasedExploitation, cacontology-educational:ImmediatePhysicalContactExploitation ;
     rdfs:label "Gary Simon Classroom Exploitation"@en ;
     rdfs:comment "Sexual exploitation of students by Gary Simon in classroom setting."@en ;
-    cacontology-educational:exploitationDuration 2 ;
-    cacontology-educational:victimCount 2 ;
+    cacontology-educational:exploitationDuration "2"^^xsd:decimal ;
+    cacontology-educational:victimCount "2"^^xsd:nonNegativeInteger ;
     cacontology-educational:exploitationMethod "physical" ;
     cacontology-educational:exploitationLocation "classroom" ;
     cacontology-educational:exploitsPosition :gary-simon-math-teacher-role ;
@@ -149,7 +150,7 @@
 # VICTIM TARGETING
 # =============================================================================
 
-:intermediate-school-targeting rdf:type cacontology-educational:IntermediateSchoolTargeting ;
+:intermediate-school-targeting uco-core:informalType "Intermediate School Targeting" ;
     rdfs:label "Intermediate School Student Targeting"@en ;
     rdfs:comment "Targeting of vulnerable intermediate school students."@en ;
     cacontology-educational:targetAgeRange "12-13" ;
@@ -182,7 +183,7 @@
     cacontology-educational:classroomNumber "Math Room" ;
     cacontology-educational:academicActivity "assignment_completion" ;
     cacontology-educational:timeOfDay "afternoon" ;
-    cacontology-educational:studentsPresent 0 ;
+    cacontology-educational:studentsPresent "0"^^xsd:nonNegativeInteger ;
     cacontology-educational:isolationLevel "alone" ;
     cacontology-educational:duringActivity :assignment-activity ;
     cacontology-educational:leveragesAcademicPower :academic-power-vulnerability .
@@ -193,7 +194,7 @@
     cacontology-educational:classroomNumber "Math Room" ;
     cacontology-educational:academicActivity "test_taking" ;
     cacontology-educational:timeOfDay "afternoon" ;
-    cacontology-educational:studentsPresent 1 ;
+    cacontology-educational:studentsPresent "1"^^xsd:nonNegativeInteger ;
     cacontology-educational:isolationLevel "few_students" ;
     cacontology-educational:duringActivity :test-activity ;
     cacontology-educational:leveragesAcademicPower :academic-power-vulnerability .
@@ -242,7 +243,7 @@
 # PHYSICAL CONTACT PATTERNS
 # =============================================================================
 
-:breast-touching-1 rdf:type cacontology-educational:BreastTouching, cacontology-educational:ImmediatePhysicalContact ;
+:breast-touching-1 uco-core:informalType "Breast Touching", "Immediate Physical Contact" ;
     rdfs:label "Breast Touching - Victim 1"@en ;
     rdfs:comment "Inappropriate breast touching of victim 1."@en ;
     cacontology-educational:contactType "inappropriate_touching" ;
@@ -251,7 +252,7 @@
     cacontology-educational:contactFrequency "single_incident" ;
     cacontology-educational:touchesVictim :victim-1 .
 
-:breast-touching-2 rdf:type cacontology-educational:BreastTouching, cacontology-educational:ImmediatePhysicalContact ;
+:breast-touching-2 uco-core:informalType "Breast Touching", "Immediate Physical Contact" ;
     rdfs:label "Breast Touching - Victim 2"@en ;
     rdfs:comment "Inappropriate breast touching of victim 2."@en ;
     cacontology-educational:contactType "inappropriate_touching" ;
@@ -290,7 +291,7 @@
     cacontology-educational:disclosesTo :gym-teacher ;
     cacontology-educational:activatesMandatoryReporting :gym-teacher-reporting .
 
-:counselor-reporting rdf:type cacontology-educational:CounselorReporting ;
+:counselor-reporting uco-core:informalType "Counselor Reporting" ;
     rdfs:label "Counselor Reporting"@en ;
     rdfs:comment "School counselor's mandatory reporting of victim 1's disclosure."@en ;
     cacontology-educational:reportingDelay 0.5 ;
@@ -299,7 +300,7 @@
     cacontology-educational:receivesReport :victim-1-disclosure ;
     cacontology-educational:notifiesPrincipal :principal-notification .
 
-:gym-teacher-reporting rdf:type cacontology-educational:GymTeacherReporting ;
+:gym-teacher-reporting uco-core:informalType "Gym Teacher Reporting" ;
     rdfs:label "Gym Teacher Reporting"@en ;
     rdfs:comment "Gym teacher's reporting of victim 2's disclosure."@en ;
     cacontology-educational:reportingDelay 0.25 ;
@@ -364,33 +365,34 @@
 # CRIMINAL CHARGES
 # =============================================================================
 
-:sexual-abuse-first-degree-charge rdf:type cacontology-educational:SexualAbuseFirstDegree ;
+:sexual-abuse-first-degree-charge uco-core:informalType "Sexual Abuse First Degree" ;
     rdfs:label "Sexual Abuse First Degree Charge"@en ;
     rdfs:comment "First degree sexual abuse charge against Gary Simon."@en ;
     cacontology-educational:chargeDegree "first" ;
-    cacontology-educational:chargeCount 1 ;
+    cacontology-educational:chargeCount "1"^^xsd:nonNegativeInteger ;
     cacontology-educational:maximumSentence 25.0 ;
     cacontology-educational:chargesDefendant :gary-simon .
 
-:sexual-abuse-second-degree-charge rdf:type cacontology-educational:SexualAbuseSecondDegree ;
+:sexual-abuse-second-degree-charge uco-core:informalType "Sexual Abuse Second Degree" ;
     rdfs:label "Sexual Abuse Second Degree Charge"@en ;
     rdfs:comment "Second degree sexual abuse charge against Gary Simon."@en ;
     cacontology-educational:chargeDegree "second" ;
-    cacontology-educational:chargeCount 1 ;
+    cacontology-educational:chargeCount "1"^^xsd:nonNegativeInteger ;
     cacontology-educational:maximumSentence 7.0 ;
     cacontology-educational:chargesDefendant :gary-simon .
 
-:forcible-touching-charge rdf:type cacontology-educational:ForcibleTouchingCharge ;
+:forcible-touching-charge rdf:type cacontology-legal-outcomes:CriminalCharge ;
+    uco-core:informalType "Forcible Touching Charge" ;
     rdfs:label "Forcible Touching Charge"@en ;
     rdfs:comment "Forcible touching charge against Gary Simon."@en ;
-    cacontology-educational:chargeCount 2 ;
+    cacontology-educational:chargeCount "2"^^xsd:nonNegativeInteger ;
     cacontology-educational:maximumSentence 1.0 ;
     cacontology-educational:chargesDefendant :gary-simon .
 
-:endangering-welfare-charge rdf:type cacontology-educational:EndangeringWelfareOfChild ;
+:endangering-welfare-charge uco-core:informalType "Endangering Welfare Of Child" ;
     rdfs:label "Endangering Welfare of Child Charge"@en ;
     rdfs:comment "Endangering welfare of child charge against Gary Simon."@en ;
-    cacontology-educational:chargeCount 2 ;
+    cacontology-educational:chargeCount "2"^^xsd:nonNegativeInteger ;
     cacontology-educational:maximumSentence 4.0 ;
     cacontology-educational:chargesDefendant :gary-simon .
 
@@ -408,4 +410,4 @@
     rdfs:comment "Bail conditions set for Gary Simon."@en ;
     uco-core:name "Gary Simon Bail Conditions" ;
     cacontology-educational:bailAmount 15000.0 ;
-    cacontology-educational:bondAmount 30000.0 . 
+    cacontology-educational:bondAmount 30000.0 .

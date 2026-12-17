@@ -1,3 +1,6 @@
+# Partial example. Unmapped source fields below are comments, not RDF assertions.
+# See docs/example-migration.md for the review record and original graph.
+@prefix cac-core: <https://cacontology.projectvic.org/core#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -102,21 +105,25 @@ ex:RIInvestigation2023001 rdf:type cacontology:CACInvestigation ;
     cacontology:caseNumber "RI-HSI-2023-PROD-001" ;
     cacontology:investigationStatus "completed" ;
     uco-core:startTime "2023-02-15T08:00:00Z"^^xsd:dateTime ;
-    uco-core:endTime "2023-06-30T17:00:00Z"^^xsd:dateTime ;
-    cacontology:hasSubject ex:Suspect001, ex:Victim001, ex:Victim002 .
+    uco-core:endTime "2023-06-30T17:00:00Z"^^xsd:dateTime .
+    # Unmapped source fields
+    # Has subject = ex:Suspect001, ex:Victim001, ex:Victim002
 
 ex:Suspect001 rdf:type uco-identity:Person ;
     uco-core:name "John Alexander Rodriguez" ;
-    cacontology:ageAtOffense 34 ;
-    uco-core:hasRole ex:BabysitterRole, ex:ProducerRole .
+    cacontology:playsRole ex:BabysitterRole, ex:ProducerRole .
+    # Unmapped source fields
+    # Age at offense = 34
 
 ex:Victim001 rdf:type uco-identity:Person ;
-    cacontology:ageAtOffense 8 ;
-    uco-core:hasRole ex:ProductionVictimRole001 .
+    cacontology:playsRole ex:ProductionVictimRole001 .
+    # Unmapped source fields
+    # Age at offense = 8
 
 ex:Victim002 rdf:type uco-identity:Person ;
-    cacontology:ageAtOffense 10 ;
-    uco-core:hasRole ex:ProductionVictimRole002 .
+    cacontology:playsRole ex:ProductionVictimRole002 .
+    # Unmapped source fields
+    # Age at offense = 10
 
 # =============================================================================
 # CUSTODIAL RELATIONSHIPS AND TRUST VIOLATIONS
@@ -186,8 +193,9 @@ ex:ProductionSession001 rdf:type cacontology-production:ProductionSession ;
     cacontology-production:sessionLocation ex:ProductionLocation001 ;
     cacontology-production:resultingContent ex:ProducedVideo001, ex:ProducedImage001 .
 
-ex:ProducerRole rdf:type cacontology-production:Producer ;
-    cacontology-production:holdsPositionOf ex:BabysitterRole .
+ex:ProducerRole rdf:type cacontology-production:Producer .
+    # Unmapped source fields
+    # Holds position of = ex:BabysitterRole
 
 ex:ProductionVictimRole001 rdf:type cacontology-production:ProductionVictim ;
     cacontology-production:victimAge 8 .
@@ -318,7 +326,7 @@ ex:LegalSupport001 rdf:type cacontology-victim-impact:LegalSupport ;
 
 ex:RecoveryProcess001 rdf:type cacontology-victim-impact:RecoveryProcess ;
     cacontology-victim-impact:recoveryStage "progress" ;
-    cacontology-victim-impact:recoveryTimeframe 24 ;
+    # recoveryTimeframe omitted. The unit for 24 was unspecified.
     cacontology-victim-impact:prognosis "good" ;
     cacontology-victim-impact:facilitatedBy ex:TraumaTherapy001, ex:FamilyTherapy001, ex:VictimAdvocacy001 .
 
@@ -334,32 +342,38 @@ ex:MentalHealthProfessional001 rdf:type cacontology-victim-impact:MentalHealthPr
 # =============================================================================
 
 ex:FederalCharge001 rdf:type cacontology-legal-outcomes:CSAM_Production ;
-    cacontology-legal-outcomes:chargeStatute "18 U.S.C. § 2251(a)" ;
-    cacontology-legal-outcomes:chargeLevel "federal_felony" ;
-    cacontology-legal-outcomes:maximumPenalty 30 ;
-    cacontology-legal-outcomes:minimumPenalty 15 ;
-    cacontology-legal-outcomes:countNumber 2 .
+    cacontology-legal-outcomes:statuteCitation "18 U.S.C. § 2251(a)" ;
+    uco-core:informalType "federal_felony" ;
+    cacontology-legal-outcomes:countNumber "2"^^xsd:nonNegativeInteger .
+    # Unmapped source fields
+    # Maximum penalty = 30
+    # Minimum penalty = 15
 
 ex:FederalCharge002 rdf:type cacontology-legal-outcomes:CSAM_Possession ;
-    cacontology-legal-outcomes:chargeStatute "18 U.S.C. § 2252A(a)(5)(B)" ;
-    cacontology-legal-outcomes:chargeLevel "federal_felony" ;
-    cacontology-legal-outcomes:maximumPenalty 20 ;
-    cacontology-legal-outcomes:minimumPenalty 0 ;
-    cacontology-legal-outcomes:countNumber 1 .
+    cacontology-legal-outcomes:statuteCitation "18 U.S.C. § 2252A(a)(5)(B)" ;
+    uco-core:informalType "federal_felony" ;
+    cacontology-legal-outcomes:countNumber "1"^^xsd:nonNegativeInteger .
+    # Unmapped source fields
+    # Maximum penalty = 20
+    # Minimum penalty = 0
 
-ex:PleaAgreement001 rdf:type cacontology-legal-outcomes:PleaAgreement ;
-    cacontology-legal-outcomes:pleaBargainOffered true ;
-    cacontology-legal-outcomes:pleaBargainAccepted true ;
+ex:PleaAgreement001 rdf:type cac-core:Artifact ;
+    uco-core:informalType "Plea Agreement" ;
     uco-core:name "Federal Plea Agreement - Rodriguez" .
+    # Unmapped source fields
+    # Plea bargain offered = true
+    # Plea bargain accepted = true
 
 ex:PrisonSentence001 rdf:type cacontology-legal-outcomes:PrisonSentence ;
-    cacontology-legal-outcomes:sentenceLength 288 ;  # 24 years
-    cacontology-legal-outcomes:timeServed 6 ;
     uco-core:description "24-year federal prison sentence for CSAM production and possession" .
+    # Unmapped source fields
+    # Sentence length = 288
+    # Time served = 6
 
-ex:SupervisedRelease001 rdf:type cacontology-legal-outcomes:SupervisedRelease ;
-    cacontology-legal-outcomes:supervisionDuration 120 ;  # 10 years
+ex:SupervisedRelease001 rdf:type cacontology-legal-outcomes:SupervisedRelease ;  # 10 years
     uco-core:description "10-year supervised release with internet restrictions and mandatory registration" .
+    # Unmapped source fields
+    # Supervision duration = 120
 
 # =============================================================================
 # INVESTIGATION RELATIONSHIPS AND TRIGGERS
@@ -387,8 +401,9 @@ ex:CustodialRelationship002 cacontology-custodial:relevantToInvestigation ex:RII
 ex:SuspectDigitalAccount rdf:type uco-observable:DigitalAccount ;
     uco-core:name "suspect.social.media.account" .
 
-ex:SuspectPhoneNumber rdf:type uco-observable:PhoneNumber ;
+ex:SuspectPhoneNumber rdf:type uco-observable:ObservableObject ;
+    uco-core:informalType "Phone Number" ;
     uco-core:name "+1-401-555-0123" .
 
 ex:AccountLinking001 icacus:linkedToAccount ex:SuspectDigitalAccount .
-ex:AccountLinking001 icacus:tracedToPhone ex:SuspectPhoneNumber . 
+ex:AccountLinking001 icacus:tracedToPhone ex:SuspectPhoneNumber .

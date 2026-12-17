@@ -15,19 +15,19 @@
 <https://cacontology.projectvic.org/physical> rdf:type owl:Ontology ;
     rdfs:label "CAC Physical Evidence & Procurement Ontology with gUFO Integration"@en ;
     rdfs:comment "An ontology for representing physical evidence, criminal procurement patterns, and abuse facilitation items in Internet Crimes Against Children investigations, extending UCO and CASE with comprehensive gUFO (gentle Unified Foundational Ontology) integration for enhanced semantic precision and quality assessment, and CASE Investigation ontology for evidence provenance tracking."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/physical/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/physical/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
     dcterms:issued "2024-12-19"^^xsd:date ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
     owl:imports <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/identity/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/observable/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/action/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/location/1.5.0> ,
                 <https://ontology.caseontology.org/case/investigation/1.5.0> ,
-                <https://cacontology.projectvic.org/3.1.0> ,
-                <https://cacontology.projectvic.org/core/3.1.0> ,
+                <https://cacontology.projectvic.org/3.2.0> ,
+                <https://cacontology.projectvic.org/core/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> .
 
 # =============================================================================
@@ -830,10 +830,17 @@ cacontology-physical:collectedDuring rdf:type owl:ObjectProperty ;
 # Vehicles used by suspects in CAC offenses
 # =============================================================================
 
+
+cacontology-physical:Vehicle a owl:Class ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/72> ;
+    rdfs:label "Vehicle"@en ;
+    rdfs:comment "A vehicle recorded in an investigation. Recording its description alone does not imply a link to a suspect."@en ;
+    rdfs:subClassOf uco-observable:ObservableObject .
+
 cacontology-physical:SuspectVehicle rdf:type owl:Class ;
     rdfs:label "Suspect Vehicle"@en ;
     rdfs:comment "Vehicle registered to or used by suspect in CAC offense. Used for evidence tracking when suspect travels to meet alleged minor. Physical evidence item."@en ;
-    rdfs:subClassOf cacontology-physical:PhysicalEvidence .
+    rdfs:subClassOf cacontology-physical:PhysicalEvidence, cacontology-physical:Vehicle .
 
 # =============================================================================
 # SUSPECT VEHICLE PROPERTIES
@@ -842,37 +849,37 @@ cacontology-physical:SuspectVehicle rdf:type owl:Class ;
 cacontology-physical:vehicleMake rdf:type owl:DatatypeProperty ;
     rdfs:label "vehicle make"@en ;
     rdfs:comment "Manufacturer of the vehicle (e.g., 'Toyota')."@en ;
-    rdfs:domain cacontology-physical:SuspectVehicle ;
+    rdfs:domain cacontology-physical:Vehicle ;
     rdfs:range xsd:string .
 
 cacontology-physical:vehicleModel rdf:type owl:DatatypeProperty ;
     rdfs:label "vehicle model"@en ;
     rdfs:comment "Model of the vehicle (e.g., 'Corolla')."@en ;
-    rdfs:domain cacontology-physical:SuspectVehicle ;
+    rdfs:domain cacontology-physical:Vehicle ;
     rdfs:range xsd:string .
 
 cacontology-physical:vehicleYear rdf:type owl:DatatypeProperty ;
     rdfs:label "vehicle year"@en ;
     rdfs:comment "Model year of the vehicle (e.g., 2015)."@en ;
-    rdfs:domain cacontology-physical:SuspectVehicle ;
+    rdfs:domain cacontology-physical:Vehicle ;
     rdfs:range xsd:nonNegativeInteger .
 
 cacontology-physical:vehicleColor rdf:type owl:DatatypeProperty ;
     rdfs:label "vehicle color"@en ;
     rdfs:comment "Exterior color of the vehicle (e.g., 'white')."@en ;
-    rdfs:domain cacontology-physical:SuspectVehicle ;
+    rdfs:domain cacontology-physical:Vehicle ;
     rdfs:range xsd:string .
 
 cacontology-physical:vehicleLicensePlate rdf:type owl:DatatypeProperty ;
     rdfs:label "vehicle license plate"@en ;
     rdfs:comment "License plate number of the vehicle."@en ;
-    rdfs:domain cacontology-physical:SuspectVehicle ;
+    rdfs:domain cacontology-physical:Vehicle ;
     rdfs:range xsd:string .
 
 cacontology-physical:vehicleVIN rdf:type owl:DatatypeProperty ;
     rdfs:label "vehicle VIN"@en ;
     rdfs:comment "Vehicle Identification Number."@en ;
-    rdfs:domain cacontology-physical:SuspectVehicle ;
+    rdfs:domain cacontology-physical:Vehicle ;
     rdfs:range xsd:string .
 
 cacontology-physical:registeredToSuspect rdf:type owl:DatatypeProperty ;
@@ -897,4 +904,48 @@ cacontology-physical:evidenceFoundInVehicle rdf:type owl:ObjectProperty ;
     rdfs:label "evidence found in vehicle"@en ;
     rdfs:comment "Links physical evidence to the vehicle it was found in."@en ;
     rdfs:domain cacontology-physical:PhysicalEvidence ;
-    rdfs:range cacontology-physical:SuspectVehicle . 
+    rdfs:range cacontology-physical:SuspectVehicle .
+
+# Vocabulary for constraints and relationships in this module (#67, #68).
+
+cacontology-physical:collectionDate a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-physical-evidence-shapes.ttl#L258> ;
+    rdfs:label "collection date"@en ;
+    rdfs:comment "Date and time when the item was collected."@en ;
+    rdfs:domain cacontology-physical:PhysicalEvidence ;
+    rdfs:range xsd:dateTime .
+
+cacontology-physical:collectionLocation a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-physical-evidence-shapes.ttl#L265> ;
+    rdfs:label "collection location"@en ;
+    rdfs:comment "Text identifying the place where the item was collected."@en ;
+    rdfs:domain cacontology-physical:PhysicalEvidence ;
+    rdfs:range xsd:string .
+
+cacontology-physical:evidenceCategory a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-physical-evidence-shapes.ttl#L250> ;
+    rdfs:label "evidence category"@en ;
+    rdfs:comment "Evidentiary function of the item, distinct from its physical type."@en ;
+    rdfs:domain cacontology-physical:PhysicalEvidence ;
+    rdfs:range xsd:string .
+
+cacontology-physical:evidenceCondition a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-physical-evidence-shapes.ttl#L274> ;
+    rdfs:label "evidence condition"@en ;
+    rdfs:comment "Observed condition of the item when recorded."@en ;
+    rdfs:domain cacontology-physical:PhysicalEvidence ;
+    rdfs:range xsd:string .
+
+cacontology-physical:evidenceNumber a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-physical-evidence-shapes.ttl#L290> ;
+    rdfs:label "evidence number"@en ;
+    rdfs:comment "Identifier assigned to the evidence item in the relevant evidence system."@en ;
+    rdfs:domain cacontology-physical:PhysicalEvidence ;
+    rdfs:range xsd:string .
+
+cacontology-physical:evidenceStatus a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-physical-evidence-shapes.ttl#L282> ;
+    rdfs:label "evidence status"@en ;
+    rdfs:comment "Documented processing or disposition state of the item."@en ;
+    rdfs:domain cacontology-physical:PhysicalEvidence ;
+    rdfs:range xsd:string .

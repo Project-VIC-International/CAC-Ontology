@@ -1,3 +1,5 @@
+# Partial example. Unmapped source fields below are comments, not RDF assertions.
+# See docs/example-migration.md for the review record and original graph.
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -33,15 +35,15 @@ ex:Operation-Kidflix-2024 rdf:type cacontology-international:EuropolOperation ;
     uco-core:endTime "2024-12-31T23:59:59Z"^^xsd:dateTime ;
     
     # Scale Properties
-    cacontology-international:europeanMemberStatesInvolved 15 ;
-    cacontology-international:internationalPartnersInvolved 8 ;
+    cacontology-international:europeanMemberStatesInvolved "15"^^xsd:nonNegativeInteger ;
+    cacontology-international:internationalPartnersInvolved "8"^^xsd:nonNegativeInteger ;
     cacontology-international:operationDurationMonths 12.0 ;
-    cacontology-international:userCountriesAffected 120 ;
+    cacontology-international:userCountriesAffected "120"^^xsd:nonNegativeInteger ;
     
     # Coordination Properties
     cacontology-international:coordinationComplexityLevel "highly_complex" ;
-    cacontology-international:simultaneousOperations 25 ;
-    cacontology-international:intelligenceChannels 12 .
+    cacontology-international:simultaneousOperations "25"^^xsd:nonNegativeInteger ;
+    cacontology-international:intelligenceChannels "12"^^xsd:nonNegativeInteger .
 
 # =============================================================================
 # EUROPOL COORDINATION FRAMEWORK
@@ -75,7 +77,7 @@ ex:Kidflix-Infrastructure rdf:type cacontology-infrastructure:PlatformInfrastruc
     rdfs:comment "Complex technical infrastructure supporting the Kidflix platform."@en ;
     
     # Geographic Distribution
-    cacontology-infrastructure:geographicLocations 12 ;
+    cacontology-infrastructure:geographicLocations "12"^^xsd:nonNegativeInteger ;
     cacontology-infrastructure:storageCapacity 500.5 ;  # 500+ TB
     cacontology-infrastructure:bandwidthCapacity 10.0 . # 10 Gbps
 
@@ -83,8 +85,8 @@ ex:Kidflix-UserDatabase rdf:type cacontology-platforms:MassUserDatabase ;
     rdfs:label "Kidflix User Database"@en ;
     rdfs:comment "Massive user database containing nearly 2 million user accounts."@en ;
     
-    cacontology-platforms:userCount 1950000 ;  # Nearly 2 million users
-    cacontology-platforms:processingTimeframeDays 180 ;
+    cacontology-platforms:userCount "1950000"^^xsd:nonNegativeInteger ;  # Nearly 2 million users
+    cacontology-platforms:processingTimeframeDays "180"^^xsd:nonNegativeInteger ;
     cacontology-platforms:millionPlusUsers true ;
     cacontology-platforms:platformScale "massive" .
 
@@ -97,11 +99,10 @@ ex:Kidflix-Takedown rdf:type cacontology-platforms:LargeScalePlatformTakedown ;
     rdfs:comment "Coordinated takedown of Kidflix platform infrastructure."@en ;
     
     cacontology-platforms:operationScale "global" ;
-    cacontology-platforms:countriesInvolved 23 ;
-    cacontology-platforms:evidenceVolumeTerabytes 750.2 ;
-    
-    # Links to operation
-    cacontology-platforms:involvesDatabase ex:Kidflix-UserDatabase .
+    cacontology-platforms:countriesInvolved "23"^^xsd:nonNegativeInteger ;
+    cacontology-platforms:evidenceVolumeTerabytes 750.2 .
+    # Unmapped source fields
+    # Involves database = ex:Kidflix-UserDatabase
 
 ex:Operation-Kidflix-2024 cacontology-international:targetsPlatform ex:Kidflix-Platform .
 
@@ -113,7 +114,7 @@ ex:Kidflix-IntelligenceSharing rdf:type cacontology-international:InternationalI
     rdfs:label "Kidflix Intelligence Sharing Framework"@en ;
     rdfs:comment "Specialized intelligence sharing framework for Kidflix operation."@en ;
     
-    cacontology-international:intelligenceChannels 15 ;
+    cacontology-international:intelligenceChannels "15"^^xsd:nonNegativeInteger ;
     cacontology-international:informationSharingLevel "full" ;
     cacontology-international:multilateralAgreement true .
 
@@ -126,36 +127,42 @@ ex:Operation-Kidflix-2024 cacontology-international:sharesIntelligence ex:Kidfli
 # Europol
 ex:Europol rdf:type uco-identity:Organization ;
     rdfs:label "Europol"@en ;
-    uco-core:name "European Union Agency for Law Enforcement Cooperation" ;
-    cacontology-international:headquarteredIn "Netherlands" ;
-    cacontology-international:operatesInJurisdiction "European Union" .
+    uco-core:name "European Union Agency for Law Enforcement Cooperation" .
+    # Unmapped source fields
+    # Headquartered in = "Netherlands"
+    # Operates in jurisdiction = "European Union"
 
 # Sample EU Member States
 ex:Germany-BKA rdf:type uco-identity:Organization ;
     rdfs:label "German Federal Criminal Police Office"@en ;
-    uco-core:name "Bundeskriminalamt" ;
-    cacontology-international:headquarteredIn "Germany" .
+    uco-core:name "Bundeskriminalamt" .
+    # Unmapped source fields
+    # Headquartered in = "Germany"
 
 ex:France-Police rdf:type uco-identity:Organization ;
     rdfs:label "French National Police"@en ;
-    uco-core:name "Police Nationale" ;
-    cacontology-international:headquarteredIn "France" .
+    uco-core:name "Police Nationale" .
+    # Unmapped source fields
+    # Headquartered in = "France"
 
 ex:UK-NCA rdf:type uco-identity:Organization ;
     rdfs:label "UK National Crime Agency"@en ;
-    uco-core:name "National Crime Agency" ;
-    cacontology-international:headquarteredIn "United Kingdom" .
+    uco-core:name "National Crime Agency" .
+    # Unmapped source fields
+    # Headquartered in = "United Kingdom"
 
 # Sample International Partners
 ex:US-FBI rdf:type uco-identity:Organization ;
     rdfs:label "Federal Bureau of Investigation"@en ;
-    uco-core:name "FBI" ;
-    cacontology-international:headquarteredIn "United States" .
+    uco-core:name "FBI" .
+    # Unmapped source fields
+    # Headquartered in = "United States"
 
 ex:Australia-AFP rdf:type uco-identity:Organization ;
     rdfs:label "Australian Federal Police"@en ;
-    uco-core:name "AFP" ;
-    cacontology-international:headquarteredIn "Australia" .
+    uco-core:name "AFP" .
+    # Unmapped source fields
+    # Headquartered in = "Australia"
 
 # Operation Relationships
 ex:Operation-Kidflix-2024 cacontology-international:involvesCountries ex:Germany .
@@ -172,7 +179,7 @@ ex:Kidflix-GlobalTeam rdf:type cacontology-international:GlobalInvestigativeTeam
     rdfs:label "Kidflix Global Investigative Team"@en ;
     rdfs:comment "Multi-national investigative team coordinated by Europol for Kidflix operation."@en ;
     
-    cacontology-international:investigativeTeamSize 250 ;
+    cacontology-international:investigativeTeamSize "250"^^xsd:nonNegativeInteger ;
     cacontology-international:specializedExpertiseAreas "digital_forensics,intelligence_analysis,international_law,cybercrime_investigation" .
 
 ex:Operation-Kidflix-2024 cacontology-international:deploysTeam ex:Kidflix-GlobalTeam .
@@ -191,7 +198,7 @@ ex:Kidflix-UserAnalysis rdf:type cacontology-international:MassUserAnalysis ;
     rdfs:comment "Analysis of nearly 2 million user accounts from Kidflix platform."@en ;
     
     cacontology-international:usersAnalyzedMillions 1.95 ;
-    cacontology-international:forensicTeamsDeployed 45 ;
+    cacontology-international:forensicTeamsDeployed "45"^^xsd:nonNegativeInteger ;
     cacontology-international:evidenceVolumeInternational 750.2 .
 
 ex:Operation-Kidflix-2024 cacontology-international:analysesUsers ex:Kidflix-UserAnalysis .
@@ -206,8 +213,8 @@ ex:Kidflix-MassProcessing rdf:type cacontology-forensics:MassDigitalEvidenceProc
     
     cacontology-forensics:evidenceVolumeTerabytes 750.2 ;
     cacontology-forensics:filesProcessedMillions 12.5 ;
-    cacontology-forensics:userAccountsAnalyzed 1950000 ;
-    cacontology-forensics:processingTimeframeDays 180 .
+    cacontology-forensics:userAccountsAnalyzed "1950000"^^xsd:nonNegativeInteger ;
+    cacontology-forensics:processingTimeframeDays "180"^^xsd:nonNegativeInteger .
 
 ex:Kidflix-AutomatedAnalysis rdf:type cacontology-forensics:AutomatedContentAnalysis ;
     rdfs:label "Kidflix Automated Content Analysis"@en ;
@@ -236,10 +243,10 @@ ex:Kidflix-UserBehaviorAnalysis rdf:type cacontology-forensics:UserBehaviorForen
     rdfs:label "Kidflix User Behavior Analysis"@en ;
     rdfs:comment "Forensic analysis of user behavior patterns across 2 million accounts."@en ;
     
-    cacontology-forensics:userAccountsAnalyzed 1950000 ;
-    cacontology-forensics:behaviorPatternsIdentified 127 ;
-    cacontology-forensics:riskLevelsAssigned 1950000 ;
-    cacontology-forensics:processingTimeframeDays 45 .
+    cacontology-forensics:userAccountsAnalyzed "1950000"^^xsd:nonNegativeInteger ;
+    cacontology-forensics:behaviorPatternsIdentified "127"^^xsd:nonNegativeInteger ;
+    cacontology-forensics:riskLevelsAssigned "1950000"^^xsd:nonNegativeInteger ;
+    cacontology-forensics:processingTimeframeDays "45"^^xsd:nonNegativeInteger .
 
 ex:Kidflix-MassProcessing cacontology-forensics:analysesUserBehavior ex:Kidflix-UserBehaviorAnalysis .
 
@@ -252,7 +259,7 @@ ex:Kidflix-ContentCorrelation rdf:type cacontology-forensics:ContentCorrelationA
     rdfs:comment "Analysis correlating content across users to identify networks."@en ;
     
     cacontology-forensics:correlationStrength "very_strong" ;
-    cacontology-forensics:networkConnectionsFound 8547 .
+    cacontology-forensics:networkConnectionsFound "8547"^^xsd:nonNegativeInteger .
 
 ex:Kidflix-AutomatedAnalysis cacontology-forensics:correlatesContent ex:Kidflix-ContentCorrelation .
 
@@ -265,7 +272,7 @@ ex:Kidflix-HashAnalysis rdf:type cacontology-forensics:ScalableHashAnalysis ;
     rdfs:comment "Large-scale hash matching against known illegal content databases."@en ;
     
     cacontology-forensics:hashDatabaseSize 15.2 ;  # 15.2 million entries
-    cacontology-forensics:hashMatchesFound 342567 .
+    cacontology-forensics:hashMatchesFound "342567"^^xsd:nonNegativeInteger .
 
 ex:Kidflix-AutomatedAnalysis cacontology-forensics:performsHashAnalysis ex:Kidflix-HashAnalysis .
 
@@ -277,7 +284,7 @@ ex:Kidflix-InternationalProcessing rdf:type cacontology-forensics:InternationalE
     rdfs:label "Kidflix International Evidence Processing"@en ;
     rdfs:comment "Coordinated evidence processing across multiple countries."@en ;
     
-    cacontology-forensics:forensicLabsInvolved 23 ;
+    cacontology-forensics:forensicLabsInvolved "23"^^xsd:nonNegativeInteger ;
     cacontology-forensics:crossBorderDataSharing true ;
     cacontology-forensics:standardizedProcessing true .
 
@@ -296,7 +303,7 @@ ex:Kidflix-DistributedProcessing rdf:type cacontology-forensics:DistributedForen
     rdfs:label "Kidflix Distributed Processing"@en ;
     rdfs:comment "Distributed processing across multiple countries for massive evidence volumes."@en ;
     
-    cacontology-forensics:processingNodes 67 ;
+    cacontology-forensics:processingNodes "67"^^xsd:nonNegativeInteger ;
     cacontology-forensics:geographicDistribution "EU,US,Australia,Canada,UK" ;
     cacontology-forensics:parallelProcessingEnabled true .
 
@@ -311,18 +318,18 @@ ex:Kidflix-MassProsecution rdf:type cacontology-multi:MassProsecutionCoordinatio
     rdfs:comment "Coordination of prosecutions for nearly 2 million users across multiple jurisdictions."@en ;
     
     # Scale Properties
-    cacontology-multi:usersForProsecutionMillions 1.95 ;
-    cacontology-multi:jurisdictionsInvolved 23 ;
-    cacontology-multi:prosecutionTimeframeMonths 36.0 ;
-    cacontology-multi:evidencePackagesDistributed 45623 ;
-    
-    # Success Properties
-    cacontology-multi:prosecutionSuccessRate 0.78 ;  # 78% success rate
-    cacontology-multi:convictionRate 0.89 ;          # 89% conviction rate
-    cacontology-multi:averageSentenceLength 84.0 .   # 84 months average
+    rdfs:comment "Legacy example gives 1.95 million. The integer-valued measure cannot represent this without rounding." .
+    # Unmapped source fields
+    # Jurisdictions involved = 23
+    # Prosecution timeframe months = 36.0
+    # Evidence packages distributed = 45623
+    # Prosecution success rate = 0.78
+    # Conviction rate = 0.89
+    # Average sentence length = 84.0   # 84 months average
 
 # Link to Operation
-ex:Operation-Kidflix-2024 cacontology-multi:coordinatesMassProsecution ex:Kidflix-MassProsecution .
+# Unmapped source fields for ex:Operation-Kidflix-2024
+# Coordinates mass prosecution = ex:Kidflix-MassProsecution
 
 # =============================================================================
 # USER TRIAGE PROSECUTION
@@ -330,21 +337,23 @@ ex:Operation-Kidflix-2024 cacontology-multi:coordinatesMassProsecution ex:Kidfli
 
 ex:Kidflix-UserTriage rdf:type cacontology-multi:UserTriageProsecution ;
     rdfs:label "Kidflix User Triage Prosecution"@en ;
-    rdfs:comment "Automated triage of users for prosecution prioritization."@en ;
-    
-    cacontology-multi:highPriorityUsers 156000 ;      # ~8% high priority
-    cacontology-multi:automationPercentage 92.0 ;
-    cacontology-multi:triageAccuracyRate 0.91 .       # 91% accuracy
+    rdfs:comment "Automated triage of users for prosecution prioritization."@en .
+    # Unmapped source fields
+    # High priority users = 156000
+    # Automation percentage = 92.0
+    # Triage accuracy rate = 0.91       # 91% accuracy
 
 ex:Kidflix-PriorityTrack rdf:type cacontology-multi:PriorityProsecutionTrack ;
     rdfs:label "Kidflix Priority Prosecution Track"@en ;
-    rdfs:comment "High-priority prosecution track for most serious offenders."@en ;
-    
-    cacontology-multi:priorityClassificationCriteria "content_production,contact_offenses,victim_age,distribution_scale" .
+    rdfs:comment "High-priority prosecution track for most serious offenders."@en .
+    # Unmapped source fields
+    # Priority classification criteria = "content_production,contact_offenses,victim_age,distribution_scale"
 
 # Triage Relationships
-ex:Kidflix-MassProsecution cacontology-multi:performsUserTriage ex:Kidflix-UserTriage .
-ex:Kidflix-UserTriage cacontology-multi:establisehriorityTrack ex:Kidflix-PriorityTrack .
+# Unmapped source fields for ex:Kidflix-MassProsecution
+# Performs user triage = ex:Kidflix-UserTriage
+# Unmapped source fields for ex:Kidflix-UserTriage
+# Establisehriority track = ex:Kidflix-PriorityTrack
 
 # =============================================================================
 # DISTRIBUTED PROSECUTION TEAM
@@ -352,13 +361,14 @@ ex:Kidflix-UserTriage cacontology-multi:establisehriorityTrack ex:Kidflix-Priori
 
 ex:Kidflix-DistributedTeam rdf:type cacontology-multi:DistributedProsecutionTeam ;
     rdfs:label "Kidflix Distributed Prosecution Team"@en ;
-    rdfs:comment "Prosecution team distributed across 23 jurisdictions."@en ;
-    
-    cacontology-multi:prosecutorsDeployed 340 ;
-    cacontology-multi:prosecutionOfficesInvolved 89 ;
-    cacontology-multi:specializedProsecutionUnits 23 .
+    rdfs:comment "Prosecution team distributed across 23 jurisdictions."@en .
+    # Unmapped source fields
+    # Prosecutors deployed = 340
+    # Prosecution offices involved = 89
+    # Specialized prosecution units = 23
 
-ex:Kidflix-MassProsecution cacontology-multi:deploysDistributedTeam ex:Kidflix-DistributedTeam .
+# Unmapped source fields for ex:Kidflix-MassProsecution
+# Deploys distributed team = ex:Kidflix-DistributedTeam
 
 # =============================================================================
 # AUTOMATED EVIDENCE DISTRIBUTION
@@ -366,11 +376,12 @@ ex:Kidflix-MassProsecution cacontology-multi:deploysDistributedTeam ex:Kidflix-D
 
 ex:Kidflix-EvidenceDistribution rdf:type cacontology-multi:AutomatedEvidenceDistribution ;
     rdfs:label "Kidflix Evidence Distribution System"@en ;
-    rdfs:comment "Automated system for distributing evidence packages to appropriate jurisdictions."@en ;
-    
-    cacontology-multi:evidencePackagesDistributed 45623 .
+    rdfs:comment "Automated system for distributing evidence packages to appropriate jurisdictions."@en .
+    # Unmapped source fields
+    # Evidence packages distributed = 45623
 
-ex:Kidflix-MassProsecution cacontology-multi:automatesEvidenceDistribution ex:Kidflix-EvidenceDistribution .
+# Unmapped source fields for ex:Kidflix-MassProsecution
+# Automates evidence distribution = ex:Kidflix-EvidenceDistribution
 
 # =============================================================================
 # JURISDICTION MAPPING
@@ -378,11 +389,12 @@ ex:Kidflix-MassProsecution cacontology-multi:automatesEvidenceDistribution ex:Ki
 
 ex:Kidflix-JurisdictionMapping rdf:type cacontology-multi:MassUserJurisdictionMapping ;
     rdfs:label "Kidflix Jurisdiction Mapping"@en ;
-    rdfs:comment "Mapping of 2 million users to appropriate jurisdictions for prosecution."@en ;
-    
-    cacontology-multi:jurisdictionMappingAccuracy 0.96 .  # 96% accuracy
+    rdfs:comment "Mapping of 2 million users to appropriate jurisdictions for prosecution."@en .
+    # Unmapped source fields
+    # Jurisdiction mapping accuracy = 0.96  # 96% accuracy
 
-ex:Kidflix-MassProsecution cacontology-multi:performsJurisdictionMapping ex:Kidflix-JurisdictionMapping .
+# Unmapped source fields for ex:Kidflix-MassProsecution
+# Performs jurisdiction mapping = ex:Kidflix-JurisdictionMapping
 
 # =============================================================================
 # INTERNATIONAL PROSECUTION FRAMEWORK
@@ -390,11 +402,12 @@ ex:Kidflix-MassProsecution cacontology-multi:performsJurisdictionMapping ex:Kidf
 
 ex:Kidflix-InternationalFramework rdf:type cacontology-multi:InternationalProsecutionFramework ;
     rdfs:label "Kidflix International Prosecution Framework"@en ;
-    rdfs:comment "Framework for coordinating prosecutions across 23 countries."@en ;
-    
-    cacontology-multi:crossBorderProsecutionAgreements 34 .
+    rdfs:comment "Framework for coordinating prosecutions across 23 countries."@en .
+    # Unmapped source fields
+    # Cross border prosecution agreements = 34
 
-ex:Kidflix-MassProsecution cacontology-multi:utilizesInternationalFramework ex:Kidflix-InternationalFramework .
+# Unmapped source fields for ex:Kidflix-MassProsecution
+# Utilizes international framework = ex:Kidflix-InternationalFramework
 
 # =============================================================================
 # COORDINATED CHARGING AND LEGAL HARMONIZATION
@@ -402,18 +415,20 @@ ex:Kidflix-MassProsecution cacontology-multi:utilizesInternationalFramework ex:K
 
 ex:Kidflix-CoordinatedCharging rdf:type cacontology-multi:CoordinatedCharging ;
     rdfs:label "Kidflix Coordinated Charging"@en ;
-    rdfs:comment "Coordinated charging decisions across multiple jurisdictions."@en ;
-    
-    cacontology-multi:chargingConsistencyRate 0.87 .  # 87% consistency
+    rdfs:comment "Coordinated charging decisions across multiple jurisdictions."@en .
+    # Unmapped source fields
+    # Charging consistency rate = 0.87  # 87% consistency
 
 ex:Kidflix-LegalHarmonization rdf:type cacontology-multi:InternationalLegalHarmonization ;
     rdfs:label "Kidflix Legal Harmonization"@en ;
-    rdfs:comment "Harmonization of legal approaches across countries."@en ;
-    
-    cacontology-multi:legalHarmonizationLevel "high" .
+    rdfs:comment "Harmonization of legal approaches across countries."@en .
+    # Unmapped source fields
+    # Legal harmonization level = "high"
 
-ex:Kidflix-InternationalFramework cacontology-multi:coordinatesCharging ex:Kidflix-CoordinatedCharging .
-ex:Kidflix-InternationalFramework cacontology-multi:harmonizesLegalApproaches ex:Kidflix-LegalHarmonization .
+# Unmapped source fields for ex:Kidflix-InternationalFramework
+# Coordinates charging = ex:Kidflix-CoordinatedCharging
+# Unmapped source fields for ex:Kidflix-InternationalFramework
+# Harmonizes legal approaches = ex:Kidflix-LegalHarmonization
 
 # =============================================================================
 # OPERATION RESULTS AND OUTCOMES
@@ -443,7 +458,8 @@ ex:Kidflix-Results rdf:type uco-observable:ObservableObject ;
 
 # Link Results to Operation
 ex:Operation-Kidflix-2024 cacontology-forensics:producesIntelligence ex:Kidflix-Results .
-ex:Kidflix-MassProsecution cacontology-multi:generatesProsecutionResults ex:Kidflix-Results .
+# Unmapped source fields for ex:Kidflix-MassProsecution
+# Generates prosecution results = ex:Kidflix-Results
 
 # =============================================================================
 # METADATA AND PROVENANCE
@@ -453,7 +469,7 @@ ex:Kidflix-OperationRecord rdf:type uco-core:UcoObject ;
     rdfs:label "Kidflix Operation Record"@en ;
     rdfs:comment "Official record of Operation Kidflix demonstrating large-scale international coordination capabilities."@en ;
     
-    uco-core:createdBy "Europol Law Enforcement Coordination" ;
+    uco-core:createdBy [ a uco-identity:Identity ; uco-core:name "Europol Law Enforcement Coordination" ] ;
     uco-core:description "Comprehensive operational record demonstrating the ontology's capability to model massive-scale international operations involving nearly 2 million users, 23 countries, and advanced automated processing systems." ;
     
     # Metadata Properties
@@ -494,4 +510,4 @@ ex:Kidflix-Innovation rdf:type uco-observable:ObservableObject ;
     - Real-time intelligence sharing
     - Distributed processing architectures
     - Cross-border legal harmonization
-    """ . 
+    """ .

@@ -16,15 +16,15 @@
 <https://cacontology.projectvic.org/temporal> rdf:type owl:Ontology ;
     rdfs:label "CAC Temporal Framework with gUFO Integration - Phase 2"@en ;
     rdfs:comment "Phase 2 gUFO integration for CAC ontology family, focusing on temporal enhancement and investigation lifecycle modeling patterns. Extends gUFO temporal framework for law enforcement applications, including age-at-time modeling patterns for victims and offenders."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/temporal/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/temporal/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
     dcterms:issued "2025-01-03"^^xsd:date ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
     dcterms:description "Phase 2 temporal enhancement framework integrating gUFO temporal concepts with UCO action modeling and CAC investigation lifecycle patterns."@en ;
     owl:imports <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> ,
                 <https://ontology.caseontology.org/case/case/1.5.0> ,
-                <https://cacontology.projectvic.org/3.1.0> ,
+                <https://cacontology.projectvic.org/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> .
 
 # =============================================================================
@@ -88,7 +88,7 @@ cacontology-temporal:CompletedPhase rdf:type owl:Class, gufo:Phase ;
 cacontology-temporal:InvestigationLifecycle rdf:type owl:Class, gufo:Kind ;
     rdfs:label "Investigation Lifecycle"@en ;
     rdfs:comment "Complete temporal structure of CAC investigation from initiation to closure. Modeled as gUFO Kind with definite phase sequence and temporal constraints."@en ;
-    rdfs:subClassOf gufo:Process .
+    rdfs:subClassOf cac-core:Event .
 
 # Lifecycle State Transitions (Events connecting phases)
 cacontology-temporal:PhaseTransitionEvent rdf:type owl:Class ;
@@ -309,7 +309,6 @@ cacontology-temporal:phaseCompletionRate rdf:type owl:DatatypeProperty ;
 cacontology-temporal:temporallyPrecedes rdf:type owl:ObjectProperty ;
     rdfs:label "temporally precedes"@en ;
     rdfs:comment "Links investigation event/phase to temporally subsequent event/phase."@en ;
-    rdfs:subPropertyOf gufo:precedes ;
     rdfs:domain [ owl:unionOf ( cac-core:Event cac-core:Phase ) ] ;
     rdfs:range [ owl:unionOf ( cac-core:Event cac-core:Phase ) ] .
 
@@ -400,7 +399,7 @@ cacontology-temporal:PhaseTransitionEvent rdfs:subClassOf [
 # Investigation must have lifecycle
 cacontology:CACInvestigation rdfs:subClassOf [
     rdf:type owl:Restriction ;
-    owl:onProperty gufo:participatesIn ;
+    owl:onProperty gufo:participatedIn ;
     owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
     owl:onClass cacontology-temporal:InvestigationLifecycle
 ] .

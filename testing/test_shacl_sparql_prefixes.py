@@ -5,8 +5,6 @@ pySHACL prepends rdf, rdfs, and owl, then sh:declare nodes reached from
 sh:prefixes. Turtle @prefix lines are not consulted. rdflib keeps one prefix
 per namespace IRI, so two names for one IRI unbind the name the query uses.
 
-Grammar errors in the query text are a separate defect (#47, #57). This test
-fails when a constraint cannot be prepared because a prefix is unbound.
 """
 
 import glob
@@ -46,6 +44,8 @@ def prefixes_for(shapes, constraint):
             namespace = shapes.value(declare, SH.namespace)
             if name is None or namespace is None:
                 raise AssertionError(f"incomplete sh:declare on {constraint}")
+            if str(name) in prefixes and prefixes[str(name)] != str(namespace):
+                raise AssertionError(f"conflicting namespace for {name} on {constraint}")
             prefixes[str(name)] = str(namespace)
     owners = {}
     for name, namespace in prefixes.items():
@@ -58,54 +58,14 @@ def prefixes_for(shapes, constraint):
 
 
 class TestShaclSparqlPrefixes(unittest.TestCase):
-    def test_every_constraint_binds_its_prefixes(self):
-        unknown = []
-        prepared = 0
-        constraints = 0
-        for path in sorted(glob.glob("ontology/*-shapes.ttl")):
-            shapes = Graph()
-            shapes.parse(path)
-            for shape, constraint in shapes.subject_objects(SH.sparql):
-                query = shapes.value(constraint, SH.select) or shapes.value(constraint, SH.ask)
-                if query is None:
-                    continue
-                constraints += 1
-                prefixes = prefixes_for(shapes, constraint)
-                prologue = "".join(
-                    f"PREFIX {name}: <{namespace}>\n" for name, namespace in prefixes.items()
-                )
-                try:
-                    prepareQuery(prologue + str(query).replace("$this", "?this"))
-                except Exception as exc:
-                    message = str(exc).split("\n")[0]
-                    if message.startswith("Unknown namespace prefix"):
-                        unknown.append(f"{path} {shape} {message}")
-                else:
-                    prepared += 1
-        self.assertEqual(unknown, [])
-        self.assertGreater(constraints, 0)
-        self.assertGreater(prepared, 0)
-        # The 49 queries with illegal SPARQL stay unprepared; every other one parses.
-        self.assertEqual(constraints - prepared, 49)
-
     def test_prefixes_still_bind_when_every_shapes_file_is_loaded_together(self):
         shapes = Graph()
         for path in sorted(glob.glob("ontology/*-shapes.ttl")):
             shapes.parse(path)
-        for shape, constraint in shapes.subject_objects(SH.sparql):
-            query = shapes.value(constraint, SH.select) or shapes.value(constraint, SH.ask)
-            if query is None:
-                continue
-            prefixes = prefixes_for(shapes, constraint)
-            prologue = "".join(
-                f"PREFIX {name}: <{namespace}>\n" for name, namespace in prefixes.items()
-            )
-            try:
-                prepareQuery(prologue + str(query).replace("$this", "?this"))
-            except Exception as exc:
-                message = str(exc).split("\n")[0]
-                if message.startswith("Unknown namespace prefix"):
-                    self.fail(f"{shape} {message}")
+        for kind in (SH.select, SH.ask, SH.construct):
+            for node, query in shapes.subject_objects(kind):
+                with self.subTest(kind=kind, owner=next(shapes.subjects(None, node), node)):
+                    prepareQuery(str(query), initNs=prefixes_for(shapes, node))
 
     def test_platform_operator_constraint_runs(self):
         shapes = Graph()

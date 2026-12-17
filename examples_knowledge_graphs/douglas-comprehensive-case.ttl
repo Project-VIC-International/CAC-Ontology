@@ -1,3 +1,6 @@
+# Partial example. Unmapped source fields below are comments, not RDF assertions.
+# See docs/example-migration.md for the review record and original graph.
+@prefix cac-core: <https://cacontology.projectvic.org/core#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -36,16 +39,17 @@ ex:DouglasCase rdf:type cacontology:CACInvestigation ;
 
 ex:MichaelDouglas rdf:type uco-identity:Person ;
     rdfs:label "Michael Gordon Douglas" ;
-    uco-identity:birthDate "1985-03-12"^^xsd:date ;
-    cacontology:subjectRole cacontology:Suspect .
+    uco-core:hasFacet <urn:uuid:4ee20083-43c8-5f3c-943b-e07924725eab> .
+    # Unmapped source fields
+    # Subject role = cacontology:Suspect
 
 ex:VictimChild1 rdf:type cacontology-grooming:ChildVictim ;
     rdfs:label "Minor Victim 1" ;
-    uco-identity:birthDate "2012-08-15"^^xsd:date .
+    uco-core:hasFacet <urn:uuid:549206a4-2a34-5a9f-931a-e0fffc290ac0> .
 
 ex:VictimChild2 rdf:type cacontology-grooming:ChildVictim ;
     rdfs:label "Minor Victim 2" ;
-    uco-identity:birthDate "2013-02-22"^^xsd:date .
+    uco-core:hasFacet <urn:uuid:e00e304d-cba6-5bff-9714-7ba173af3c8c> .
 
 # =============================================================================
 # MULTI-JURISDICTIONAL INVESTIGATION
@@ -89,8 +93,8 @@ ex:UndercoverOperation1 rdf:type cacontology-undercover:ChatRoomInfiltration ;
     cacontology-undercover:participantCount 12 ;
     cacontology-undercover:infiltrationDuration 48.5 ;
     cacontology-undercover:operationOutcome "successful" ;
-    uco-core:startTime "2024-02-01T14:00:00Z"^^xsd:dateTime ;
-    uco-core:endTime "2024-02-03T14:30:00Z"^^xsd:dateTime .
+    uco-action:startTime "2024-02-01T14:00:00Z"^^xsd:dateTime ;
+    uco-action:endTime "2024-02-03T14:30:00Z"^^xsd:dateTime .
 
 ex:UndercoverAgent1 rdf:type cacontology-undercover:UndercoverAgent ;
     rdfs:label "Agent Smith" ;
@@ -126,8 +130,9 @@ ex:GroomingMessage1 rdf:type cacontology-grooming:SexualSolicitation ;
     rdfs:label "Explicit solicitation message" ;
     cacontology-grooming:explicitnessLevel "explicit" ;
     cacontology-grooming:emotionalTone "manipulative" ;
-    cacontology-grooming:contentType "text" ;
-    cacontology-grooming:evidentiaryValue "high" .
+    cacontology-grooming:contentType "text" .
+    # Unmapped source fields
+    # Evidentiary value = "high"
 
 ex:EscalationPattern1 rdf:type cacontology-grooming:EscalationPattern ;
     rdfs:label "Progressive Sexual Content Pattern" ;
@@ -193,7 +198,7 @@ ex:SWATArrest rdf:type cacontology-tactical:SWATOperation ;
     cacontology-tactical:suspectsArrested 1 ;
     cacontology-tactical:injuriesOccurred false ;
     cacontology-tactical:propertyDamage false ;
-    uco-core:startTime "2024-03-15T06:00:00Z"^^xsd:dateTime .
+    uco-action:startTime "2024-03-15T06:00:00Z"^^xsd:dateTime .
 
 ex:BarricadeStandoff rdf:type cacontology-tactical:BarricadeSituation ;
     rdfs:label "Douglas Barricade Incident" ;
@@ -215,67 +220,75 @@ ex:TacticalCommander1 rdf:type cacontology-tactical:TacticalCommander ;
 
 ex:FederalCharges rdf:type cacontology-legal-outcomes:CSAM_Possession ;
     rdfs:label "Federal CSAM Possession Charges" ;
-    cacontology-legal-outcomes:chargeStatute "18 USC 2252A(a)(2)" ;
-    cacontology-legal-outcomes:chargeLevel "federal_felony" ;
-    cacontology-legal-outcomes:maximumPenalty 20 ;
-    cacontology-legal-outcomes:minimumPenalty 0 ;
-    cacontology-legal-outcomes:countNumber 15 .
+    cacontology-legal-outcomes:statuteCitation "18 USC 2252A(a)(2)" ;
+    uco-core:informalType "federal_felony" ;
+    cacontology-legal-outcomes:countNumber "15"^^xsd:nonNegativeInteger .
+    # Unmapped source fields
+    # Maximum penalty = 20
+    # Minimum penalty = 0
 
 ex:EnticementCharges rdf:type cacontology-legal-outcomes:OnlineEnticement ;
     rdfs:label "Online Enticement Charges" ;
-    cacontology-legal-outcomes:chargeStatute "18 USC 2422(b)" ;
-    cacontology-legal-outcomes:chargeLevel "federal_felony" ;
-    cacontology-legal-outcomes:maximumPenalty 10 ;
-    cacontology-legal-outcomes:countNumber 2 .
+    cacontology-legal-outcomes:statuteCitation "18 USC 2422(b)" ;
+    uco-core:informalType "federal_felony" ;
+    cacontology-legal-outcomes:countNumber "2"^^xsd:nonNegativeInteger .
+    # Unmapped source fields
+    # Maximum penalty = 10
 
-ex:PleaAgreement1 rdf:type cacontology-legal-outcomes:PleaAgreement ;
-    rdfs:label "Douglas Plea Agreement" ;
-    cacontology-legal-outcomes:pleaBargainOffered true ;
-    cacontology-legal-outcomes:pleaBargainAccepted true .
+ex:PleaAgreement1 rdf:type cac-core:Artifact ;
+    uco-core:informalType "Plea Agreement" ;
+    rdfs:label "Douglas Plea Agreement" .
+    # Unmapped source fields
+    # Plea bargain offered = true
+    # Plea bargain accepted = true
 
 ex:SentencingHearing1 rdf:type cacontology-legal-outcomes:SentencingHearing ;
-    rdfs:label "Douglas Sentencing Hearing" ;
-    cacontology-legal-outcomes:guidelinesRange "168-210" ;
-    cacontology-legal-outcomes:offenseLevel 32 ;
-    cacontology-legal-outcomes:criminalHistory "I" ;
-    cacontology-legal-outcomes:enhancementApplied "technology, sadistic" ;
-    cacontology-legal-outcomes:downwardDeparture false ;
-    cacontology-legal-outcomes:upwardDeparture true ;
-    cacontology-legal-outcomes:projectSafeChildhood true ;
-    cacontology-legal-outcomes:victimCount 2 ;
-    cacontology-legal-outcomes:victimAgeRange "10-12" .
+    rdfs:label "Douglas Sentencing Hearing" .
+    # Unmapped source fields
+    # Guidelines range = "168-210"
+    # Offense level = 32
+    # Criminal history = "I"
+    # Enhancement applied = "technology, sadistic"
+    # Downward departure = false
+    # Upward departure = true
+    # Project safe childhood = true
+    # Victim count = 2
+    # Victim age range = "10-12"
 
 ex:PrisonSentence1 rdf:type cacontology-legal-outcomes:PrisonSentence ;
-    rdfs:label "240 Month Federal Prison Sentence" ;
-    cacontology-legal-outcomes:sentenceLength 240 ;
-    cacontology-legal-outcomes:timeServed 8 .
+    rdfs:label "240 Month Federal Prison Sentence" .
+    # Unmapped source fields
+    # Sentence length = 240
+    # Time served = 8
 
 ex:SupervisedRelease1 rdf:type cacontology-legal-outcomes:SupervisedRelease ;
-    rdfs:label "15 Year Supervised Release" ;
-    cacontology-legal-outcomes:supervisedReleaseLength 180 ;
-    cacontology-legal-outcomes:internetRestriction "monitored_access_only" ;
-    cacontology-legal-outcomes:computerMonitoring true ;
-    cacontology-legal-outcomes:contactWithMinors "no_unsupervised_contact" ;
-    cacontology-legal-outcomes:treatmentRequired "sex_offender_counseling" ;
-    cacontology-legal-outcomes:sexOffenderRegistry true ;
-    cacontology-legal-outcomes:registryDuration 25 .
+    rdfs:label "15 Year Supervised Release" .
+    # Unmapped source fields
+    # Supervised release length = 180
+    # Internet restriction = "monitored_access_only"
+    # Computer monitoring = true
+    # Contact with minors = "no_unsupervised_contact"
+    # Treatment required = "sex_offender_counseling"
+    # Sex offender registry = true
+    # Registry duration = 25
 
 ex:MonetaryPenalty1 rdf:type cacontology-legal-outcomes:MonetaryPenalty ;
-    rdfs:label "Restitution and Fines" ;
-    cacontology-legal-outcomes:fineAmount 50000.00 ;
-    cacontology-legal-outcomes:restitutionAmount 75000.00 .
+    rdfs:label "Restitution and Fines" .
+    # Unmapped source fields
+    # Fine amount = 50000.00
+    # Restitution amount = 75000.00
 
 # =============================================================================
 # JUDICIAL PARTICIPANTS
 # =============================================================================
 
-ex:Judge1 rdf:type cacontology-legal-outcomes:Judge ;
+ex:Judge1 uco-core:informalType "Judge" ;
     rdfs:label "Judge Patricia Wilson" .
 
-ex:Prosecutor1 rdf:type cacontology-legal-outcomes:Prosecutor ;
+ex:Prosecutor1 uco-core:informalType "Prosecutor" ;
     rdfs:label "AUSA Michael Stevens" .
 
-ex:DefenseAttorney1 rdf:type cacontology-legal-outcomes:DefenseAttorney ;
+ex:DefenseAttorney1 uco-core:informalType "Defense Attorney" ;
     rdfs:label "Public Defender Sarah Johnson" .
 
 # =============================================================================
@@ -283,8 +296,9 @@ ex:DefenseAttorney1 rdf:type cacontology-legal-outcomes:DefenseAttorney ;
 # =============================================================================
 
 # Investigation Relationships
-ex:DouglasCase cacontology:hasSubject ex:MichaelDouglas ;
-    cacontology:hasVictim ex:VictimChild1, ex:VictimChild2 .
+# Unmapped source fields for ex:DouglasCase
+# Has subject = ex:MichaelDouglas
+# Has victim = ex:VictimChild1, ex:VictimChild2
 
 # Undercover Operation Relationships
 ex:UndercoverOperation1 cacontology-undercover:evidenceCollected ex:GroomingMessage1 .
@@ -298,12 +312,14 @@ ex:ComputerEvidence1 cacontology-physical:procuredBy ex:CriminalProcurement1 ;
     cacontology-physical:associatedWithSubject ex:MichaelDouglas .
 
 # Legal Relationships
-ex:MichaelDouglas cacontology-legal-outcomes:chargedWith ex:FederalCharges, ex:EnticementCharges ;
-    cacontology-legal-outcomes:sentencedTo ex:PrisonSentence1, ex:SupervisedRelease1, ex:MonetaryPenalty1 ;
-    cacontology-legal-outcomes:defendedBy ex:DefenseAttorney1 .
+ex:MichaelDouglas cacontology-legal-outcomes:chargedWith ex:FederalCharges, ex:EnticementCharges .
+    # Unmapped source fields
+    # Sentenced to = ex:PrisonSentence1, ex:SupervisedRelease1, ex:MonetaryPenalty1
+    # Defended by = ex:DefenseAttorney1
 
-ex:SentencingHearing1 cacontology-legal-outcomes:presidedBy ex:Judge1 ;
-    cacontology-legal-outcomes:prosecutedBy ex:Prosecutor1 .
+# Unmapped source fields for ex:SentencingHearing1
+# Presided by = ex:Judge1
+# Prosecuted by = ex:Prosecutor1
 
 # =============================================================================
 # CASE OUTCOMES AND IMPACT
@@ -311,4 +327,18 @@ ex:SentencingHearing1 cacontology-legal-outcomes:presidedBy ex:Judge1 ;
 
 ex:CaseOutcome rdf:type uco-core:UcoObject ;
     rdfs:label "Douglas Case Final Outcome" ;
-    rdfs:comment "Successful prosecution resulting in 20-year federal sentence, demonstrating effective multi-jurisdictional coordination, advanced investigative techniques, and comprehensive evidence collection across digital and physical domains." . 
+    rdfs:comment "Successful prosecution resulting in 20-year federal sentence, demonstrating effective multi-jurisdictional coordination, advanced investigative techniques, and comprehensive evidence collection across digital and physical domains." .
+
+# Date-only birth records
+
+<urn:uuid:4ee20083-43c8-5f3c-943b-e07924725eab> a uco-identity:BirthInformationFacet ;
+    rdf:value "1985-03-12"^^xsd:date ;
+    rdfs:comment "Only the calendar date is given. Time of birth is unspecified." .
+
+<urn:uuid:549206a4-2a34-5a9f-931a-e0fffc290ac0> a uco-identity:BirthInformationFacet ;
+    rdf:value "2012-08-15"^^xsd:date ;
+    rdfs:comment "Only the calendar date is given. Time of birth is unspecified." .
+
+<urn:uuid:e00e304d-cba6-5bff-9714-7ba173af3c8c> a uco-identity:BirthInformationFacet ;
+    rdf:value "2013-02-22"^^xsd:date ;
+    rdfs:comment "Only the calendar date is given. Time of birth is unspecified." .

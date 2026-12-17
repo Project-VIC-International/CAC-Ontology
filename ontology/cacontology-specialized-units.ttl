@@ -14,12 +14,12 @@
 <https://cacontology.projectvic.org/specialized-units> rdf:type owl:Ontology ;
     rdfs:label "CAC Specialized Units Ontology"@en ;
     rdfs:comment "An ontology for modeling specialized units including K9 detection programs, officer wellness support, advanced investigative capabilities, seasonal operations, and affiliate management in CAC operations with gUFO foundational ontology enhancements for improved semantic precision, temporal modeling, and validation capabilities."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/specialized-units/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/specialized-units/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
     owl:imports <http://purl.org/nemo/gufo#/1.0.0> ,
-                <https://cacontology.projectvic.org/core/3.1.0> .
+                <https://cacontology.projectvic.org/core/3.2.0> .
 
 # =============================================================================
 # K9 DETECTION PROGRAMS (gUFO Organization and Event modeling)
@@ -385,4 +385,34 @@ cacontology-specialized:roleDuration rdf:type owl:DatatypeProperty ;
     rdfs:label "role duration"@en ;
     rdfs:comment "Duration of specialized role."@en ;
     rdfs:domain cac-core:Role ;
-    rdfs:range xsd:duration . 
+    rdfs:range xsd:duration .
+
+# Vocabulary for constraints and relationships in this module (#67, #68).
+
+cacontology-specialized:searchWarrantsExecuted a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-specialized-units-shapes.ttl#L90> ;
+    rdfs:label "search warrants executed"@en ;
+    rdfs:comment "Number of search warrants executed in connection with this operation."@en ;
+    rdfs:domain cacontology-specialized:K9SearchOperation ;
+    rdfs:range xsd:integer .
+
+cacontology-specialized:arrestCount a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-specialized-units-shapes.ttl#L220> ;
+    rdfs:label "arrest count"@en ;
+    rdfs:comment "Number of arrests reported for the operation."@en ;
+    rdfs:domain cacontology-specialized:NamedOperation ;
+    rdfs:range xsd:integer .
+
+cacontology-specialized:operationalCapacity a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-specialized-units-shapes.ttl#L183> ;
+    rdfs:label "operational capacity"@en ;
+    rdfs:comment "Reported capacity of the unit in the reporting period."@en ;
+    rdfs:domain cacontology-specialized:SpecializedInvestigativeUnit ;
+    rdfs:range xsd:nonNegativeInteger .
+
+cacontology-specialized:providesWellnessSupport a owl:ObjectProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-specialized-units-shapes.ttl#L140> ;
+    rdfs:label "provides wellness support"@en ;
+    rdfs:comment "Relates a therapy dog to a person receiving wellness support."@en ;
+    rdfs:domain cacontology-specialized:TherapyDog ;
+    rdfs:range uco-identity:Person .

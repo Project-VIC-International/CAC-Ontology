@@ -13,11 +13,11 @@
 <https://cacontology.projectvic.org/recruitment-networks/shapes> rdf:type owl:Ontology ;
     rdfs:label "CAC Recruitment Networks SHACL Shapes"@en ;
     rdfs:comment "SHACL validation shapes for the CAC Recruitment Networks Ontology, providing validation for peer recruitment networks, classmate-mediated trafficking, and social recruitment patterns."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/recruitment-networks/shapes/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/recruitment-networks/shapes/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
-    owl:imports <https://cacontology.projectvic.org/recruitment-networks/3.1.0> ,
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    owl:imports <https://cacontology.projectvic.org/recruitment-networks/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> .
 
@@ -188,7 +188,7 @@ cacontology-recruitment-shapes:EducationalInstitutionShape rdf:type sh:NodeShape
     ] ;
     sh:property [
         sh:path rdfs:label ;
-        sh:datatype xsd:string ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:minLength 3 ;
@@ -218,7 +218,7 @@ cacontology-recruitment-shapes:SchoolSocialWorkerShape rdf:type sh:NodeShape ;
     rdfs:comment "Validation shape for school social worker instances."@en ;
     sh:property [
         sh:path rdfs:label ;
-        sh:datatype xsd:string ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:minLength 3 ;
@@ -309,7 +309,7 @@ cacontology-recruitment-shapes:SchoolVulnerabilityFactorShape rdf:type sh:NodeSh
     ] ;
     sh:property [
         sh:path rdfs:label ;
-        sh:datatype xsd:string ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:minLength 5 ;
@@ -474,12 +474,13 @@ cacontology-recruitment-shapes:NetworkSizeConsistencyShape rdf:type sh:NodeShape
 # =============================================================================
 
 cacontology-recruitment-shapes:DataQualityShape rdf:type sh:NodeShape ;
-    sh:targetNode cacontology-recruitment: ;
+    sh:targetClass cacontology-recruitment:PeerRecruitmentNetwork, cacontology-recruitment:ClassmateRecruitmentNetwork ;
     rdfs:label "Recruitment Networks Data Quality Shape"@en ;
     rdfs:comment "General data quality constraints for recruitment networks module."@en ;
     sh:property [
         sh:path [ sh:alternativePath ( rdfs:label rdfs:comment uco-core:description ) ] ;
-        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
         sh:minLength 1 ;
         sh:message "All recruitment network entities must have non-empty labels, comments, or descriptions."@en
     ] .

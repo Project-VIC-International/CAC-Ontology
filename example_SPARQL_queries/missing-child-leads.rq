@@ -1,0 +1,17 @@
+PREFIX mc: <https://cacontology.projectvic.org/missing-child#>
+PREFIX investigation: <https://ontology.caseontology.org/case/investigation/>
+PREFIX uco-core: <https://ontology.unifiedcyberontology.org/uco/core/>
+PREFIX uco-action: <https://ontology.unifiedcyberontology.org/uco/action/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# Current high-priority workload. Keep unassigned leads visible.
+SELECT ?case ?number ?priority ?investigator ?due ?overdue WHERE {
+    ?case a investigation:Investigation ; uco-core:object ?lead .
+    ?lead a mc:InvestigativeLead ; mc:leadNumber ?number ; mc:leadPriority ?priority .
+    FILTER (?priority IN ("immediate", "priority"))
+    FILTER NOT EXISTS { ?lead uco-action:actionStatus ?status . FILTER (STR(?status) = "Complete/Finish") }
+    OPTIONAL { ?lead uco-action:performer ?investigator }
+    OPTIONAL { ?lead mc:leadDueTime ?due }
+    BIND (xsd:dateTime(STR(?due)) < NOW() AS ?overdue)
+}
+ORDER BY ?case ?due ?number

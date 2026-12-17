@@ -1,0 +1,15 @@
+PREFIX c: <https://cacontology.projectvic.org/communications#>
+
+# Which messages, directions, identities, references and attachments were recorded?
+# Preserve the distinction between a mention and an attachment.
+SELECT ?message ?direction ?sender ?recipient ?link ?file
+WHERE {
+  ?message a c:CSAMTradeSolicitationMessage ; c:tradeDirection ?direction .
+  OPTIONAL { ?message c:senderIdentity ?sender }
+  OPTIONAL { ?message c:recipientIdentity ?recipient }
+  OPTIONAL {
+    ?message ?link ?file .
+    FILTER (?link IN (c:referencedFile, c:attachedFile))
+  }
+}
+ORDER BY ?message ?link

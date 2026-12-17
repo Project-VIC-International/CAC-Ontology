@@ -1,0 +1,357 @@
+@prefix mc: <https://cacontology.projectvic.org/missing-child#> .
+@prefix uco-core: <https://ontology.unifiedcyberontology.org/uco/core/> .
+@prefix uco-action: <https://ontology.unifiedcyberontology.org/uco/action/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix physical: <https://cacontology.projectvic.org/physical#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix mcs: <https://cacontology.projectvic.org/missing-child/shapes#> .
+
+<https://cacontology.projectvic.org/missing-child/shapes> a owl:Ontology ;
+    rdfs:label "CAC Missing Child Response Shapes"@en ;
+    rdfs:comment "Checks for missing-child records. Timing and local-plan advisories are warnings."@en ;
+    owl:versionIRI <https://cacontology.projectvic.org/missing-child/shapes/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
+    dcterms:creator "CAC Ontology Team" ;
+    dcterms:issued "2026-12-17"^^xsd:date ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    owl:imports <https://cacontology.projectvic.org/missing-child/3.2.0> ,
+                <https://cacontology.projectvic.org/physical/3.2.0> ;
+    sh:declare
+        [ sh:prefix "mc" ; sh:namespace "https://cacontology.projectvic.org/missing-child#"^^xsd:anyURI ],
+        [ sh:prefix "uco-action" ; sh:namespace "https://ontology.unifiedcyberontology.org/uco/action/"^^xsd:anyURI ],
+        [ sh:prefix "uco-core" ; sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ],
+        [ sh:prefix "investigation" ; sh:namespace "https://ontology.caseontology.org/case/investigation/"^^xsd:anyURI ],
+        [ sh:prefix "xsd" ; sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ] .
+
+# Sighting, receipt and reporting
+
+mcs:LastSeenEventShape a sh:NodeShape ;
+    sh:targetClass mc:LastSeenEvent ;
+    rdfs:label "Last Seen Event Shape"@en ;
+    sh:property [ sh:path uco-core:startTime ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path mc:missingChild ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path mc:lastSeenBy ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path mc:pointLastSeen ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] .
+
+mcs:MissingChildReportShape a sh:NodeShape ;
+    sh:targetClass mc:MissingChildReport ;
+    rdfs:label "Missing Child Report Shape"@en ;
+    sh:property [ sh:path uco-action:startTime ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path mc:missingChild ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path mc:reportsLastSeenEvent ; sh:nodeKind sh:IRI ; sh:class mc:LastSeenEvent ] ;
+    sh:property [ sh:path mc:lastKnownPoint ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path mc:discoveredMissingTime ; sh:maxCount 1 ; sh:datatype xsd:dateTimeStamp ;
+        sh:pattern "(Z|[+-][0-9]{2}:[0-9]{2})$" ] .
+
+mcs:CaseClassificationActionShape a sh:NodeShape ;
+    sh:targetClass mc:CaseClassificationAction ;
+    rdfs:label "Case Classification Action Shape"@en ;
+    sh:property [ sh:path uco-action:startTime ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path mc:classifiesInvestigation ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path mc:missingChildCaseType ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+        sh:in ( "nonfamily_abduction" "family_abduction" "runaway_thrownaway" "lost_injured_otherwise_missing" "benign_explanation" "unknown" ) ] .
+
+mcs:NCICEntryActionShape a sh:NodeShape ;
+    sh:targetClass mc:NCICEntryAction ;
+    rdfs:label "NCIC Entry Action Shape"@en ;
+    sh:property [ sh:path uco-action:startTime ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path uco-action:performer ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path mc:ncicFile ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+        sh:in ( "missing_person" "wanted_person" ) ] ;
+    sh:property [ sh:path mc:ncicMissingPersonCategory ; sh:maxCount 1 ; sh:datatype xsd:string ;
+        sh:in ( "disability" "endangered" "involuntary" "juvenile" "catastrophe_victim" "other" ) ] ;
+    sh:property [ sh:path mc:childAbductionFlag ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ;
+    sh:property [ sh:path mc:entryForReport ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class mc:MissingChildReport ] ;
+    sh:sparql [
+        sh:prefixes <https://cacontology.projectvic.org/missing-child/shapes> ;
+        sh:message "A Missing Person File record requires a category."@en ;
+        sh:select """
+            SELECT $this WHERE {
+                $this mc:ncicFile "missing_person" .
+                FILTER NOT EXISTS { $this mc:ncicMissingPersonCategory ?category }
+            }
+        """
+    ] ;
+    sh:sparql [
+        sh:prefixes <https://cacontology.projectvic.org/missing-child/shapes> ;
+        sh:message "Missing-person categories apply only to the Missing Person File."@en ;
+        sh:select """
+            SELECT $this WHERE {
+                $this mc:ncicFile "wanted_person" ; mc:ncicMissingPersonCategory ?category .
+            }
+        """
+    ] .
+
+mcs:LateEntryShape a sh:NodeShape ;
+    sh:targetClass mc:NCICEntryAction ;
+    rdfs:label "Late Entry Shape"@en ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:prefixes <https://cacontology.projectvic.org/missing-child/shapes> ;
+        sh:message "Review this NCIC entry recorded over two hours after receipt."@en ;
+        sh:select """
+            SELECT $this WHERE {
+                $this mc:ncicFile "missing_person" ; mc:entryForReport ?report ; uco-action:startTime ?entered .
+                ?report uco-action:startTime ?received .
+                FILTER (?entered > ?received + "PT2H"^^xsd:dayTimeDuration)
+            }
+        """
+    ] .
+
+# Decisions, alerts and notifications
+
+mcs:AlertCriteriaEvaluationShape a sh:NodeShape ;
+    sh:targetClass mc:AlertCriteriaEvaluation ;
+    rdfs:label "Alert Criteria Evaluation Shape"@en ;
+    sh:property [ sh:path uco-action:startTime ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path uco-action:performer ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path mc:alertDecision ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+        sh:in ( "issue" "decline" "pending" ) ] ;
+    sh:property [ sh:path mc:hasCriterionAssessment ; sh:nodeKind sh:IRI ; sh:class mc:CriterionAssessment ] ;
+    sh:property [ sh:path mc:alternativeAction ; sh:nodeKind sh:IRI ] ;
+    sh:sparql [
+        sh:prefixes <https://cacontology.projectvic.org/missing-child/shapes> ;
+        sh:message "A declined alert needs a recorded alternative action."@en ;
+        sh:select """
+            SELECT $this WHERE {
+                $this mc:alertDecision "decline" .
+                FILTER NOT EXISTS { $this mc:alternativeAction ?alternative }
+            }
+        """
+    ] .
+
+mcs:CriterionAssessmentShape a sh:NodeShape ;
+    sh:targetClass mc:CriterionAssessment ;
+    rdfs:label "Criterion Assessment Shape"@en ;
+    sh:property [ sh:path mc:alertCriterion ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:pattern "[^ \t\r\n]" ] ;
+    sh:property [ sh:path mc:criterionStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+        sh:in ( "met" "not_met" "unknown" ) ] ;
+    sh:property [ sh:path mc:alertCriterion ; sh:severity sh:Warning ;
+        sh:in ( "abduction_reasonably_believed" "imminent_danger" "sufficient_descriptive_information" "child_17_or_younger" "ncic_entry_with_child_abduction_flag" ) ;
+        sh:message "Check this additional criterion against the local alert plan."@en ] .
+
+mcs:PublicAlertActionShape a sh:NodeShape ;
+    sh:targetClass mc:PublicAlertAction ;
+    rdfs:label "Public Alert Action Shape"@en ;
+    sh:property [ sh:path mc:alertType ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+        sh:in ( "amber_alert" "endangered_missing_advisory" "other" ) ] ;
+    sh:property [ sh:path mc:alertActionType ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+        sh:in ( "issue" "update" "cancel" ) ] ;
+    sh:property [ sh:path mc:alertText ; sh:datatype xsd:string ; sh:pattern "[^ \t\r\n]" ] ;
+    sh:property [ sh:path mc:alertDistributionChannel ; sh:datatype xsd:string ; sh:pattern "[^ \t\r\n]" ] ;
+    sh:property [ sh:path mc:updatesAlert ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class mc:PublicAlertAction ] ;
+    sh:property [ sh:path mc:basedOnEvaluation ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class mc:AlertCriteriaEvaluation ] ;
+    sh:sparql [
+        sh:prefixes <https://cacontology.projectvic.org/missing-child/shapes> ;
+        sh:message "An update or cancellation must identify the preceding alert action."@en ;
+        sh:select """
+            SELECT $this WHERE {
+                $this mc:alertActionType ?operation .
+                FILTER (?operation IN ("update", "cancel"))
+                FILTER NOT EXISTS { $this mc:updatesAlert ?prior }
+            }
+        """
+    ] ;
+    sh:sparql [
+        sh:prefixes <https://cacontology.projectvic.org/missing-child/shapes> ;
+        sh:message "Alert history cannot lead back to the same action."@en ;
+        sh:select """
+            SELECT $this WHERE {
+                $this mc:updatesAlert+ $this .
+            }
+        """
+    ] .
+
+mcs:ExternalNotificationActionShape a sh:NodeShape ;
+    sh:targetClass mc:ExternalNotificationAction ;
+    rdfs:label "External Notification Action Shape"@en ;
+    sh:property [ sh:path uco-action:startTime ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path mc:notifiedOrganization ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path mc:notificationPurpose ; sh:datatype xsd:string ;
+        sh:in ( "ncmec_report" "fbi_notification" "fbi_card_request" "state_clearinghouse" "ncmec_team_adam_request" "cart_activation" "supervisor_notification" "other" ) ] .
+
+# Lead management
+
+mcs:InvestigativeLeadShape a sh:NodeShape ;
+    sh:targetClass mc:InvestigativeLead ;
+    rdfs:label "Investigative Lead Shape"@en ;
+    sh:property [ sh:path mc:leadNumber ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:pattern "[^ \t\r\n]" ] ;
+    sh:property [ sh:path mc:leadPriority ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+        sh:in ( "immediate" "priority" "routine" ) ] ;
+    sh:property [ sh:path uco-action:performer ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path uco-action:actionStatus ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path mc:leadDueTime ; sh:maxCount 1 ; sh:datatype xsd:dateTimeStamp ;
+        sh:pattern "(Z|[+-][0-9]{2}:[0-9]{2})$" ] ;
+    sh:property [ sh:path mc:leadIntakeTime ; sh:maxCount 1 ; sh:datatype xsd:dateTimeStamp ;
+        sh:pattern "(Z|[+-][0-9]{2}:[0-9]{2})$" ] ;
+    sh:property [ sh:path mc:leadAssignedTime ; sh:maxCount 1 ; sh:datatype xsd:dateTimeStamp ;
+        sh:pattern "(Z|[+-][0-9]{2}:[0-9]{2})$" ] ;
+    sh:property [ sh:path mc:intakeBy ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path mc:assignedBy ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path mc:leadSource ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path mc:leadDisposition ; sh:maxCount 1 ; sh:datatype xsd:string ;
+        sh:in ( "completed" "needs_follow_up" "unfounded" "duplicate" "referred" ) ] ;
+    sh:property [ sh:path mc:dispositionRationale ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:pattern "[^ \t\r\n]" ] ;
+    sh:property [ sh:path mc:closedBy ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:sparql [
+        sh:prefixes <https://cacontology.projectvic.org/missing-child/shapes> ;
+        sh:message "A completed lead requires a disposition and closer."@en ;
+        sh:select """
+            SELECT $this WHERE {
+                $this uco-action:actionStatus ?status .
+                FILTER (STR(?status) = "Complete/Finish")
+                FILTER NOT EXISTS { $this mc:leadDisposition ?result ; mc:closedBy ?closer }
+            }
+        """
+    ] ;
+    sh:sparql [
+        sh:prefixes <https://cacontology.projectvic.org/missing-child/shapes> ;
+        sh:message "An unfounded lead requires a disposition rationale."@en ;
+        sh:select """
+            SELECT $this WHERE {
+                $this mc:leadDisposition "unfounded" .
+                FILTER NOT EXISTS { $this mc:dispositionRationale ?reason }
+            }
+        """
+    ] ;
+    sh:sparql [
+        sh:prefixes <https://cacontology.projectvic.org/missing-child/shapes> ;
+        sh:message "Lead numbers must be unique within each investigation."@en ;
+        sh:select """
+            SELECT $this WHERE {
+                ?investigation a investigation:Investigation ; uco-core:object $this, ?other .
+                $this mc:leadNumber ?number .
+                ?other a mc:InvestigativeLead ; mc:leadNumber ?number .
+                FILTER (?other != $this)
+            }
+        """
+    ] .
+
+mcs:LeadReprioritizationShape a sh:NodeShape ;
+    sh:targetClass mc:LeadReprioritization ;
+    rdfs:label "Lead Reprioritization Shape"@en ;
+    sh:property [ sh:path uco-action:startTime ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path mc:reprioritizes ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class mc:InvestigativeLead ] ;
+    sh:property [ sh:path mc:leadPriority ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+        sh:in ( "immediate" "priority" "routine" ) ] .
+
+# Search and canvass
+
+mcs:SearchSegmentShape a sh:NodeShape ;
+    sh:targetClass mc:SearchSegment ;
+    rdfs:label "Search Segment Shape"@en ;
+    sh:property [ sh:path mc:segmentIdentifier ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:pattern "[^ \t\r\n]" ] ;
+    sh:property [ sh:path mc:probabilityOfArea ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ; sh:maxInclusive 1 ] .
+
+mcs:SegmentSearchActionShape a sh:NodeShape ;
+    sh:targetClass mc:SegmentSearchAction ;
+    rdfs:label "Segment Search Action Shape"@en ;
+    sh:property [ sh:path mc:searchesSegment ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:class mc:SearchSegment ] ;
+    sh:property [ sh:path mc:searchTactic ; sh:datatype xsd:string ;
+        sh:in ( "rapid_hasty" "linear_feature" "point_of_interest" "route_area" "segment_area" "canine_air_scent" "canine_tracking_trailing" "other" ) ] ;
+    sh:property [ sh:path mc:probabilityOfDetection ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ; sh:maxInclusive 1 ] ;
+    sh:property [ sh:path mc:searchOutcome ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+        sh:in ( "clue_found" "nothing_found" "child_located" "incomplete" ) ] ;
+    sh:property [ sh:path mc:foundClue ; sh:nodeKind sh:IRI ] ;
+    sh:sparql [
+        sh:prefixes <https://cacontology.projectvic.org/missing-child/shapes> ;
+        sh:message "A negative search result conflicts with a recorded clue."@en ;
+        sh:select """
+            SELECT $this WHERE {
+                $this mc:searchOutcome "nothing_found" ; mc:foundClue ?clue .
+            }
+        """
+    ] ;
+    sh:sparql [
+        sh:prefixes <https://cacontology.projectvic.org/missing-child/shapes> ;
+        sh:message "A positive clue result requires a link to the clue."@en ;
+        sh:select """
+            SELECT $this WHERE {
+                $this mc:searchOutcome "clue_found" .
+                FILTER NOT EXISTS { $this mc:foundClue ?clue }
+            }
+        """
+    ] .
+
+mcs:CanvassContactShape a sh:NodeShape ;
+    sh:targetClass mc:CanvassContact ;
+    rdfs:label "Canvass Contact Shape"@en ;
+    sh:property [ sh:path mc:canvassType ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+        sh:in ( "neighborhood" "roadblock_vehicle" "business" "registrant" "video" "other" ) ] ;
+    sh:property [ sh:path mc:contactOutcome ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+        sh:in ( "interviewed" "no_answer" "refused" "vacant" "not_applicable" ) ] ;
+    sh:property [ sh:path mc:revisitRequired ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ;
+    sh:property [ sh:path mc:usedQuestionnaire ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class mc:CanvassQuestionnaire ] ;
+    sh:property [ sh:path mc:recanvassOf ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class mc:CanvassContact ] ;
+    sh:sparql [
+        sh:prefixes <https://cacontology.projectvic.org/missing-child/shapes> ;
+        sh:message "A revisit must refer to an earlier contact."@en ;
+        sh:select """
+            SELECT $this WHERE {
+                $this mc:recanvassOf+ $this .
+            }
+        """
+    ] .
+
+mcs:UnscheduledRevisitShape a sh:NodeShape ;
+    sh:targetClass mc:CanvassContact ;
+    rdfs:label "Unscheduled Revisit Shape"@en ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:prefixes <https://cacontology.projectvic.org/missing-child/shapes> ;
+        sh:message "No answer. Record a planned revisit or a subsequent contact."@en ;
+        sh:select """
+            SELECT $this WHERE {
+                $this mc:contactOutcome "no_answer" .
+                FILTER NOT EXISTS { $this mc:revisitRequired true }
+                FILTER NOT EXISTS {
+                    ?later a mc:CanvassContact ; mc:recanvassOf $this ; uco-action:startTime ?next .
+                    $this uco-action:startTime ?first .
+                    FILTER (?next > ?first)
+                }
+            }
+        """
+    ] .
+
+mcs:CanvassQuestionnaireShape a sh:NodeShape ;
+    sh:targetClass mc:CanvassQuestionnaire ;
+    rdfs:label "Canvass Questionnaire Shape"@en ;
+    sh:property [ sh:path mc:questionnaireVersion ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:pattern "[^ \t\r\n]" ] .
+
+mcs:VideoCanvassEntryShape a sh:NodeShape ;
+    sh:targetClass mc:VideoCanvassEntry ;
+    rdfs:label "Video Canvass Entry Shape"@en ;
+    sh:property [ sh:path mc:videoRetentionDeadline ; sh:maxCount 1 ; sh:datatype xsd:dateTimeStamp ;
+        sh:pattern "(Z|[+-][0-9]{2}:[0-9]{2})$" ] ;
+    sh:property [ sh:path mc:videoReviewStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+        sh:in ( "not_retrieved" "retrieved_not_reviewed" "in_review" "reviewed_no_value" "reviewed_of_interest" ) ] .
+
+mcs:RetentionRiskShape a sh:NodeShape ;
+    sh:targetClass mc:VideoCanvassEntry ;
+    rdfs:label "Retention Risk Shape"@en ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:prefixes <https://cacontology.projectvic.org/missing-child/shapes> ;
+        sh:message "Unretrieved video has a retention deadline within the next 24 hours."@en ;
+        sh:select """
+            SELECT $this WHERE {
+                $this mc:videoReviewStatus "not_retrieved" ; mc:videoRetentionDeadline ?deadline .
+                BIND (xsd:dateTime(STR(?deadline)) AS ?atRisk)
+                FILTER (?atRisk >= NOW() && ?atRisk <= NOW() + "PT24H"^^xsd:dayTimeDuration)
+            }
+        """
+    ] .
+
+# A roadblock description can be partial. These fields carry no suspect semantics.
+mcs:VehicleShape a sh:NodeShape ;
+    sh:targetClass physical:Vehicle ;
+    rdfs:label "Vehicle Description Shape"@en ;
+    sh:property [ sh:path physical:vehicleMake ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+    sh:property [ sh:path physical:vehicleModel ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+    sh:property [ sh:path physical:vehicleYear ; sh:datatype xsd:nonNegativeInteger ] ;
+    sh:property [ sh:path physical:vehicleColor ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+    sh:property [ sh:path physical:vehicleLicensePlate ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+    sh:property [ sh:path physical:vehicleVIN ; sh:datatype xsd:string ; sh:minLength 1 ] .

@@ -1,3 +1,4 @@
+@prefix cac-core: <https://cacontology.projectvic.org/core#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -14,11 +15,11 @@
 <https://cacontology.projectvic.org/us/ncmec/shapes> rdf:type owl:Ontology ;
     rdfs:label "CAC US NCMEC SHACL Shapes"@en ;
     rdfs:comment "SHACL shapes for validating CAC US NCMEC ontology instances, covering NCMEC CyberTip reports, incident types, analysis processes, and investigation triggers."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/us/ncmec/shapes/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/us/ncmec/shapes/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
-    owl:imports <https://cacontology.projectvic.org/us/ncmec/3.1.0> ,
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    owl:imports <https://cacontology.projectvic.org/us/ncmec/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> .
 
@@ -47,7 +48,7 @@ cacontology-us-ncmec:NCMECCybertipReportShape rdf:type sh:NodeShape ;
         sh:maxLength 5000 ;
         rdfs:comment "Report description should be 10-5000 characters when specified."@en     ] ;
     sh:property [
-        sh:path uco-core:createdTime ;
+        sh:path uco-core:objectCreatedTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
@@ -281,7 +282,7 @@ cacontology-us-ncmec:PhoneNumberTraceShape rdf:type sh:NodeShape ;
         rdfs:comment "Phone verification status must be from the allowed list."@en     ] ;
     sh:property [
         sh:path cacontology-us-ncmec:tracedToPhone ;
-        sh:class uco-observable:PhoneNumber ;
+        sh:class uco-observable:PhoneAccount ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         rdfs:comment "Phone trace must trace to exactly one phone number."@en     ] .
@@ -292,7 +293,7 @@ cacontology-us-ncmec:ContentIdentificationShape rdf:type sh:NodeShape ;
     rdfs:comment "Validation shape for content identification instances."@en ;
     sh:property [
         sh:path cacontology-us-ncmec:identifiedContent ;
-        sh:class uco-observable:DigitalArtifact ;
+        sh:class cac-core:Artifact ;
         sh:minCount 1 ;
         rdfs:comment "Content identification must identify at least one digital artifact."@en     ] .
 
@@ -565,7 +566,7 @@ cacontology-us-ncmec:PlatformCooperationCrossReferenceShape rdf:type sh:NodeShap
                 $this a cacontology-us-ncmec:PlatformCooperation .
                 FILTER NOT EXISTS {
                     $this cacontology-us-ncmec:involvesPlatform ?platform .
-                    ?platform a uco-observable:OnlineService .
+                    ?platform a <https://ontology.unifiedcyberontology.org/uco/observable/OnlineService> .
                 }
             }
         """     ] .
@@ -633,7 +634,7 @@ cacontology-us-ncmec:DataQualityShape rdf:type sh:NodeShape ;
     rdfs:label "Data Quality Shape"@en ;
     rdfs:comment "Validates data quality for NCMEC entities."@en ;
     sh:property [
-        sh:path uco-core:createdTime ;
+        sh:path uco-core:objectCreatedTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 0 ;
         sh:maxCount 1 ;

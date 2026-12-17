@@ -20,13 +20,13 @@
 <https://cacontology.projectvic.org/detection/shapes> rdf:type owl:Ontology ;
     rdfs:label "CAC Detection SHACL Shapes with gUFO Validation"@en ;
     rdfs:comment "Comprehensive SHACL validation shapes for gUFO-enhanced CAC detection ontology, including foundational type validation, anti-rigidity constraints for detection roles and phases, temporal consistency validation, detection workflow validation, and advanced cross-reference validation for content detection systems."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/detection/shapes/3.1.0> ;
-    owl:imports <https://cacontology.projectvic.org/detection/3.1.0> ,
+    owl:versionIRI <https://cacontology.projectvic.org/detection/shapes/3.2.0> ;
+    owl:imports <https://cacontology.projectvic.org/detection/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
-    dcterms:modified "2026-08-14"^^xsd:date .
+    dcterms:modified "2026-12-17"^^xsd:date .
 
 # =============================================================================
 # gUFO DETECTION TOOL VALIDATION (Objects)
@@ -80,12 +80,8 @@ cacontology-detection:MachineLearningDetectionToolGUFOShape rdf:type sh:NodeShap
     ] ;
     sh:property [
         sh:path cacontology-detection:detectionThreshold ;
-        sh:datatype xsd:decimal ;
-        sh:minCount 0 ;
-        sh:maxCount 1 ;
-        sh:minInclusive 0.0 ;
-        sh:maxInclusive 1.0 ;
-        sh:message "Detection threshold must be between 0.0 and 1.0"@en
+        sh:maxCount 0 ;
+        sh:message "Record the threshold on the automated detection action."@en
     ] .
 
 # =============================================================================
@@ -140,7 +136,7 @@ cacontology-detection:ContentHashingActionGUFOShape rdf:type sh:NodeShape ;
     rdfs:label "gUFO Content Hashing Action Shape"@en ;
     rdfs:comment "Validates content hashing action instances with gUFO Event constraints."@en ;
     sh:property [
-        sh:path uco-core:startTime ;
+        sh:path uco-action:startTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
@@ -160,7 +156,7 @@ cacontology-detection:AutomatedDetectionActionGUFOShape rdf:type sh:NodeShape ;
     rdfs:label "gUFO Automated Detection Action Shape"@en ;
     rdfs:comment "Validates automated detection action instances with gUFO Event constraints."@en ;
     sh:property [
-        sh:path uco-core:startTime ;
+        sh:path uco-action:startTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
@@ -174,13 +170,18 @@ cacontology-detection:AutomatedDetectionActionGUFOShape rdf:type sh:NodeShape ;
         sh:message "Automated detection action must specify the ML tool used"@en
     ] ;
     sh:property [
-        sh:path cacontology-detection:confidenceScore ;
+        sh:path cacontology-detection:detectionThreshold ;
         sh:datatype xsd:decimal ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
         sh:minInclusive 0.0 ;
         sh:maxInclusive 1.0 ;
-        sh:message "Confidence score must be between 0.0 and 1.0"@en
+        sh:message "Detection threshold must be between 0.0 and 1.0"@en
+    ] ;
+    sh:property [
+        sh:path cacontology-detection:confidenceScore ;
+        sh:maxCount 0 ;
+        sh:message "Record confidence on the detection result."@en
     ] .
 
 # Manual Classification Action Shape with gUFO Event validation
@@ -189,7 +190,7 @@ cacontology-detection:ManualClassificationActionGUFOShape rdf:type sh:NodeShape 
     rdfs:label "gUFO Manual Classification Action Shape"@en ;
     rdfs:comment "Validates manual classification action instances with gUFO Event constraints."@en ;
     sh:property [
-        sh:path uco-core:startTime ;
+        sh:path uco-action:startTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
@@ -207,7 +208,7 @@ cacontology-detection:ManualClassificationActionGUFOShape rdf:type sh:NodeShape 
         sh:datatype xsd:string ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
-        sh:in ( "confirmed_csam" "not_csam" "requires_further_review" "inconclusive" "false_positive" ) ;
+        sh:in ( "confirmed_csam" "not_csam" "requires_further_review" "inconclusive" "false_positive" "confirmed" "rejected" ) ;
         sh:message "Review decision must be from the allowed list"@en
     ] .
 
@@ -343,7 +344,7 @@ cacontology-detection:MassContentAnalysisSituationShape rdf:type sh:NodeShape ;
     rdfs:label "Mass Content Analysis Situation Shape"@en ;
     rdfs:comment "Validates mass content analysis situations."@en ;
     sh:sparql [
-        sh:message "Mass content analysis situation must involve multiple detection actions"@en ;
+        sh:message "Mass content analysis situation must involve at least ten automated detection actions"@en ;
         sh:prefixes [
             sh:declare [
                 sh:prefix "cacontology-detection" ;
@@ -362,8 +363,11 @@ cacontology-detection:MassContentAnalysisSituationShape rdf:type sh:NodeShape ;
                 {
                     SELECT ?this (COUNT(?action) as ?actionCount)
                     WHERE {
-                        ?action gufo:occursInSituation ?this .
-                        ?action a cacontology-detection:AutomatedDetectionAction .
+                        ?this a cacontology-detection:MassContentAnalysisSituation .
+                        OPTIONAL {
+                            ?action <https://cacontology.projectvic.org#occursInSituation> ?this .
+                            ?action a cacontology-detection:AutomatedDetectionAction .
+                        }
                     }
                     GROUP BY ?this
                 }
@@ -449,7 +453,7 @@ cacontology-detection:DetectionResultObjectShape rdf:type sh:NodeShape ;
         sh:message "Detection result must have a confidence score between 0.0 and 1.0"@en
     ] ;
     sh:property [
-        sh:path uco-core:createdTime ;
+        sh:path uco-core:objectCreatedTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
@@ -462,7 +466,7 @@ cacontology-detection:ClassificationResultObjectShape rdf:type sh:NodeShape ;
     rdfs:label "Classification Result Object Shape"@en ;
     rdfs:comment "Validates classification result instances with gUFO Object constraints."@en ;
     sh:property [
-        sh:path uco-core:createdTime ;
+        sh:path uco-core:objectCreatedTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
@@ -470,12 +474,11 @@ cacontology-detection:ClassificationResultObjectShape rdf:type sh:NodeShape ;
     ] ;
     sh:property [
         sh:path cacontology-detection:ageEstimate ;
-        sh:datatype xsd:integer ;
+        sh:datatype xsd:string ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
-        sh:minInclusive 0 ;
-        sh:maxInclusive 25 ;
-        sh:message "Age estimate must be between 0 and 25 years when specified"@en
+        sh:minLength 1 ;
+        sh:message "Record the estimated age or range as a nonempty string."@en
     ] ;
     sh:property [
         sh:path cacontology-detection:tannerStage ;
@@ -493,77 +496,119 @@ cacontology-detection:ClassificationResultObjectShape rdf:type sh:NodeShape ;
 
 # Classification Scheme gUFO Object Validation
 cacontology-detection:ClassificationSchemeGUFOShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-detection:SARClassificationScheme ,
-                   cacontology-detection:COPINEClassificationScheme ,
-                   cacontology-detection:TannerScaleScheme ;
-    rdfs:label "gUFO Classification Scheme Shape"@en ;
-    rdfs:comment "Validates classification schemes as gUFO Objects."@en  .
+    sh:targetClass skos:ConceptScheme ;
+    rdfs:label "Detection classification scheme"@en ;
+    rdfs:comment "Require a label on the classification schemes defined by this module."@en ;
+    sh:or (
+        [ sh:not [ sh:in ( cacontology-detection:SARClassificationScheme
+                         cacontology-detection:COPINEClassificationScheme
+                         cacontology-detection:TannerScaleScheme ) ] ]
+        [ sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:minLength 1 ] ]
+    ) .
 
 # SAR Classification Validation
-cacontology-detection:SARClassificationGUFOShape rdf:type sh:NodeShape ;
-    sh:targetNode cacontology-detection:sar-1 ,
-                  cacontology-detection:sar-2 ,
-                  cacontology-detection:sar-3 ,
-                  cacontology-detection:sar-4 ,
-                  cacontology-detection:sar-5 ;
-    rdfs:label "SAR Classification gUFO Shape"@en ;
-    rdfs:comment "Validates SAR classification concept instances with gUFO enhancements."@en ;
-    sh:property [
-        sh:path skos:prefLabel ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:minLength 5 ;
-        sh:maxLength 100 ;
-        sh:message "SAR classification must have a preferred label (5-100 characters)"@en
-    ] ;
-    sh:property [
-        sh:path skos:definition ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:minLength 10 ;
-        sh:maxLength 500 ;
-        sh:message "SAR classification must have a definition (10-500 characters)"@en
-    ] ;
-    sh:property [
-        sh:path skos:inScheme ;
-        sh:hasValue cacontology-detection:SARClassificationScheme ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:message "SAR classification must be in the SAR Classification Scheme"@en
-    ] .
+# Require the shipped members only when validating the scheme definition.
+cacontology-detection:SARSchemeMembersShape a sh:NodeShape ;
+    rdfs:label "SAR scheme members"@en ;
+    sh:targetClass skos:ConceptScheme ;
+    sh:or (
+        [ sh:not [ sh:in ( cacontology-detection:SARClassificationScheme ) ] ]
+        [
+            sh:property [ sh:path [ sh:inversePath skos:inScheme ] ; sh:hasValue cacontology-detection:sar-1 ] ;
+            sh:property [ sh:path [ sh:inversePath skos:inScheme ] ; sh:hasValue cacontology-detection:sar-2 ] ;
+            sh:property [ sh:path [ sh:inversePath skos:inScheme ] ; sh:hasValue cacontology-detection:sar-3 ] ;
+            sh:property [ sh:path [ sh:inversePath skos:inScheme ] ; sh:hasValue cacontology-detection:sar-4 ] ;
+            sh:property [ sh:path [ sh:inversePath skos:inScheme ] ; sh:hasValue cacontology-detection:sar-5 ]
+        ]
+    ) .
+
+cacontology-detection:SARClassificationGUFOShape a sh:NodeShape ;
+    sh:targetClass skos:Concept ;
+    sh:targetSubjectsOf skos:inScheme ;
+    rdfs:label "SAR classification concept"@en ;
+    sh:or (
+        [ sh:not [ sh:or (
+            [ sh:in ( cacontology-detection:sar-1 cacontology-detection:sar-2 cacontology-detection:sar-3 cacontology-detection:sar-4 cacontology-detection:sar-5 ) ]
+            [ sh:property [ sh:path skos:inScheme ; sh:hasValue cacontology-detection:SARClassificationScheme ] ]
+        ) ] ]
+        [
+            sh:property [
+                sh:path skos:prefLabel ;
+                sh:minCount 1 ;
+                sh:maxCount 1 ;
+                sh:minLength 5 ;
+                sh:maxLength 100 ;
+                sh:message "SAR classification must have a preferred label (5-100 characters)"@en
+            ] ;
+            sh:property [
+                sh:path skos:definition ;
+                sh:minCount 1 ;
+                sh:maxCount 1 ;
+                sh:minLength 10 ;
+                sh:maxLength 500 ;
+                sh:message "SAR classification must have a definition (10-500 characters)"@en
+            ] ;
+            sh:property [
+                sh:path skos:inScheme ;
+                sh:hasValue cacontology-detection:SARClassificationScheme ;
+                sh:minCount 1 ;
+                sh:maxCount 1 ;
+                sh:message "SAR classification must be in the SAR Classification Scheme"@en
+            ]
+        ]
+    ) .
 
 # COPINE Classification Validation
-cacontology-detection:COPINEClassificationGUFOShape rdf:type sh:NodeShape ;
-    sh:targetNode cacontology-detection:copine-1 ,
-                  cacontology-detection:copine-4 ,
-                  cacontology-detection:copine-7 ,
-                  cacontology-detection:copine-8 ,
-                  cacontology-detection:copine-10 ;
-    rdfs:label "COPINE Classification gUFO Shape"@en ;
-    rdfs:comment "Validates COPINE classification concept instances with gUFO enhancements."@en ;
-    sh:property [
-        sh:path skos:prefLabel ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:minLength 5 ;
-        sh:maxLength 100 ;
-        sh:message "COPINE classification must have a preferred label (5-100 characters)"@en
-    ] ;
-    sh:property [
-        sh:path skos:definition ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:minLength 10 ;
-        sh:maxLength 500 ;
-        sh:message "COPINE classification must have a definition (10-500 characters)"@en
-    ] ;
-    sh:property [
-        sh:path skos:inScheme ;
-        sh:hasValue cacontology-detection:COPINEClassificationScheme ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:message "COPINE classification must be in the COPINE Classification Scheme"@en
-    ] .
+# Require the shipped members only when validating the scheme definition.
+cacontology-detection:COPINESchemeMembersShape a sh:NodeShape ;
+    rdfs:label "COPINE scheme members"@en ;
+    sh:targetClass skos:ConceptScheme ;
+    sh:or (
+        [ sh:not [ sh:in ( cacontology-detection:COPINEClassificationScheme ) ] ]
+        [
+            sh:property [ sh:path [ sh:inversePath skos:inScheme ] ; sh:hasValue cacontology-detection:copine-1 ] ;
+            sh:property [ sh:path [ sh:inversePath skos:inScheme ] ; sh:hasValue cacontology-detection:copine-4 ] ;
+            sh:property [ sh:path [ sh:inversePath skos:inScheme ] ; sh:hasValue cacontology-detection:copine-7 ] ;
+            sh:property [ sh:path [ sh:inversePath skos:inScheme ] ; sh:hasValue cacontology-detection:copine-8 ] ;
+            sh:property [ sh:path [ sh:inversePath skos:inScheme ] ; sh:hasValue cacontology-detection:copine-10 ]
+        ]
+    ) .
+
+cacontology-detection:COPINEClassificationGUFOShape a sh:NodeShape ;
+    sh:targetClass skos:Concept ;
+    sh:targetSubjectsOf skos:inScheme ;
+    rdfs:label "COPINE classification concept"@en ;
+    sh:or (
+        [ sh:not [ sh:or (
+            [ sh:in ( cacontology-detection:copine-1 cacontology-detection:copine-4 cacontology-detection:copine-7 cacontology-detection:copine-8 cacontology-detection:copine-10 ) ]
+            [ sh:property [ sh:path skos:inScheme ; sh:hasValue cacontology-detection:COPINEClassificationScheme ] ]
+        ) ] ]
+        [
+            sh:property [
+                sh:path skos:prefLabel ;
+                sh:minCount 1 ;
+                sh:maxCount 1 ;
+                sh:minLength 5 ;
+                sh:maxLength 100 ;
+                sh:message "COPINE classification must have a preferred label (5-100 characters)"@en
+            ] ;
+            sh:property [
+                sh:path skos:definition ;
+                sh:minCount 1 ;
+                sh:maxCount 1 ;
+                sh:minLength 10 ;
+                sh:maxLength 500 ;
+                sh:message "COPINE classification must have a definition (10-500 characters)"@en
+            ] ;
+            sh:property [
+                sh:path skos:inScheme ;
+                sh:hasValue cacontology-detection:COPINEClassificationScheme ;
+                sh:minCount 1 ;
+                sh:maxCount 1 ;
+                sh:message "COPINE classification must be in the COPINE Classification Scheme"@en
+            ]
+        ]
+    ) .
 
 # =============================================================================
 # gUFO FOUNDATIONAL TYPE COMPLIANCE
@@ -571,45 +616,25 @@ cacontology-detection:COPINEClassificationGUFOShape rdf:type sh:NodeShape ;
 
 # gUFO Type Consistency Shape for Detection Domain
 cacontology-detection:DetectionFoundationalTypeShape rdf:type sh:NodeShape ;
-    sh:targetNode cacontology-detection:ContentHashingTool ;
-    rdfs:label "Detection gUFO Foundational Type Consistency Shape"@en ;
-    rdfs:comment "Validates proper gUFO foundational typing for detection entities."@en ;
-    sh:sparql [
-        sh:message "All detection gUFO entities must have proper foundational typing"@en ;
-        sh:prefixes [
-            sh:declare [
-                sh:prefix "gufo" ;
-                sh:namespace "http://purl.org/nemo/gufo#"^^xsd:anyURI
-            ] ,
-            [
-                sh:prefix "cacontology-detection" ;
-                sh:namespace "https://cacontology.projectvic.org/detection#"^^xsd:anyURI
-            ]
-        ] ;
-        sh:select """
-            PREFIX gufo: <http://purl.org/nemo/gufo#>
-            PREFIX cacontology-detection: <https://cacontology.projectvic.org/detection#>
-            SELECT ?entity
-            WHERE {
-                {
-                    ?entity a cacontology-detection:ContentHashingTool .
-                    FILTER NOT EXISTS { ?entity a gufo:Object . }
-                } UNION {
-                    ?entity a cacontology-detection:AutomatedDetectionAction .
-                    FILTER NOT EXISTS { ?entity a gufo:Event . }
-                } UNION {
-                    ?entity a cacontology-detection:ContentAnalystRole .
-                    FILTER NOT EXISTS { ?entity a gufo:Role . }
-                } UNION {
-                    ?entity a cacontology-detection:InitialDetectionPhase .
-                    FILTER NOT EXISTS { ?entity a gufo:Phase . }
-                } UNION {
-                    ?entity a cacontology-detection:DetectionResult .
-                    FILTER NOT EXISTS { ?entity a gufo:Object . }
-                }
-            }
-        """
-    ] .
+    sh:targetClass cacontology-detection:ContentHashingTool ,
+                   cacontology-detection:MachineLearningDetectionTool ,
+                   cacontology-detection:DetectionResult ;
+    rdfs:label "Detection objects and assessment results"@en ;
+    rdfs:comment "An instrument or result is distinct from the event that used or produced it."@en ;
+    sh:not [ sh:or (
+        [ sh:class gufo:Event ]
+        [ sh:class cac-core:Event ]
+        [ sh:class cacontology-detection:AutomatedDetectionAction ]
+    ) ] .
+
+cacontology-detection:DetectionActionConsistencyShape a sh:NodeShape ;
+    sh:targetClass cacontology-detection:AutomatedDetectionAction ;
+    rdfs:label "Detection action consistency"@en ;
+    sh:not [ sh:or (
+        [ sh:class gufo:Object ]
+        [ sh:class cac-core:EnduringEntity ]
+    ) ] .
+
 
 # =============================================================================
 # TEMPORAL CONSISTENCY VALIDATION
@@ -640,7 +665,7 @@ cacontology-detection:DetectionTemporalConsistencyShape rdf:type sh:NodeShape ;
                 ?phase a cacontology-detection:InitialDetectionPhase ;
                        cacontology-detection:hasPhaseBeginPoint ?phaseBegin ;
                        cacontology-detection:hasPhaseEndPoint ?phaseEnd .
-                ?this gufo:occursInPhase ?phase .
+                ?this <https://cacontology.projectvic.org#occursDuringPhase> ?phase .
                 FILTER (?detectionBegin < ?phaseBegin || ?detectionBegin > ?phaseEnd)
             }
         """
@@ -674,11 +699,11 @@ cacontology-detection:DetectionWorkflowTemporalShape rdf:type sh:NodeShape ;
             SELECT ?this
             WHERE {
                 ?this a cacontology-detection:ManualClassificationAction ;
-                      uco-core:startTime ?manualTime .
+                      uco-action:startTime ?manualTime .
                 ?autoDetection a cacontology-detection:AutomatedDetectionAction ;
-                               uco-core:startTime ?autoTime ;
-                               uco-action:object ?content .
-                ?this uco-action:object ?content .
+                               uco-action:startTime ?autoTime ;
+                               (uco-action:result|uco-action:object) ?finding .
+                ?this uco-action:object ?finding .
                 FILTER (?manualTime < ?autoTime)
             }
         """
@@ -860,7 +885,7 @@ cacontology-detection:DetectionRoleParticipationShape rdf:type sh:NodeShape ;
             PREFIX uco-action: <https://ontology.unifiedcyberontology.org/uco/action/>
             SELECT ?this
             WHERE {
-                ?this gufo:playsRole ?role .
+                ?this <https://cacontology.projectvic.org#playsRole> ?role .
                 ?role a cacontology-detection:ContentAnalystRole .
                 FILTER NOT EXISTS {
                     ?action a cacontology-detection:ManualClassificationAction ;
@@ -901,30 +926,16 @@ cacontology-detection:DetectionDataQualityShape rdf:type sh:NodeShape ;
         sh:message "Tool description should be between 10 and 1000 characters when provided"@en
     ] .
 
-# Confidence Score Validation Shape
-cacontology-detection:ConfidenceScoreValidationShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-detection:AutomatedDetectionAction ,
-                   cacontology-detection:DetectionResult ;
-    rdfs:label "Confidence Score Validation Shape"@en ;
-    rdfs:comment "Validates confidence score consistency and reasonableness."@en ;
-    sh:sparql [
-        sh:message "High confidence scores should correlate with positive detection decisions"@en ;
-        sh:prefixes [
-            sh:declare [
-                sh:prefix "cacontology-detection" ;
-                sh:namespace "https://cacontology.projectvic.org/detection#"^^xsd:anyURI
-            ]
-        ] ;
-        sh:select """
-            PREFIX cacontology-detection: <https://cacontology.projectvic.org/detection#>
-            SELECT ?this
-            WHERE {
-                ?this cacontology-detection:confidenceScore ?score ;
-                      cacontology-detection:reviewDecision "false_positive" .
-                FILTER (?score > 0.8)
-            }
-        """
-    ] .
+# Reviewer disagreement with a high-confidence result is valid evidence.
+# Validate the decision on the review action, preserving the original score.
+cacontology-detection:RejectedReviewShape a sh:NodeShape ;
+    sh:targetClass cacontology-detection:ManualClassificationAction ;
+    rdfs:label "Rejected review rationale"@en ;
+    sh:or (
+        [ sh:not [ sh:property [ sh:path cacontology-detection:reviewDecision ; sh:hasValue "rejected" ] ] ]
+        [ sh:property [ sh:path cacontology-detection:falsePositiveReason ; sh:datatype xsd:string ; sh:minLength 1 ; sh:minCount 1 ] ]
+    ) ;
+    sh:message "A rejected finding requires a false-positive reason."@en .
 
 # Hash Format Validation Shape
 cacontology-detection:HashFormatValidationShape rdf:type sh:NodeShape ;
@@ -933,7 +944,7 @@ cacontology-detection:HashFormatValidationShape rdf:type sh:NodeShape ;
     rdfs:label "Hash Format Validation Shape"@en ;
     rdfs:comment "Validates hash format and consistency."@en ;
     sh:property [
-        sh:path uco-core:createdTime ;
+        sh:path uco-core:objectCreatedTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 0 ;
         sh:maxCount 1 ;

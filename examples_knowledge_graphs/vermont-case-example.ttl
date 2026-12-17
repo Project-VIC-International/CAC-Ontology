@@ -1,3 +1,6 @@
+# Partial example. Unmapped source fields below are comments, not RDF assertions.
+# See docs/example-migration.md for the review record and original graph.
+@prefix cacontology-legal-outcomes: <https://cacontology.projectvic.org/legal-outcomes#> .
 @prefix : <http://example.org/vermont-case#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -19,29 +22,32 @@
 # CASE OVERVIEW - Project Safe Childhood Case
 # =============================================================================
 
-:VermontCase2024 rdf:type cacontology-partnerships:ProjectSafeChildhoodCase ;
+:VermontCase2024 rdf:type cacontology:CACInvestigation ;
+    uco-core:informalType "Project Safe Childhood Case" ;
     rdfs:label "Brian Bluto Production Case"@en ;
     rdfs:comment "Vermont case involving sophisticated covert production and international distribution of CSAM"@en ;
     cacontology:caseNumber "VT-2024-HSI-001" ;
-    cacontology:caseStatus "sentenced" ;
-    cacontology:hasInvestigationMethod :InternationalCoordination ;
     cacontology:hasStep :VermontProduction ,
                  :InternationalAlert ,
                  :SearchAndSeizure .
+    # Unmapped source fields
+    # Case status = "sentenced"
+    # Has investigation method = :InternationalCoordination
 
 # =============================================================================
 # PROJECT SAFE CHILDHOOD PROGRAM IMPLEMENTATION
 # =============================================================================
 
-:ProjectSafeChildhoodProgram rdf:type cacontology-partnerships:NationalInitiativeProgram ;
+:ProjectSafeChildhoodProgram uco-core:informalType "National Initiative Program" ;
     rdfs:label "Project Safe Childhood"@en ;
     rdfs:comment "Department of Justice initiative coordinating federal, state, and local efforts"@en ;
-    cacontology-partnerships:initiativeName "Project_Safe_Childhood" ;
-    cacontology-partnerships:launchedDate "2006-05-17T00:00:00"^^xsd:dateTime ;
-    cacontology-partnerships:programScope "federal" ;
-    cacontology-partnerships:leadAgency "DOJ" ;
-    cacontology-partnerships:casesProcessed 15000 ;
     cacontology-partnerships:includesPartner :HSI , :VermontICAC , :USAOVermont .
+    # Unmapped source fields
+    # Initiative name = "Project_Safe_Childhood"
+    # Launched date = "2006-05-17T00:00:00"^^xsd:dateTime
+    # Program scope = "federal"
+    # Lead agency = "DOJ"
+    # Cases processed = 15000
 
 :HSI rdf:type uco-identity:Organization ;
     rdfs:label "Homeland Security Investigations"@en .
@@ -98,7 +104,7 @@
     cacontology-production:immediateDistribution true ;
     cacontology-production:usesEquipment :HiddenBackpackCamera ;
     cacontology-production:producedAt :BathroomLocation ;
-    cacontology-production:involvestVictim :PrimaryVictim ;
+    cacontology-production:involvesVictim :PrimaryVictim ;
     cacontology-production:producedBy :BrianBluto .
 
 # =============================================================================
@@ -111,16 +117,18 @@
     cacontology-production:deviceBrand "Generic" ;
     cacontology-production:recordingCapability "both" ;
     cacontology-production:recordingQuality "medium" ;
-    cacontology-production:storageCapacity 32.0 ; # 32GB storage
-    cacontology-production:hasConcealment :BackpackConcealment .
+    cacontology-production:storageCapacity 32.0 .
+    # Unmapped source fields
+    # Has concealment = :BackpackConcealment
 
 :BackpackConcealment rdf:type cacontology-production:DeviceConcealment ;
     rdfs:label "Backpack Fabric Modification"@en ;
     rdfs:comment "Custom fabric modification to enable covert recording through backpack"@en ;
     cacontology-production:concealmentMethod "fabric_cut" ;
     cacontology-production:concealmentLocation "bathroom" ;
-    cacontology-production:modificationDescription "Custom cut in backpack fabric allowing camera lens to protrude covertly" ;
-    cacontology-production:usesContainer :ModifiedBackpack .
+    cacontology-production:modificationDescription "Custom cut in backpack fabric allowing camera lens to protrude covertly" .
+    # Unmapped source fields
+    # Uses container = :ModifiedBackpack
 
 :ModifiedBackpack rdf:type cacontology-production:ConcealmentContainer ;
     rdfs:label "Modified Backpack Container"@en ;
@@ -130,7 +138,7 @@
     rdfs:label "Backpack Fabric Cutting"@en ;
     rdfs:comment "Physical alteration of backpack fabric to enable covert camera placement"@en ;
     cacontology-production:modificationDescription "Precise cutting of backpack material to create hidden camera aperture" ;
-    uco-action:performedBy :BrianBluto .
+    uco-action:performer :BrianBluto .
 
 # =============================================================================
 # PRIVATE SPACE SURVEILLANCE SPECIFICS
@@ -143,7 +151,7 @@
     cacontology-production:surveillanceAngle "pointing_toward_bathroom" ;
     cacontology-production:victimAwareness "unaware" ;
     cacontology-production:sessionDuration 30 ; # 30 minutes average per session
-    uco-action:performedBy :BrianBluto ;
+    uco-action:performer :BrianBluto ;
     uco-action:location :BathroomLocation .
 
 :BathroomLocation rdf:type cacontology-production:ResidentialProductionSite ;
@@ -151,12 +159,12 @@
     rdfs:comment "Private bathroom in Alburgh, Vermont residence"@en ;
     cacontology-production:locationSecurity "private" ;
     cacontology-production:locationAccess "controlled" ;
-    uco-location:hasAddress :AlburghAddress .
+    cacontology:located_at :AlburghAddress .
 
-:AlburghAddress rdf:type uco-location:Address ;
+:AlburghAddress rdf:type uco-location:Location ;
     rdfs:label "Alburgh, Vermont Residence"@en ;
-    uco-location:city "Alburgh" ;
-    uco-location:administrativeArea "Vermont" ;
+    uco-location:locality "Alburgh" ;
+    uco-location:region "Vermont" ;
     uco-location:country "United States" .
 
 # =============================================================================
@@ -166,27 +174,31 @@
 :BrianBluto rdf:type cacontology-production:Producer ;
     rdfs:label "Brian Bluto"@en ;
     rdfs:comment "60-year-old defendant from Alburgh, Vermont"@en ;
-    cacontology:hasAge 60 ;
-    cacontology:hasSentence :SentenceDetails .
+    rdfs:comment "Reported age 60 (reference date unspecified)" .
+    # Unmapped source fields
+    # Has sentence = :SentenceDetails
 
 :PrimaryVictim rdf:type cacontology-production:ProductionVictim ;
     rdfs:label "Primary Victim"@en ;
     rdfs:comment "Victim recorded during ages 13-16 over 3+ year period"@en ;
-    cacontology-production:victimAge 13 ; # Starting age
-    cacontology:hasVictimStatus "identified" .
+    cacontology-production:victimAge 13 .
+    # Unmapped source fields
+    # Has victim status = "identified"
 
-:SentenceDetails rdf:type cacontology:Sentence ;
+:SentenceDetails rdf:type cacontology-legal-outcomes:CriminalSentence ;
     rdfs:label "Federal Sentence"@en ;
     rdfs:comment "144 months imprisonment plus 15 years supervised release"@en ;
-    cacontology:imprisonmentMonths 144 ;
-    cacontology:supervisedReleaseYears 15 ;
-    cacontology:hasCharges :ProductionCharges .
+    cacontology-legal-outcomes:sentenceDurationMonths 144 .
+    # Unmapped source fields
+    # Supervised release years = 15
+    # Has charges = :ProductionCharges
 
-:ProductionCharges rdf:type cacontology:CriminalCharges ;
+:ProductionCharges uco-core:informalType "Criminal Charges" ;
     rdfs:label "Production and Distribution Charges"@en ;
-    rdfs:comment "Federal charges for production and distribution of child sexual abuse material"@en ;
-    cacontology:chargeType "production_and_distribution" ;
-    cacontology:federalCharges true .
+    rdfs:comment "Federal charges for production and distribution of child sexual abuse material"@en .
+    # Unmapped source fields
+    # Charge type = "production_and_distribution"
+    # Federal charges = true
 
 # =============================================================================
 # SEARCH AND SEIZURE OPERATION
@@ -195,7 +207,7 @@
 :SearchAndSeizure rdf:type uco-action:Action ;
     rdfs:label "Search Warrant Execution"@en ;
     rdfs:comment "HSI execution of search warrant resulting in device seizure and evidence recovery"@en ;
-    uco-action:performedBy :HSI ;
+    uco-action:performer :HSI ;
     uco-action:location :AlburghAddress ;
     cacontology-production:evidenceRecovered true ;
     cacontology-production:metadataPreserved true ;
@@ -218,10 +230,12 @@
 # =============================================================================
 
 # Link case to Project Safe Childhood program
-:VermontCase2024 cacontology-partnerships:partOfProgram :ProjectSafeChildhoodProgram .
+# Unmapped source fields for :VermontCase2024
+# Part of program = :ProjectSafeChildhoodProgram
 
 # Link international coordination to case
-:VermontCase2024 cacontology:hasInternationalElement :InternationalAlert .
+# Unmapped source fields for :VermontCase2024
+# Has international element = :InternationalAlert
 
 # Link production activities
 :VermontProduction cacontology-production:partOfSeries :VermontCase2024 .
@@ -233,4 +247,5 @@
 
 # Evidence relationships
 :ProducedMaterial cacontology-production:evidenceOf :VermontProduction .
-:SearchAndSeizure cacontology:recoversEvidence :ProducedMaterial . 
+# Unmapped source fields for :SearchAndSeizure
+# Recovers evidence = :ProducedMaterial

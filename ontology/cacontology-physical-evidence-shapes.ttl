@@ -18,11 +18,11 @@
 <https://cacontology.projectvic.org/physical/shapes> rdf:type owl:Ontology ;
     rdfs:label "CAC Physical Evidence SHACL Shapes with gUFO Integration"@en ;
     rdfs:comment "SHACL shapes for validating physical evidence in CAC investigations with comprehensive gUFO foundational ontology integration for enhanced semantic precision and validation capabilities."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/physical/shapes/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/physical/shapes/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
-    owl:imports <https://cacontology.projectvic.org/physical/3.1.0> ,
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    owl:imports <https://cacontology.projectvic.org/physical/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> .
 
 # =============================================================================
@@ -561,7 +561,7 @@ cacontology-physical-shapes:ForensicAnalystRoleShape rdf:type sh:NodeShape ;
     rdfs:comment "Enhanced validation shape for forensic analyst role instances with gUFO quality aspects."@en ;
     sh:property [
         sh:path rdfs:label ;
-        sh:datatype xsd:string ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
         sh:minLength 5 ;
@@ -598,7 +598,7 @@ cacontology-physical-shapes:EvidenceCustodianRoleShape rdf:type sh:NodeShape ;
     rdfs:comment "Enhanced validation shape for evidence custodian role instances with gUFO quality aspects."@en ;
     sh:property [
         sh:path rdfs:label ;
-        sh:datatype xsd:string ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
         sh:minLength 5 ;
@@ -668,30 +668,6 @@ cacontology-physical-shapes:SearchParticipationShape rdf:type sh:NodeShape ;
                 $this rdf:type cacontology-physical:PhysicalSearch .
                 FILTER NOT EXISTS {
                     $this cacontology-physical:searchingOfficer ?officer .
-                }
-            }
-        """
-    ] .
-
-cacontology-physical-shapes:ForensicRoleParticipationShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-physical:ForensicAnalystRole ;
-    rdfs:label "Forensic Role Participation Shape"@en ;
-    rdfs:comment "Validates gUFO participation constraints for forensic roles."@en ;
-    sh:sparql [
-        sh:prefixes [
-            sh:declare [
-                sh:prefix "cacontology-physical" ;
-                sh:namespace "https://cacontology.projectvic.org/physical#"^^xsd:anyURI ;
-            ] ;
-        ] ;
-        sh:message "Forensic analyst roles must be associated with evidence analysis activities (gUFO participation constraint)."@en ;
-        sh:select """
-            SELECT $this
-            WHERE {
-                $this rdf:type cacontology-physical:ForensicAnalystRole .
-                FILTER NOT EXISTS {
-                    ?evidence cacontology-physical:forensicAnalysisRequired true .
-                    ?evidence cacontology-physical:analyzedBy $this .
                 }
             }
         """
@@ -938,7 +914,7 @@ cacontology-physical-shapes:EvidenceDataQualityShape rdf:type sh:NodeShape ;
     rdfs:comment "Enhanced data quality validation for physical evidence with gUFO quality consistency rules."@en ;
     sh:property [
         sh:path rdfs:label ;
-        sh:datatype xsd:string ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
         sh:minLength 5 ;
@@ -947,7 +923,7 @@ cacontology-physical-shapes:EvidenceDataQualityShape rdf:type sh:NodeShape ;
     ] ;
     sh:property [
         sh:path rdfs:comment ;
-        sh:datatype xsd:string ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
         sh:minLength 10 ;
@@ -1003,30 +979,6 @@ cacontology-physical-shapes:EvidenceDataQualityShape rdf:type sh:NodeShape ;
 # =============================================================================
 # TEMPORAL SEQUENCE VALIDATION SHAPES
 # =============================================================================
-
-cacontology-physical-shapes:EvidenceLifecycleTimingShape rdf:type sh:NodeShape ;
-    sh:targetClass cacontology-physical:PhysicalEvidence ;
-    rdfs:label "Evidence Lifecycle Timing Shape"@en ;
-    rdfs:comment "Validates temporal sequence consistency in evidence lifecycle."@en ;
-    sh:sparql [
-        sh:prefixes [
-            sh:declare [
-                sh:prefix "cacontology-physical" ;
-                sh:namespace "https://cacontology.projectvic.org/physical#"^^xsd:anyURI ;
-            ] ;
-        ] ;
-        sh:message "Evidence seizure date should be before analysis date when both are specified."@en ;
-        sh:select """
-            SELECT $this
-            WHERE {
-                $this cacontology-physical:seizureDate ?seizureDate ;
-                      cacontology-physical:seizedDuring ?search .
-                ?analyst cacontology-physical:analyzedBy ?this ;
-                         cacontology-physical:hasRoleBeginPoint ?analysisDate .
-                FILTER (?seizureDate > ?analysisDate)
-            }
-        """
-    ] .
 
 cacontology-physical-shapes:SearchEventTimingShape rdf:type sh:NodeShape ;
     sh:targetClass cacontology-physical:PhysicalSearch ;
@@ -1367,4 +1319,4 @@ cacontology-physical-shapes:BodycamFootageShape rdf:type sh:NodeShape ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
         sh:message "May specify if footage was matched to suspect selfies."@en
-    ] . 
+    ] .

@@ -4,6 +4,8 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix uco-core: <https://ontology.unifiedcyberontology.org/uco/core/> .
+@prefix uco-location: <https://ontology.unifiedcyberontology.org/uco/location/> .
 @prefix uco-identity: <https://ontology.unifiedcyberontology.org/uco/identity/> .
 @prefix uco-observable: <https://ontology.unifiedcyberontology.org/uco/observable/> .
 @prefix cacontology: <https://cacontology.projectvic.org#> .
@@ -16,19 +18,19 @@
 <https://cacontology.projectvic.org/legal-outcomes> rdf:type owl:Ontology ;
     rdfs:label "CAC Legal Outcomes & Sentencing Ontology"@en ;
     rdfs:comment "An ontology for representing legal outcomes, federal sentences, judicial proceedings, and punishment guidelines in Internet Crimes Against Children cases with gUFO foundational ontology enhancements for improved semantic precision, temporal modeling, and validation capabilities, extending UCO and CASE."@en ;
-    owl:versionIRI <https://cacontology.projectvic.org/legal-outcomes/3.1.0> ;
-    owl:versionInfo "3.1.0" ;
+    owl:versionIRI <https://cacontology.projectvic.org/legal-outcomes/3.2.0> ;
+    owl:versionInfo "3.2.0" ;
     dcterms:creator "CAC Ontology Team" ;
     dcterms:issued "2024-12-19"^^xsd:date ;
-    dcterms:modified "2026-08-09"^^xsd:date ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
     owl:imports <https://ontology.unifiedcyberontology.org/uco/core/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/identity/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/observable/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/action/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/location/1.5.0> ,
                 <https://ontology.unifiedcyberontology.org/uco/role/1.5.0> ,
-                <https://cacontology.projectvic.org/sex-offender-registry/3.1.0> ,
-                <https://cacontology.projectvic.org/3.1.0> ,
+                <https://cacontology.projectvic.org/sex-offender-registry/3.2.0> ,
+                <https://cacontology.projectvic.org/3.2.0> ,
                 <http://purl.org/nemo/gufo#/1.0.0> .
 
 # =============================================================================
@@ -1009,3 +1011,117 @@ cacontology-legal-outcomes:conditionAppliesToPerson rdf:type owl:ObjectProperty 
     rdfs:comment "Links a plea/sentencing condition to the person it applies to (typically the defendant)."@en ;
     rdfs:domain cacontology-legal-outcomes:ProfessionalLicenseSurrenderCondition ;
     rdfs:range uco-identity:Person .
+
+# Non-charging legal instruments (issue #65)
+
+cacontology-legal-outcomes:NonChargingInstrument rdf:type owl:Class ;
+    rdfs:label "Non-charging instrument"@en ;
+    rdfs:comment "An order, notice or similar instrument by a court or other authority specifying measures independent of a charging document or criminal sentence. Identify each instrument separately, including interim and replacement orders."@en ;
+    rdfs:subClassOf cac-core:Artifact ;
+    dcterms:source <https://www.gov.uk/government/publications/child-exploitation-disruption-toolkit/child-exploitation-disruption-toolkit-accessible> ;
+    rdfs:seeAlso <https://github.com/Project-VIC-International/CAC-Ontology/issues/65> .
+
+cacontology-legal-outcomes:ProtectiveOrder rdf:type owl:Class ;
+    rdfs:label "Protective order"@en ;
+    rdfs:comment "Order providing for the safety, care or recovery of a person at risk."@en ;
+    rdfs:subClassOf cacontology-legal-outcomes:NonChargingInstrument ;
+    dcterms:source <https://www.gov.uk/government/publications/child-exploitation-disruption-toolkit/child-exploitation-disruption-toolkit-accessible> .
+
+cacontology-legal-outcomes:PreventiveOrder rdf:type owl:Class ;
+    rdfs:label "Preventive order"@en ;
+    rdfs:comment "Order imposing measures to prevent future harm, such as restrictions on contact or access to a place."@en ;
+    rdfs:subClassOf cacontology-legal-outcomes:NonChargingInstrument ;
+    dcterms:source <https://www.gov.uk/government/publications/child-exploitation-disruption-toolkit/child-exploitation-disruption-toolkit-accessible> .
+
+cacontology-legal-outcomes:instrumentApplicant rdf:type owl:ObjectProperty ;
+    rdfs:label "instrument applicant"@en ;
+    rdfs:comment "Person or organization requesting the instrument."@en ;
+    rdfs:domain cacontology-legal-outcomes:NonChargingInstrument ;
+    rdfs:range uco-identity:Identity ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/65> .
+
+cacontology-legal-outcomes:instrumentIssuer rdf:type owl:ObjectProperty ;
+    rdfs:label "instrument issuer"@en ;
+    rdfs:comment "Court, authority or official issuing the instrument."@en ;
+    rdfs:domain cacontology-legal-outcomes:NonChargingInstrument ;
+    rdfs:range uco-identity:Identity ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/65> .
+
+cacontology-legal-outcomes:instrumentSubject rdf:type owl:ObjectProperty ;
+    rdfs:label "instrument subject"@en ;
+    rdfs:comment "Person, organization or place to which the instrument applies."@en ;
+    rdfs:domain cacontology-legal-outcomes:NonChargingInstrument ;
+    rdfs:range [ a owl:Class ; owl:unionOf ( uco-identity:Identity uco-location:Location ) ] ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/65> .
+
+cacontology-legal-outcomes:protectedPerson rdf:type owl:ObjectProperty ;
+    rdfs:label "protected person"@en ;
+    rdfs:comment "Person the instrument seeks to protect."@en ;
+    rdfs:domain cacontology-legal-outcomes:NonChargingInstrument ;
+    rdfs:range uco-identity:Person ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/65> .
+
+cacontology-legal-outcomes:instrumentTerm rdf:type owl:ObjectProperty ;
+    rdfs:label "instrument term"@en ;
+    rdfs:comment "One reported requirement, prohibition or permission imposed by the instrument. Record the term in uco-core:statement."@en ;
+    rdfs:domain cacontology-legal-outcomes:NonChargingInstrument ;
+    rdfs:range uco-core:Assertion ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/65> .
+
+cacontology-legal-outcomes:reportedBreach rdf:type owl:ObjectProperty ;
+    rdfs:label "reported breach"@en ;
+    rdfs:comment "Source assertion about a possible breach of the instrument. A report alone does not establish a finding of breach."@en ;
+    rdfs:domain cacontology-legal-outcomes:NonChargingInstrument ;
+    rdfs:range uco-core:Assertion ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/65> .
+
+cacontology-legal-outcomes:isInterim rdf:type owl:DatatypeProperty ;
+    rdfs:label "is interim"@en ;
+    rdfs:comment "Whether the source describes the instrument as interim. Omit when the status is unknown."@en ;
+    rdfs:domain cacontology-legal-outcomes:NonChargingInstrument ;
+    rdfs:range xsd:boolean ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/65> .
+
+cacontology-legal-outcomes:effectiveFrom rdf:type owl:DatatypeProperty ;
+    rdfs:label "effective from"@en ;
+    rdfs:comment "Time the instrument takes effect, if specified."@en ;
+    rdfs:domain cacontology-legal-outcomes:NonChargingInstrument ;
+    rdfs:range xsd:dateTime ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/65> .
+
+cacontology-legal-outcomes:effectiveUntil rdf:type owl:DatatypeProperty ;
+    rdfs:label "effective until"@en ;
+    rdfs:comment "Time the instrument ceases to apply, if specified."@en ;
+    rdfs:domain cacontology-legal-outcomes:NonChargingInstrument ;
+    rdfs:range xsd:dateTime ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/65> .
+
+cacontology-legal-outcomes:instrumentDuration rdf:type owl:DatatypeProperty ;
+    rdfs:label "instrument duration"@en ;
+    rdfs:comment "Period for which the instrument applies, as stated in the source. Use when a duration is given even if the start or end time is unknown."@en ;
+    rdfs:domain cacontology-legal-outcomes:NonChargingInstrument ;
+    rdfs:range xsd:duration ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/issues/65> .
+
+# Vocabulary for constraints and relationships in this module (#67, #68).
+
+cacontology-legal-outcomes:probationConditions a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-legal-outcomes-shapes.ttl#L107> ;
+    rdfs:label "probation conditions"@en ;
+    rdfs:comment "Number of conditions imposed as part of probation."@en ;
+    rdfs:domain cacontology-legal-outcomes:ProbationSentence ;
+    rdfs:range xsd:nonNegativeInteger .
+
+cacontology-legal-outcomes:reportingFrequency a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-legal-outcomes-shapes.ttl#L124> ;
+    rdfs:label "reporting frequency"@en ;
+    rdfs:comment "Required reporting interval during probation."@en ;
+    rdfs:domain cacontology-legal-outcomes:ProbationSentence ;
+    rdfs:range xsd:string .
+
+cacontology-legal-outcomes:supervisionLevel a owl:DatatypeProperty ;
+    dcterms:source <https://github.com/Project-VIC-International/CAC-Ontology/blob/93de063951b758dd68a27611638c177fcf910eab/ontology/cacontology-legal-outcomes-shapes.ttl#L116> ;
+    rdfs:label "supervision level"@en ;
+    rdfs:comment "Level of supervision specified in the probation sentence."@en ;
+    rdfs:domain cacontology-legal-outcomes:ProbationSentence ;
+    rdfs:range xsd:string .

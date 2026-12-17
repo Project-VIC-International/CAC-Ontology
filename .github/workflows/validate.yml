@@ -25,18 +25,18 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
           check-latest: true
-      - name: Resolve and inspect validation wheels for the release lock
+      - name: Inspect optional demonstration dependencies
+        run: |
+          python -m pip install --ignore-installed --only-binary=:all: --dry-run --report optional.json requests PyYAML beautifulsoup4 networkx pandas scikit-learn
+          python - <<'PY'
+          import json
+          for row in json.load(open("optional.json"))["install"]:
+              print("LOCK", row["metadata"]["name"], row["metadata"]["version"], row["download_info"]["archive_info"]["hashes"]["sha256"])
+          PY
+      - name: Check support, advisories and locked wheels
         run: |
           python -VV
-          python -m pip install --ignore-installed --only-binary=:all: --dry-run --report report.json rdflib pyshacl owlrl
-          python - <<'PY'
-          import json, urllib.request
-          for candidate in json.load(open('report.json'))['install']:
-              meta = candidate['metadata']
-              pkg, version = meta['name'], meta['version']
-              sha = candidate['download_info']['archive_info']['hashes']['sha256']
-              print('LOCK', pkg, version, sha)
-              with urllib.request.urlopen(f'https://pypi.org/pypi/{pkg}/{version}/json') as api:
-                  details = json.load(api)
-              print('AUDIT', pkg, details['info']['requires_python'], details['info']['yanked'], [v['id'] for v in details['vulnerabilities']])
-          PY
+          python testing/audit_dependencies.py testing/requirements.txt
+          python -m pip install --only-binary=:all: --require-hashes -r testing/requirements.txt
+          python -m pip check
+      - run: python testing/validate_release.py

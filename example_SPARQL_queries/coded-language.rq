@@ -1,0 +1,20 @@
+PREFIX c: <https://cacontology.projectvic.org/communications#>
+PREFIX s: <https://cacontology.projectvic.org/synthesis#>
+PREFIX act: <https://ontology.unifiedcyberontology.org/uco/action/>
+PREFIX an: <https://ontology.unifiedcyberontology.org/uco/analysis/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+# What was written, how was it read, and which reviewed entries supplied alternatives?
+SELECT ?message ?term ?meaning ?analysis ?instrument ?performer ?entry ?version ?concept ?benign
+WHERE {
+  ?reading a c:CodedLanguageUse ; c:evidenceQuote ?pointer ;
+           c:decodedMeaning ?meaning ; an:originatingAnalysis ?analysis .
+  ?pointer s:referencesArtifact ?message ; s:exactQuote ?term .
+  OPTIONAL { ?analysis act:instrument ?instrument }
+  OPTIONAL { ?analysis act:performer ?performer }
+  OPTIONAL {
+    ?reading c:lexiconEntry ?entry .
+    ?entry owl:versionInfo ?version ; c:signalsConcept ?concept ; c:benignReading ?benign .
+  }
+}
+ORDER BY ?term

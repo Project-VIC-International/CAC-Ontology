@@ -50,7 +50,7 @@ WHERE {
                                cacontology:CSAMIncident))
 
         OPTIONAL {
-            ?event uco-location:location ?county .
+            ?event cacontology:located_at ?county .
             ?county rdfs:label ?countyLabel .
         }
 
@@ -126,7 +126,7 @@ WHERE {
     ?postRegEvent rdf:type ?postRegEventType ;
                   rdfs:label ?postRegEventLabel ;
                   cacontology:involvesOffender ?offender ;
-                  uco-location:location ?loc .
+                  cacontology:located_at ?loc .
     FILTER (?postRegEventType IN (cacontology:ChildSexualAbuseEvent,
                                   cacontology:CSAMIncident))
 
@@ -234,7 +234,7 @@ WHERE {
            cacontology:involvesVictim ?victim .
 
     OPTIONAL {
-        ?event uco-location:location ?county .
+        ?event cacontology:located_at ?county .
         ?county rdfs:label ?countyLabel .
     }
 
@@ -293,4 +293,3 @@ WHERE {
     )
 }
 ORDER BY ?eventLabel
-
