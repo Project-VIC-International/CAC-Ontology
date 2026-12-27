@@ -3,6 +3,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix uco-core: <https://ontology.unifiedcyberontology.org/uco/core/> .
+@prefix uco-action: <https://ontology.unifiedcyberontology.org/uco/action/> .
 @prefix cacontology-tactical: <https://cacontology.projectvic.org/tactical#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -78,14 +79,14 @@ cacontology-tactical:TacticalOperationShape rdf:type sh:NodeShape ;
         sh:message "Planning duration must be between 1 and 8760 hours (1 year)."@en
     ] ;
     sh:property [
-        sh:path uco-core:startTime ;
+        sh:path uco-action:startTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
         sh:message "Tactical operation may have a start time."@en
     ] ;
     sh:property [
-        sh:path uco-core:endTime ;
+        sh:path uco-action:endTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
@@ -187,16 +188,16 @@ cacontology-tactical:TemporalValidationShape rdf:type sh:NodeShape ;
     sh:sparql [
         sh:prefixes [
             sh:declare [
-                sh:prefix "uco-core" ;
-                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
+                sh:prefix "uco-action" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/action/"^^xsd:anyURI ;
             ] ;
         ] ;
         sh:message "Operation start time must be before end time when both are specified."@en ;
         sh:select """
             SELECT $this
             WHERE {
-                $this uco-core:startTime ?start ;
-                      uco-core:endTime ?end .
+                $this uco-action:startTime ?start ;
+                      uco-action:endTime ?end .
                 FILTER (?start >= ?end)
             }
         """
@@ -276,7 +277,7 @@ cacontology-tactical:ArrestOperationShape rdf:type sh:NodeShape ;
         sh:message "Target count should be between 1 and 100."@en
     ] ;
     sh:property [
-        sh:path uco-core:startTime ;
+        sh:path uco-action:startTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 0 ;
         sh:maxCount 1 ;

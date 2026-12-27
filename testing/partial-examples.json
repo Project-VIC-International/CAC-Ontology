@@ -108,7 +108,7 @@
     "cac:#platform-instagram-001 | cac:/platforms#SocialMediaPlatformShape | cac:/platforms#platformType | InConstraintComponent": 1,
     "cac:#platform-instagram-001 | cac:/platforms#SocialMediaPlatformShape | cac:/platforms#primaryUserBase | InConstraintComponent": 1,
     "cac:#platform-instagram-001 | cac:/platforms#SocialMediaPlatformShape | uco:core/name | MinCountConstraintComponent": 1,
-    "cac:#preservation-action-001 | cac:/platforms#DataPreservationActionShape | uco:core/startTime | MinCountConstraintComponent": 1,
+    "cac:#preservation-action-001 | cac:/platforms#DataPreservationActionShape | uco:action/startTime | MinCountConstraintComponent": 1,
     "cac:#recovered-files-001 | cac:/forensics#RecoveredFileExtendedShape | cac:/forensics#recoveryMethod | InConstraintComponent": 1,
     "cac:#recovered-files-001 | cac:/forensics#RecoveredFileExtendedShape | uco:observable/fileName | MinCountConstraintComponent": 1,
     "cac:#recovered-files-001 | cac:/forensics#RecoveredFileExtendedShape | uco:observable/filePath | MinCountConstraintComponent": 1,
@@ -116,7 +116,6 @@
     "cac:#step-002a | cac:/detection#HashingActionResultCrossReferenceShape |  | SPARQLConstraintComponent": 1,
     "cac:#step-003 | cac:/detection#ClassificationActionResultCrossReferenceShape |  | SPARQLConstraintComponent": 1,
     "cac:#step-003 | cac:/detection#ManualClassificationActionGUFOShape | uco:action/performer | MinCountConstraintComponent": 1,
-    "cac:#step-005 | cac:/forensics#ForensicAcquisitionActionExtendedShape | uco:core/startTime | MinCountConstraintComponent": 1,
     "cac:#step-005 | cac:/forensics#ForensicEventParticipationShape | (anonymous) | MinCountConstraintComponent": 1,
     "cac:#step-006 | cac:/forensics#ForensicEventParticipationShape | (anonymous) | MinCountConstraintComponent": 1,
     "cac:#step-007 | cac:/forensics#ForensicEventParticipationShape | (anonymous) | MinCountConstraintComponent": 1,
@@ -125,9 +124,9 @@
   "examples_knowledge_graphs/europol-kidflix-operation-example.ttl": {
     "https://example.org/kb/Kidflix-Infrastructure | cac:/infrastructure#InfrastructureHostingCrossReferenceShape |  | SPARQLConstraintComponent": 1,
     "https://example.org/kb/Kidflix-Infrastructure | cac:/infrastructure/shapes#InfrastructureParticipationShape | cac:/infrastructure#hostedBy | MinCountConstraintComponent": 1,
-    "https://example.org/kb/Kidflix-MassProcessing | cac:/forensics#MassDigitalEvidenceProcessingShape | uco:core/startTime | MinCountConstraintComponent": 1,
+    "https://example.org/kb/Kidflix-MassProcessing | cac:/forensics#MassDigitalEvidenceProcessingShape | uco:action/startTime | MinCountConstraintComponent": 1,
+    "https://example.org/kb/Kidflix-Takedown | cac:/platforms#LargeScalePlatformTakedownShape | uco:action/startTime | MinCountConstraintComponent": 1,
     "https://example.org/kb/Kidflix-Takedown | cac:/platforms#LargeScalePlatformTakedownShape | uco:core/name | MinCountConstraintComponent": 1,
-    "https://example.org/kb/Kidflix-Takedown | cac:/platforms#LargeScalePlatformTakedownShape | uco:core/startTime | MinCountConstraintComponent": 1,
     "https://example.org/kb/Kidflix-TriageSystem | cac:/forensics#EvidenceTriageSystemShape | cac:/forensics#priorityClassification | InConstraintComponent": 1,
     "https://example.org/kb/Operation-Kidflix-2024 | cac:/international#EuropolOperationShape | cac:/international#jurisdictionCount | MinCountConstraintComponent": 1
   },
@@ -189,9 +188,9 @@
   },
   "examples_knowledge_graphs/idaho-operation-unhinged-example.ttl": {
     "https://example.org/icac/idaho-operation-unhinged#DeviceDetection001 | cac:/forensics#ElectronicStorageDeviceDetectionShape | cac:/forensics#detectionMethod | InConstraintComponent": 1,
-    "https://example.org/icac/idaho-operation-unhinged#HiddenDeviceRecovery001 | cac:/forensics#HiddenDeviceRecoveryShape | uco:core/startTime | MinCountConstraintComponent": 1,
-    "https://example.org/icac/idaho-operation-unhinged#K9AssistedForensics001 | cac:/forensics#K9AssistedForensicsShape | uco:core/startTime | MinCountConstraintComponent": 1,
-    "https://example.org/icac/idaho-operation-unhinged#K9SearchOp001 | cac:/specialized-units#K9SearchOperationShape | uco:core/startTime | MinCountConstraintComponent": 1,
+    "https://example.org/icac/idaho-operation-unhinged#HiddenDeviceRecovery001 | cac:/forensics#HiddenDeviceRecoveryShape | uco:action/startTime | MinCountConstraintComponent": 1,
+    "https://example.org/icac/idaho-operation-unhinged#K9AssistedForensics001 | cac:/forensics#K9AssistedForensicsShape | uco:action/startTime | MinCountConstraintComponent": 1,
+    "https://example.org/icac/idaho-operation-unhinged#K9SearchOp001 | cac:/specialized-units#K9SearchOperationShape | uco:action/startTime | MinCountConstraintComponent": 1,
     "https://example.org/icac/idaho-operation-unhinged#TherapyDogSupport | cac:/specialized-units#TherapyDogShape | uco:core/name | MinCountConstraintComponent": 1
   },
   "examples_knowledge_graphs/illinois-attorney-general-case-example.ttl": {
@@ -309,9 +308,9 @@
     "https://example.org/miami-icac-felipe-lopez/investigation-metrics | cac:/core/shapes#AssessmentResultShape | cac:/core#assesses | MinCountConstraintComponent": 1
   },
   "examples_knowledge_graphs/operation-cumberland-ai-csam-example.ttl": {
-    "cac:/examples/operation-cumberland#BehavioralAnalysis | cac:/forensics#BehavioralFingerprintingShape | uco:core/startTime | MinCountConstraintComponent": 1,
+    "cac:/examples/operation-cumberland#BehavioralAnalysis | cac:/forensics#BehavioralFingerprintingShape | uco:action/startTime | MinCountConstraintComponent": 1,
     "cac:/examples/operation-cumberland#CrossPlatformAnalysis | cac:/forensics#CrossPlatformCorrelationShape | uco:action/instrument | MinCountConstraintComponent": 1,
-    "cac:/examples/operation-cumberland#CrossPlatformAnalysis | cac:/forensics#CrossPlatformCorrelationShape | uco:core/startTime | MinCountConstraintComponent": 1,
+    "cac:/examples/operation-cumberland#CrossPlatformAnalysis | cac:/forensics#CrossPlatformCorrelationShape | uco:action/startTime | MinCountConstraintComponent": 1,
     "cac:/examples/operation-cumberland#CrowdsourcingAnalysis | cac:/partnerships/shapes#CrowdsourcingInvestigationShape | cac:/partnerships#crowdsourcingPlatform | InConstraintComponent": 1,
     "cac:/examples/operation-cumberland#CumberlandAIInvestigation | cac:/ai-csam#AICSAMInvestigationShape | cac:/ai-csam#legalFrameworkChallenges | InConstraintComponent": 1,
     "cac:/examples/operation-cumberland#CumberlandAIInvestigation | cac:/ai-csam#AICSAMInvestigationShape | uco:core/startTime | MinCountConstraintComponent": 1,
@@ -336,9 +335,6 @@
     "cac:/examples/palmisano-case#palmisano-registration-record | cac:/sex-offender-registry#RegistrationRecordShape | cac:/sex-offender-registry#tier | MinCountConstraintComponent": 1,
     "cac:/examples/palmisano-case#st-charles-parish-registry | cac:/sex-offender-registry#SexOffenderRegistryShape | cac:/sex-offender-registry#managedBy | ClassConstraintComponent": 1,
     "cac:/examples/palmisano-case#st-charles-parish-registry | cac:/sex-offender-registry#SexOffenderRegistryShape | uco:core/name | MinCountConstraintComponent": 1
-  },
-  "examples_knowledge_graphs/police1-modern-missing-child-investigations-2026-example.ttl": {
-    "urn:uuid:41880913-ac3f-5477-a280-bf421cd11d4c | cac:/platforms#EmergencyDisclosureRequestShape | uco:core/startTime | MinCountConstraintComponent": 1
   },
   "examples_knowledge_graphs/rhode-island-production-case.ttl": {
     "http://example.org/rhode-island-case#NCMECTip2023001 | cac:/us/ncmec#NCMECCybertipReportShape | cac:/us/ncmec#hasNCMECIncidentType | ClassConstraintComponent": 1,
@@ -377,20 +373,18 @@
     "http://example.org/sa-jacet-decade-operation#CACT_SA_Operations | cac:/asset-forfeiture#CriminalAssetsConfiscationTaskforceShape | uco:core/name | MinCountConstraintComponent": 1,
     "http://example.org/sa-jacet-decade-operation#CACT_Sydney_FinancialAccounts | cac:/asset-forfeiture#FinancialAccountShape | cac:/asset-forfeiture#financialInstitution | MinCountConstraintComponent": 1,
     "http://example.org/sa-jacet-decade-operation#Continuous_Evidence_Review | cac:/forensics#ImageAnalysisForVictimIDShape | uco:action/instrument | MinCountConstraintComponent": 1,
-    "http://example.org/sa-jacet-decade-operation#Continuous_Evidence_Review | cac:/forensics#ImageAnalysisForVictimIDShape | uco:core/startTime | MinCountConstraintComponent": 1,
+    "http://example.org/sa-jacet-decade-operation#Continuous_Evidence_Review | cac:/forensics#ImageAnalysisForVictimIDShape | uco:action/startTime | MinCountConstraintComponent": 1,
     "http://example.org/sa-jacet-decade-operation#FY2024_25_Operations | cac:/forensics#ForensicEventParticipationShape | (anonymous) | MinCountConstraintComponent": 1,
-    "http://example.org/sa-jacet-decade-operation#FY2024_25_Operations | cac:/forensics#VictimIdentificationProcessShape | uco:core/startTime | MinCountConstraintComponent": 1,
     "http://example.org/sa-jacet-decade-operation#Geelong_CashFunds | cac:/asset-forfeiture#FinancialAccountShape | cac:/asset-forfeiture#financialInstitution | MinCountConstraintComponent": 1,
     "http://example.org/sa-jacet-decade-operation#Global_Victim_Geographic_Distribution | cac:/forensics#ForensicEventParticipationShape | (anonymous) | MinCountConstraintComponent": 1,
     "http://example.org/sa-jacet-decade-operation#Global_Victim_Geographic_Distribution | cac:/forensics#VictimIdentificationProcessShape | cac:/forensics#victimGeographicOrigin | MaxCountConstraintComponent": 1,
-    "http://example.org/sa-jacet-decade-operation#Global_Victim_Geographic_Distribution | cac:/forensics#VictimIdentificationProcessShape | uco:core/startTime | MinCountConstraintComponent": 1,
+    "http://example.org/sa-jacet-decade-operation#Global_Victim_Geographic_Distribution | cac:/forensics#VictimIdentificationProcessShape | uco:action/startTime | MinCountConstraintComponent": 1,
     "http://example.org/sa-jacet-decade-operation#Hilliard_CommandRole | cac:/taskforce#TaskForceCommanderShape | cac:/taskforce#commandAuthority | MinCountConstraintComponent": 1,
     "http://example.org/sa-jacet-decade-operation#Hilliard_CommandRole | cac:/taskforce#TaskForceCommanderShape | cac:/taskforce#yearsExperience | MinCountConstraintComponent": 1,
     "http://example.org/sa-jacet-decade-operation#International_Network_Access | cac:/international#InternationalPartnershipParticipationShape | (anonymous) | MinCountConstraintComponent": 1,
     "http://example.org/sa-jacet-decade-operation#International_Network_Access | cac:/international#PartnershipCoordinationCrossReferenceShape |  | SPARQLConstraintComponent": 1,
     "http://example.org/sa-jacet-decade-operation#SA_JACET_VictimID_Process | cac:/forensics#ForensicEventParticipationShape | (anonymous) | MinCountConstraintComponent": 1,
-    "http://example.org/sa-jacet-decade-operation#SA_JACET_VictimID_Process | cac:/forensics#VictimIdentificationProcessShape | cac:/forensics#victimAgeRange | InConstraintComponent": 1,
-    "http://example.org/sa-jacet-decade-operation#SA_JACET_VictimID_Process | cac:/forensics#VictimIdentificationProcessShape | uco:core/startTime | MinCountConstraintComponent": 1
+    "http://example.org/sa-jacet-decade-operation#SA_JACET_VictimID_Process | cac:/forensics#VictimIdentificationProcessShape | cac:/forensics#victimAgeRange | InConstraintComponent": 1
   },
   "examples_knowledge_graphs/sex-offender-registry-integration-example.ttl": {
     "cac:/examples/sex-offender-registry-integration#arkansas_sex_offender_registry | cac:/sex-offender-registry#SexOffenderRegistryShape | cac:/sex-offender-registry#managedBy | ClassConstraintComponent": 1,
@@ -436,7 +430,6 @@
     "urn:uuid:93229d94-d403-5cf7-a0d0-2cd2aac0b8b4 | cac:/platforms#PlatformOperatorCrossReferenceShape |  | SPARQLConstraintComponent": 1
   },
   "examples_knowledge_graphs/utah-dominic-christensen-Autopsy-report.ttl": {
-    "http://example.org/kb/action-acquire-image-0b34cf0b-3a58-4f48-98a1-9a90b1d6e0a4 | cac:/forensics#ForensicAcquisitionActionExtendedShape | uco:core/startTime | MinCountConstraintComponent": 1,
     "http://example.org/kb/action-acquire-image-0b34cf0b-3a58-4f48-98a1-9a90b1d6e0a4 | cac:/forensics#ForensicAcquisitionActionShape | cac:/forensics#evidenceSeized | ClassConstraintComponent": 1,
     "http://example.org/kb/action-acquire-image-0b34cf0b-3a58-4f48-98a1-9a90b1d6e0a4 | cac:/forensics#ForensicAcquisitionActionShape | http://purl.org/nemo/gufo#hasBeginPointInXSDDateTimeStamp | MinCountConstraintComponent": 1,
     "http://example.org/kb/action-acquire-image-0b34cf0b-3a58-4f48-98a1-9a90b1d6e0a4 | cac:/forensics#ForensicAcquisitionActionShape | uco:action/instrument | ClassConstraintComponent": 1,
@@ -486,7 +479,7 @@
     "http://example.org/vermont-case#PhysicalModification | cac:/production#ProductionEventShape | http://purl.org/nemo/gufo#hasBeginPointInXSDDateTimeStamp | MinCountConstraintComponent": 1
   },
   "examples_knowledge_graphs/wa-sextortion-case-example.ttl": {
-    "http://example.org/wa-sextortion-case#Device_Seizure | cac:/forensics#ForensicAcquisitionActionExtendedShape | uco:core/startTime | MinCountConstraintComponent": 1,
+    "http://example.org/wa-sextortion-case#Device_Seizure | cac:/forensics#ForensicAcquisitionActionExtendedShape | uco:action/startTime | MinCountConstraintComponent": 1,
     "http://example.org/wa-sextortion-case#Device_Seizure | cac:/forensics#ForensicAcquisitionActionShape | cac:/forensics#evidenceSeized | MinCountConstraintComponent": 1,
     "http://example.org/wa-sextortion-case#Device_Seizure | cac:/forensics#ForensicAcquisitionActionShape | cac:/forensics#forensicCopy | MinCountConstraintComponent": 1,
     "http://example.org/wa-sextortion-case#Device_Seizure | cac:/forensics#ForensicAcquisitionActionShape | http://purl.org/nemo/gufo#hasBeginPointInXSDDateTimeStamp | MinCountConstraintComponent": 1,

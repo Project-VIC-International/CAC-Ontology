@@ -163,14 +163,14 @@ cacontology-forensics:ForensicAcquisitionActionExtendedShape rdf:type sh:NodeSha
         sh:message "Forensic acquisition must specify if write blocking was used."@en
     ] ;
     sh:property [
-        sh:path uco-core:startTime ;
+        sh:path uco-action:startTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:message "Forensic acquisition must specify start time."@en
     ] ;
     sh:property [
-        sh:path uco-core:endTime ;
+        sh:path uco-action:endTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
@@ -186,7 +186,7 @@ cacontology-forensics:EvidenceVerificationActionExtendedShape rdf:type sh:NodeSh
     rdfs:label "Evidence Verification Action Extended Shape"@en ;
     rdfs:comment "Extended validation shape for evidence verification action instances."@en ;
     sh:property [
-        sh:path uco-core:startTime ;
+        sh:path uco-action:startTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
@@ -236,7 +236,7 @@ cacontology-forensics:MassDigitalEvidenceProcessingShape rdf:type sh:NodeShape ;
         sh:message "Processing timeframe must be between 1 and 3650 days (10 years)."@en
     ] ;
     sh:property [
-        sh:path uco-core:startTime ;
+        sh:path uco-action:startTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
@@ -355,7 +355,7 @@ cacontology-forensics:VictimIdentificationProcessShape rdf:type sh:NodeShape ;
         sh:message "Victim age range must be from the allowed list."@en
     ] ;
     sh:property [
-        sh:path uco-core:startTime ;
+        sh:path uco-action:startTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
@@ -373,7 +373,7 @@ cacontology-forensics:ImageAnalysisForVictimIDShape rdf:type sh:NodeShape ;
         sh:message "Image analysis for victim ID must specify at least one analysis tool."@en
     ] ;
     sh:property [
-        sh:path uco-core:startTime ;
+        sh:path uco-action:startTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
@@ -396,7 +396,7 @@ cacontology-forensics:K9AssistedForensicsShape rdf:type sh:NodeShape ;
         sh:message "K9 assisted forensics must specify if K9 assistance was provided."@en
     ] ;
     sh:property [
-        sh:path uco-core:startTime ;
+        sh:path uco-action:startTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
@@ -439,7 +439,7 @@ cacontology-forensics:HiddenDeviceRecoveryShape rdf:type sh:NodeShape ;
         sh:message "Devices recovered must be between 1 and 1000."@en
     ] ;
     sh:property [
-        sh:path uco-core:startTime ;
+        sh:path uco-action:startTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
@@ -455,7 +455,7 @@ cacontology-forensics:CrossPlatformCorrelationShape rdf:type sh:NodeShape ;
     rdfs:label "Cross Platform Correlation Shape"@en ;
     rdfs:comment "Validation shape for cross platform correlation instances."@en ;
     sh:property [
-        sh:path uco-core:startTime ;
+        sh:path uco-action:startTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
@@ -473,14 +473,14 @@ cacontology-forensics:TemporalPatternAnalysisShape rdf:type sh:NodeShape ;
     rdfs:label "Temporal Pattern Analysis Shape"@en ;
     rdfs:comment "Validation shape for temporal pattern analysis instances."@en ;
     sh:property [
-        sh:path uco-core:startTime ;
+        sh:path uco-action:startTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:message "Temporal pattern analysis must specify start time."@en
     ] ;
     sh:property [
-        sh:path uco-core:endTime ;
+        sh:path uco-action:endTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
@@ -492,7 +492,7 @@ cacontology-forensics:BehavioralFingerprintingShape rdf:type sh:NodeShape ;
     rdfs:label "Behavioral Fingerprinting Shape"@en ;
     rdfs:comment "Validation shape for behavioral fingerprinting instances."@en ;
     sh:property [
-        sh:path uco-core:startTime ;
+        sh:path uco-action:startTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
@@ -611,16 +611,16 @@ cacontology-forensics:TemporalValidationShape rdf:type sh:NodeShape ;
     sh:sparql [
         sh:prefixes [
             sh:declare [
-                sh:prefix "uco-core" ;
-                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
+                sh:prefix "uco-action" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/action/"^^xsd:anyURI ;
             ] ;
         ] ;
         sh:message "Acquisition start time must be before end time when both are specified."@en ;
         sh:select """
             SELECT $this
             WHERE {
-                $this uco-core:startTime ?start ;
-                      uco-core:endTime ?end .
+                $this uco-action:startTime ?start ;
+                      uco-action:endTime ?end .
                 FILTER (?start >= ?end)
             }
         """
@@ -637,8 +637,8 @@ cacontology-forensics:VerificationTimingShape rdf:type sh:NodeShape ;
                 sh:namespace "https://cacontology.projectvic.org/forensics#"^^xsd:anyURI ;
             ] ;
             sh:declare [
-                sh:prefix "uco-core" ;
-                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
+                sh:prefix "uco-action" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/action/"^^xsd:anyURI ;
             ] ;
         ] ;
         sh:message "Evidence verification should occur after acquisition."@en ;
@@ -647,9 +647,9 @@ cacontology-forensics:VerificationTimingShape rdf:type sh:NodeShape ;
             WHERE {
                 ?acquisition cacontology-forensics:forensicCopy ?image .
                 ?image cacontology-forensics:verificationHash ?hash .
-                $this uco-core:object ?hash ;
-                      uco-core:startTime ?verificationTime .
-                ?acquisition uco-core:startTime ?acquisitionTime .
+                $this uco-action:object ?hash ;
+                      uco-action:startTime ?verificationTime .
+                ?acquisition uco-action:startTime ?acquisitionTime .
                 FILTER (?verificationTime < ?acquisitionTime)
             }
         """

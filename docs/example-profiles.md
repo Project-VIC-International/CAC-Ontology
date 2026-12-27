@@ -1,6 +1,6 @@
 # Example conformance in v3.2.0
 
-Of 73 example files, **29 conform** to the combined CAC shapes on explicit data and **44 are partial**. The 44 partial records produce 420 violations, including 304 missing required values. Other findings include missing types, controlled values and cross-record conditions. Some constraints require more information than the source records contain. Every example passes the separate declaration and data-value checks.
+Counts below include unreleased changes atop v3.2.0. Of 73 example files, **30 conform** to the combined CAC shapes on explicit data and **43 are partial**. The 43 partial records produce 415 violations, including 299 missing required values. Other findings include missing types, controlled values and cross-record conditions. Some constraints require more information than the source records contain. Every example passes the separate declaration and data-value checks.
 
 Use a conforming example when testing an importer. Partial records are preserved at their original paths for traceability. They are unsuitable as conformance fixtures. The [finding inventory](../testing/partial-examples.json) identifies the file, focus node, shape, path, constraint and count. It contains no exemptions for undefined terms. CI rejects a changed finding set and any new nonconforming file.
 
@@ -63,7 +63,7 @@ Use a conforming example when testing an importer. Partial records are preserved
 | [palmisano-louisiana-registered-offender-example.ttl](../examples_knowledge_graphs/palmisano-louisiana-registered-offender-example.ttl) | Partial | 7 |
 | [peer-enterprise-example.ttl](../examples_knowledge_graphs/peer-enterprise-example.ttl) | Conforming | 0 |
 | [person-gender-example.ttl](../examples_knowledge_graphs/person-gender-example.ttl) | Conforming | 0 |
-| [police1-modern-missing-child-investigations-2026-example.ttl](../examples_knowledge_graphs/police1-modern-missing-child-investigations-2026-example.ttl) | Partial | 1 |
+| [police1-modern-missing-child-investigations-2026-example.ttl](../examples_knowledge_graphs/police1-modern-missing-child-investigations-2026-example.ttl) | Conforming | 0 |
 | [prevention-audiences-example.ttl](../examples_knowledge_graphs/prevention-audiences-example.ttl) | Conforming | 0 |
 | [rhode-island-production-case.ttl](../examples_knowledge_graphs/rhode-island-production-case.ttl) | Partial | 19 |
 | [sa-jacet-decade-operation-example.ttl](../examples_knowledge_graphs/sa-jacet-decade-operation-example.ttl) | Partial | 30 |

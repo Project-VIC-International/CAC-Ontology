@@ -3,6 +3,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix uco-core: <https://ontology.unifiedcyberontology.org/uco/core/> .
+@prefix uco-action: <https://ontology.unifiedcyberontology.org/uco/action/> .
 @prefix uco-location: <https://ontology.unifiedcyberontology.org/uco/location/> .
 @prefix cacontology-production: <https://cacontology.projectvic.org/production#> .
 @prefix gufo: <http://purl.org/nemo/gufo#> .
@@ -201,14 +202,14 @@ cacontology-production:ProductionOffenseShape rdf:type sh:NodeShape ;
         sh:message "Duration must be between 1 minute and 1 week (10080 minutes)."@en
     ] ;
     sh:property [
-        sh:path uco-core:startTime ;
+        sh:path uco-action:startTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
         sh:message "Production offense may have a start time."@en
     ] ;
     sh:property [
-        sh:path uco-core:endTime ;
+        sh:path uco-action:endTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
@@ -395,16 +396,16 @@ cacontology-production:TemporalValidationShape rdf:type sh:NodeShape ;
     sh:sparql [
         sh:prefixes [
             sh:declare [
-                sh:prefix "uco-core" ;
-                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
+                sh:prefix "uco-action" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/action/"^^xsd:anyURI ;
             ] ;
         ] ;
         sh:message "Start time must be before end time when both are specified."@en ;
         sh:select """
             SELECT $this
             WHERE {
-                $this uco-core:startTime ?start ;
-                      uco-core:endTime ?end .
+                $this uco-action:startTime ?start ;
+                      uco-action:endTime ?end .
                 FILTER (?start >= ?end)
             }
         """
