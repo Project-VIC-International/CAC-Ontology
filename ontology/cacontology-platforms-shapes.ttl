@@ -3,6 +3,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix uco-core: <https://ontology.unifiedcyberontology.org/uco/core/> .
+@prefix uco-action: <https://ontology.unifiedcyberontology.org/uco/action/> .
 @prefix uco-observable: <https://ontology.unifiedcyberontology.org/uco/observable/> .
 @prefix cacontology-platforms: <https://cacontology.projectvic.org/platforms#> .
 @prefix cac-core: <https://cacontology.projectvic.org/core#> .
@@ -430,7 +431,7 @@ cacontology-platforms:DataPreservationActionShape rdf:type sh:NodeShape ;
     rdfs:label "Data Preservation Action Shape"@en ;
     rdfs:comment "Validation shape for data preservation action instances."@en ;
     sh:property [
-        sh:path uco-core:startTime ;
+        sh:path uco-action:startTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
@@ -451,7 +452,7 @@ cacontology-platforms:LegalDataDisclosureActionShape rdf:type sh:NodeShape ;
     rdfs:label "Legal Data Disclosure Action Shape"@en ;
     rdfs:comment "Validation shape for legal data disclosure action instances."@en ;
     sh:property [
-        sh:path uco-core:startTime ;
+        sh:path uco-action:startTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
@@ -471,7 +472,7 @@ cacontology-platforms:EmergencyDisclosureRequestShape rdf:type sh:NodeShape ;
     rdfs:label "Emergency Disclosure Request Shape"@en ;
     rdfs:comment "Validation shape for emergency disclosure request instances (EDR)."@en ;
     sh:property [
-        sh:path uco-core:startTime ;
+        sh:path uco-action:startTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
@@ -505,7 +506,7 @@ cacontology-platforms:LargeScalePlatformTakedownShape rdf:type sh:NodeShape ;
         sh:message "Large scale platform takedown must have a name (5-100 characters)."@en
     ] ;
     sh:property [
-        sh:path uco-core:startTime ;
+        sh:path uco-action:startTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
@@ -586,7 +587,7 @@ cacontology-platforms:MassUserBehaviorAnalysisShape rdf:type sh:NodeShape ;
     rdfs:label "Mass User Behavior Analysis Shape"@en ;
     rdfs:comment "Validation shape for mass user behavior analysis instances."@en ;
     sh:property [
-        sh:path uco-core:startTime ;
+        sh:path uco-action:startTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
@@ -711,13 +712,9 @@ cacontology-platforms:DataRetentionCrossReferenceShape rdf:type sh:NodeShape ;
 
 cacontology-platforms:TemporalValidationShape rdf:type sh:NodeShape ;
     sh:targetClass cacontology-platforms:ContentModerationAction ,
-                   cacontology-platforms:AccountSuspensionAction ,
-                   cacontology-platforms:DataPreservationAction ,
-                   cacontology-platforms:LegalDataDisclosureAction ,
-                   cacontology-platforms:LargeScalePlatformTakedown ,
-                   cacontology-platforms:MassUserBehaviorAnalysis ;
+                   cacontology-platforms:AccountSuspensionAction ;
     rdfs:label "Temporal Validation Shape"@en ;
-    rdfs:comment "Validates temporal consistency for platform actions."@en ;
+    rdfs:comment "Validates temporal consistency for platform events."@en ;
     sh:sparql [
         sh:prefixes [
             sh:declare [
@@ -731,6 +728,31 @@ cacontology-platforms:TemporalValidationShape rdf:type sh:NodeShape ;
             WHERE {
                 $this uco-core:startTime ?start ;
                       uco-core:endTime ?end .
+                FILTER (?start >= ?end)
+            }
+        """
+    ] .
+
+cacontology-platforms:TemporalActionValidationShape rdf:type sh:NodeShape ;
+    sh:targetClass cacontology-platforms:DataPreservationAction ,
+                   cacontology-platforms:LegalDataDisclosureAction ,
+                   cacontology-platforms:LargeScalePlatformTakedown ,
+                   cacontology-platforms:MassUserBehaviorAnalysis ;
+    rdfs:label "Temporal Action Validation Shape"@en ;
+    rdfs:comment "Validates temporal consistency for platform actions."@en ;
+    sh:sparql [
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "uco-action" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/action/"^^xsd:anyURI ;
+            ] ;
+        ] ;
+        sh:message "Start time must be before end time when both are specified."@en ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                $this uco-action:startTime ?start ;
+                      uco-action:endTime ?end .
                 FILTER (?start >= ?end)
             }
         """

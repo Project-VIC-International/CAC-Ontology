@@ -317,14 +317,14 @@ cacontology-infrastructure:InfrastructureTakedownShape rdf:type sh:NodeShape ;
     rdfs:label "Infrastructure Takedown Shape"@en ;
     rdfs:comment "Validation shape for infrastructure takedown instances."@en ;
     sh:property [
-        sh:path uco-core:startTime ;
+        sh:path uco-action:startTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:message "Infrastructure takedown must specify start time."@en
     ] ;
     sh:property [
-        sh:path uco-core:endTime ;
+        sh:path uco-action:endTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 0 ;
         sh:maxCount 1 ;
@@ -345,7 +345,7 @@ cacontology-infrastructure:ServerSeizureShape rdf:type sh:NodeShape ;
     rdfs:label "Server Seizure Shape"@en ;
     rdfs:comment "Validation shape for server seizure instances."@en ;
     sh:property [
-        sh:path uco-core:startTime ;
+        sh:path uco-action:startTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
@@ -366,7 +366,7 @@ cacontology-infrastructure:DomainSinkholingShape rdf:type sh:NodeShape ;
     rdfs:label "Domain Sinkholing Shape"@en ;
     rdfs:comment "Validation shape for domain sinkholing instances."@en ;
     sh:property [
-        sh:path uco-core:startTime ;
+        sh:path uco-action:startTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
@@ -387,7 +387,7 @@ cacontology-infrastructure:AccountFreezingShape rdf:type sh:NodeShape ;
     rdfs:label "Account Freezing Shape"@en ;
     rdfs:comment "Validation shape for account freezing instances."@en ;
     sh:property [
-        sh:path uco-core:startTime ;
+        sh:path uco-action:startTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
@@ -408,7 +408,7 @@ cacontology-infrastructure:DataMirrorCreationShape rdf:type sh:NodeShape ;
     rdfs:label "Data Mirror Creation Shape"@en ;
     rdfs:comment "Validation shape for data mirror creation instances."@en ;
     sh:property [
-        sh:path uco-core:startTime ;
+        sh:path uco-action:startTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
@@ -433,7 +433,7 @@ cacontology-infrastructure:InfrastructureAnalysisShape rdf:type sh:NodeShape ;
     rdfs:label "Infrastructure Analysis Shape"@en ;
     rdfs:comment "Validation shape for infrastructure analysis instances."@en ;
     sh:property [
-        sh:path uco-core:startTime ;
+        sh:path uco-action:startTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
@@ -452,7 +452,7 @@ cacontology-infrastructure:NetworkTopologyAnalysisShape rdf:type sh:NodeShape ;
     rdfs:label "Network Topology Analysis Shape"@en ;
     rdfs:comment "Validation shape for network topology analysis instances."@en ;
     sh:property [
-        sh:path uco-core:startTime ;
+        sh:path uco-action:startTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
@@ -472,7 +472,7 @@ cacontology-infrastructure:FinancialFlowAnalysisShape rdf:type sh:NodeShape ;
     rdfs:label "Financial Flow Analysis Shape"@en ;
     rdfs:comment "Validation shape for financial flow analysis instances."@en ;
     sh:property [
-        sh:path uco-core:startTime ;
+        sh:path uco-action:startTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
@@ -492,7 +492,7 @@ cacontology-infrastructure:UserAccessPatternAnalysisShape rdf:type sh:NodeShape 
     rdfs:label "User Access Pattern Analysis Shape"@en ;
     rdfs:comment "Validation shape for user access pattern analysis instances."@en ;
     sh:property [
-        sh:path uco-core:startTime ;
+        sh:path uco-action:startTime ;
         sh:datatype xsd:dateTime ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
@@ -628,16 +628,16 @@ cacontology-infrastructure:TemporalValidationShape rdf:type sh:NodeShape ;
     sh:sparql [
         sh:prefixes [
             sh:declare [
-                sh:prefix "uco-core" ;
-                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
+                sh:prefix "uco-action" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/action/"^^xsd:anyURI ;
             ] ;
         ] ;
         sh:message "Start time must be before end time when both are specified."@en ;
         sh:select """
             SELECT $this
             WHERE {
-                $this uco-core:startTime ?start ;
-                      uco-core:endTime ?end .
+                $this uco-action:startTime ?start ;
+                      uco-action:endTime ?end .
                 FILTER (?start >= ?end)
             }
         """
@@ -654,8 +654,8 @@ cacontology-infrastructure:TakedownSequenceValidationShape rdf:type sh:NodeShape
                 sh:namespace "https://cacontology.projectvic.org/infrastructure#"^^xsd:anyURI ;
             ] ;
             sh:declare [
-                sh:prefix "uco-core" ;
-                sh:namespace "https://ontology.unifiedcyberontology.org/uco/core/"^^xsd:anyURI ;
+                sh:prefix "uco-action" ;
+                sh:namespace "https://ontology.unifiedcyberontology.org/uco/action/"^^xsd:anyURI ;
             ] ;
         ] ;
         sh:message "Infrastructure analysis should occur after takedown operations when analyzing seized infrastructure."@en ;
@@ -663,10 +663,10 @@ cacontology-infrastructure:TakedownSequenceValidationShape rdf:type sh:NodeShape
             SELECT $this
             WHERE {
                 $this a cacontology-infrastructure:InfrastructureAnalysis ;
-                      uco-core:startTime ?analysisTime ;
+                      uco-action:startTime ?analysisTime ;
                       cacontology-infrastructure:analysesInfrastructure ?infrastructure .
                 ?takedown cacontology-infrastructure:targetsInfrastructure ?infrastructure ;
-                          uco-core:startTime ?takedownTime .
+                          uco-action:startTime ?takedownTime .
                 FILTER (?analysisTime < ?takedownTime)
             }
         """
